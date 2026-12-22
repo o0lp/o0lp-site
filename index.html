@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="o0lp is a home for independent projects and practical tools.">
+    <title>o0lp | Projects and tools</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header" data-testid="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="#home" data-testid="home-link">o0lp<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#projects" data-testid="projects-nav-link">Projects <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home" data-testid="main-content">
+      <section class="hero container" aria-labelledby="hero-title" data-testid="hero">
+        <p class="eyebrow"><span class="status-dot"></span>A HOME FOR WHAT'S NEXT</p>
+        <h1 id="hero-title">Ideas, built for <em>real life.</em></h1>
+        <p class="hero-copy">A collection of independent projects and practical tools, made to make things a little simpler.</p>
+        <a class="primary-link" href="#projects" data-testid="explore-projects-link">Explore the projects <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title" data-testid="projects-section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE COLLECTION / 01</p>
+              <h2 id="projects-title">A few things in the works.</h2>
+            </div>
+            <p>Thoughtful projects, each with a purpose of its own.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card" data-testid="project-fetchly">
+              <div class="card-top"><span class="project-number">01 / PRODUCT</span><span class="project-mark" aria-hidden="true">↗</span></div>
+              <div>
+                <h3>Fetchly</h3>
+                <p>A new product taking shape. More details coming soon.</p>
+              </div>
+              <span class="project-status">IN THE WORKS <span aria-hidden="true">●</span></span>
+            </article>
+            <article class="project-card card-alternate" data-testid="project-tdee-calculator">
+              <div class="card-top"><span class="project-number">02 / TOOL</span><span class="project-mark" aria-hidden="true">✳</span></div>
+              <div>
+                <h3>TDEE Calculator</h3>
+                <p>A calculator for understanding your energy and macro needs. Coming soon.</p>
+              </div>
+              <span class="project-status">IN THE WORKS <span aria-hidden="true">●</span></span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-testid="site-footer">
+      <div class="container footer-inner">
+        <a class="wordmark" href="#home">o0lp<span>.</span></a>
+        <p>Independent projects. Built with intention.</p>
+        <a href="https://github.com/o0lp" data-testid="github-link">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
