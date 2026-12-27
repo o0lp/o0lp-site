@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Save and organize tests | Fetchly App guide</title>
+    <meta name="description" content="Save API tests to a file, share them in Git, and reorder, copy, rename, find and delete tests in Fetchly App. Change the theme too.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics projects -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to save and organize tests</h1>
+      <p class="lead">A project is one file with all your tests, environments and settings.</p>
+      
+      <h2 id="save">Save</h2>
+      <ol class="steps">
+        <li>Choose <strong>Save</strong>, or press <kbd>Ctrl</kbd> <kbd>S</kbd>.</li>
+        <li>The first time, pick a folder and a name. The file ends in <code>.fetchly.json</code>.</li>
+        <li>To make a copy under another name, choose <strong>Save as</strong>.</li>
+      </ol>
+      <p>“Unsaved changes” at the top means that the file is behind. In a narrow window you see a star instead.</p>
+      
+      <h2 id="open">Open or start a project</h2>
+      <ol class="steps">
+        <li>Choose <strong>Open</strong> and pick a <code>.fetchly.json</code> file, or choose <strong>New</strong> to start empty.</li>
+        <li>If you have unsaved changes, choose <strong>Keep editing</strong> to go back and save them, or <strong>Discard changes</strong>.</li>
+        <li>Enter your <a href="/guide/environments#private" data-testid="to-guide-environments-private">private values</a> again. They are never in the file.</li>
+      </ol>
+      
+      <h2 id="name">Name the project</h2>
+      <ol class="steps">
+        <li>Open the <strong>Environment</strong> tab and change the <strong>Workspace name</strong>. Reports use this name.</li>
+      </ol>
+      
+      <h2 id="share">Share it with your team</h2>
+      <ol class="steps">
+        <li>Save the project in the folder of your code.</li>
+        <li>Look through it for secrets. It is a plain text file.</li>
+        <li>Commit it to Git like any other file.</li>
+      </ol>
+      <p>Everybody needs a version of the app that is at least as new as the one that saved it.</p>
+      
+      <h2 id="order">Change the order</h2>
+      <ol class="steps">
+        <li>Right-click a test in the list.</li>
+        <li>Choose <strong>Move up</strong> or <strong>Move down</strong>.</li>
+      </ol>
+      <img class="window narrow" src="/img/guide/move.webp" width="408" height="600" loading="lazy" alt="The menu of a test, with Move up, Move down, Duplicate and Delete.">
+      <p>Order matters when a test <a href="/guide/captures" data-testid="to-guide-captures">uses a value from an earlier one</a>.</p>
+      
+      <h2 id="copy">Copy, rename or delete a test</h2>
+      <ul>
+        <li><strong>Copy:</strong> choose <strong>Duplicate</strong> next to the name of the test. The copy goes to the end of the list.</li>
+        <li><strong>Rename:</strong> click the name and type.</li>
+        <li><strong>Delete:</strong> choose <strong>Delete</strong>. The app doesn’t ask, and there is no undo. If it was a mistake, open the project again without saving.</li>
+      </ul>
+      
+      <h2 id="find">Find a test</h2>
+      <ol class="steps">
+        <li>Type part of its name, its method or a <a href="/guide/options#tags" data-testid="to-guide-options-tags">tag</a> in <strong>Filter tests</strong>.</li>
+        <li>Clear the field to see all tests again.</li>
+      </ol>
+      
+      <h2 id="theme">Change the colors</h2>
+      <ol class="steps">
+        <li>Choose <strong>Graphite</strong>, <strong>Cobalt</strong> or <strong>Petrol</strong> at the top of the window. Cobalt is light, the others are dark. The app remembers it.</li>
+      </ol>
+      <!-- guide:next projects -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

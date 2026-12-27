@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solve a problem | Fetchly App guide</title>
+    <meta name="description" content="Fix common problems in Fetchly App: a missing variable, a certificate or redirect, a failed upload, or an app that doesn’t start.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics problems -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>Solve a problem</h1>
+      <p class="lead">Messages appear at the bottom left of the window. Find yours here.</p>
+      
+      <h2 id="sending">The request isn’t sent</h2>
+      <dl class="problems">
+        <div><dt>“Missing variable”</dt><dd>A name in double braces has no value. Add it in the <strong>Environment</strong> tab, or run the whole collection if another test captures it. Capitals matter.</dd></div>
+        <div><dt>“Authorization is set in both Auth and Headers”</dt><dd>Remove the <code>Authorization</code> line from the <strong>Headers</strong> tab, or set the <strong>Auth</strong> tab to <strong>No auth</strong>.</dd></div>
+        <div><dt>“Save the project first” or “was not found in the project folder”</dt><dd>A file to upload has to be in the folder of the saved project. <a href="/guide/requests#upload" data-testid="to-guide-requests-upload">See the steps</a>.</dd></div>
+        <div><dt>“Remove the Content-Type header”</dt><dd>A multipart form sets it by itself. Remove the line from the <strong>Headers</strong> tab.</dd></div>
+        <div><dt>“Expected value must be valid JSON”</dt><dd>Text needs quotation marks in a <strong>JSON equals</strong> check: <code>"ready"</code>, not <code>ready</code>.</dd></div>
+        <div><dt>“Every test is switched off”</dt><dd>Select <strong>Include in collection runs</strong> in the <strong>Options</strong> tab of a test.</dd></div>
+      </dl>
+      
+      <h2 id="response">The response isn’t what you expect</h2>
+      <dl class="problems">
+        <div><dt>A redirect, such as 301 or 302</dt><dd>The app doesn’t follow redirects, so that you can test them. Use the final address.</dd></div>
+        <div><dt>401 or 403</dt><dd>The API doesn’t accept your sign-in. Check the <strong>Auth</strong> tab, and <a href="/guide/sign-in" data-testid="to-guide-sign-in">whether the secret has a value</a>. Private values are gone after you close the app.</dd></div>
+        <div><dt>The certificate isn’t trusted</dt><dd>The app always checks certificates. Add the certificate of your company or your test server to the ones your computer trusts.</dd></div>
+        <div><dt>It takes too long</dt><dd>Raise the <a href="/guide/options#timeout" data-testid="to-guide-options-timeout">timeout</a>, up to 300 seconds.</dd></div>
+        <div><dt>It works alone, but not in a collection</dt><dd>Look at the order. A test that uses a captured value has to be below the test that captures it.</dd></div>
+      </dl>
+      
+      <h2 id="import">The import doesn’t work</h2>
+      <dl class="problems">
+        <div><dt>The address is a documentation page</dt><dd>Use the address of the definition itself. It often ends in <code>openapi.json</code> or <code>swagger.json</code>.</dd></div>
+        <div><dt>The definition uses other files</dt><dd>Bundle it into one file first. References to other files are not followed.</dd></div>
+        <div><dt>The definition is too large</dt><dd>The limit is 5 MiB.</dd></div>
+        <div><dt>A cURL command is refused</dt><dd>Copy it for bash, without pipes. If it reads data from a file, paste the data into the command.</dd></div>
+      </dl>
+      
+      <h2 id="app">The app itself</h2>
+      <dl class="problems">
+        <div><dt>It doesn’t start</dt><dd>See the steps for your computer on the <a href="/download" data-testid="to-download">download page</a>.</dd></div>
+        <div><dt>A project doesn’t open</dt><dd>It may have been saved by a newer version. <a href="/download" data-testid="to-download-2">Get the newest app</a>.</dd></div>
+        <div><dt>My private values are gone</dt><dd>They are cleared when you close the app or open another project. <a href="/guide/environments#private" data-testid="to-guide-environments-private">Set them as environment variables</a> to keep them.</dd></div>
+        <div><dt>A help link doesn’t open</dt><dd>The message at the bottom left has the address. Copy it into your browser.</dd></div>
+      </dl>
+      
+      <h2 id="report">Report a problem</h2>
+      <ol class="steps">
+        <li>Find the version of your app: choose <strong>Help</strong> and look at the bottom of the menu.</li>
+        <li><a href="https://github.com/o0lp/fetchly-app/issues" data-testid="to-github-com-o0lp-fetchly-app-issues">Open an issue on GitHub</a>. Say what you did, what you expected and what happened.</li>
+        <li>Leave out passwords, tokens and private addresses. Issues are public.</li>
+      </ol>
+      <!-- guide:next problems -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Make a test report | Fetchly App guide</title>
+    <meta name="description" content="Save the results of your API tests as an HTML page for people or a JUnit XML file for other tools in Fetchly App, step by step.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics reports -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to make a report</h1>
+      <p class="lead">Save the latest results as a page for people, or as a file for other tools.</p>
+      
+      <h2 id="save">Save a report</h2>
+      <ol class="steps">
+        <li>Run the tests you want in it. <strong>Run collection</strong> runs them all.</li>
+        <li>Choose <strong>Report</strong> at the top of the window.</li>
+        <li>Choose <strong>HTML report</strong> for a page that opens in any browser, or <strong>JUnit XML report</strong> for build servers and test tools.</li>
+        <li>Pick a folder and a name.</li>
+      </ol>
+      <img class="window" src="/img/guide/report.webp" width="1350" height="520" loading="lazy" alt="An HTML report. Three tests passed, none failed.">
+      
+      <h2 id="read">Read it</h2>
+      <ul>
+        <li>An HTML report is one file. Open it, send it or keep it with a ticket.</li>
+        <li>Tests that are switched off count as skipped. Tests that you didn’t run count as not run in the HTML report.</li>
+        <li>It has the latest result of each test, so run everything again first if you changed something.</li>
+      </ul>
+      
+      <h2 id="share">Before you share it</h2>
+      <ol class="steps">
+        <li>Open the report and look through it.</li>
+        <li>Search for tokens and personal data. Private values are masked, but <a href="/guide/captures#good-to-know" data-testid="to-guide-captures-good-to-know">captured values</a> and data that the API returned are not.</li>
+      </ol>
+      
+      <h2 id="ci">Make one in every build</h2>
+      <p>The command line writes the same reports with <code>--html report.html</code> and <code>--junit results.xml</code>. <a href="/run-api-tests-in-ci" data-testid="to-run-api-tests-in-ci">Set that up</a>.</p>
+      <!-- guide:next reports -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
