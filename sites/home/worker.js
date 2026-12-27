@@ -1,6 +1,6 @@
 // Mails what people write on /contact. The message itself is not stored.
 // CONTACT_EMAIL is where it goes. It is a secret, because this repository is public. See docs/deployment.md.
-const KINDS = { bug: 'Bug', idea: 'Suggestion', question: 'Question', other: 'Message' };
+const KINDS = { bug: 'Bug', idea: 'Suggestion', question: 'Question', buy: 'Offer to buy', other: 'Message' };
 const LARGEST = 30_000;
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;

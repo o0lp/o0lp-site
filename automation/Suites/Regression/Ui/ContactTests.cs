@@ -24,6 +24,21 @@ public sealed class ContactTests : BrowserTest
     }
 
     [Test]
+    public async Task A_visitor_offers_to_buy_an_app()
+    {
+        var sent = await AnswerAsync(200, "{\"sent\":true}");
+        await OpenAsync(Site.Named("home"), "/contact");
+        await Get("contact-about").SelectOptionAsync("softly");
+        await Get("contact-kind").SelectOptionAsync("buy");
+        await Expect(Get("contact-hint")).ToContainTextAsync("your company and its website");
+        await Expect(Get("contact-github")).ToBeHiddenAsync();
+        await Get("contact-message").FillAsync("I would like to buy it.");
+        await Get("contact-send").ClickAsync();
+        await Expect(Get("contact-sent")).ToBeVisibleAsync();
+        sent.Single().ContainsText("\"kind\":\"buy\"", "message");
+    }
+
+    [Test]
     public async Task A_message_that_is_refused_stays_in_the_form()
     {
         await AnswerAsync(429, "{\"error\":\"Try again in a minute.\"}");

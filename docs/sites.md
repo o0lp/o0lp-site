@@ -54,7 +54,7 @@ Add `sites/<name>/worker.js` for that. It answers addresses under `/api/`, and e
 
 ## Contact form
 
-Every site uses the form at `https://o0lp.com/contact`. `?about=<project>` chooses a project from `sites/home/projects.json`, and `&kind=bug`, `idea`, `question` or `other` the kind of message. A project with a public `code` address there also offers GitHub issues. Never give one to a private project.
+Every site uses the form at `https://o0lp.com/contact`. `?about=<project>` chooses a project from `sites/home/projects.json`, and `&kind=bug`, `idea`, `question`, `buy` or `other` the kind of message. `buy` is for somebody who wants to buy a whole app or project from the owner. A project with a public `code` address there also offers GitHub issues, except for `buy`. Never give one to a private project.
 
 ## A site in another repository
 
