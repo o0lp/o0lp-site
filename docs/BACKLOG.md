@@ -20,6 +20,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Upkeep
 
+- [x] **Copyright notice on every site (Shared).** Asked for by the owner on 2026-12-27. Done that day: every page of every site here shows “© 2026 o0lp” at the bottom, a test checks each site, and the legal page says what the notice covers.
 - [x] **Forwarding addresses without code (Scripts).** Asked for by the owner on 2026-12-27. Done that day: www.o0lp.com and manyskies.o0lp.com forward with a `_redirects` file, and the suites on the live sites found that both answer 301 and keep the path and the query.
 - [ ] **Move the framework's site to Cloudflare (automation-framework).** GitHub Pages has a soft limit of 100 GB a month. Wait until Google Analytics shows about 75,000 visitors a month there. Acceptance criteria: every page and old link still works at the same address.
 

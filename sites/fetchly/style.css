@@ -75,7 +75,7 @@ p.together { margin-top: 2.5rem; }
 .shared-support, .shared-footer { background: var(--lawn); color: #fff; padding: 2rem max(5vw, 1.25rem) 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; }
 .shared-footer { padding-top: .5rem; padding-bottom: 2rem; }
 .shared-support a { padding: .8rem 1.5rem; border-radius: var(--radius); background: var(--ball); color: var(--ink); font: 800 1.1rem var(--display); text-decoration: none; }
-.shared-disclaimer { flex: 0 0 100%; margin: 0; }
+.shared-disclaimer, .shared-copyright { flex: 0 0 100%; margin: 0; }
 .shared-footer a, .shared-footer button { color: #fff; font: inherit; background: none; border: 0; padding: .6rem 0; text-decoration: underline; cursor: pointer; }
 .navy :focus-visible, .lawn :focus-visible, .shared-support :focus-visible, .shared-footer :focus-visible { outline-color: var(--ball); }
 @media (max-width: 56rem) {
