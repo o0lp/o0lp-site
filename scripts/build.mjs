@@ -89,8 +89,10 @@ export async function build() {
     };
 
     if (site.redirect) {
-      await writeFile(at('dist/workers', `${site.folder}.js`), `export default {\n  fetch(request) {\n    const url = new URL(request.url);\n    url.protocol = 'https:';\n    url.hostname = '${site.redirect}';\n    return Response.redirect(url.href, 301);\n  },\n};\n`);
-      await writeFile(at('dist/workers', `${site.folder}.json`), JSON.stringify({ ...worker, main: `${site.folder}.js` }, null, 2));
+      // A rule for static files instead of code, so that it is free however many visitors come. It keeps the path and the query.
+      await mkdir(out, { recursive: true });
+      await writeFile(join(out, '_redirects'), `/* https://${site.redirect}/:splat 301\n`);
+      await writeFile(at('dist/workers', `${site.folder}.json`), JSON.stringify({ ...worker, assets: { directory: `../${site.folder}` } }, null, 2));
       continue;
     }
 

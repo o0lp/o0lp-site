@@ -18,6 +18,7 @@ This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.m
 - Every project has a disclaimer that fits its risk, in its `site.json` and in `sites/home/legal.html`. Update both when a project can do something new that could cost people money, data or health. Released apps link to the ids in `legal.html`, so never rename or remove one. Change the date at the top of a legal or privacy page with its text.
 - Every link, button, field and section needs a `data-testid`, also when a script makes it. The build and the tests check this.
 - `automation/` tests every page, address and control, and CI fails when one has no passing test. When you add a button, field or folded part, add its test there. Read [automation/README.md](automation/README.md) first. Never lower or work around that check.
+- The sites must stay free to run, however many people visit. Pages are static files, and code runs only where a page can't work without it. Read [docs/costs.md](docs/costs.md) before you add code, a service or a large file.
 - `dist/` is generated. Don't edit it.
 - The CI job names are required by the branch rules. Don't rename them.
 - Never run `npm run deploy` unless you were asked to. A merge to `main` deploys.
