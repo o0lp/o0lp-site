@@ -6,7 +6,7 @@
 @font-face { font-family: "DM Mono"; src: url(/fonts/mono-400.woff2) format("woff2"); font-display: swap; }
 :root {
   color-scheme: light;
-  --sky: #a9dcff; --lawn: #2f7d3b; --ball: #dcf23c; --navy: #142f55; --dog: #93431f;
+  --sky: #a9dcff; --lawn: #2f7d3b; --ball: #dcf23c; --navy: #142f55;
   --page: #fff; --ink: #142f55; --link: #0b5fa5; --focus: #0b5fa5; --soft: #e8f5ff; --line: #c5d9e8;
   --code: #142f55; --code-ink: #fff; --code-key: #dcf23c; --code-text: #ffc799; --code-note: #a9bdd6; --code-name: #a9dcff;
   --mark: #dcf23c; --mark-ink: #142f55; --radius: .6rem;
@@ -40,8 +40,8 @@ h1, h2, h3 { font-weight: 800; }
 .throw input, .throw select { display: block; width: 100%; min-height: 3rem; margin-top: .3rem; padding: 0 .8rem; border: 2px solid var(--navy); border-radius: var(--radius); background: #fff; color: var(--ink); font: 1rem var(--mono); }
 .hero .throw p { font-size: 1rem; margin: 0; }
 .yard { background: linear-gradient(#0000 82%, var(--lawn) 82%); padding: 0 max(3vw, .75rem); }
-#dog { display: block; width: 100%; height: clamp(9rem, 27vw, 20rem); margin: 0 auto; }
-.route { font: 27px var(--mono); fill: #fff; }
+#dog { display: block; width: 100%; height: clamp(10.5rem, 31vw, 23rem); margin: 0 auto; }
+.route { font: 27px var(--mono); fill: #142f55; }
 .ball { font: 800 27px var(--display); fill: #142f55; }
 
 .lawn { background: var(--lawn); color: #fff; padding: 1.5rem max(5vw, 1.25rem) clamp(2.5rem, 5vw, 4rem); }

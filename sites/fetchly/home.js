@@ -15,10 +15,10 @@ function draw() {
   at('route').textContent = text;
   // The dog is as long as the request.
   const length = Math.max(420, at('route').getComputedTextLength() + 190);
-  at('body').setAttribute('width', length);
+  at('body').setAttribute('width', length + 8);
   at('front').setAttribute('transform', `translate(${84 + length} 0)`);
   at('route').setAttribute('x', 84 + (length - 50) / 2);
-  at('dog').setAttribute('viewBox', `0 0 ${length + 270} 268`);
+  at('dog').setAttribute('viewBox', `0 -76 ${length + 290} 344`);
   at('ball').textContent = refused ? '?' : status;
 
   at('code').textContent = `var request = new ServiceRequest
