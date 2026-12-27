@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { fill } from '../sites/construction-estimator/build.mjs';
+import { fill, guide } from '../sites/construction-estimator/build.mjs';
 
 test('a release turns on every download, and without one the page explains the source', async () => {
   const page = readFileSync('sites/construction-estimator/download.html', 'utf8');
@@ -25,5 +25,48 @@ test('a phone gets pictures that can be read', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('http://construction-estimator.localhost:4173/');
   const shown = () => page.locator('[data-testid=estimate-section] img').evaluate((image) => new URL(image.currentSrc).pathname);
-  await expect.poll(shown).toBe('/img/estimate-phone.webp');
+  await expect.poll(shown).toBe('/img/blueprint/estimate-phone.webp');
+});
+
+// Released versions of the app open these addresses: HelpTopics.cs in o0lp/construction-estimator. Add new ones, but never change or remove one.
+test('every guide page that the app opens is there', async ({ page }) => {
+  const opened = ['', '/project', '/estimate', '/takeoff', '/sources', '/markups', '/scope', '/revisions', '/checks', '/assemblies', '/library', '/spreadsheets', '/reports', '/files', '/themes', '/shortcuts'];
+  expect(guide.flatMap(([, pages]) => pages).map(([page]) => page === 'index' ? '' : `/${page}`).sort()).toEqual([...opened].sort());
+  for (const path of opened) {
+    const response = await page.goto(`http://construction-estimator.localhost:4173/guide${path}`);
+    expect(response.status(), path).toBe(200);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://construction-estimator.o0lp.com/guide${path}`);
+  }
+});
+
+test('the guide leads from page to page', async ({ page }) => {
+  await page.goto('http://construction-estimator.localhost:4173/guide');
+  await page.getByTestId('topic-takeoff').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How to measure a drawing');
+  await expect(page.getByTestId('guide-takeoff')).toHaveAttribute('aria-current', 'page');
+  await page.getByTestId('next-page').click();
+  await expect(page).toHaveURL(/\/guide\/sources$/);
+});
+
+test('the page and its pictures change to each theme of the app', async ({ page }) => {
+  const missing = [];
+  page.on('response', (response) => { if (response.status() >= 400) missing.push(response.url()); });
+  await page.goto('http://construction-estimator.localhost:4173/');
+  const color = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const seen = new Set([await color()]);
+  for (const theme of ['graphite', 'daylight', 'spruce', 'blueprint']) {
+    await page.getByTestId(`theme-${theme}`).check();
+    seen.add(await color());
+    for (const shot of ['handyman-shot', 'building-shot']) {
+      await page.getByTestId(shot).scrollIntoViewIfNeeded();
+      await expect(page.getByTestId(shot)).toHaveJSProperty('naturalWidth', 1200);
+      expect(await page.getByTestId(shot).getAttribute('src')).toContain(`/${theme}/`);
+    }
+    for (const image of await page.locator('img[data-themed]').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0 && element.currentSrc)).toContain(`/img/${theme}/`);
+    }
+  }
+  expect(seen.size).toBe(4);
+  expect(missing).toEqual([]);
 });

@@ -36,7 +36,7 @@
   },
   {
     "id": "construction-estimator", "group": "apps", "name": "Construction Estimator", "kind": "Desktop app", "code": "https://github.com/o0lp/construction-estimator",
-    "text": "Measure drawings, price the work and print a proposal. Every cost keeps the quote it came from. Free, and works offline.",
+    "text": "Price anything from a handyman visit to a multi-million-dollar building. Measure drawings, keep the quote behind every cost, and print a proposal.",
     "action": "See the estimator"
   },
   {

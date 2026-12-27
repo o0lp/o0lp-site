@@ -1,0 +1,40 @@
+<!-- guide:page
+title: How to enter items and unit prices in an estimate
+description: Add items to a construction estimate, use formulas and waste, give each price a source, sort items into sections, and find them again. Step by step.
+heading: How to enter items and prices
+-->
+<p class="lead">Each line has a quantity, a unit and prices for one unit. Labor, material, equipment, subcontract and other costs have a column each.</p>
+<h2 id="add">Add an item</h2>
+<ol>
+<li>Open <strong>Estimate</strong> and choose <strong>Add item</strong>, or press Ctrl+Enter.</li>
+<li>Type a description, a quantity and a unit. Tab goes to the next cell.</li>
+<li>Type the prices for <strong>one</strong> unit. Leave the others empty.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/first-item.webp" width="1500" height="284" loading="lazy" alt="One item with a quantity of 1.481 cubic yards and a material price of 170"></figure>
+<h2 id="formulas">Use a formula</h2>
+<p>Every number field takes <kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> and parentheses.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Examples of formulas" data-testid="formula-table"><table><thead><tr><th scope="col">You type</th><th scope="col">You get</th></tr></thead><tbody>
+<tr><td><code>24*16*4/12/27</code></td><td>4.741 cubic yards</td></tr>
+<tr><td><code>12'-6"</code></td><td>12.5 feet</td></tr>
+<tr><td><code>roundup(40*12/16)+1</code></td><td>31 studs</td></tr>
+<tr><td><code>1.5*65</code></td><td>97.50 for an hour and a half</td></tr></tbody></table></div>
+<p>The app keeps the formula and shows it in the panel. A field with a mistake turns red, and the old number stays in use until you fix it.</p>
+<h2 id="source">Say where a price comes from</h2>
+<ol>
+<li>Select the item. The panel on the right shows its prices.</li>
+<li>Open the price that says <strong>Needs a source</strong>.</li>
+<li>Choose the quote or price list under <strong>Source</strong>. <a href="/guide/sources" data-testid="to-sources">Add it under Sources</a> first if it isn’t there.</li>
+<li>If there is none, write the reason under <strong>Or the assumption behind it</strong>.</li>
+</ol>
+<figure class="narrow"><img class="shot" src="/img/guide/needs-source.webp" width="660" height="610" loading="lazy" alt="The material price of 170 with the note Needs a source, a list to choose the source and a field for an assumption"></figure>
+<h2 id="waste">Add waste</h2>
+<p>Enter the percentage in <strong>Extra material for waste, in percent</strong>. Waste adds to the material only, not to labor or other costs.</p>
+<h2 id="sections">Sort and find items</h2>
+<ol>
+<li>Type a name in <strong>Section</strong>, such as Concrete. Items with the same section are shown together, with their own total. A new item starts in the section of the selected one.</li>
+<li>Use <strong>Move up</strong> and <strong>Move down</strong> at the bottom of the panel to change the order.</li>
+<li>Type in <strong>Find an item</strong> to search a long estimate.</li>
+<li>Use <strong>Duplicate</strong> for a line that is almost the same. <strong>Delete item</strong> removes one, and <strong>Undo</strong> brings it back.</li>
+</ol>
+<h2 id="allowance">Mark an allowance</h2>
+<p>Tick <strong>This is an allowance</strong> when the amount is a budget for something not chosen yet. The item gets a label, and the total says how much of it is allowances.</p>
