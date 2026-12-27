@@ -7,6 +7,7 @@ A site describes a project that lives in another repository. When the project ch
 Look at the site when a change to a project:
 
 - makes something on the site wrong: a feature, a limit, a command, an example, a version, a requirement, a price or a license
+- can do something new that could cost people money, data or health, because its disclaimer in `sites/home/legal.html` may need it
 - adds or removes something that a visitor would choose the project for
 - changes how the project looks, if the site shows pictures of it
 - renames or moves something that the site links to, such as a file, a heading or a download
