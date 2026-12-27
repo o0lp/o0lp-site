@@ -20,6 +20,7 @@ npm run deploy:check    # checks the Cloudflare configuration without deploying
 ## Read more
 
 - [Add or change a site](docs/sites.md)
+- [Guides of the package sites](packages/README.md)
 - [Deployment and domains](docs/deployment.md)
 - [Google Analytics, AdSense and Search Console](docs/google.md)
 - [Keep the sites in step with the projects](docs/keeping-in-step.md)

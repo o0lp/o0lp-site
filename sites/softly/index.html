@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softly | Soft assertions for .NET: MSTest, NUnit and xUnit</title>
+<meta name="description" content="Free soft assertion library for C#. A test runs every check, then fails once with the full list of what went wrong. For MSTest, NUnit and xUnit.">
+<link rel="preload" href="/fonts/nunito-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/style.css">
+<!-- shared:head -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Softly","description":"Soft assertions for .NET test automation.","url":"https://softly.o0lp.com/","codeRepository":"https://github.com/o0lp/softly","programmingLanguage":"C#","runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
+<header class="top" data-testid="site-header">
+<a class="brand" href="/" data-testid="home-link">Softly</a>
+<nav aria-label="Main">
+<a href="/#install" data-testid="install-link">Install</a>
+<a href="/docs" data-testid="docs-link">Guides</a>
+<a href="https://www.nuget.org/packages/Softly" data-testid="nuget-link">NuGet</a>
+<a href="https://github.com/o0lp/softly" data-testid="github-link">GitHub</a>
+</nav>
+</header>
+<main id="main" data-testid="main-content">
+<section class="hero" data-testid="hero">
+<div class="in">
+<h1>See everything that broke, not just the first thing</h1>
+<p>Softly gives your .NET tests soft assertions. A failed check is written down and the test carries on, then it fails once at the end with the whole list.</p>
+<div class="install">
+<pre tabindex="0"><code class="language-shell">dotnet add package Softly.NUnit</code></pre>
+<a class="button" href="#install" data-testid="get-started-link">Install and use</a>
+</div>
+<p class="note">Also for <code>Softly.MSTest</code>, <code>Softly.XUnit</code> and <code>Softly.XUnit.V3</code>.</p>
+<div class="runs" data-testid="comparison-picture">
+<section class="run">
+<h2>Usual assertions</h2>
+<ul>
+<li class="ok">Status is 200</li>
+<li class="bad">Total is 10</li>
+<li class="lost">Three line items</li>
+<li class="lost">Currency is EUR</li>
+<li class="lost">Reference starts with “re”</li>
+</ul>
+<p>One problem found. The rest never ran.</p>
+</section>
+<section class="run all">
+<h2>With Softly</h2>
+<ul>
+<li class="ok">Status is 200</li>
+<li class="bad">Total is 10</li>
+<li class="bad">Three line items</li>
+<li class="ok">Currency is EUR</li>
+<li class="bad">Reference starts with “re”</li>
+</ul>
+<p>Three problems found in one run.</p>
+</section>
+</div>
+</div>
+</section>
+
+<section class="band white" data-testid="example-section">
+<div class="in split">
+<div>
+<h2>Write checks the way you say them</h2>
+<p>Each check is a method on the value itself. Leave out the message and Softly uses your own code as the label.</p>
+<pre tabindex="0"><code class="language-csharp">using Softly.Extensions;
+using Softly.NUnit;
+
+public sealed class OrderTests : SoftlyNUnitTest
+{
+    [Test]
+    public async Task OrderIsComplete()
+    {
+        var response = await api.GetOrder(42);
+
+        response.StatusCode.IsOk();
+        response.Order.Total.IsEqualTo(10, "order total");
+        response.Order.Items.HasCount(3, "line items");
+    }
+}</code></pre>
+</div>
+<div>
+<h2>Read one clear report</h2>
+<p>You get what was expected, what came back, and the line that asked. Paste it straight into a bug report.</p>
+<pre data-output tabindex="0"><code>2 soft assertion(s) failed.
+
+[FAIL]
+Assertion #1: Equals
+Expected: OK
+Actual: InternalServerError
+Location: /src/OrderTests.cs:line 11
+Message: response.StatusCode
+[FAIL]
+Assertion #3: HasCount
+Expected: 3
+Actual: 2
+Location: /src/OrderTests.cs:line 13
+Message: line items</code></pre>
+</div>
+</div>
+</section>
+
+<section class="band pink" id="install" data-testid="install-section">
+<div class="in">
+<h2>Install and use Softly</h2>
+<p class="lead">From an empty folder to your first report. You need the <a href="https://dotnet.microsoft.com/download" data-testid="dotnet-link">.NET SDK</a>, version 8 or later.</p>
+<ol class="steps">
+<li>
+<h3>Make a test project</h3>
+<p>Skip this if you already have one.</p>
+<pre tabindex="0"><code class="language-shell">dotnet new nunit -n Shop.Tests
+cd Shop.Tests</code></pre>
+</li>
+<li>
+<h3>Add the package</h3>
+<p>It brings the main <code>Softly</code> package with it.</p>
+<pre tabindex="0"><code class="language-shell">dotnet add package Softly.NUnit</code></pre>
+<details><summary data-testid="other-ways">Visual Studio, Rider, or the project file</summary>
+<p>In Visual Studio, right-click the test project and choose <b>Manage NuGet Packages</b>. In Rider, open the <b>NuGet</b> window. Search for <code>Softly.NUnit</code> and install it. Or add this line to an <code>&lt;ItemGroup&gt;</code> in the <code>.csproj</code> file:</p>
+<pre tabindex="0"><code class="language-xml">&lt;PackageReference Include="Softly.NUnit" Version="{{version}}" /&gt;</code></pre>
+</details>
+</li>
+<li>
+<h3>Write a test</h3>
+<p>Inherit the base class, and put this in <code>CartTests.cs</code>. Two of the three checks are wrong on purpose.</p>
+<pre tabindex="0"><code class="language-csharp">using Softly.Extensions;
+using Softly.NUnit;
+
+public sealed class CartTests : SoftlyNUnitTest
+{
+    [Test]
+    public void CartIsRight()
+    {
+        var cart = new { Total = 12, Items = new[] { "tea", "cup" }, Currency = "EUR" };
+
+        cart.Total.IsEqualTo(10, "cart total");
+        cart.Items.HasCount(3, "items in the cart");
+        cart.Currency.IsEqualTo("EUR");
+    }
+}</code></pre>
+</li>
+<li>
+<h3>Run it</h3>
+<pre tabindex="0"><code class="language-shell">dotnet test</code></pre>
+<p>The test fails once, and names both problems:</p>
+<pre data-output tabindex="0"><code>2 soft assertion(s) failed.
+[FAIL]
+Assertion #1: Equals
+Expected: 10
+Actual: 12
+Location: CartTests.cs:line 11
+Message: cart total
+[FAIL]
+Assertion #2: HasCount
+Expected: 3
+Actual: 2
+Location: CartTests.cs:line 12
+Message: items in the cart</code></pre>
+</li>
+</ol>
+<h3>With another test framework</h3>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>Framework</th><th>Package</th><th>Base class</th><th>Your framework must be</th></tr></thead>
+<tbody>
+<tr><th>NUnit</th><td><code>Softly.NUnit</code></td><td><code>SoftlyNUnitTest</code></td><td>NUnit 4.3.2 or later</td></tr>
+<tr><th>MSTest</th><td><code>Softly.MSTest</code></td><td><code>SoftlyMSTest</code></td><td>MSTest 4.5.3 or later</td></tr>
+<tr><th>xUnit v2</th><td><code>Softly.XUnit</code></td><td><code>SoftlyXUnitTest(output)</code></td><td>xUnit 2</td></tr>
+<tr><th>xUnit v3</th><td><code>Softly.XUnit.V3</code></td><td><code>SoftlyXUnitTest(output)</code></td><td>xUnit v3 4.0.4 or later</td></tr>
+</tbody></table></div>
+<p class="lead">A new MSTest project can start with an older version, and then <code>dotnet test</code> says that no test is available. Run <code>dotnet add package MSTest</code> to update it. The <a href="/docs/framework-adapters" data-testid="adapters-link">framework guide</a> has a full example for each.</p>
+</div>
+</section>
+
+<section class="band navy" data-testid="features-section">
+<div class="in">
+<h2>Soft on the test, strict on the result</h2>
+<ul class="pillows">
+<li><h3>Nothing slips through</h3><p>With the base class for your test framework, a failed check always fails the test. You never have to remember to call “assert all”.</p></li>
+<li><h3>Secrets stay secret</h3><p>Values named password, token, api_key and the like are masked in logs, and so are Authorization headers.</p></li>
+<li><h3>Evidence attached</h3><p>Take a screenshot when a check fails. The MSTest and NUnit packages attach it to the test result.</p></li>
+<li><h3>Checks for real tests</h3><p>JSON that ignores volatile fields, HTTP status codes, collections, exceptions, and waiting until something becomes true.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="band white" data-testid="comparison-section">
+<div class="in">
+<h2>How it compares</h2>
+<p class="lead">Other tools can collect failures too, inside a block that you open for it. Softly does it for the whole test.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>Approach</th><th>Collects failures</th><th>Works in</th><th>Logs every check</th></tr></thead>
+<tbody>
+<tr class="us"><th>Softly</th><td>Whole test, by default</td><td>MSTest, NUnit, xUnit v2 and v3, or your own runner</td><td>Yes: console, text or JSON</td></tr>
+<tr><th>Plain Assert</th><td>No, stops at the first</td><td>Its own framework</td><td>No</td></tr>
+<tr><th>MSTest Assert.Scope()</th><td>Inside a using block (experimental)</td><td>MSTest</td><td>No</td></tr>
+<tr><th>Assert.Multiple</th><td>Inside the block</td><td>NUnit or xUnit</td><td>No</td></tr>
+<tr><th>FluentAssertions, AwesomeAssertions</th><td>Inside an AssertionScope</td><td>Any framework</td><td>No</td></tr>
+</tbody></table></div>
+<p class="lead">If you want one hard assertion per test, or the very large catalogue of FluentAssertions, those are a better fit. If you want to switch, the <a href="/docs/migration" data-testid="migration-link">moving guide</a> lists the equivalents, and you can convert one test class at a time.</p>
+</div>
+</section>
+
+<section class="band pink" data-testid="guides-section">
+<div class="in">
+<h2>Guides</h2>
+<ul class="guides">
+<li><a href="/docs/getting-started" data-testid="guide-getting-started">Getting started</a></li>
+<li><a href="/docs/assertions" data-testid="guide-assertions">All assertions</a></li>
+<li><a href="/docs/framework-adapters" data-testid="guide-framework-adapters">MSTest, NUnit and xUnit</a></li>
+<li><a href="/docs/logging" data-testid="guide-logging">Logs and reports</a></li>
+<li><a href="/docs/migration" data-testid="guide-migration">Moving from other libraries</a></li>
+<li><a href="/docs/troubleshooting" data-testid="guide-troubleshooting">Troubleshooting</a></li>
+</ul>
+<h2>Common questions</h2>
+<details><summary data-testid="question-what">What is a soft assertion?</summary><p>A check that records its failure instead of stopping the test. The test still fails, but only after every check has run, so you see all the problems at once.</p></details>
+<details><summary data-testid="question-stop">What if later steps depend on a check?</summary><p>Keep a hard assertion there, or group the steps with <code>Assertions.Soft</code>, which stops the test at the end of the group if anything in it failed.</p></details>
+<details><summary data-testid="question-versions">Which .NET versions does it support?</summary><p>.NET 8, 9, 10 and 11, and .NET Standard 2.0 and 2.1. The main package has no third-party dependencies on .NET 8 and later.</p></details>
+<details><summary data-testid="question-cost">Is it free for commercial use?</summary><p>Yes. Softly is open source under the MIT license.</p></details>
+<p class="lead together">Softly works well with <a href="https://fetchly.o0lp.com/" data-testid="fetchly-link">Fetchly</a> for API calls and <a href="https://waitr.o0lp.com/" data-testid="waitr-link">Waitr</a> for waiting. <a href="https://automation-framework.o0lp.com/" data-testid="framework-link">Softly.Automation</a> puts all three together.</p>
+</div>
+</section>
+</main>
+<footer data-testid="site-footer">
+<!-- shared:support -->
+<!-- shared:footer -->
+</footer>
+<script src="/copy.js" type="module"></script>
+</body>
+</html>
