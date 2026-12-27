@@ -24,4 +24,4 @@ npm run deploy:check    # checks the Cloudflare configuration without deploying
 - [Google Analytics, AdSense and Search Console](docs/google.md)
 - [Backlog](docs/backlog.md)
 
-The code is under the [MIT license](LICENSE). The font on the main site, Familjen Grotesk, is under the [SIL Open Font License](sites/home/fonts/LICENSE.txt).
+The code is under the [MIT license](LICENSE). The fonts are under the SIL Open Font License, with a copy beside them in each site's `fonts` folder.
