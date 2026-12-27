@@ -56,11 +56,51 @@ jobs:
       # Checks the Cloudflare configuration of every site without deploying.
       - run: npm run deploy:check
 
+  automation:
+    name: Smoke & regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: npm ci
+      - run: npm run build
+      - name: Start the sites
+        run: |
+          node scripts/serve.mjs > sites.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf http://localhost:4173/ > /dev/null; do sleep 1; done'
+      - run: dotnet build -c Release
+        working-directory: automation
+      - run: pwsh automation/Suites/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+      - run: dotnet run --project Runner -c Release --no-build -- smoke
+        working-directory: automation
+      - run: dotnet run --project Runner -c Release --no-build -- regression
+        working-directory: automation
+      - name: Show the results
+        if: ${{ !cancelled() }}
+        run: cat automation/results/*/summary.md automation/results/*/coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: automation-results
+          path: automation/results
+          retention-days: 7
+      - if: ${{ failure() }}
+        run: cat sites.log
+
   deploy:
     name: Deploy
-    needs: [test, pack]
+    needs: [test, pack, automation]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
+    outputs:
+      deployed: ${{ steps.secrets.outputs.present }}
     concurrency:
       group: deploy
       cancel-in-progress: false
@@ -95,3 +135,34 @@ jobs:
             curl --silent --show-error --fail --location --output /dev/null --retry 20 --retry-all-errors --retry-delay 20 --max-time 20 "https://$host/"
             echo "https://$host/ answers"
           done
+
+  # Runs after each deployment, and on any branch when the workflow is started by hand.
+  live:
+    name: Smoke & regression on the live sites
+    needs: deploy
+    if: ${{ !cancelled() && ((needs.deploy.result == 'success' && needs.deploy.outputs.deployed == 'true') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LIVE: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build -c Release
+        working-directory: automation
+      - run: pwsh automation/Suites/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+      - run: dotnet run --project Runner -c Release --no-build -- smoke
+        working-directory: automation
+      - run: dotnet run --project Runner -c Release --no-build -- regression
+        working-directory: automation
+      - name: Show the results
+        if: ${{ !cancelled() }}
+        run: cat automation/results/*/summary.md automation/results/*/coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: automation-results-live
+          path: automation/results
+          retention-days: 7
