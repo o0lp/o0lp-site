@@ -1,6 +1,7 @@
 {
   "host": "construction-estimator.o0lp.com",
   "name": "Construction Estimator",
-  "ads": false,
-  "themeColor": "#123f97"
+  "ads": true,
+  "themeColor": "#123f97",
+  "release": null
 }

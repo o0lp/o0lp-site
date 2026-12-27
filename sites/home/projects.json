@@ -35,9 +35,9 @@
     "action": "See the calculator"
   },
   {
-    "id": "construction-estimator", "group": "apps", "name": "Construction Estimator", "kind": "In development", "code": "https://github.com/o0lp/construction-estimator",
-    "text": "A desktop app for estimating building work before it starts. It is an early shell and can’t estimate anything yet.",
-    "action": "Follow the progress"
+    "id": "construction-estimator", "group": "apps", "name": "Construction Estimator", "kind": "Desktop app", "code": "https://github.com/o0lp/construction-estimator",
+    "text": "Measure drawings, price the work and print a proposal. Every cost keeps the quote it came from. Free, and works offline.",
+    "action": "See the estimator"
   },
   {
     "id": "game-starter-kit", "group": "apps", "name": "Game Starter Kit", "kind": "In development",
