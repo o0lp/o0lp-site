@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to use the TDEE calculator: step-by-step help</title>
+    <meta name="description" content="A step-by-step guide to every feature of the TDEE calculator: fill in your details, read the result, compare activity levels, copy, print and fix problems.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Calculator</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+      <a href="/help" data-testid="nav-help">Help</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>How to use the calculator</h1>
+      <p class="lead">Every feature, step by step. Your first result takes about a minute.</p>
+      <nav class="contents" aria-label="On this page" data-testid="contents">
+        <a href="#fill-in" data-testid="contents-fill-in">Fill in your details</a>
+        <a href="#activity" data-testid="contents-activity">Choose your activity level</a>
+        <a href="#read-result" data-testid="contents-read-result">Read your result</a>
+        <a href="#change" data-testid="contents-change">Change a detail</a>
+        <a href="#compare-levels" data-testid="contents-compare-levels">Compare activity levels</a>
+        <a href="#save" data-testid="contents-save">Copy, print or save your result</a>
+        <a href="#clear" data-testid="contents-clear">Clear your details</a>
+        <a href="#chart" data-testid="contents-chart">Look up a number without the form</a>
+        <a href="#sources" data-testid="contents-sources">Check where a number comes from</a>
+        <a href="#privacy" data-testid="contents-privacy">Change your privacy choices</a>
+        <a href="#problems" data-testid="contents-problems">When something doesn’t work</a>
+      </nav>
+      <h2 id="fill-in">Fill in your details</h2>
+      <p>Open the <a href="/#calculator" data-testid="open-calculator">calculator</a>. The label next to it, or below it on a phone, shows an example until you calculate your own.</p>
+      <ol>
+        <li>Under <strong>Units</strong>, choose <strong>Metric</strong> for kilograms and centimeters, or <strong>US and imperial</strong> for pounds, feet and inches.</li>
+        <li>Enter your <strong>Age</strong> in whole years. The calculator works for ages 18 to 120.</li>
+        <li>Enter your <strong>Weight</strong>. Decimals are fine, such as 74.5.</li>
+        <li>Enter your <strong>Height</strong>. With US and imperial units there are two boxes, feet and inches. You can leave inches empty for an even number of feet.</li>
+        <li>Under <strong>Gender</strong>, choose <strong>Female</strong> or <strong>Male</strong>. The formula has one version for each.</li>
+        <li>Under <strong>A typical week</strong>, choose the level that fits most of your weeks. The next section helps you pick.</li>
+        <li>Read the sentence that starts with <strong>I’m 18 or older</strong> and tick its box if it is true for you.</li>
+        <li>Choose <strong>Calculate my TDEE</strong>. On a phone, the page moves to your result.</li>
+      </ol>
+      <figure><img src="/img/help-form.png" alt="The filled-in form: metric units, age 30, weight 75 kg, height 175 cm, female, and regular movement" width="558" height="748" loading="lazy"></figure>
+      <h2 id="activity">Choose your activity level</h2>
+      <ol>
+        <li>Think of an ordinary week, not your best one. Count your job and your exercise together.</li>
+        <li>Open <strong>A typical week</strong> and pick one of the four levels:
+          <ul>
+            <li><strong>Mostly sitting, little exercise</strong></li>
+            <li><strong>Light movement, exercise 1–3 days</strong></li>
+            <li><strong>Regular movement, exercise 3–5 days</strong></li>
+            <li><strong>Physically active, exercise 6–7 days</strong></li>
+          </ul>
+        </li>
+        <li>If you hesitate between two, pick the lower one, calculate, and then <a href="#compare-levels" data-testid="to-compare">compare it with the next</a>.</li>
+      </ol>
+      <p>The link <strong>Not sure which one?</strong> under the list opens a <a href="/activity-multipliers" data-testid="activity-guide">guide with examples</a>.</p>
+      <h2 id="read-result">Read your result</h2>
+      <p>The tag in the corner says <strong>Your estimate</strong> when the label shows your numbers, and <strong>Example</strong> when it doesn’t. From top to bottom:</p>
+      <ul>
+        <li><strong>Your details</strong>, so that you can check for typing mistakes.</li>
+        <li><strong>Calories</strong>: about what you can eat in a day to stay at this weight.</li>
+        <li><strong>Resting energy</strong>: what your body would use lying still all day.</li>
+        <li><strong>Movement and exercise</strong>: what your activity level adds.</li>
+        <li><strong>Activity multiplier</strong>: the number that resting energy is multiplied by.</li>
+        <li><strong>If this is 10% off</strong>: your calories with 10% taken off and 10% added. Your real number can be outside this too.</li>
+        <li><strong>Reference range a day</strong>: grams of <strong>Protein</strong>, <strong>Carbohydrate</strong> and <strong>Fat</strong> that fit general ranges for adults. Don’t add up the three highest numbers. That would be more than one day’s calories.</li>
+      </ul>
+      <figure><img src="/img/help-result.png" alt="The Energy Facts label with the tag Your estimate, 2,376 calories and the rows explained above" width="526" height="677" loading="lazy"></figure>
+      <p>The small raised numbers open the source of that statement. More about each nutrient is on the <a href="/nutrition" data-testid="nutrition-guide">nutrition page</a>.</p>
+      <h2 id="change">Change a detail</h2>
+      <p>After the first calculation you don’t need the button again. Change any detail and the label follows at once. While a box is empty or not valid, the label goes back to the example.</p>
+      <p>You can switch <strong>Units</strong> at any time. The weight and height you typed are converted for you.</p>
+      <figure><img src="/img/help-units.png" alt="The same person after switching to US and imperial: 165.3 pounds, 5 feet and 8.9 inches" width="558" height="748" loading="lazy"></figure>
+      <h2 id="compare-levels">Compare activity levels</h2>
+      <ol>
+        <li>Calculate your result first.</li>
+        <li>Scroll down to <strong>Activity changes the answer most</strong>. The bars show your calories at all four levels. Yours is the dark green one.</li>
+        <li>Look at the bar above and below yours. If you are between two levels, your real number is probably between those two bars.</li>
+      </ol>
+      <figure><img src="/img/help-levels.png" alt="Four bars from 1,839 calories for mostly sitting to 2,644 for physically active, with regular movement in dark green" width="634" height="279" loading="lazy"></figure>
+      <h2 id="save">Copy, print or save your result</h2>
+      <p>The site doesn’t keep your result, so save it yourself if you want it later. Both buttons appear under the label after you calculate.</p>
+      <ul>
+        <li><strong>Copy result</strong> puts the result on your clipboard as text. Paste it into a note or message. The word “Copied” appears when it worked.</li>
+        <li><strong>Print</strong> opens your browser’s print window with only the label on the page. To keep a file, choose “Save as PDF” there, if your browser offers it.</li>
+      </ul>
+      <figure><img src="/img/help-actions.png" alt="The Copy result and Print buttons with the word Copied next to them" width="502" height="80" loading="lazy"></figure>
+      <h2 id="clear">Clear your details</h2>
+      <p>Choose <strong>Clear my details</strong> under the form. It empties every box, switches back to metric and shows the example again. Do this on a computer that others use. Reloading or closing the page also removes your result, but some browsers put back what you typed in the boxes.</p>
+      <h2 id="chart">Look up a number without the form</h2>
+      <ol>
+        <li>Open the <a href="/tdee-chart" data-testid="chart-guide">TDEE chart</a>.</li>
+        <li>Choose the table for female or male.</li>
+        <li>Find the row with your weight, in kilograms or pounds.</li>
+        <li>Read across to your activity level.</li>
+      </ol>
+      <p>The chart is for one height and age, which it says above each table. If yours are different, the calculator is closer. On a phone, swipe the table sideways to see every level.</p>
+      <h2 id="sources">Check where a number comes from</h2>
+      <ol>
+        <li>Choose a small raised number in any guide. It opens that study or report on the <a href="/references" data-testid="references-guide">references page</a>, marked with a green outline.</li>
+        <li>Read what we took from it, then use its links to open the original.</li>
+      </ol>
+      <p>To follow the calculation by hand, read <a href="/how-tdee-is-calculated" data-testid="formula-guide">how TDEE is calculated</a>.</p>
+      <h2 id="privacy">Change your privacy choices</h2>
+      <p>What you type in the calculator never leaves your device. Visits are counted with Google Analytics, and the site may show ads. To change that, choose <strong>Privacy choices</strong> at the bottom of any page. The <a href="https://o0lp.com/privacy" data-testid="privacy-guide">privacy policy</a> explains each choice.</p>
+      <h2 id="problems">When something doesn’t work</h2>
+      <h3>The button does nothing, or a box is marked</h3>
+      <p>A detail is missing or out of range. Your browser points to the first one. The box that starts with “I’m 18 or older” has to be ticked too.</p>
+      <h3>“Check your height, weight, and selected units.”</h3>
+      <p>The height or weight is too large to be right. Often pounds were typed as kilograms, or the units are set the other way around.</p>
+      <h3>“These inputs do not produce a usable estimate.”</h3>
+      <p>The height or weight is too small to be right. Check for a missing digit.</p>
+      <h3>The label still says Example</h3>
+      <p>You haven’t calculated yet, or a box is empty. Fill in every box and choose <strong>Calculate my TDEE</strong>.</p>
+      <h3>Copying didn’t work</h3>
+      <p>Your browser blocked it. Select the text on the label and copy it by hand, or use <strong>Print</strong>.</p>
+      <h3>The number seems wrong for you</h3>
+      <p>Check the details at the top of the label, then <a href="#compare-levels" data-testid="to-compare-again">compare activity levels</a>. It stays an estimate. If your weight has been steady for weeks, what you really eat is a better guide.</p>
+      <h3>Something else</h3>
+      <p><a href="https://github.com/o0lp/o0lp-site/issues" data-testid="report-link">Report it on GitHub</a>. Issues are public, so leave out your measurements and other personal details.</p>
+      <a class="cta" href="/#calculator" data-testid="calculate-link">Open the calculator</a>
+    </div></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/help" data-testid="help-link">Step-by-step help</a> · <a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
