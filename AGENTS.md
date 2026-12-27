@@ -1,0 +1,29 @@
+# Agent instructions
+
+This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.md` and `.github/copilot-instructions.md` point here.
+
+## Rules
+
+- Each folder in `sites/` is one site. Read [docs/sites.md](docs/sites.md) before you add or change one.
+- Every site has its own look. Share behavior through `shared/` and `scripts/`, not styles.
+- Never publish anything about the unannounced game beyond what `sites/soon` already says: no name, genre, picture or repository, also not in file names, commits, pull requests or image metadata.
+- Never link to a private repository.
+- Say only what is true of a project today. Check its repository before you describe it.
+- Keep analytics and ads in `shared/site.js`. Europe must be asked first, and automated browsers must never be counted or see ads. `tests/privacy.spec.js` checks both.
+- Set `"ads": false` for a site without real content. AdSense doesn't allow ads on it.
+- A change to what a site collects needs a change to `sites/home/privacy.html`.
+- Give links, buttons and main sections a `data-testid`.
+- `dist/` is generated. Don't edit it.
+- The CI job names are required by the branch rules. Don't rename them.
+- Never run `npm run deploy` unless you were asked to. A merge to `main` deploys.
+
+## Before finishing
+
+```shell
+npm ci
+npm run build
+npm test
+npm run deploy:check
+```
+
+For every pull request, check the README, `docs/` and this file against your change, fix what is stale, and summarize that in the description. Planned work is in [docs/backlog.md](docs/backlog.md): delete what you finish and add what you find.

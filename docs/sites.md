@@ -1,0 +1,42 @@
+# Add or change a site
+
+1. Make `sites/<name>/site.json`:
+
+   ```json
+   { "host": "example.o0lp.com", "name": "Example", "ads": true, "themeColor": "#ffffff" }
+   ```
+
+   Set `ads` to `false` if the site has little content yet. A site with only `host` and `redirect` sends every visitor to another address.
+2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link).
+3. If the main site should list it, add the project to `sites/home/projects.json` and a picture for it to `sites/home/build.mjs`. The tile links to the new site as soon as its folder is named after the project's `id`.
+
+Everything in the folder is published except `site.json` and `build.mjs`.
+
+## Pages
+
+A page is a complete HTML document with its own `<title>`, description and one `<h1>`. The build replaces these comments:
+
+| Comment | Becomes |
+|---|---|
+| `<!-- shared:head -->` | Canonical address, sharing tags, icon, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
+| `<!-- shared:head ads=off -->` | The same, without ads on this page. |
+| `<!-- shared:support -->` | Links to GitHub Sponsors and Buy Me a Coffee. Style `.shared-support`. |
+| `<!-- shared:footer -->` | Links to o0lp.com and the privacy policy, and the button for privacy choices. Style `.shared-footer`. |
+
+`guides/index.html` is served at `/guides`, and `guides/first.html` at `/guides/first`. The build writes `robots.txt`, `sitemap.xml`, the response headers and the Cloudflare configuration.
+
+The build stops when a page lacks one of these, when a title or description is missing, repeated or too long, when a link inside the site is broken, or when a page has inline scripts. The rules are in `scripts/check.mjs`. The tests also open every page at two widths, check it with axe, and make sure that it loads nothing from other sites by itself.
+
+## Pages made from other files
+
+Add `sites/<name>/build.mjs` for that. It runs before the shared pieces are filled in:
+
+```js
+export default async function build({ source, out, root, site, sites, config }) {
+  // Write finished .html pages, with the comments above in them, into `out`.
+}
+```
+
+## A site in another repository
+
+Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` and a link to `https://o0lp.com/privacy`. The site must be on a subdomain of o0lp.com.

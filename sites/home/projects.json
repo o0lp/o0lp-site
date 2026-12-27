@@ -1,0 +1,47 @@
+[
+  {
+    "id": "practice-automation", "group": "testing", "name": "Practice Automation", "kind": "Website and course", "address": "https://practice-automation.o0lp.com/",
+    "text": "A website and an API made for practising test automation, with a free course that shows its code in C#, Java, Python, TypeScript and JavaScript.",
+    "action": "Start practising"
+  },
+  {
+    "id": "automation-framework", "group": "testing", "name": "Softly.Automation", "kind": "NuGet packages", "address": "https://o0lp.github.io/automation-framework/", "code": "https://github.com/o0lp/automation-framework",
+    "text": "A test framework for .NET. One base class brings API, browser and end-to-end tests together in MSTest, NUnit or xUnit.",
+    "action": "Read the docs"
+  },
+  {
+    "id": "softly", "group": "testing", "name": "Softly", "kind": "NuGet package", "code": "https://github.com/o0lp/softly",
+    "text": "Soft assertions for .NET. A test keeps going after a failed check and reports every failure at the end.",
+    "action": "See Softly"
+  },
+  {
+    "id": "fetchly", "group": "testing", "name": "Fetchly", "kind": "NuGet package", "code": "https://github.com/o0lp/fetchly",
+    "text": "HTTP requests for .NET API tests. Send one, then check its status, body, timing and headers.",
+    "action": "See Fetchly"
+  },
+  {
+    "id": "waitr", "group": "testing", "name": "Waitr", "kind": "NuGet package", "code": "https://github.com/o0lp/waitr",
+    "text": "Waits for a condition in .NET tests, without Thread.Sleep. When time runs out, it says what it was waiting for.",
+    "action": "See Waitr"
+  },
+  {
+    "id": "fetchly-app", "group": "apps", "name": "Fetchly App", "kind": "Desktop app", "code": "https://github.com/o0lp/fetchly-app",
+    "text": "Import an OpenAPI or Postman file, turn its requests into tests, and run them on your desktop or in a pipeline.",
+    "action": "See Fetchly App"
+  },
+  {
+    "id": "tdee-calculator", "group": "apps", "name": "TDEE Calculator", "kind": "Web app", "code": "https://github.com/o0lp/tdee-calculator",
+    "text": "Estimates how much energy an adult uses in a day, from height, weight, age and activity.",
+    "action": "See the calculator"
+  },
+  {
+    "id": "construction-estimator", "group": "apps", "name": "Construction Estimator", "kind": "In development", "code": "https://github.com/o0lp/construction-estimator",
+    "text": "A desktop app for estimating building work before it starts. It is an early shell and can’t estimate anything yet.",
+    "action": "Follow the progress"
+  },
+  {
+    "id": "soon", "group": "games", "name": "Untitled game", "kind": "Coming soon to Steam",
+    "text": "I’m making a game. That is all I’m saying for now. Trailers will appear on its own page.",
+    "action": "Go to the page"
+  }
+]
