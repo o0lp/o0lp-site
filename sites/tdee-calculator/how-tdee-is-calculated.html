@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How TDEE is calculated, step by step</title>
+    <meta name="description" content="The Mifflin-St Jeor equation explained with a worked example: resting energy, the activity multiplier, macro ranges, and what the formula cannot tell you.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Calculator</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>How TDEE is calculated</h1>
+      <p class="lead">Two steps: estimate the energy you use at rest, then multiply it by how active you are. Here is each step with real numbers.</p>
+      <h2>Step 1: energy at rest</h2>
+      <p>The calculator uses the Mifflin-St Jeor equation. It was <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" data-testid="source-mifflin">published in 1990</a> from measurements of healthy adults.</p>
+      <p class="formula">10 × weight in kg<br>+ 6.25 × height in cm<br>− 5 × age in years<br>+ 5 (male) or − 161 (female)</p>
+      <p>For someone who is 30, 175 cm tall and weighs 75 kg:</p>
+      <ul><li>10 × 75 = 750</li><li>6.25 × 175 = 1,093.75</li><li>5 × 30 = 150</li></ul>
+      <p>With the male version that is 750 + 1,093.75 − 150 + 5 = <strong>1,699 kcal a day</strong>. With the female version it is <strong>1,533 kcal</strong>.</p>
+      <h2>Step 2: add activity</h2>
+      <p>Resting energy is multiplied by a number for your typical week. With regular movement and exercise on 3 to 5 days, that number is 1.55:</p>
+      <p class="formula">1,698.75 × 1.55 = 2,633 kcal a day</p>
+      <p>This is the least certain part. See <a href="/activity-multipliers" data-testid="activity-link">how to choose an activity level</a>.</p>
+      <h2>Where the macro ranges come from</h2>
+      <p>The calculator turns general <a href="https://www.ncbi.nlm.nih.gov/books/NBK56068/table/summarytables.t5/" data-testid="source-amdr">reference ranges for adults</a> into grams. Protein is 10–35% of calories, carbohydrate 45–65% and fat 20–35%. Protein and carbohydrate have about 4 kcal per gram, and fat has about 9.</p>
+      <p>For 2,633 kcal, 10% from protein is 263 kcal, or 66 g. Each range stands alone. Eating the top of all three would be far more than one day’s calories.</p>
+      <h2>What the equation can’t see</h2>
+      <ul>
+        <li><strong>Muscle and fat.</strong> Two people of the same weight can carry very different amounts of muscle, which uses more energy at rest.</li>
+        <li><strong>Health.</strong> Thyroid conditions, illness and some medicines change how much energy you use.</li>
+        <li><strong>Your real week.</strong> Fidgeting, walking to work and standing all count, and nobody remembers them well.</li>
+      </ul>
+      <p>In a <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/" data-testid="source-review">2005 review of four common equations</a>, Mifflin-St Jeor came within 10% of the measured value for more people than the others did. Even 10% is about 170 kcal for the person above, before activity is added.</p>
+      <a class="cta" href="/#calculator" data-testid="calculate-link">Calculate mine</a>
+    </div></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
