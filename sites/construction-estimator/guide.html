@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to estimate a construction job, from drawing to price</title>
+    <meta name="description" content="Make a construction estimate step by step in Construction Estimator: measure a PDF plan, price the items, add markups, check the result and print a proposal.">
+    <link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="paper band" data-testid="main-content"><div class="wrap article">
+      <h1>From a drawing to a price</h1>
+      <p class="lead">This guide makes one estimate with Construction Estimator, from the first measurement to the proposal. <a href="/download" data-testid="get-app">Get the app</a> first, or choose <strong>Try the example</strong> on its start page to look around a finished one.</p>
+      <nav class="contents" aria-label="On this page" data-testid="contents">
+        <a href="#project" data-testid="contents-project">Start a project</a>
+        <a href="#measure" data-testid="contents-measure">Measure the drawing</a>
+        <a href="#price" data-testid="contents-price">Price the work</a>
+        <a href="#markups" data-testid="contents-markups">Add markups</a>
+        <a href="#scope" data-testid="contents-scope">Say what is included</a>
+        <a href="#send" data-testid="contents-send">Check and send it</a>
+        <a href="#change" data-testid="contents-change">When a price changes</a>
+      </nav>
+
+      <h2 id="project">1. Start a project</h2>
+      <p>Choose <strong>New project</strong> and enter the name, location and bid date. The bid date matters: the app uses it to find quotes that will have run out by then.</p>
+      <p>Save the project in a folder of its own, and put the drawings in there too. Then they are found again on another computer.</p>
+
+      <h2 id="measure">2. Measure the drawing</h2>
+      <ol>
+        <li>Open <strong>Takeoff</strong> and add a PDF, PNG or JPEG. Every page of a PDF becomes a plan.</li>
+        <li>Choose <strong>Set scale from a dimension</strong>, click both ends of a dimension on the drawing, and enter its length.</li>
+        <li>Choose <strong>+ Length</strong>, <strong>+ Area</strong> or <strong>+ Count</strong> and click on the drawing. Double-click or press Enter to finish a shape.</li>
+        <li>Use <strong>Take away an opening</strong> for a part that doesn’t count.</li>
+        <li>Choose <strong>Add to estimate</strong>.</li>
+      </ol>
+      <figure class="narrow"><img class="shot" src="/img/measurements.webp" width="580" height="430" loading="lazy" alt="Four measurements: garage slab 576 square feet, workshop slab 336, outside walls 108 linear feet and 6 windows"></figure>
+      <p>You can also pick the scale printed on the sheet, such as 1/4" = 1'-0". That is only right if the PDF has the size it was drawn at, so compare it with one dimension first.</p>
+
+      <h2 id="price">3. Price the work</h2>
+      <p>Each line in <strong>Estimate</strong> has a quantity, a unit and prices for one unit. A quantity can be a formula. This one turns a measured area into cubic yards for a slab 4 inches thick:</p>
+      <pre tabindex="0" data-testid="slab-formula">takeoff*4/12/27</pre>
+      <p>Enter waste as a percentage. It adds to the material only, not to the labor.</p>
+      <p>Then open a price in the panel on the right. Choose its source, such as a supplier’s quote with its dates, or write down the assumption behind it.</p>
+      <figure class="narrow"><img class="shot" src="/img/sources.webp" width="660" height="560" loading="lazy" alt="The material price of 168 for one cubic yard, with its source, the example ready-mix quote, and an empty field for an assumption"></figure>
+      <p>For a slab, footing, stud wall, drywall, room finishes or gable roof, <strong>Add assembly</strong> makes the lines from the dimensions. You fill in the prices.</p>
+
+      <h2 id="markups">4. Add markups</h2>
+      <p>Open <strong>Markups</strong> and enter your rates for tax, overhead, contingency and profit. Tick the costs that each one applies to. They run from top to bottom, and <strong>Markups above this one</strong> includes the earlier ones, which is how profit is often calculated.</p>
+      <p>Not sure what belongs where? The <a href="/construction-estimate-example" data-testid="example-link">patio example</a> explains each part, and the difference between markup and margin.</p>
+
+      <h2 id="scope">5. Say what is included</h2>
+      <p>Under <strong>Scope</strong>, list what you assumed and what the price leaves out. Both go into the proposal. An option that the client can choose is an alternate, with a price of its own.</p>
+
+      <h2 id="send">6. Check it and send it</h2>
+      <p><strong>Checks</strong> lists prices without a source, quotes that run out before the bid, empty quantities and more. It can’t tell whether a price is right, so an empty list is not a promise.</p>
+      <p>Make a revision with the reason “Sent to the client”. Then choose <strong>Reports</strong> and make the proposal. It opens in your browser, where you can print it or save it as a PDF. The proposal shows a price for each part of the work, without your costs or markups.</p>
+      <figure><img class="shot" src="/img/proposal.webp" width="1200" height="1219" loading="lazy" alt="A proposal for a garage with prices for concrete, carpentry, roofing, openings and electrical, a total, and the work that is included"></figure>
+
+      <h2 id="change">When a price changes</h2>
+      <p>Don’t type over an old quote. Under <strong>Sources</strong>, choose <strong>Add a newer version</strong>. The old quote stays on record, and you decide which prices move to the new one. Under <strong>Revisions</strong> you see how much that changed the total since you sent it.</p>
+      <p>The <a href="https://github.com/o0lp/construction-estimator/blob/main/docs/USER_GUIDE.md" data-testid="user-guide">full user guide</a> also covers spreadsheets, shared folders and where the app keeps its files.</p>
+      <a class="button" href="/download" data-testid="next-download">Get the app</a>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
