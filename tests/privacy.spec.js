@@ -1,4 +1,5 @@
 // Runs the real script at the real addresses, with every answer coming from this computer.
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 const PUBLISHER = 'ca-pub-0000000000000000';
@@ -68,6 +69,17 @@ test('a visitor can turn counting off, which also deletes the cookies', async ({
 test('ads load only on pages that allow them', async ({ page }) => {
   expect((await visit(page, { ads: true })).sort()).toEqual([ADS, ANALYTICS]);
   expect(await visit(page, { ads: true, path: '/privacy' })).not.toContain(ADS);
+});
+
+test('Google can check that the ads are ours', async ({ page, request }) => {
+  const { adsensePublisherId: id } = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
+  expect(id).toMatch(/^ca-pub-\d{16}$/);
+  const list = await request.get('http://localhost:4173/ads.txt', { headers: { host: 'home.localhost:4173' } });
+  expect(await list.text()).toBe(`google.com, ${id.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
+  await page.goto('http://home.localhost:4173/');
+  await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', id);
+  await page.goto('http://soon.localhost:4173/');
+  await expect(page.locator('meta[name="google-adsense-account"]')).toHaveCount(0);
 });
 
 test.describe('in Europe', () => {

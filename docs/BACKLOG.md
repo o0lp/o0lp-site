@@ -5,7 +5,6 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Waiting for a person
 
-- [ ] **Show the Fetchly App downloads (fetchly-app).** Until version 0.2.0 is released, the site explains how to start the app from source. Still needed: the release, which the owner publishes. Acceptance criteria: `"release": "0.2.0"` is set in `sites/fetchly-app/site.json`; every download link on the live site gives a file. Do the same for every later release.
 - [x] **Show the Construction Estimator downloads (construction-estimator).** Done on 2026-12-27 for version 0.1.0: all four download links give a file that matches its checksum. Do the same for every later release.
 - [ ] **Trailers on soon.o0lp.com (soon).** They go up when the owner says that they are ready to be public. Acceptance criteria: the owner approved each trailer; it is listed in `sites/soon/trailers.js`; it plays on a phone and a computer.
 
@@ -13,7 +12,8 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Ads and search
 
-- [ ] **Turn on AdSense (Shared).** Acceptance criteria: the publisher ID is in `config.json`, as described in [google.md](google.md#adsense); `ads.txt` on o0lp.com shows it; visitors in Europe are asked first; sites with `"ads": false` show none.
+- [ ] **Turn on AdSense (Shared).** Built: the publisher ID, `ads.txt`, and the question to visitors in Europe, as described in [google.md](google.md#adsense). Still needed: the owner keeps Auto ads off and asks Google to approve o0lp.com. Acceptance criteria: AdSense shows the site as ready; Google's message asks a visitor in Europe first; sites with `"ads": false` load no ad script.
+- [ ] **One ad on each page with ads (Shared).** Asked for by the owner on 2026-12-27: ads must not annoy anyone or block what a page says. It waits for Google's approval and an ad unit from AdSense. Acceptance criteria: each ad follows [Where ads may be](google.md#where-ads-may-be); nothing moves when it loads, on a phone and a computer; a page looks right when no ad comes.
 - [ ] **Articles or guides for o0lp.com (home).** AdSense and search both need more than a list of projects. Acceptance criteria: the owner picks the subjects; each article has its own title, description and place in the sitemap; the home page links to them.
 
 ## Upkeep
@@ -23,7 +23,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Suggested order
 
-1. **Ads:** AdSense, because it needs time to be approved.
+1. **Ads:** AdSense, because it needs time to be approved, and then the ad itself.
 2. **Downloads:** each app's site as soon as its release is out.
 3. **Articles,** to give visitors and search engines a reason to come.
 4. **Upkeep:** `CoverageEvidence` after its release, then the package sites.

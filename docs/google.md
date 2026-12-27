@@ -8,13 +8,22 @@ The ids are in `config.json`. Everything they do on a page is in `shared/site.js
 
 ## AdSense
 
-Ads are off until `adsensePublisherId` in `config.json` has a value. To turn them on:
+The publisher ID is `adsensePublisherId` in `config.json`. With it, the build writes `ads.txt` at o0lp.com, adds the tag that proves the site is ours, and loads the ad script on sites with `"ads": true`. Without it, no site has ads. The rest is set in AdSense:
 
-1. Deploy the sites first. Google reviews a live site with real content.
-2. In [AdSense](https://www.google.com/adsense), add the site `o0lp.com`. Subdomains are [part of it](https://support.google.com/adsense/answer/12170421) and are not added separately.
-3. Put the publisher ID, which looks like `ca-pub-0000000000000000`, in `config.json` and merge. The build then writes `ads.txt` at o0lp.com, adds the tag that proves the site is yours, and loads the ad script on sites with `"ads": true`.
-4. In **Privacy & messaging**, publish the **European regulations** message for o0lp.com with a button to refuse, and turn on [consent mode for advertising and analytics](https://support.google.com/adsense/answer/16053245). Google [requires a certified consent tool](https://support.google.com/adsense/answer/13554116) for ads in the EEA, the UK and Switzerland, and this one is free. Without this step, visitors there are not counted on pages with ads.
-5. In **Ads > By site**, turn on **Auto ads** for o0lp.com. Google then places the ads. Exclude practice-automation.o0lp.com/practice there as well.
+1. In [AdSense](https://www.google.com/adsense), add the site `o0lp.com`. Subdomains are [part of it](https://support.google.com/adsense/answer/12170421) and are not added separately.
+2. Ask Google to review the site, once the build above is live. Google shows no ads until it approves the site.
+3. In **Privacy & messaging**, publish the **European regulations** message for o0lp.com with a button to refuse, and turn on [consent mode for advertising and analytics](https://support.google.com/adsense/answer/16053245). Google [requires a certified consent tool](https://support.google.com/adsense/answer/13554116) for ads in the EEA, the UK and Switzerland, and this one is free. Without this step, visitors there are not counted on pages with ads.
+4. Keep **Auto ads** off for o0lp.com. In AdSense, open **Ads**, click the pencil next to o0lp.com, turn off **Auto ads**, and apply it. With it on, Google [chooses the places itself](https://support.google.com/adsense/answer/9305577), including full-screen ads, bars that stick to the screen and links inside the text.
+
+### Where ads may be
+
+An ad must never annoy a visitor or get in the way of what the page says:
+
+- No ads that cover the page, stick to the screen, open by themselves or sit inside the text.
+- An ad goes below the content of a page. Its space is reserved, so that nothing moves when it loads.
+- An ad stays away from buttons, downloads and forms, and has the label “Advertisements”. Both follow [Google’s placement rules](https://support.google.com/adsense/answer/1346295).
+
+No page has a place for an ad yet, so with Auto ads off, no ads show.
 
 ## Consent
 

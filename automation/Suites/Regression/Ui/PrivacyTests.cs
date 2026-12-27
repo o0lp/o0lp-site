@@ -35,17 +35,34 @@ public sealed class EuropeanPrivacyTests : BrowserTest
 {
     protected override string TimeZone => "Europe/Copenhagen";
 
+    private static IEnumerable<Site> WithAds => Site.WithPages.Where(site => site.Ads);
+
     [TestCaseSource(typeof(Site), nameof(Site.WithPages))]
     public async Task A_visitor_is_asked_once(Site site)
     {
-        await OpenAsync(site);
+        await OpenPageWithoutAdsAsync(site);
         await Expect(Get("privacy-message")).ToBeVisibleAsync();
         (await Context.CookiesAsync()).IsEmpty("cookies before the answer");
         await Expect(Get("privacy-message-policy")).ToHaveAttributeAsync("href", "https://o0lp.com/privacy");
         await Get("privacy-denied").ClickAsync();
         await Expect(Get("privacy-message")).ToHaveCountAsync(0);
-        await OpenAsync(site);
+        await OpenPageWithoutAdsAsync(site);
         await Expect(Get("privacy-message")).ToHaveCountAsync(0);
         (await Context.CookiesAsync()).Select(cookie => $"{cookie.Name}={cookie.Value}").HasSameItemsAs(["o0lp_privacy=denied"], "cookies after refusing");
     }
+
+    /// <summary>Google never asks an automated browser, so this can only check that nothing else happens first. tests/privacy.spec.js checks the rest.</summary>
+    [TestCaseSource(nameof(WithAds))]
+    public async Task A_page_with_ads_leaves_the_question_to_Google(Site site)
+    {
+        await OpenAsync(site);
+        await Expect(Page.Locator("script[data-ads='true']")).ToHaveCountAsync(1);
+        await Expect(Get("privacy-message")).ToHaveCountAsync(0);
+        (await Context.CookiesAsync()).IsEmpty("cookies before the answer");
+        OutsideRequests.IsEmpty("requests to other sites before the answer");
+    }
+
+    /// <summary>A page that doesn't exist never has ads, so there the site asks by itself.</summary>
+    private Task OpenPageWithoutAdsAsync(Site site) =>
+        site.Ads ? OpenAsync(site, "/no-such-page", HttpStatusCode.NotFound) : OpenAsync(site);
 }
