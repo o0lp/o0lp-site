@@ -7,6 +7,7 @@ A site describes a project that lives in another repository. When the project ch
 Look at the site when a change to a project:
 
 - makes something on the site wrong: a feature, a limit, a command, an example, a version, a requirement, a price or a license
+- can do something new that could cost people money, data or health, because its disclaimer in `sites/home/legal.html` may need it
 - adds or removes something that a visitor would choose the project for
 - changes how the project looks, if the site shows pictures of it
 - renames or moves something that the site links to, such as a file, a heading or a download
@@ -45,10 +46,19 @@ Every project also has a tile in `sites/home/projects.json`.
 | softly, fetchly, waitr | `sites/<name>` | After each release, follow [packages/README.md](../packages/README.md). The guides are copied from the release, and the home page is written by hand. |
 | automation-framework | In its own repository | Merging there publishes its `docs/` and `website/`. Only the tile is here. |
 | practice-automation | In its own repository | Merging there publishes it. Only the tile is here. It names the languages of the course. |
-| fetchly-app | `sites/fetchly-app` | The guide, features, import limits, commands, pictures of the app, license and downloads |
+| fetchly-app | `sites/fetchly-app` | The guide, features, import limits, commands, pictures of the app, license and downloads. `license.html` has the limits for free use. Released apps link to it, so keep its address. |
 | tdee-calculator | `sites/tdee-calculator` | `calculator.js` is a copy of `public/calculator.js` there. After a change to the formula, copy it, then check the pages that explain it and their sources in `references.html`. |
-| construction-estimator | `sites/construction-estimator` | What the app can and can't do yet, and pictures of it. After a release, set `release` in its `site.json`. |
+| construction-estimator | `sites/construction-estimator` | What the app can and can't do yet, and pictures of it. After a release, set `release` in its `site.json`. `license.html` has the limits for free use. Released apps link to it, so keep its address. |
 | game-starter-kit | `sites/game-starter-kit` | What is in the kit. Its repository is private, so don't link to it or copy its text. |
 | The unannounced game | `sites/soon` | Only what the owner asks for. A change to the game is never a reason to change the site. |
 
 When you add a site, add it here, and add the rule to the `AGENTS.md` of its project. The project also gets a [backlog](backlog-standard.md).
+
+## Selling licenses
+
+The `/license` pages of fetchly-app and construction-estimator say that licenses are not on sale yet. Two values in each `site.json` switch the rest on. Set them only when the owner says so, because selling needs their legal steps first.
+
+- `licenseEmail`: an address at o0lp.com that works. It replaces the link to public GitHub issues.
+- `licenseSales`: `{ "price": "$300 a year", "checkout": "https://..." }` with the confirmed price and the seller's checkout address. It shows the price and the button, and needs `licenseEmail`.
+
+Before switching sales on, also publish the terms of sale and refund policy, link them from the page, and turn on the question in both apps (`LicenseSales.AreOpen`).

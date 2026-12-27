@@ -2,5 +2,6 @@
   "host": "tdee-calculator.o0lp.com",
   "name": "TDEE Calculator",
   "ads": true,
-  "themeColor": "#c5eaa6"
+  "themeColor": "#c5eaa6",
+  "legal": "tdee-calculator"
 }
