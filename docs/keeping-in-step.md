@@ -34,7 +34,7 @@ Every project also has a tile in `sites/home/projects.json`.
 | practice-automation | In its own repository | Merging there publishes it. Only the tile is here. It names the languages of the course. |
 | fetchly-app | `sites/fetchly-app` | Features, import limits, commands, pictures of the app, license and downloads |
 | tdee-calculator | `sites/tdee-calculator` | `calculator.js` is a copy of `public/calculator.js` there. After a change to the formula, copy it, then check the pages that explain it and their sources in `references.html`. |
-| construction-estimator | `sites/construction-estimator` | What the app can and can't do yet, and pictures of it. The tile says how far it is. |
+| construction-estimator | `sites/construction-estimator` | What the app can and can't do yet, and pictures of it. After a release, set `release` in its `site.json`. |
 | game-starter-kit | `sites/game-starter-kit` | What is in the kit. Its repository is private, so don't link to it or copy its text. |
 | The unannounced game | `sites/soon` | Only what the owner asks for. A change to the game is never a reason to change the site. |
 

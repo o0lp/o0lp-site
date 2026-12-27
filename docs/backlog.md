@@ -13,4 +13,4 @@ Work we plan to do, most important first. Delete an item in the pull request tha
 - Show the downloads on fetchly-app.o0lp.com once Fetchly App 0.2.0 is released: set `"release": "0.2.0"` in `sites/fetchly-app/site.json`. Until then it explains how to start the app from source. Do the same for every later release.
 - Point the NuGet project address of Softly, Fetchly and Waitr at their new sites in the next release of each. It is set in the package's own repository.
 - Update the package sites by themselves after a release, instead of by hand with `npm run guides`.
-- Turn on ads for construction-estimator.o0lp.com when the app can make an estimate or the site has more guides.
+- Show the downloads on construction-estimator.o0lp.com once Construction Estimator 0.1.0 is released: set `"release": "0.1.0"` in `sites/construction-estimator/site.json`. Until then it explains how to start the app from source. Do the same for every later release.
