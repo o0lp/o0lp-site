@@ -36,7 +36,7 @@
   },
   {
     "id": "tdee-calculator", "group": "apps", "name": "TDEE Calculator", "kind": "Web app", "code": "https://github.com/o0lp/tdee-calculator",
-    "text": "Estimates how much energy an adult uses in a day, from height, weight, age and activity.",
+    "text": "Estimates how much energy an adult uses in a day, from height, weight, age and activity. An app with a food diary and meal plans is being made.",
     "action": "See the calculator"
   },
   {

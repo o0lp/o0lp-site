@@ -136,3 +136,20 @@ test('the help guide names everything on the calculator, and the help links open
   const guide = await page.getByTestId('main-content').textContent();
   expect(names.filter((name) => !guide.includes(name)), 'explain these in help.html').toEqual([]);
 });
+
+test('every section that the app opens exists', async ({ page }) => {
+  await page.goto(`${address}/app-help`);
+  // Help in app/App/TDEEApp.swift of tdee-calculator. Released apps keep these addresses, so never remove one.
+  const sections = ['start', 'log-food', 'barcode', 'vitamins-and-minerals', 'meal-plan', 'recipes', 'shopping-list', 'weight', 'goal', 'talk-to-a-professional', 'learn-from-your-log', 'apple-health', 'apple-watch', 'widgets', 'themes-and-points', 'another-device', 'your-data'];
+  for (const id of sections) await expect(page.locator(`h2#${id}`), id).toBeVisible();
+  const links = await page.getByTestId('contents').getByRole('link').evaluateAll((items) => items.map((item) => item.hash.slice(1)));
+  expect(links).toEqual([...sections, 'problems']);
+});
+
+test('the app’s page doesn’t promise a download before there is one', async ({ page }) => {
+  await page.goto(`${address}/app`);
+  await expect(page.getByTestId('app-status')).toContainText('not in the App Store yet');
+  await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0);
+  await page.getByTestId('app-guide').click();
+  await expect(page).toHaveURL(/\/app-help$/);
+});

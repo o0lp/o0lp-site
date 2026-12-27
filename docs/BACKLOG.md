@@ -8,6 +8,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 - [x] **Show the Construction Estimator downloads (construction-estimator).** Done on 2026-12-27 for version 0.1.0: all four download links give a file that matches its checksum. Do the same for every later release.
 - [ ] **Trailers on soon.o0lp.com (soon).** They go up when the owner says that they are ready to be public. Acceptance criteria: the owner approved each trailer; it is listed in `sites/soon/trailers.js`; it plays on a phone and a computer.
 
+- [ ] **Show the download of the TDEE Calculator app (tdee-calculator).** Waits until the app is in the App Store. Acceptance criteria: `app.html` links to it and shows pictures of the released version; the guide has pictures for the steps that need one; no page still says “not in the App Store yet”; the link was tried on an iPhone and a Mac.
 - [ ] **Sell licenses for the two desktop apps (fetchly-app, construction-estimator).** Larger companies pay, and everyone else uses every feature for free. Waits for the owner, who confirms the price and opens the shop. Acceptance criteria: each app's license page shows the confirmed price, the terms of sale, the refund policy and a way to buy that works. Steps: [Selling licenses](keeping-in-step.md#selling-licenses).
 
 - [x] **Turn on the contact form (home).** Done on 2026-12-27: the owner got a message sent on the live site, a test checks that an answer goes to the visitor's address, and the tests of the live site passed.
