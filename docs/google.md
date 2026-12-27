@@ -28,6 +28,7 @@ No page has a place for an ad yet, so with Auto ads off, no ads show.
 ## Consent
 
 - Visitors whose time zone is in Europe, or hidden, are asked before Analytics loads. Google's message asks on pages with ads, and our own message on other pages.
+- A site with `data-ask="later"` doesn't ask. In Europe, its visitors are not counted unless they choose it.
 - Google also gets a default of “denied” for those countries, so a visitor whose clock is set to another zone is still protected.
 - Elsewhere, Analytics is on until the visitor turns it off or the browser sends Global Privacy Control.
 - One answer covers all subdomains, in the cookie `o0lp_privacy`.

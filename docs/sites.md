@@ -58,4 +58,4 @@ Every site uses the form at `https://o0lp.com/contact`. `?about=<project>` choos
 
 ## A site in another repository
 
-Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` and links to `https://o0lp.com/privacy` and `https://o0lp.com/contact?about=<project>`. The site must be on a subdomain of o0lp.com. Add `data-ignore="sandbox token"` to leave query parameters out of the address that Analytics gets.
+Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` and links to `https://o0lp.com/privacy` and `https://o0lp.com/contact?about=<project>`. The site must be on a subdomain of o0lp.com. Add `data-ignore="sandbox token"` to leave query parameters out of the address that Analytics gets, and `data-ask="later"` on a site where no question may cover the page. Then Analytics stays off in Europe until a visitor turns it on with “Privacy choices”.

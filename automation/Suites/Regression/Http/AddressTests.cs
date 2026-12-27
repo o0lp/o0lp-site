@@ -65,6 +65,14 @@ public sealed class AddressTests : SiteTest
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
+    [TestCase("/", "https://many-skies.o0lp.com/")]
+    [TestCase("/radar?from=mail", "https://many-skies.o0lp.com/radar?from=mail")]
+    public async Task The_address_without_a_hyphen_leads_to_Many_Skies(string path, string target)
+    {
+        var reply = await RequestAsync(Site.Named("manyskies"), path, HttpStatusCode.MovedPermanently);
+        reply.Header("Location").IsEqualTo(target, "target of the redirect");
+    }
+
     private async Task RedirectsAsync(Site site, string from, string to)
     {
         var reply = await RequestAsync(site, from, HttpStatusCode.TemporaryRedirect);

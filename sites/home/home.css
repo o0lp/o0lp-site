@@ -45,11 +45,12 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
 .tile-softly { --back: #0d2255; --front: #fff; }
 .tile-fetchly { --back: #ffd84d; --front: #1d1a05; }
 .tile-waitr { --back: #f1f1f4; --front: #16161d; }
+.tile-many-skies { --back: #b5dcfb; --front: #10263a; }
 .tile-fetchly-app { --back: #26282c; --front: #f2f2f2; }
 .tile-tdee-calculator { --back: #cfeec0; --front: #123a1c; }
 .tile-construction-estimator { --back: #ff8a4c; --front: #2a1002; }
 .tile-game-starter-kit { --back: #5b3df0; --front: #fff; }
-@media (min-width: 681px) { #apps .tile { grid-column: span 3; } }
+@media (min-width: 681px) { #apps .tile { grid-column: span 3; } #apps .tile-many-skies { grid-column: 1 / -1; min-height: 340px; } }
 .tile-soon { --back: #0b0b10; --front: #fff; grid-column: 1 / -1; min-height: 360px; flex-direction: row-reverse; align-items: flex-end; }
 
 .art-page { position: relative; display: grid; gap: 12px; width: min(420px, 100%); padding: 24px; border-radius: 10px; background: #fff; color: #16161d; }
@@ -77,6 +78,8 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
 .art-app p { display: flex; gap: 12px; padding: 13px 16px; }
 .art-app p + p { border-top: 1px solid #33363c; }
 .art-app b { color: #9db8ff; } .art-app i { margin-left: auto; color: #7fdca0; font-style: normal; } .art-app .bad { color: #ff9b85; }
+.art-skies { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; width: 100%; font-size: 30px; font-weight: 600; letter-spacing: -.04em; } .art-skies span { padding: 14px 18px; border-radius: 16px; background: #fff; color: #10263a; }
+.art-skies span:nth-child(2) { background: #f7c9a5; color: #2c1b34; } .art-skies span:nth-child(3) { background: #1b2f40; color: #f1f6fb; } .art-skies span:nth-child(4) { background: #14243d; color: #f4e3b0; }
 .art-energy { display: flex; align-items: flex-end; gap: 10px; width: 100%; height: 130px; }
 .art-energy span { flex: 1; height: 58%; border-radius: 8px; background: #123a1c; } .art-energy span:nth-child(2) { height: 78%; background: #2f8a49; } .art-energy span:nth-child(3) { height: 100%; background: #7fce7c; }
 .art-plan { width: 100%; max-width: 300px; }

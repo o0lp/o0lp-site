@@ -129,5 +129,6 @@
 
   // Automated browsers are not an audience. Counting them, or showing them ads, breaks Google's rules on invalid traffic.
   if (live && !navigator.webdriver) start();
-  if (askFirst && !googleAsks && !choice && !navigator.globalPrivacyControl) ask();
+  // data-ask="later" is for a site where nothing may cover the page. There, Analytics stays off in Europe until a visitor turns it on.
+  if (script.dataset.ask !== 'later' && askFirst && !googleAsks && !choice && !navigator.globalPrivacyControl) ask();
 })();
