@@ -39,6 +39,15 @@ function resolveLink(site, from, href) {
 function render(site, from, markdown) {
   const headings = [];
   const seen = new Map();
+  // Test ids say what an element is. A second one of the same name gets a number.
+  const testIds = new Map();
+  const testId = (kind, text) => {
+    const base = `${kind}-${unescape(text.replace(/<[^>]+>/g, '')).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}`;
+    const count = (testIds.get(base) ?? 0) + 1;
+    testIds.set(base, count);
+    return count === 1 ? base : `${base}-${count}`;
+  };
+  let section = 'intro';
   const marked = new Marked({
     renderer: {
       heading({ tokens, depth, text }) {
@@ -48,6 +57,7 @@ function render(site, from, markdown) {
         const count = seen.get(base) ?? 0;
         seen.set(base, count + 1);
         const id = count ? `${base}-${count}` : base;
+        section = id;
         if (depth === 2) headings.push({ id, html: html.replace(/<\/?a[^>]*>/g, '') });
         return `<h${depth} id="${id}">${html}</h${depth}>\n`;
       },
@@ -55,11 +65,12 @@ function render(site, from, markdown) {
         return `<pre tabindex="0"><code>${highlight(text, lang)}</code></pre>\n`;
       },
       link({ href, tokens }) {
-        return `<a href="${escape(resolveLink(site, from, href))}">${this.parser.parseInline(tokens)}</a>`;
+        const html = this.parser.parseInline(tokens);
+        return `<a href="${escape(resolveLink(site, from, href))}" data-testid="${testId('link', html)}">${html}</a>`;
       },
       table(token) {
         const cells = (row, tag) => row.map(c => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('');
-        return `<div class="table" tabindex="0"><table><thead><tr>${cells(token.header, 'th')}</tr></thead><tbody>\n${token.rows.map(r => `<tr>${cells(r, 'td')}</tr>`).join('\n')}\n</tbody></table></div>\n`;
+        return `<div class="table" tabindex="0"><table data-testid="${testId('table', section)}"><thead><tr>${cells(token.header, 'th')}</tr></thead><tbody>\n${token.rows.map(r => `<tr>${cells(r, 'td')}</tr>`).join('\n')}\n</tbody></table></div>\n`;
       },
     },
   });
@@ -99,7 +110,7 @@ ${[link('/docs', 'All guides', 'index'), ...site.docs.map(d => link(`/docs/${d.s
 </nav>
 <main id="main" data-testid="main-content">
 <h1>${escape(title)}</h1>
-${headings.length > 2 ? `<nav class="toc" aria-label="On this page" data-testid="page-contents"><ul>\n${headings.map(h => `<li><a href="#${h.id}">${h.html}</a></li>`).join('\n')}\n</ul></nav>\n` : ''}${body}
+${headings.length > 2 ? `<nav class="toc" aria-label="On this page" data-testid="page-contents"><ul>\n${headings.map(h => `<li><a href="#${h.id}" data-testid="contents-${h.id}">${h.html}</a></li>`).join('\n')}\n</ul></nav>\n` : ''}${body}
 <p class="source"><a href="https://github.com/o0lp/${site.repo}/blob/${source === 'changelog.md' ? 'main' : site.ref}/${source}" data-testid="source-link">See this page on GitHub</a>. It describes ${site.name} ${site.ref.slice(1)}.</p>
 </main>
 </div>

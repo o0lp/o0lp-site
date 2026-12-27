@@ -17,9 +17,12 @@ npm test
 npm run deploy:check    # checks the Cloudflare configuration without deploying
 ```
 
+`npm test` is the quick check while you work. The [smoke and regression suites](automation/README.md) test all sites more thoroughly in C#, and fail when a page or a control has no test.
+
 ## Read more
 
 - [Add or change a site](docs/sites.md)
+- [Smoke and regression suites](automation/README.md)
 - [Guides of the package sites](packages/README.md)
 - [Deployment and domains](docs/deployment.md)
 - [Google Analytics, AdSense and Search Console](docs/google.md)

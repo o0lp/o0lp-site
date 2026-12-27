@@ -10,6 +10,8 @@
 2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link).
 3. If the main site should list it, add the project to `sites/home/projects.json` and a picture for it to `sites/home/build.mjs`. The tile links to the new site as soon as its folder is named after the project's `id`.
 
+4. Give its buttons, fields and folded parts a test in `automation/`. See [its README](../automation/README.md). Pages, addresses and links are tested without any change there.
+
 Everything in the folder is published except `site.json` and `build.mjs`.
 
 ## Pages
@@ -25,7 +27,11 @@ A page is a complete HTML document with its own `<title>`, description and one `
 
 `guides/index.html` is served at `/guides`, and `guides/first.html` at `/guides/first`. The build writes `robots.txt`, `sitemap.xml`, the response headers and the Cloudflare configuration.
 
-The build stops when a page lacks one of these, when a title or description is missing, repeated or too long, when a link inside the site is broken, or when a page has inline scripts. The rules are in `scripts/check.mjs`. The tests also open every page at two widths, check it with axe, and make sure that it loads nothing from other sites by itself.
+The build stops when a page lacks one of these, when a title or description is missing, repeated or too long, when a link inside the site is broken, or when a page has inline scripts. The rules are in `scripts/check.mjs`. The build also stops when a link, button, field, form, section, menu, header or footer has no `data-testid`, or when two elements on a page share one. It names each `h1` `page-title`, and each `nav` after its `aria-label`, unless the page chose a name.
+
+When all scripts of a page have run and its fonts are in place, `<html>` gets `data-ready="true"`. Tests wait for that. A module script that never finishes keeps the page from being ready.
+
+The tests also open every page at two widths, check it with axe, and make sure that it loads nothing from other sites by itself.
 
 ## Pages made from other files
 

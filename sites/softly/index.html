@@ -33,7 +33,7 @@
 </div>
 <p class="note">Also for <code>Softly.MSTest</code>, <code>Softly.XUnit</code> and <code>Softly.XUnit.V3</code>.</p>
 <div class="runs" data-testid="comparison-picture">
-<section class="run">
+<section class="run" data-testid="usual-run">
 <h2>Usual assertions</h2>
 <ul>
 <li class="ok">Status is 200</li>
@@ -44,7 +44,7 @@
 </ul>
 <p>One problem found. The rest never ran.</p>
 </section>
-<section class="run all">
+<section class="run all" data-testid="softly-run">
 <h2>With Softly</h2>
 <ul>
 <li class="ok">Status is 200</li>
@@ -217,7 +217,7 @@ Message: items in the cart</code></pre>
 <details><summary data-testid="question-stop">What if later steps depend on a check?</summary><p>Keep a hard assertion there, or group the steps with <code>Assertions.Soft</code>, which stops the test at the end of the group if anything in it failed.</p></details>
 <details><summary data-testid="question-versions">Which .NET versions does it support?</summary><p>.NET 8, 9, 10 and 11, and .NET Standard 2.0 and 2.1. The main package has no third-party dependencies on .NET 8 and later.</p></details>
 <details><summary data-testid="question-cost">Is it free for commercial use?</summary><p>Yes. Softly is open source under the MIT license.</p></details>
-<p class="lead together">Softly works well with <a href="https://fetchly.o0lp.com/" data-testid="fetchly-link">Fetchly</a> for API calls and <a href="https://waitr.o0lp.com/" data-testid="waitr-link">Waitr</a> for waiting. <a href="https://automation-framework.o0lp.com/" data-testid="framework-link">Softly.Automation</a> puts all three together.</p>
+<p class="lead together">Softly works well with <a href="https://fetchly.o0lp.com/" data-testid="fetchly-link">Fetchly</a> for API calls and <a href="https://waitr.o0lp.com/" data-testid="waitr-link">Waitr</a> for waiting. <a href="https://o0lp.github.io/automation-framework/" data-testid="framework-link">Softly.Automation</a> puts all three together.</p>
 </div>
 </section>
 </main>
