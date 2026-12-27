@@ -1,0 +1,98 @@
+/* A black and white bistro with one red wall. */
+@font-face { font-family: Abril; src: url(/fonts/abril-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Work; src: url(/fonts/work-sans-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Work; font-weight: 700; src: url(/fonts/work-sans-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url(/fonts/mono-400.woff2) format("woff2"); font-display: swap; }
+:root {
+  color-scheme: light;
+  --red: #d62839; --black: #0e0e0e;
+  --page: #fff; --ink: #0e0e0e; --link: #b3142a; --focus: #0e0e0e; --soft: #f1f1f1; --line: #c9c9c9;
+  --code: #0e0e0e; --code-ink: #fff; --code-key: #ff8f9a; --code-text: #ffd9dd; --code-note: #b0b0b0; --code-name: #fff;
+  --mark: #0e0e0e; --mark-ink: #fff; --radius: 0rem;
+  --display: Abril, "Bodoni 72", Didot, Georgia, serif; --body: Work, "Helvetica Neue", Arial, sans-serif; --mono: "DM Mono", Consolas, monospace;
+  --checks: repeating-conic-gradient(var(--black) 0 25%, #fff 0 50%);
+}
+h1, h2, h3 { font-weight: 400; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding: 1rem max(5vw, 1.25rem); background: var(--red); color: #fff; }
+.docs-page .top { background: var(--black); }
+.top a { color: #fff; text-decoration: none; }
+.top :focus-visible, .hero :focus-visible, .shared-support :focus-visible, .shared-footer :focus-visible { outline-color: #fff; }
+.brand { font: 1.9rem/1.2 var(--display); }
+.top nav { display: flex; gap: 1.4rem; }
+.top nav a { padding: .6rem 0; font-weight: 700; }
+.top nav a:hover { text-decoration: underline; }
+
+.hero { position: relative; background: var(--red); color: #fff; overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; max-width: 78rem; margin: 0 auto; padding: 0 max(5vw, 1.25rem); }
+.hero-text { padding: clamp(1.5rem, 5vw, 4.5rem) 0 8rem; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; }
+.hero p { font-size: 1.2rem; max-width: 33rem; margin: 1.4rem 0 1.8rem; }
+.hero svg { display: block; width: 100%; height: auto; align-self: end; position: relative; z-index: 1; margin-bottom: 2.4rem; }
+.floor { position: absolute; inset: auto 0 0; height: 4.5rem; background: var(--checks) 0 0 / 4.5rem 4.5rem; }
+.install { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; position: relative; z-index: 2; }
+.install .code { margin: 0; }
+.install pre { padding-right: 6rem; font-size: 1rem; }
+.install .code button { opacity: 1; background: #fff; color: #000; }
+.install .code pre { padding-top: 1.15rem; }
+.install a { color: #fff; font-weight: 700; padding: .6rem 0; }
+.hand { transform-box: view-box; transform-origin: 192px 70px; animation: turn 6s linear infinite; }
+.hand.hour { animation-duration: 72s; }
+@keyframes turn { to { transform: rotate(1turn); } }
+
+.band { padding: clamp(3rem, 7vw, 6rem) max(5vw, 1.25rem); }
+.in { max-width: 71rem; margin: 0 auto; }
+.band h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); max-width: 22ch; margin-bottom: 1.2rem; }
+.band h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+.lead { max-width: 42rem; font-size: 1.15rem; }
+
+/* The bill: one wait, drawn to scale. */
+.bill { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2.5rem; margin-top: 2.4rem; border: 3px solid var(--black); padding: clamp(1.2rem, 3vw, 2.2rem); }
+.bill label { display: block; font-weight: 700; margin-bottom: 1.3rem; }
+.bill output { float: right; font-weight: 400; }
+.bill input { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--red); }
+.row { margin-bottom: 1.6rem; }
+.row b { display: block; margin-bottom: .4rem; }
+.row p { margin: .4rem 0 0; }
+.track { position: relative; height: 3rem; background: var(--soft); }
+.track i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--black); }
+.track .bar { left: 0; width: auto; background: var(--black); }
+.track .ready { width: 4px; background: var(--red); top: -.5rem; bottom: -.5rem; z-index: 1; }
+.track .fill { left: 0; width: auto; background: #d9d9d9; }
+.result { font: .95rem/1.5 var(--mono); overflow-wrap: anywhere; min-height: 3em; }
+
+.dark { background: var(--black); color: #fff; }
+.dark a { color: #ff9aa5; }
+.dark pre { background: #fff; color: var(--black); --code-key: #b3142a; --code-text: #7a0d1c; --code-note: #5c5c5c; --code-name: #0e0e0e; }
+.dark .code button { background: var(--black); color: #fff; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+.pair h3 { margin-bottom: .8rem; }
+.menu { list-style: none; padding: 0; margin: 2rem 0 0; }
+.menu li { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: .4rem 2.5rem; padding: 1.3rem 0; border-top: 1px solid var(--black); }
+.menu li:last-child { border-bottom: 1px solid var(--black); }
+.menu p { margin: 0; max-width: 40rem; }
+.menu a { font: 1.5rem/1.2 var(--display); }
+details { border-top: 1px solid var(--black); max-width: 48rem; }
+details:last-of-type { border-bottom: 1px solid var(--black); }
+summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; }
+.strip { height: 3rem; background: var(--checks) 0 0 / 3rem 3rem; }
+
+.shared-support, .shared-footer { background: var(--red); color: #fff; padding: 2rem max(5vw, 1.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 2rem; }
+.shared-support a { color: #fff; font: 1.6rem/1.2 var(--display); padding: .5rem 0; }
+.shared-footer { background: var(--black); padding-block: 1.2rem; }
+.shared-footer a, .shared-footer button { color: #fff; font: inherit; background: none; border: 0; padding: .6rem 0; text-decoration: underline; cursor: pointer; }
+.lost-page { min-height: 60vh; padding: 4rem max(5vw, 1.25rem); }
+.lost-page h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+@media (max-width: 52rem) {
+  .hero-in, .bill, .pair, .menu li { grid-template-columns: minmax(0, 1fr); }
+  .hero-text { padding-bottom: 0; }
+  .hero svg { max-width: 26rem; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .hand { animation: none; } }
+.together { margin-top: 2rem; }
+
+.steps { list-style: none; counter-reset: step; margin: 2.4rem 0 0; padding: 0; border-bottom: 1px solid var(--black); }
+.steps > li { counter-increment: step; position: relative; min-width: 0; padding: 1.8rem 0 1.4rem 7rem; border-top: 1px solid var(--black); }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: 1rem; font: 4.2rem/1 var(--display); color: var(--red); }
+.steps details { max-width: none; margin-bottom: 1.2rem; }
+@media (max-width: 40rem) { .steps > li { padding: 5.6rem 0 1.4rem; } }

@@ -13,7 +13,7 @@ let sites = await refresh();
 
 if (process.argv.includes('--watch')) {
   let timer;
-  for (const folder of ['sites', 'shared', 'config.json']) {
+  for (const folder of ['sites', 'packages', 'shared', 'config.json']) {
     watch(join(root, folder), { recursive: true }, () => {
       clearTimeout(timer);
       timer = setTimeout(async () => { sites = await refresh(); }, 200);

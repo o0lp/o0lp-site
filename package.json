@@ -5,17 +5,24 @@
   "description": "o0lp.com and the sites on its subdomains.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs --watch",
     "test": "playwright test",
     "deploy": "node scripts/deploy.mjs",
-    "deploy:check": "node scripts/deploy.mjs --dry-run"
+    "deploy:check": "node scripts/deploy.mjs --dry-run",
+    "guides": "node packages/update.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "highlight.js": "11.13.0",
+    "marked": "18.4.4"
   }
 }
