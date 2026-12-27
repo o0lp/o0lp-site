@@ -12,5 +12,5 @@ export function licenseSale({ licenseSales: sales, licenseEmail: email }, reposi
       <p data-testid="how-to-buy">For an invoice or a question, write to ${contact}.</p>`;
   }
   if (email) return `<p data-testid="how-to-buy">Commercial licenses are not on sale yet. To hear when they are, write to ${contact}.</p>`;
-  return `<p data-testid="how-to-buy">Commercial licenses are not on sale yet. To hear when they are, <a href="https://github.com/o0lp/${repository}/issues" data-testid="license-request">open an issue on GitHub</a>. Issues are public, so leave out your company’s details.</p>`;
+  return `<p data-testid="how-to-buy">Commercial licenses are not on sale yet. To hear when they are, <a href="https://o0lp.com/contact?about=${repository}" data-testid="license-request">send a message</a> with your email address.</p>`;
 }

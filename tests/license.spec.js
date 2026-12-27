@@ -17,7 +17,7 @@ for (const site of ['construction-estimator', 'fetchly-app']) {
 }
 
 test('sales and the address are separate switches', () => {
-  expect(licenseSale({}, 'app')).toContain('github.com/o0lp/app/issues');
+  expect(licenseSale({}, 'app')).toContain('https://o0lp.com/contact?about=app');
   const waiting = licenseSale({ licenseEmail: email }, 'app');
   expect(waiting).toContain(`mailto:${email}`);
   expect(waiting).toContain('not on sale yet');

@@ -45,4 +45,8 @@ export default async function build({ source, out, sites }) {
     .replace('<!-- data -->', () => `<script type="application/ld+json">${JSON.stringify(data)}</script>`)
     .replace(/<!-- link:([\w-]+) -->/g, (_, id) => projects.find((project) => project.id === id).link);
   await writeFile(page, html);
+
+  const contact = join(out, 'contact.html');
+  const options = projects.map(({ id, name, code }) => `<option value="${id}"${code ? ` data-code="${code}"` : ''}>${name}</option>`).join('\n              ');
+  await writeFile(contact, (await readFile(contact, 'utf8')).replace('<!-- projects:options -->', () => options));
 }

@@ -56,7 +56,7 @@ const footer = `<footer class="band panel" data-testid="site-footer">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="https://github.com/o0lp/fetchly-app/blob/main/changelog.md" data-testid="footer-changelog">What’s new</a>
-          <a href="https://github.com/o0lp/fetchly-app/issues" data-testid="footer-issues">Report a problem</a>
+          <a href="https://o0lp.com/contact?about=fetchly-app&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
         </nav>
         <!-- shared:footer -->

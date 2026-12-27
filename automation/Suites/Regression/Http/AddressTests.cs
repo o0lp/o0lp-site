@@ -36,7 +36,7 @@ public sealed class AddressTests : SiteTest
     [TestCaseSource(typeof(Site), nameof(Site.WithPages))]
     public async Task An_unknown_address_is_a_real_404(Site site)
     {
-        foreach (var path in new[] { "/no-such-page", "/no/such/page.html", "/site.json", "/build.mjs", "/_headers" })
+        foreach (var path in new[] { "/no-such-page", "/no/such/page.html", "/site.json", "/build.mjs", "/worker.js", "/_headers" })
         {
             var reply = await RequestAsync(site, path, HttpStatusCode.NotFound);
             reply.Body.ContainsText("<meta name=\"robots\" content=\"noindex\">", $"{path} is kept out of search engines");

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact and feedback | o0lp</title>
+    <meta name="description" content="Report a bug, suggest an improvement or ask a question about any o0lp site, app or package. No account needed.">
+    <!-- shared:head ads=off -->
+    <link rel="stylesheet" href="/home.css">
+    <script src="/contact.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top" data-testid="site-header"><a href="/" aria-label="o0lp home" data-testid="home-link"><img src="/icon.svg" alt="" width="40" height="40"></a></header>
+    <main class="prose" data-testid="main">
+      <h1>Contact and feedback</h1>
+      <p>Report a bug, suggest an improvement or ask a question about any of my projects. You don’t need an account, and your message is private.</p>
+      <noscript><p>This form needs JavaScript. Without it, you can open an issue on <a href="https://github.com/o0lp" data-testid="noscript-github">GitHub</a>, where everyone can read it.</p></noscript>
+
+      <form class="contact" id="contact-form" data-testid="contact-form" hidden>
+        <div class="pair">
+          <p><label for="about">What is it about?</label>
+            <select id="about" name="about" data-testid="contact-about">
+              <option value="">o0lp.com, or something else</option>
+              <!-- projects:options -->
+            </select></p>
+          <p><label for="kind">What kind of message is it?</label>
+            <select id="kind" name="kind" data-testid="contact-kind">
+              <option value="bug">Something is broken</option>
+              <option value="idea">I have a suggestion</option>
+              <option value="question" selected>I have a question</option>
+              <option value="other">Something else</option>
+            </select></p>
+        </div>
+        <p><label for="message">Your message</label>
+          <span class="hint" id="message-hint" data-testid="contact-hint">Leave out passwords and other secrets.</span>
+          <textarea id="message" name="message" rows="9" maxlength="5000" required aria-describedby="message-hint" data-testid="contact-message"></textarea></p>
+        <p><label for="email">Your email address (optional)</label>
+          <span class="hint" id="email-hint">Only needed if you want an answer. It is used for nothing else.</span>
+          <input id="email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="email-hint" data-testid="contact-email"></p>
+        <p class="trap" aria-hidden="true"><label for="homepage">Leave this empty</label>
+          <input id="homepage" name="homepage" tabindex="-1" autocomplete="off" data-testid="contact-trap"></p>
+        <p><button type="submit" data-testid="contact-send">Send message</button></p>
+        <p class="sending" id="sending" role="status" data-testid="contact-sending"></p>
+        <p class="problem" role="alert" data-testid="contact-problem"></p>
+        <p id="on-github" data-testid="contact-github" hidden>Do you use GitHub? You can also <a id="github-link" href="https://github.com/o0lp" data-testid="contact-github-link">open an issue there</a>, where everyone can follow it. Report a security problem with this form instead.</p>
+      </form>
+
+      <div id="contact-sent" data-testid="contact-sent" hidden>
+        <h2 id="sent-title" tabindex="-1"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0c7a5e"/><path d="m6.5 12.5 3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Your message was sent</h2>
+        <p id="sent-text" data-testid="contact-sent-text"></p>
+        <p><button type="button" id="another" data-testid="contact-another">Write another message</button></p>
+      </div>
+
+      <p>The <a href="/privacy#messages" data-testid="privacy-messages-link">privacy policy</a> says what happens to your message.</p>
+      <!-- shared:support -->
+    </main>
+    <footer class="bottom" data-testid="site-footer"><!-- shared:footer --></footer>
+  </body>
+</html>
