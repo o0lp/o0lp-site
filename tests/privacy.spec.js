@@ -5,12 +5,13 @@ import { expect, test } from '@playwright/test';
 const PUBLISHER = 'ca-pub-0000000000000000';
 
 /** Opens the main site as a visitor. Returns the Google addresses that the page asked for. */
-async function visit(page, { ads = false, robot = false, signal = false, path = '/' } = {}) {
+async function visit(page, { ads = false, robot = false, signal = false, later = false, path = '/' } = {}) {
   const google = [];
   await page.context().route(/^https:/, async (route) => {
     const url = new URL(route.request().url());
     if (url.hostname !== 'o0lp.com') { google.push(url.hostname + url.pathname); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
     const response = await route.fetch({ url: `http://localhost:4173${url.pathname}`, headers: { ...route.request().headers(), host: 'home.localhost:4173' } });
+    if (later && url.pathname === '/') return route.fulfill({ response, body: (await response.text()).replace(/data-ads="\w+"/, 'data-ads="false" data-ask="later"') });
     if (url.pathname !== '/shared/site.js') return route.fulfill({ response });
     const body = (await response.text()).replace(/PUBLISHER_ID = '[^']*'/, `PUBLISHER_ID = '${ads ? PUBLISHER : ''}'`);
     return route.fulfill({ response, body });
@@ -42,6 +43,19 @@ test('a site can keep parts of its addresses from Analytics', async ({ page }) =
     document.head.append(script);
   });
   await expect.poll(async () => (await locations()).at(-1)).toBe('https://o0lp.com/?page=2');
+});
+
+test.describe('in Europe, on a site where nothing may cover the page', () => {
+  test.use({ timezoneId: 'Europe/Berlin' });
+  test('nobody is asked or counted until they choose it', async ({ page }) => {
+    const google = await visit(page, { later: true });
+    expect(google).toEqual([]);
+    await expect(message(page)).toHaveCount(0);
+    await page.getByTestId('privacy-choices').click();
+    await page.getByTestId('privacy-granted').click();
+    await expect.poll(() => google).toEqual([ANALYTICS]);
+    await expect(message(page)).toHaveCount(0);
+  });
 });
 
 test('an automated browser is never counted and sees no ads', async ({ page }) => {

@@ -8,6 +8,7 @@ const art = {
   softly: '<ul class="art-checks"><li>Status is OK</li><li class="bad">Total is 10</li><li>Has 3 items</li><li>Text starts with “re”</li></ul>',
   fetchly: '<div class="art-http"><span>GET /items/42</span><span>200 <small>OK</small></span></div>',
   waitr: '<div class="art-wait"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+  'many-skies': '<div class="art-skies"><span>61°</span><span>54°</span><span>47°</span><span>38°</span></div>',
   'fetchly-app': '<div class="art-app"><p><b>GET</b> /pets <i>Passed</i></p><p><b>POST</b> /pets <i>Passed</i></p><p><b>DELETE</b> /pets/7 <i class="bad">Failed</i></p></div>',
   'tdee-calculator': '<div class="art-energy"><span></span><span></span><span></span></div>',
   'construction-estimator': '<svg class="art-plan" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 96V48l62-32 62 32v48zM20 48h124M64 96V68h26v28M164 96V20m-6 6 6-6 6 6m-12 64 6 6 6-6M20 106h124"/></svg>',

@@ -25,6 +25,11 @@
     "action": "See Waitr"
   },
   {
+    "id": "many-skies", "group": "apps", "name": "Many Skies", "kind": "Weather site", "address": "https://many-skies.o0lp.com/",
+    "text": "The forecast by the hour and for the week, storm alerts and US radar. Nothing ever covers the weather, and you choose how it looks.",
+    "action": "See the weather"
+  },
+  {
     "id": "fetchly-app", "group": "apps", "name": "Fetchly App", "kind": "Desktop app", "code": "https://github.com/o0lp/fetchly-app",
     "text": "Import an OpenAPI or Postman file, turn its requests into tests, and run them on your desktop or in a pipeline.",
     "action": "See Fetchly App"
