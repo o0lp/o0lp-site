@@ -27,6 +27,6 @@ npm run deploy:check    # checks the Cloudflare configuration without deploying
 - [Deployment and domains](docs/deployment.md)
 - [Google Analytics, AdSense and Search Console](docs/google.md)
 - [Keep the sites in step with the projects](docs/keeping-in-step.md)
-- [Backlog](docs/backlog.md)
+- [Backlog](docs/BACKLOG.md), and the [standard](docs/backlog-standard.md) that the backlog of every project follows
 
 The code is under the [MIT license](LICENSE). The fonts are under the SIL Open Font License, with a copy beside them in each site's `fonts` folder.
