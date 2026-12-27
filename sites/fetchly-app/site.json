@@ -2,5 +2,6 @@
   "host": "fetchly-app.o0lp.com",
   "name": "Fetchly App",
   "ads": true,
-  "themeColor": "#0b2429"
+  "themeColor": "#0b2429",
+  "release": null
 }
