@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace O0lpSites.Suites.Regression.Http;
 
 /// <summary>Each page has one address, and every answer carries the headers that the build asked for.</summary>
@@ -10,7 +12,9 @@ public sealed class AddressTests : SiteTest
         foreach (var path in await site.PagesAsync(Http))
         {
             var reply = await RequestAsync(site, path);
-            reply.Header("Content-Type").ToLowerInvariant().IsEqualTo("text/html; charset=utf-8", $"content type of {path}");
+            reply.Type.IsEqualTo("text/html", $"content type of {path}");
+            // Cloudflare doesn't name the encoding, so the page must. Browsers look for it in the first 1,024 bytes only.
+            Encoding.UTF8.GetString(reply.Bytes, 0, Math.Min(reply.Bytes.Length, 1024)).ToLowerInvariant().ContainsText("<meta charset=\"utf-8\"", $"encoding of {path}");
             CheckHeaders(site, path, reply);
         }
     }

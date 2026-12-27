@@ -58,7 +58,7 @@ function fill(html, { site, config, file }) {
     .replace(/<nav(?=\s)(?![^>]*\sdata-testid=)([^>]*\saria-label="([^"]+)")/g, (_, rest, label) => `<nav data-testid="${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-nav"${rest}`)
     .replace(/<!-- shared:head( [^>]*)? -->/, (_, options = '') => head(options))
     .replace('<!-- shared:support -->', () => `<div class="shared-support" data-testid="support-links"><a class="shared-support-sponsor" href="${config.sponsor}" data-testid="github-sponsors">Sponsor on GitHub</a> <a class="shared-support-coffee" href="${config.coffee}" data-testid="buy-me-a-coffee">Buy me a coffee</a></div>`)
-    .replace('<!-- shared:footer -->', () => `<nav class="shared-footer" aria-label="Site" data-testid="site-links"><a href="https://o0lp.com/" data-testid="all-projects-link">${site.host === 'o0lp.com' ? 'o0lp.com' : 'More from o0lp'}</a> <a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> <button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button></nav>`);
+    .replace('<!-- shared:footer -->', () => `<nav class="shared-footer" aria-label="Site" data-testid="site-links">${site.disclaimer ? `<p class="shared-disclaimer" data-testid="disclaimer">${escape(site.disclaimer)}</p>` : ''}<a href="https://o0lp.com/" data-testid="all-projects-link">${site.host === 'o0lp.com' ? 'o0lp.com' : 'More from o0lp'}</a> <a href="https://o0lp.com/legal${site.legal ? `#${site.legal}` : ''}" data-testid="legal-link">Legal and disclaimers</a> <a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> <button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button></nav>`);
 }
 
 export async function loadSites() {

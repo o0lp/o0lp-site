@@ -2,5 +2,7 @@
   "host": "game-starter-kit.o0lp.com",
   "name": "Game Starter Kit",
   "ads": false,
-  "themeColor": "#5b3df0"
+  "themeColor": "#5b3df0",
+  "legal": "game-starter-kit",
+  "disclaimer": "The kit isn’t public yet. What this page describes can change."
 }

@@ -22,8 +22,10 @@ public sealed class PrivacyTests : BrowserTest
     /// <summary>The page reloads after an answer, so wait for the answer and not for the page that is about to go.</summary>
     private async Task ChoseAsync(string answer)
     {
-        await Page.WaitForFunctionAsync($"document.cookie.includes('o0lp_privacy={answer}') && document.documentElement.dataset.ready && !document.querySelector('.shared-privacy')");
+        // Not with WaitForFunctionAsync: it runs its text with eval, which the strict security policy of some sites blocks.
+        await Expect(Get("privacy-message")).ToHaveCountAsync(0);
         await ReadyAsync();
+        (await Context.CookiesAsync()).Select(cookie => $"{cookie.Name}={cookie.Value}").HasSameItemsAs([$"o0lp_privacy={answer}"], $"cookies after the answer {answer}");
     }
 }
 
