@@ -6,7 +6,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 ## Waiting for a person
 
 - [ ] **Show the Fetchly App downloads (fetchly-app).** Until version 0.2.0 is released, the site explains how to start the app from source. Still needed: the release, which the owner publishes. Acceptance criteria: `"release": "0.2.0"` is set in `sites/fetchly-app/site.json`; every download link on the live site gives a file. Do the same for every later release.
-- [ ] **Show the Construction Estimator downloads (construction-estimator).** The same for version 0.1.0. Acceptance criteria: `"release": "0.1.0"` is set in `sites/construction-estimator/site.json`; every download link on the live site gives a file. Do the same for every later release.
+- [x] **Show the Construction Estimator downloads (construction-estimator).** Done on 2026-12-27 for version 0.1.0: all four download links give a file that matches its checksum. Do the same for every later release.
 - [ ] **Trailers on soon.o0lp.com (soon).** They go up when the owner says that they are ready to be public. Acceptance criteria: the owner approved each trailer; it is listed in `sites/soon/trailers.js`; it plays on a phone and a computer.
 
 - [ ] **Sell licenses for the two desktop apps (fetchly-app, construction-estimator).** Larger companies pay, and everyone else uses every feature for free. Waits for the owner, who confirms the price and opens the shop. Acceptance criteria: each app's license page shows the confirmed price, the terms of sale, the refund policy and a way to buy that works. Steps: [Selling licenses](keeping-in-step.md#selling-licenses).
