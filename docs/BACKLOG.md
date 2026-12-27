@@ -13,6 +13,8 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 - [x] **Turn on the contact form (home).** Done on 2026-12-27: the owner got a message sent on the live site, a test checks that an answer goes to the visitor's address, and the tests of the live site passed.
 
+- [x] **A choice for people who want to buy an app (home).** Asked for by the owner on 2026-12-27. Checked that day with the tests: the form has “I’d like to buy an app”, asks who the buyer is, keeps the offer off GitHub, and the mail's subject says what it is.
+
 ## Ads and search
 
 - [ ] **Turn on AdSense (Shared).** Built: the publisher ID, `ads.txt`, and the question to visitors in Europe, as described in [google.md](google.md#adsense). Still needed: the owner keeps Auto ads off and asks Google to approve o0lp.com. Acceptance criteria: AdSense shows the site as ready; Google's message asks a visitor in Europe first; sites with `"ads": false` load no ad script.

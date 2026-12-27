@@ -38,6 +38,12 @@ test('a message is mailed with everything needed to answer it', async () => {
   }]);
 });
 
+test('an offer to buy an app says so in the subject', async () => {
+  const { status, mail } = await post({ ...good, kind: 'buy', message: 'I would like to buy it.' });
+  expect(status).toBe(200);
+  expect(mail[0].subject).toBe('[Softly] Offer to buy: I would like to buy it.');
+});
+
 test('only a message is required', async () => {
   const { status, mail } = await post({ message: 'Hello' });
   expect(status).toBe(200);
@@ -149,6 +155,15 @@ test('only public projects offer GitHub', async ({ page }) => {
     await page.getByTestId('contact-about').selectOption(project);
     await expect(page.getByTestId('contact-github')).toBeHidden();
   }
+});
+
+test('an offer to buy asks who the buyer is, and stays off GitHub', async ({ page }) => {
+  await page.goto(`${FORM}?about=softly&kind=buy`);
+  await expect(page.getByTestId('contact-kind')).toHaveValue('buy');
+  await expect(page.getByTestId('contact-hint')).toContainText('your company and its website');
+  await expect(page.getByTestId('contact-github')).toBeHidden();
+  await page.getByTestId('contact-kind').selectOption('question');
+  await expect(page.getByTestId('contact-github')).toBeVisible();
 });
 
 test('a visitor sends a message, and a failure keeps the text', async ({ page }) => {

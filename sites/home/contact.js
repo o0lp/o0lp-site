@@ -2,6 +2,7 @@
 // Its message goes to worker.js, which mails it.
 const HINTS = {
   bug: 'What did you do, what did you expect, and what happened instead? Name the version, and your browser or operating system. Leave out passwords and other secrets.',
+  buy: 'This is for buying a whole app or project, not a license to use one. Which one is it? Give your name, your company and its website, what you plan to do with it, and a price range. Leave your email address below. Send no files, passwords or payment details.',
   other: 'Leave out passwords and other secrets.',
 };
 const find = (id) => document.getElementById(id);
@@ -13,7 +14,8 @@ const send = form.querySelector('[type=submit]');
 function update() {
   find('message-hint').textContent = HINTS[kind.value] ?? HINTS.other;
   const code = about.selectedOptions[0].dataset.code;
-  find('on-github').hidden = !code;
+  // Issues are public, so an offer doesn't belong there.
+  find('on-github').hidden = !code || kind.value === 'buy';
   if (code) find('github-link').href = `${code}/issues/new/choose`;
 }
 
