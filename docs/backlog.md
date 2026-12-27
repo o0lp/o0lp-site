@@ -10,7 +10,7 @@ Work we plan to do, most important first. Delete an item in the pull request tha
 
 - Write articles or guides for o0lp.com. AdSense and search both need more than a list of projects.
 - Put trailers on `soon.o0lp.com` when they are ready to be public. Add them to `sites/soon/trailers.js`.
-- Show the downloads on fetchly-app.o0lp.com once Fetchly App 0.2.0 is released: set `"release": "0.2.0"` in `sites/fetchly-app/site.json`. Until then it explains how to start the app from source. Do the same for every later release.
+- After every release of Fetchly App, set `"release"` in `sites/fetchly-app/site.json` to its version. That updates the downloads.
 - Point the NuGet project address of Softly, Fetchly and Waitr at their new sites in the next release of each. It is set in the package's own repository.
 - Update the package sites by themselves after a release, instead of by hand with `npm run guides`.
 - Show the downloads on construction-estimator.o0lp.com once Construction Estimator 0.1.0 is released: set `"release": "0.1.0"` in `sites/construction-estimator/site.json`. Until then it explains how to start the app from source. Do the same for every later release.
