@@ -46,6 +46,21 @@ public sealed class OtherSiteTests : BrowserTest
         colors.HasCount(3, "different backgrounds");
     }
 
+    [TestCase("faq-dotnet")]
+    [TestCase("faq-postman")]
+    [TestCase("faq-send")]
+    [TestCase("faq-gui")]
+    public async Task A_question_about_the_app_opens_and_closes(string question)
+    {
+        await OpenAsync(Site.Named("fetchly-app"));
+        var answer = Get(question).Locator("p");
+        await Expect(answer).ToBeHiddenAsync();
+        await Get($"{question}-question").ClickAsync();
+        await Expect(answer).ToBeVisibleAsync();
+        await Get($"{question}-question").ClickAsync();
+        await Expect(answer).ToBeHiddenAsync();
+    }
+
     [Test]
     public async Task Without_a_trailer_the_page_says_that_one_is_coming()
     {
