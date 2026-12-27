@@ -60,10 +60,3 @@ form.addEventListener('submit', async (event) => {
     working(false);
   }
 });
-
-find('another').addEventListener('click', () => {
-  message.value = '';
-  find('contact-sent').hidden = true;
-  form.hidden = false;
-  message.focus();
-});

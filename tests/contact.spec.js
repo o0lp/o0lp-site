@@ -1,34 +1,41 @@
 import { expect, test } from '@playwright/test';
 import { contactLink, loadSites } from '../scripts/build.mjs';
-import worker from '../sites/home/worker.js';
+import worker, { Messages } from '../sites/home/worker.js';
 
 const sites = (await loadSites()).filter(({ redirect }) => !redirect);
 const FORM = 'http://home.localhost:4173/contact';
 
+/** The real counter, with a stand-in for Cloudflare's storage. */
+function counter() {
+  const stored = new Map();
+  const messages = new Messages({ storage: {
+    get: async (key) => structuredClone(stored.get(key)), put: async (key, value) => { stored.set(key, structuredClone(value)); },
+    deleteAll: async () => stored.clear(), setAlarm: async (at) => { stored.set('alarm', at); },
+  } });
+  return { stored, messages, idFromName: (name) => name, get: () => ({ fetch: (url, options) => messages.fetch(new Request(url, options)) }) };
+}
+
 /** Sends a message to the real worker, with stand-ins for Cloudflare's mail and counters. */
-async function post(body, { limited = [], broken = false, address = 'owner@example.com', type = 'application/json', method = 'POST' } = {}) {
+async function post(body, { limited = false, broken = false, messages = counter(), ip = '192.0.2.1', address = 'owner@example.com', type = 'application/json', method = 'POST' } = {}) {
   const mail = [];
-  const counted = [];
-  const counter = (name) => ({ limit: async ({ key }) => { counted.push(`${name} ${key}`); return { success: !limited.includes(name) }; } });
   const env = {
-    CONTACT_EMAIL: address, PER_VISITOR: counter('visitor'), EVERYONE: counter('everyone'),
+    CONTACT_EMAIL: address, PER_VISITOR: { limit: async () => ({ success: !limited }) }, MESSAGES: messages,
     EMAIL: { send: async (message) => { if (broken) throw Object.assign(new Error('no'), { code: 'E_DELIVERY_FAILED' }); mail.push(message); } },
   };
   const response = await worker.fetch(new Request('https://o0lp.com/api/contact', {
-    method, headers: { 'content-type': type, 'cf-connecting-ip': '192.0.2.1' }, body: method === 'GET' ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
+    method, headers: { 'content-type': type, 'cf-connecting-ip': ip }, body: method === 'GET' ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
   }), env);
-  return { status: response.status, answer: await response.json(), mail, counted };
+  return { status: response.status, answer: await response.json(), mail };
 }
 const good = { about: 'Softly', kind: 'bug', message: 'It stops.\nEvery time.', email: 'ada@example.com', homepage: '' };
 
 test('a message is mailed with everything needed to answer it', async () => {
-  const { status, mail, counted } = await post(good);
+  const { status, mail } = await post(good);
   expect(status).toBe(200);
   expect(mail).toEqual([{
     from: 'contact@o0lp.com', to: 'owner@example.com', replyTo: 'ada@example.com', subject: '[Softly] Bug: It stops. Every time.',
     text: 'It stops.\nEvery time.\n\n--\nAbout: Softly\nKind: Bug\nReply to: ada@example.com\nSent with the form at https://o0lp.com/contact',
   }]);
-  expect(counted).toEqual(['visitor 192.0.2.1', 'everyone contact']);
 });
 
 test('only a message is required', async () => {
@@ -48,7 +55,7 @@ test('what can’t be sent is refused with a reason, and mails nothing', async (
   const cases = [
     [422, { ...good, message: '  ' }], [422, { ...good, message: 'x'.repeat(5001) }], [422, { ...good, message: 5 }], [422, null], [400, '{'], [413, 'x'.repeat(30_001)],
     [405, good, { method: 'GET' }], [415, good, { type: 'text/plain' }], [503, good, { address: '' }],
-    [429, good, { limited: ['visitor'] }], [429, good, { limited: ['everyone'] }], [502, good, { broken: true }],
+    [429, good, { limited: true }], [502, good, { broken: true }],
   ];
   for (const [expected, body, options] of cases) {
     const { status, answer, mail } = await post(body, options);
@@ -56,6 +63,65 @@ test('what can’t be sent is refused with a reason, and mails nothing', async (
     expect(answer.error).toBeTruthy();
     expect(mail).toEqual([]);
   }
+});
+
+test.describe('one visitor can’t send messages over and over', () => {
+  const HOUR = 3_600_000;
+  const realNow = Date.now;
+  let now;
+  test.beforeEach(() => { now = 1_800_000_000_000; Date.now = () => now; });
+  test.afterEach(() => { Date.now = realNow; });
+  const send = async (messages, message, options) => {
+    const { status, answer } = await post({ ...good, message }, { messages, ...options });
+    return status === 200 ? 'sent' : `${status} ${answer.error}`;
+  };
+
+  test('three an hour, five a day, and then again the next day', async () => {
+    const messages = counter();
+    for (const text of ['1', '2', '3']) expect(await send(messages, text)).toBe('sent');
+    expect(await send(messages, '4')).toBe('429 You have sent several messages already. Try again in an hour.');
+    expect(await send(messages, '4', { ip: '192.0.2.2' }), 'somebody else').toBe('sent');
+    now += HOUR + 1;
+    for (const text of ['4', '5']) expect(await send(messages, text)).toBe('sent');
+    now += HOUR + 1;
+    expect(await send(messages, '6')).toBe('429 You have sent several messages today. Try again tomorrow.');
+    now += 24 * HOUR;
+    expect(await send(messages, '6')).toBe('sent');
+  });
+
+  test('the same text only once, also with other spaces and capitals', async () => {
+    const messages = counter();
+    expect(await send(messages, 'It stops.')).toBe('sent');
+    expect(await send(messages, 'it   STOPS.')).toBe('429 You already sent this message.');
+  });
+
+  test('another address on the same IPv6 network is the same visitor', async () => {
+    const messages = counter();
+    for (const [index, ip] of ['2001:db8:0:1::1', '2001:db8::1:2:3:4:5', '2001:0DB8:0000:0001:a:b:c:d'].entries()) expect(await send(messages, `${index}`, { ip })).toBe('sent');
+    expect(await send(messages, '4', { ip: '2001:db8:0:1:ffff::' })).toContain('Try again in an hour');
+    expect(await send(messages, '4', { ip: '2001:db8:0:2::1' })).toBe('sent');
+  });
+
+  test('a hundred a day from everyone together', async () => {
+    const messages = counter();
+    for (let index = 0; index < 100; index++) expect(await send(messages, 'Hi', { ip: `198.51.100.${index}` })).toBe('sent');
+    expect(await send(messages, 'Hi', { ip: '203.0.113.1' })).toContain('too many messages today');
+  });
+
+  test('a message that could not be mailed doesn’t count', async () => {
+    const messages = counter();
+    for (let index = 0; index < 4; index++) expect(await send(messages, 'Same', { broken: true })).toContain('502');
+    expect(await send(messages, 'Same')).toBe('sent');
+  });
+
+  test('everything is forgotten after a day, also when nobody writes', async () => {
+    const messages = counter();
+    await send(messages, 'Hello');
+    expect(JSON.stringify([...messages.stored])).not.toContain('Hello');
+    now = messages.stored.get('alarm');
+    await messages.messages.alarm();
+    expect(messages.stored.size).toBe(0);
+  });
 });
 
 test('a robot that fills in the hidden field mails nothing', async () => {

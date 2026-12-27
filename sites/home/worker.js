@@ -1,11 +1,61 @@
-// Mails what people write on /contact. Nothing is stored here.
+// Mails what people write on /contact. The message itself is not stored.
 // CONTACT_EMAIL is where it goes. It is a secret, because this repository is public. See docs/deployment.md.
 const KINDS = { bug: 'Bug', idea: 'Suggestion', question: 'Question', other: 'Message' };
 const LARGEST = 30_000;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
+// How many messages may be mailed. The last one protects the mailbox when many addresses take part.
+const PER_HOUR = 3;
+const PER_DAY = 5;
+const EVERYONE_PER_DAY = 100;
 
 const reply = (status, body, headers = {}) => Response.json(body, { status, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers } });
 const refuse = (status, error, headers) => reply(status, { error }, headers);
 const line = (value, length) => typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, length) : '';
+
+/** One visitor. A home or phone with IPv6 can pick any address that starts with the same four groups. */
+function visitorOf(address) {
+  if (!address.includes(':')) return address;
+  const [start, end] = address.split('::');
+  const groups = start.split(':').filter(Boolean);
+  if (end !== undefined) groups.push(...Array(Math.max(0, 8 - groups.length - end.split(':').filter(Boolean).length)).fill('0'), ...end.split(':').filter(Boolean));
+  return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, '').toLowerCase()).join(':');
+}
+
+const fingerprint = async (text) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text.toLowerCase().replace(/\s+/g, ' '))))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+
+/** Remembers for a day who sent something, and a fingerprint of it. There is one of these for the whole site, so nobody gets around it by using another data center. */
+export class Messages {
+  constructor({ storage }) { this.storage = storage; }
+
+  async recent() {
+    return (await this.storage.get('sent') ?? []).filter(({ at }) => at > Date.now() - DAY);
+  }
+
+  async keep(sent) {
+    if (!sent.length) return this.storage.deleteAll();
+    await this.storage.put('sent', sent);
+    await this.storage.setAlarm(sent[0].at + DAY + 1000);
+  }
+
+  async fetch(request) {
+    const { visitor, text, id, undo } = await request.json();
+    const sent = await this.recent();
+    if (undo) {
+      await this.keep(sent.filter((each) => each.id !== undo));
+      return Response.json({});
+    }
+    const own = sent.filter((each) => each.visitor === visitor);
+    const refused = own.some((each) => each.text === text) ? 'You already sent this message.'
+      : own.length >= PER_DAY ? 'You have sent several messages today. Try again tomorrow.'
+        : own.filter(({ at }) => at > Date.now() - HOUR).length >= PER_HOUR ? 'You have sent several messages already. Try again in an hour.'
+          : sent.length >= EVERYONE_PER_DAY ? 'The form got too many messages today. Try again tomorrow.' : null;
+    if (!refused) await this.keep([...sent, { visitor, text, id, at: Date.now() }]);
+    return Response.json({ refused });
+  }
+
+  async alarm() { await this.keep(await this.recent()); }
+}
 
 async function contact(request, env) {
   if (request.method !== 'POST') return refuse(405, 'Use POST.', { allow: 'POST' });
@@ -28,9 +78,14 @@ async function contact(request, env) {
   // People can't see this field. A robot that filled it in is told that all went well.
   if (input.homepage) return reply(200, { sent: true });
 
-  const visitor = await env.PER_VISITOR.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });
-  const everyone = visitor.success && await env.EVERYONE.limit({ key: 'contact' });
-  if (!everyone.success) return refuse(429, 'There were too many messages just now. Try again in a minute.', { 'retry-after': '60' });
+  const visitor = visitorOf(request.headers.get('cf-connecting-ip') ?? 'unknown');
+  // Stops a flood before it reaches the counter below.
+  if (!(await env.PER_VISITOR.limit({ key: visitor })).success) return refuse(429, 'There were too many messages just now. Try again in a minute.', { 'retry-after': '60' });
+  const id = crypto.randomUUID();
+  const messages = env.MESSAGES.get(env.MESSAGES.idFromName('contact'));
+  const ask = async (question) => (await messages.fetch('https://messages/', { method: 'POST', body: JSON.stringify(question) })).json();
+  const { refused } = await ask({ visitor, id, text: await fingerprint(message) });
+  if (refused) return refuse(429, refused);
 
   try {
     await env.EMAIL.send({
@@ -41,6 +96,8 @@ async function contact(request, env) {
       text: `${message}\n\n--\nAbout: ${about}\nKind: ${kind}\nReply to: ${email || 'no address given'}\nSent with the form at https://o0lp.com/contact`,
     });
   } catch (error) {
+    // It didn't arrive, so it doesn't count.
+    await ask({ undo: id });
     console.error('The contact form could not send a message:', error.code ?? error.name);
     return refuse(502, 'The message could not be sent. Try again later.');
   }
