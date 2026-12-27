@@ -25,10 +25,19 @@ form.addEventListener('change', update);
 update();
 form.hidden = false;
 
+/** Mailing takes a few seconds, so the button and a line below it say that it is going on. */
+function working(busy) {
+  send.disabled = busy;
+  send.classList.toggle('busy', busy);
+  send.textContent = busy ? 'Sending…' : 'Send message';
+  find('sending').textContent = busy ? 'Sending your message. This can take a few seconds.' : '';
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (send.disabled) return;
   problem.textContent = '';
-  send.disabled = true;
+  working(true);
   try {
     const response = await fetch('/api/contact', {
       method: 'POST',
@@ -40,13 +49,15 @@ form.addEventListener('submit', async (event) => {
     find('sent-text').textContent = email.value ? `Thank you. If it needs an answer, it goes to ${email.value}.` : 'Thank you. You left no email address, so you won’t get an answer.';
     form.hidden = true;
     find('contact-sent').hidden = false;
-    find('sent-title').focus();
+    find('sent-title').focus({ preventScroll: true });
+    // The form was taller than what replaces it, so the visitor could be looking at the bottom of the page.
+    find('contact-sent').scrollIntoView({ block: 'center' });
   } catch (error) {
     // The server's own errors are written for visitors. Those of the browser, such as a lost connection, are not.
     const known = error.constructor === Error && error.message;
     problem.textContent = `${known || 'The message could not be sent.'} Your text is still here.`;
   } finally {
-    send.disabled = false;
+    working(false);
   }
 });
 
