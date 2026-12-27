@@ -20,7 +20,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Upkeep
 
-- [ ] **Forwarding addresses without code (Scripts).** Asked for by the owner on 2026-12-27: more visitors must not cost more. Built: www.o0lp.com and manyskies.o0lp.com forward with a `_redirects` file. Acceptance criteria: on the live sites both answer 301 and keep the path and the query.
+- [x] **Forwarding addresses without code (Scripts).** Asked for by the owner on 2026-12-27. Done that day: www.o0lp.com and manyskies.o0lp.com forward with a `_redirects` file, and the suites on the live sites found that both answer 301 and keep the path and the query.
 - [ ] **Move the framework's site to Cloudflare (automation-framework).** GitHub Pages has a soft limit of 100 GB a month. Wait until Google Analytics shows about 75,000 visitors a month there. Acceptance criteria: every page and old link still works at the same address.
 
 - [ ] **Update the package sites by themselves after a release (Scripts).** Today somebody runs `npm run guides` by hand. Acceptance criteria: a release of Softly, Fetchly or Waitr opens a pull request here with the new version and guides; nothing is published without a merge.
