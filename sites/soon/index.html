@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Untitled game, coming soon to Steam | o0lp</title>
+    <meta name="description" content="A new indie game from o0lp is coming soon to Steam. The first trailer, the name and the release date will be announced here.">
+    <!-- shared:head -->
+    <link rel="preload" href="/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/soon.css">
+    <script type="module" src="/soon.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="top" data-testid="site-header">
+      <a class="home" href="https://o0lp.com/" data-testid="home-link">o0lp</a>
+      <nav aria-label="Page">
+        <a href="#trailer" data-testid="trailer-nav-link">Trailer</a>
+        <a href="#about" data-testid="about-nav-link">About</a>
+        <a href="#support" data-testid="support-nav-link">Support</a>
+      </nav>
+    </header>
+    <main id="main" data-testid="main-content">
+      <section class="hero" aria-labelledby="title" data-testid="hero">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/art/hero-tall.webp">
+          <img src="/art/hero.webp" width="2400" height="1350" alt="" fetchpriority="high">
+        </picture>
+        <div class="pitch">
+          <h1 id="title">Untitled game</h1>
+          <p class="when">Coming soon to Steam</p>
+          <p>A new game from o0lp. The name, the first trailer and the release date will be announced here.</p>
+          <div class="actions">
+            <a class="button" href="#support" data-testid="support-button">Support the game</a>
+            <a class="button quiet" href="#trailer" data-testid="trailer-button">Trailer</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="trailer" id="trailer" aria-labelledby="trailer-title" data-testid="trailer-section">
+        <h2 id="trailer-title">Trailer</h2>
+        <div class="screen" id="screen" data-testid="screen">
+          <p id="no-trailer" data-testid="no-trailer">First trailer coming soon</p>
+          <button id="play" type="button" data-testid="play-trailer-button" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>
+            <span>Play the trailer</span>
+          </button>
+        </div>
+        <div id="more-trailers" data-testid="more-trailers" hidden>
+          <h3>More trailers</h3>
+          <ul></ul>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title" data-testid="about-section">
+        <div>
+          <h2 id="about-title">About the game</h2>
+          <p>We’re building it now and keeping the details to ourselves until it’s ready to show. When it is, this page will have the trailer, screenshots and a link to wishlist it on Steam.</p>
+          <p>Until then, the picture at the top is a hint. It was made for this page and isn’t from the game.</p>
+        </div>
+        <dl>
+          <div><dt>Platform</dt><dd>Steam</dd></div>
+          <div><dt>Release date</dt><dd>To be announced</dd></div>
+          <div><dt>Developer</dt><dd>o0lp</dd></div>
+          <div><dt>Status</dt><dd>In development</dd></div>
+        </dl>
+      </section>
+
+      <section class="support" id="support" aria-labelledby="support-title" data-testid="support-section">
+        <div>
+          <h2 id="support-title">Support development</h2>
+          <p>o0lp is a small independent developer. Sponsoring or buying a coffee helps pay for the time it takes to finish the game.</p>
+        </div>
+        <!-- shared:support -->
+      </section>
+    </main>
+    <!-- shared:footer -->
+  </body>
+</html>

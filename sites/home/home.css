@@ -19,8 +19,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08e
 .top nav a:hover { text-decoration: underline; }
 
 .hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: clamp(28px, 5vw, 80px); padding: clamp(28px, 5vw, 72px) 0 clamp(64px, 8vw, 120px); }
-.mark { display: block; width: 100%; height: auto; overflow: visible; }
-.pupil { transition: transform .12s ease-out; }
+.mark { display: block; width: min(100%, 560px); height: auto; }
 h1 { font-size: clamp(2rem, 3.3vw, 3.1rem); font-weight: 600; }
 .intro p { max-width: 46ch; margin-top: 18px; color: var(--soft); }
 
@@ -113,6 +112,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
   #apps .tile:last-child { grid-column: 1 / -1; min-height: 340px; }
 }
 @media (max-width: 680px) {
+  .mark { width: 240px; }
   body { font-size: 17px; }
   .tiles { grid-template-columns: 1fr; }
   .tile, .tile-practice-automation, .tile-soon { grid-column: 1; min-height: 0; padding: 22px; }
@@ -125,5 +125,4 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .art-wait i { animation: none; }
-  .pupil { transition: none; }
 }

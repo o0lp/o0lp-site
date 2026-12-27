@@ -25,4 +25,4 @@ npm run deploy:check    # checks the Cloudflare configuration without deploying
 - [Google Analytics, AdSense and Search Console](docs/google.md)
 - [Backlog](docs/backlog.md)
 
-The code is under the [MIT license](LICENSE). The fonts are under the SIL Open Font License, in the `fonts` folder of each site.
+The code is under the [MIT license](LICENSE). The fonts are under the SIL Open Font License, with a copy beside them in each site's `fonts` folder.
