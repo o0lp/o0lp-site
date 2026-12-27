@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Suites/O0lpSites.Suites.csproj" />
+  <Project Path="Runner/O0lpSites.Runner.csproj" />
+</Solution>

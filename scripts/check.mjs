@@ -24,6 +24,15 @@ export function checkPage(before, { file, html }) {
       try { JSON.parse(code); } catch { problems.push('its structured data is not valid JSON'); }
     } else need(attributes.includes('src='), 'put scripts in a file');
   }
+  // Tests find elements by these ids, so nothing a visitor can use may lack one, and one id may not mean two things.
+  const ids = new Set();
+  for (const [tag, name] of text.matchAll(/<(a|button|dialog|footer|form|h1|header|input|main|nav|section|select|summary|textarea)(?=[\s>])[^>]*>/g)) {
+    need(/\sdata-testid="[^"]+"/.test(tag), `needs a data-testid on ${tag.length > 90 ? `${tag.slice(0, 90)}…` : tag}`);
+  }
+  for (const [, id] of text.matchAll(/<[a-z][^>]*\sdata-testid="([^"]*)"/g)) {
+    need(!ids.has(id), `uses the data-testid "${id}" twice`);
+    ids.add(id);
+  }
   return problems;
 }
 
