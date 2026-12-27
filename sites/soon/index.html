@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Untitled game, coming soon to Steam | o0lp</title>
+    <meta name="description" content="A new indie game from o0lp is coming soon to Steam. The name, the trailer and everything else stay behind the curtain until it is ready.">
+    <!-- shared:head -->
+    <link rel="preload" href="/fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/soon.css">
+    <script type="module" src="/soon.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#details" data-testid="skip-link">Skip to the details</a>
+    <main data-testid="main-content">
+      <section class="house" aria-labelledby="title" data-testid="stage">
+        <div class="set" aria-hidden="true">
+          <div class="cloth back"></div>
+          <div class="cloth left"></div>
+          <div class="cloth right"></div>
+          <div class="floor"></div>
+          <div class="pelmet"></div>
+        </div>
+        <div class="screen" id="screen" data-testid="screen" hidden></div>
+        <a class="home" href="https://o0lp.com/" data-testid="home-link">o0lp</a>
+        <div class="sign" data-testid="sign">
+          <div class="panel">
+            <h1 id="title">Untitled game</h1>
+            <p>Coming soon to Steam</p>
+          </div>
+        </div>
+        <div class="apron">
+          <button id="peek" type="button" data-testid="peek-button" hidden>Peek behind the curtain</button>
+          <button id="play" type="button" data-testid="play-trailer-button" hidden>Play the trailer</button>
+          <p id="reply" role="status" data-testid="peek-reply"></p>
+        </div>
+        <div class="seats" aria-hidden="true"></div>
+      </section>
+
+      <section class="details" id="details" data-testid="details-section">
+        <h2>There is a game back there</h2>
+        <div class="copy">
+          <p>We’re making it now, and it’s coming to Steam. It doesn’t have a public name, a date or a screenshot yet, and we’re keeping it that way until it’s ready to be seen.</p>
+          <p id="trailer-note">When there’s a trailer, it will play here first, on this stage.</p>
+          <div id="more-trailers" data-testid="more-trailers" hidden>
+            <h3>More trailers</h3>
+            <ul></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="support" aria-labelledby="support-title" data-testid="support-section">
+        <h2 id="support-title">Help us get to opening night</h2>
+        <div class="copy">
+          <p>o0lp is a small independent workshop. If you’d like to back a game you know nothing about, you’d be paying for the time it takes to finish it.</p>
+          <!-- shared:support -->
+        </div>
+      </section>
+    </main>
+    <!-- shared:footer -->
+  </body>
+</html>
