@@ -128,3 +128,18 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
   html { scroll-behavior: auto; }
   .art-wait i { animation: none; }
 }
+
+.contact, #contact-sent { margin: 34px 0; }
+.contact[hidden] { display: none; }
+.contact .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 24px; }
+.contact p { margin-top: 22px; }
+.contact label { display: block; font-weight: 600; }
+.contact .hint { display: block; color: var(--soft); font-size: 16px; }
+.contact :is(input, select, textarea) { width: 100%; min-height: 50px; margin-top: 8px; padding: 11px 14px; border: 1px solid #7a7a88; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+.contact textarea { display: block; resize: vertical; }
+.prose button[data-testid^="contact-"] { padding: 14px 22px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.prose button[data-testid^="contact-"]:hover { text-decoration: underline; }
+.prose button[data-testid^="contact-"]:disabled { background: var(--soft); cursor: wait; }
+.contact .problem { color: #b3261e; font-weight: 600; }
+.contact .problem:empty { display: none; }
+.contact .trap { position: absolute; left: -9999px; }

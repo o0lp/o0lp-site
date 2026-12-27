@@ -40,6 +40,17 @@ createServer(async (request, response) => {
     response.end(sites.filter(({ redirect }) => !redirect).map((each) => `<p><a href="http://${each.folder}.localhost:${port}/">${each.host}</a></p>`).join(''));
     return;
   }
+  if (request.url.startsWith('/api/') && await isFile(join(root, 'dist/workers', `${folder}.js`))) {
+    // Runs the same code as the deployed site. Mail is only printed here.
+    const worker = await import(pathToFileURL(join(root, 'dist/workers', `${folder}.js`)).href);
+    const open = { limit: async () => ({ success: true }) };
+    const env = { CONTACT_EMAIL: 'you@example.com', PER_VISITOR: open, EVERYONE: open, EMAIL: { send: async (message) => console.log('Mail:', message) } };
+    const body = ['GET', 'HEAD'].includes(request.method) ? undefined : Buffer.concat(await request.toArray());
+    const answer = await worker.default.fetch(new Request(`http://${site.host}${request.url}`, { method: request.method, headers: { 'content-type': request.headers['content-type'] ?? '' }, body }), env);
+    response.writeHead(answer.status, Object.fromEntries(answer.headers));
+    response.end(Buffer.from(await answer.arrayBuffer()));
+    return;
+  }
   if (!['GET', 'HEAD'].includes(request.method)) {
     response.writeHead(405).end();
     return;

@@ -10,6 +10,8 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 - [ ] **Sell licenses for the two desktop apps (fetchly-app, construction-estimator).** Larger companies pay, and everyone else uses every feature for free. Waits for the owner, who confirms the price and opens the shop. Acceptance criteria: each app's license page shows the confirmed price, the terms of sale, the refund policy and a way to buy that works. Steps: [Selling licenses](keeping-in-step.md#selling-licenses).
 
+- [ ] **Turn on the contact form (home).** The form is built, and every site links to it. Still needed: the owner turns on Email Routing and adds the `CONTACT_EMAIL` secret, as described in [deployment.md](deployment.md#the-contact-form). Acceptance criteria: a message sent on the live site arrives in the owner's mailbox; answering it goes to the visitor; the tests of the live site pass.
+
 ## Ads and search
 
 - [ ] **Turn on AdSense (Shared).** Built: the publisher ID, `ads.txt`, and the question to visitors in Europe, as described in [google.md](google.md#adsense). Still needed: the owner keeps Auto ads off and asks Google to approve o0lp.com. Acceptance criteria: AdSense shows the site as ready; Google's message asks a visitor in Europe first; sites with `"ads": false` load no ad script.

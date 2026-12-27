@@ -73,7 +73,7 @@ const footer = `<footer class="deep band" data-testid="site-footer">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="https://github.com/o0lp/construction-estimator/blob/main/docs/ROADMAP.md" data-testid="footer-roadmap">Roadmap</a>
-          <a href="https://github.com/o0lp/construction-estimator/issues" data-testid="footer-issues">Report a problem</a>
+          <a href="https://o0lp.com/contact?about=construction-estimator&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
         </nav>
         <!-- shared:footer -->
