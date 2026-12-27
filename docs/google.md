@@ -21,7 +21,7 @@ An ad must never annoy a visitor or get in the way of what the page says:
 
 - No ads that cover the page, stick to the screen, open by themselves or sit inside the text.
 - An ad goes below the content of a page. Its space is reserved, so that nothing moves when it loads.
-- An ad stays away from buttons, downloads and forms, and has the label “Advertisements”. Google [requires both](https://support.google.com/adsense/answer/1346295).
+- An ad stays away from buttons, downloads and forms, and has the label “Advertisements”. Both follow [Google’s placement rules](https://support.google.com/adsense/answer/1346295).
 
 No page has a place for an ad yet, so with Auto ads off, no ads show.
 
