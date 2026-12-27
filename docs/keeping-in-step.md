@@ -23,6 +23,19 @@ Fixes, refactoring, tests and dependency updates rarely need one.
 
 If you can't open a pull request here, write in the project's pull request exactly what the site needs. If the site needs nothing, say that there.
 
+## Help guides
+
+Some apps link to a step-by-step guide on their site. The rule for these is the same in every project:
+
+- In every pull request of the app, review the guide pages for what changed. Say in the description which pages were reviewed and what changed, or that nothing had to.
+- Update the steps and the pictures when a label, step, limit or feature changed. A new feature gets its own steps, and a link to them in the app.
+- Never rename or remove an address or an `id` that an app links to. Copies that people already installed keep using it.
+- A new guide page goes live before the release that links to it. This is the exception to merging the project first. If the page describes something that the current release doesn't have, say from which version it works.
+
+| App | Guide | Addresses the app opens | Pictures |
+|---|---|---|---|
+| fetchly-app | `sites/fetchly-app/guide.html` and `guide/` | `HelpTopics.cs` there, and `tests/fetchly-app.spec.js` here | Made by `GuidePictures` in its desktop tests. Its `CONTRIBUTING.md` says how. |
+
 ## Where each project is described
 
 Every project also has a tile in `sites/home/projects.json`.
@@ -32,7 +45,7 @@ Every project also has a tile in `sites/home/projects.json`.
 | softly, fetchly, waitr | `sites/<name>` | After each release, follow [packages/README.md](../packages/README.md). The guides are copied from the release, and the home page is written by hand. |
 | automation-framework | In its own repository | Merging there publishes its `docs/` and `website/`. Only the tile is here. |
 | practice-automation | In its own repository | Merging there publishes it. Only the tile is here. It names the languages of the course. |
-| fetchly-app | `sites/fetchly-app` | Features, import limits, commands, pictures of the app, license and downloads |
+| fetchly-app | `sites/fetchly-app` | The guide, features, import limits, commands, pictures of the app, license and downloads |
 | tdee-calculator | `sites/tdee-calculator` | `calculator.js` is a copy of `public/calculator.js` there. After a change to the formula, copy it, then check the pages that explain it and their sources in `references.html`. |
 | construction-estimator | `sites/construction-estimator` | What the app can and can't do yet, and pictures of it. After a release, set `release` in its `site.json`. |
 | game-starter-kit | `sites/game-starter-kit` | What is in the kit. Its repository is private, so don't link to it or copy its text. |

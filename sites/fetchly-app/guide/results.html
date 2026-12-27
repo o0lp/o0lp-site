@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Run tests and read results | Fetchly App guide</title>
+    <meta name="description" content="Run one API test or all of them in Fetchly App, stop a run, find out why a check failed and copy the response, step by step.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics results -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to run tests and read results</h1>
+      <p class="lead">Run one test while you write it, and all of them when you want to know if everything still works.</p>
+      
+      <h2 id="one">Run one test</h2>
+      <ol class="steps">
+        <li>Select the test.</li>
+        <li>Choose <strong>Run test</strong>, or press <kbd>Ctrl</kbd> <kbd>Enter</kbd>.</li>
+      </ol>
+      
+      <h2 id="all">Run all tests</h2>
+      <ol class="steps">
+        <li>Choose <strong>Run collection</strong> at the top right, or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd>.</li>
+        <li>The tests run from top to bottom. A failed test doesn’t stop the others.</li>
+        <li>Look at the marks in the list. A green dot passed, a red square failed. The message at the bottom left has the totals.</li>
+      </ol>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/collection-phone.webp" width="660" height="1074"><img class="window" src="/img/guide/collection.webp" width="2160" height="1200" loading="lazy" alt="All three tests passed. Each has a green dot in the list."></picture>
+      <p>Before anything is sent, the app looks for mistakes such as a variable without a value. If it finds one, it tells you which test to fix.</p>
+      
+      <h2 id="cancel">Stop a run</h2>
+      <ol class="steps">
+        <li>Choose <strong>Cancel run</strong>. It takes the place of <strong>Run collection</strong> during a run.</li>
+      </ol>
+      <p>Tests that were already sent stay sent. You can read finished results while the rest is running.</p>
+      
+      <h2 id="read">Read a result</h2>
+      <ol class="steps">
+        <li>Select a test in the list. Its result is on the right, or below the test in a narrow window.</li>
+        <li>Look at the top: passed or failed, the status, the duration and the size.</li>
+        <li>Look at the checks. Failed ones come first, with what was expected and what was received.</li>
+        <li>Find the marked line in the response. That is the value that was wrong.</li>
+        <li>Open <strong>Response headers</strong> to see those too.</li>
+      </ol>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/failed-phone.webp" width="660" height="1074"><img class="window" src="/img/guide/failed.webp" width="2160" height="1200" loading="lazy" alt="A failed check on a red background, and the same value marked in the response."></picture>
+      <p>“Edited since this run” means that you changed the test after it ran. Run it again. If the test has a <a href="/guide/options#data" data-testid="to-guide-options-data">data table</a>, choose a row at the top.</p>
+      
+      <h2 id="copy">Copy a result</h2>
+      <ol class="steps">
+        <li>Choose <strong>Copy body</strong> for the response only, or <strong>Copy report</strong> for the result with its checks.</li>
+        <li>To send the same request from a terminal, choose <strong>Copy cURL</strong> next to the name of the test. Secrets are left as <code>{{name}}</code>.</li>
+      </ol>
+      <p>To share the results of all tests, <a href="/guide/reports" data-testid="to-guide-reports">make a report</a>.</p>
+      <!-- guide:next results -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
