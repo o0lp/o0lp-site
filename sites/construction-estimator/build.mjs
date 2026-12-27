@@ -17,14 +17,14 @@ const header = (current, release) => `<header class="wrap top" data-testid="site
 const footer = `<footer class="deep band" data-testid="site-footer">
       <div class="wrap">
         <h2>Support the work</h2>
-        <p>Construction Estimator is free and open source, and made by one independent developer.</p>
+        <p>Construction Estimator is made by one independent developer. Sponsorship pays for the time, and is separate from a commercial license.</p>
         <!-- shared:support -->
         <nav class="more" aria-label="More" data-testid="footer-links">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="https://github.com/o0lp/construction-estimator/blob/main/docs/ROADMAP.md" data-testid="footer-roadmap">Roadmap</a>
           <a href="https://github.com/o0lp/construction-estimator/issues" data-testid="footer-issues">Report a problem</a>
-          <a href="https://github.com/o0lp/construction-estimator/blob/main/LICENSE" data-testid="footer-license">MIT license</a>
+          <a href="/license" data-testid="footer-license">License</a>
         </nav>
         <!-- shared:footer -->
       </div>
