@@ -13,6 +13,6 @@ Without these two secrets, the Deploy job skips itself and shows a warning.
 
 ## Domains
 
-`host` in `site.json` is the address. The deployment makes its DNS record and certificate, so don't add them by hand. **It replaces a DNS record that already has that name.** It doesn't touch mail (MX) records or other names.
+`host` in `site.json` is the address. The deployment makes its DNS record and certificate, so don't add them by hand. If a record with that name already exists, for example from an earlier host, that one site fails to deploy and the others go ahead. Delete the old record under [**DNS > Records**](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records) and run the **CI** workflow again. Mail (MX) records and other names are not affected.
 
 If you delete or rename a site's folder, its old Worker stays online. Delete it in the Cloudflare dashboard.
