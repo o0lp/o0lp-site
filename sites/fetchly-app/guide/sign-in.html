@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in to an API | Fetchly App guide</title>
+    <meta name="description" content="Test an API that needs a bearer token, a username and password, an API key or OAuth 2.0 client credentials, step by step in Fetchly App.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics sign-in -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to sign in to an API</h1>
+      <p class="lead">Set it once for all tests, or for one test. Keep the secret itself out of the project.</p>
+      
+      <h2 id="secret">First, give the secret a name</h2>
+      <ol class="steps">
+        <li>Open the <strong>Environment</strong> tab.</li>
+        <li>Under <strong>Private overrides</strong>, write a name and the secret, such as <code>token=abc123</code>.</li>
+        <li>Use <code>{{token}}</code> wherever the app asks for it.</li>
+      </ol>
+      <p>Private overrides stay in memory. The other fields are saved as plain text, so never type a real secret there.</p>
+      
+      <h2 id="workspace">Sign in the same way for every test</h2>
+      <ol class="steps">
+        <li>Open the <strong>Environment</strong> tab and scroll to <strong>Workspace sign-in</strong>.</li>
+        <li>Choose the <strong>Workspace auth type</strong> and fill in its fields.</li>
+        <li>Leave the <strong>Auth</strong> tab of your tests on <strong>Inherit from workspace</strong>. That is how every new test starts.</li>
+      </ol>
+      <img class="window" src="/img/guide/workspace-sign-in.webp" width="1077" height="1074" loading="lazy" alt="Workspace sign-in set to a bearer token.">
+      
+      <h2 id="one-test">Sign in differently for one test</h2>
+      <ol class="steps">
+        <li>Select the test and open its <strong>Auth</strong> tab.</li>
+        <li>Choose the <strong>Test auth type</strong>. Choose <strong>No auth</strong> to test what happens without signing in.</li>
+      </ol>
+      
+      <h2 id="bearer">Bearer token</h2>
+      <ol class="steps">
+        <li>Choose <strong>Bearer token</strong>.</li>
+        <li>Enter <code>{{token}}</code>. The value can come from a private override or <a href="/guide/captures" data-testid="to-guide-captures">from a sign-in test that runs first</a>.</li>
+      </ol>
+      <img class="window" src="/img/guide/bearer.webp" width="1077" height="1074" loading="lazy" alt="The Auth tab with a bearer token that comes from a variable.">
+      
+      <h2 id="basic">Username and password</h2>
+      <ol class="steps">
+        <li>Choose <strong>Basic</strong>.</li>
+        <li>Enter the username, and <code>{{password}}</code> as the password.</li>
+      </ol>
+      <img class="window" src="/img/guide/basic.webp" width="1077" height="1074" loading="lazy" alt="The Auth tab with Basic, a username and a password from a variable.">
+      <p>To practice, call <code>{{baseUrl}}/api/schemes/basic</code> with the username <code>standard</code> and the password <code>Practice123!</code>.</p>
+      
+      <h2 id="api-key">API key</h2>
+      <ol class="steps">
+        <li>Choose <strong>API key</strong>.</li>
+        <li>Enter the name of the header, such as <code>X-Api-Key</code>, and <code>{{apiKey}}</code> as its value.</li>
+        <li>If your API wants the key in the address, select <strong>Send in the query string instead of a header</strong>.</li>
+      </ol>
+      <img class="window" src="/img/guide/api-key.webp" width="1077" height="1074" loading="lazy" alt="The Auth tab with an API key in the header X-Api-Key.">
+      <p>To practice, call <code>{{baseUrl}}/api/schemes/api-key</code> with the key <code>practice-api-key</code>.</p>
+      
+      <h2 id="oauth">OAuth 2.0 client credentials</h2>
+      <ol class="steps">
+        <li>Choose <strong>OAuth 2.0 client credentials</strong>.</li>
+        <li>Enter the <strong>Token URL</strong>, the <strong>Client ID</strong> and <code>{{clientSecret}}</code>.</li>
+        <li>Enter a <strong>Scope</strong> if your server needs one.</li>
+        <li>If the server refuses the client, select <strong>Send the client ID and secret in the form body</strong>. Some servers want it that way.</li>
+      </ol>
+      <img class="window" src="/img/guide/oauth.webp" width="1077" height="1074" loading="lazy" alt="The Auth tab with a token URL, a client ID and a client secret from a variable.">
+      <p>The app asks for a token before the first request and uses it until it expires. To practice, use the values in the picture with the secret <code>practice-client-secret</code>.</p>
+      <p>Sign-in pages that open in a browser are not supported. Get a token another way and use it as a bearer token.</p>
+      <!-- guide:next sign-in -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Environments and variables | Fetchly App guide</title>
+    <meta name="description" content="Run the same API tests on test, staging and production. Use variables, private values, environments and generated data in Fetchly App.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics environments -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to use environments and variables</h1>
+      <p class="lead">Write a value once, use it everywhere, and switch all tests to another server with one choice.</p>
+      
+      <h2 id="variables">Use a variable</h2>
+      <ol class="steps">
+        <li>Open the <strong>Environment</strong> tab.</li>
+        <li>Under <strong>Shared variables</strong>, write one <code>name=value</code> per line, such as <code>id=1</code>.</li>
+        <li>Write <code>{{id}}</code> anywhere in a test: the address, headers, body, sign-in or an expected value.</li>
+      </ol>
+      <img class="window" src="/img/guide/environment.webp" width="1077" height="1074" loading="lazy" alt="The Environment tab with a base URL and the shared variable id=1.">
+      <p>Names have letters, digits and underscores, and capitals matter. Shared variables are saved in the project.</p>
+      
+      <h2 id="base-url">Set the server</h2>
+      <ol class="steps">
+        <li>In the <strong>Environment</strong> tab, enter the start of every address under <strong>Base URL</strong>, such as <code>https://api.example.com</code>.</li>
+        <li>Begin the address of each test with <code>{{baseUrl}}</code>.</li>
+      </ol>
+      
+      <h2 id="private">Keep a secret out of the project</h2>
+      <ol class="steps">
+        <li>Under <strong>Private overrides</strong>, write <code>password=your-password</code>. It shows as stars. Select <strong>Show private overrides</strong> to read it.</li>
+        <li>Use <code>{{password}}</code> in your tests.</li>
+      </ol>
+      <p>Private overrides are never saved. They are gone when you close the app or open another project. To keep a value on your computer or build server, set an environment variable named <code>FETCHLY_VAR_password</code> and start the app again. Both kinds are masked in results.</p>
+      
+      <h2 id="add">Add another environment</h2>
+      <ol class="steps">
+        <li>Choose <strong>+ Add</strong> next to <strong>Active environment</strong>.</li>
+        <li>Give it a name, such as <code>Staging</code>, and its own <strong>Base URL</strong>.</li>
+        <li>Add only the variables that are different. The others come from <strong>Default</strong>.</li>
+      </ol>
+      <img class="window" src="/img/guide/staging.webp" width="1492" height="1200" loading="lazy" alt="An environment named Staging with its own base URL and its own value for id.">
+      
+      <h2 id="switch">Switch</h2>
+      <ol class="steps">
+        <li>Choose the environment in the list above your tests.</li>
+        <li>Run the tests. The address at the bottom right shows which server they use.</li>
+      </ol>
+      <p>A project always opens in <strong>Default</strong>. To delete an environment, switch to it and choose <strong>Remove</strong>.</p>
+      
+      <h2 id="generated">Make a new value each time</h2>
+      <p>These need no setup. Use them for data that has to be unique, such as an email address:</p>
+      <div class="scroll"><table data-testid="generated-values"><thead><tr><th scope="col">Write</th><th scope="col">Get</th></tr></thead><tbody>
+        <tr><th scope="row"><code>{{$guid}}</code></th><td>A unique id</td></tr>
+        <tr><th scope="row"><code>{{$randomInt}}</code></th><td>A random whole number from 0 to 999</td></tr>
+        <tr><th scope="row"><code>{{$timestamp}}</code></th><td>The time in seconds since 1970</td></tr>
+        <tr><th scope="row"><code>{{$isoTimestamp}}</code></th><td>The date and time as text</td></tr>
+      </tbody></table></div>
+      
+      <h2 id="order">Which value wins</h2>
+      <p>When a name has more than one value, the first of these is used:</p>
+      <ol>
+        <li>A column of the test’s <a href="/guide/options#data" data-testid="to-guide-options-data">data table</a></li>
+        <li>A <a href="/guide/captures" data-testid="to-guide-captures">captured value</a></li>
+        <li>A private override</li>
+        <li>A <code>FETCHLY_VAR_</code> environment variable</li>
+        <li>A shared variable of the active environment</li>
+        <li>A shared variable of <strong>Default</strong></li>
+      </ol>
+      <!-- guide:next environments -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
