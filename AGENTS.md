@@ -13,7 +13,8 @@ This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.m
 - Keep analytics and ads in `shared/site.js`. Europe must be asked first, and automated browsers must never be counted or see ads. `tests/privacy.spec.js` checks both.
 - Set `"ads": false` for a site without real content. AdSense doesn't allow ads on it.
 - A change to what a site collects needs a change to `sites/home/privacy.html`.
-- Give links, buttons and main sections a `data-testid`.
+- Every link, button, field and section needs a `data-testid`, also when a script makes it. The build and the tests check this.
+- `automation/` tests every page, address and control, and CI fails when one has no passing test. When you add a button, field or folded part, add its test there. Read [automation/README.md](automation/README.md) first. Never lower or work around that check.
 - `dist/` is generated. Don't edit it.
 - The CI job names are required by the branch rules. Don't rename them.
 - Never run `npm run deploy` unless you were asked to. A merge to `main` deploys.
@@ -30,5 +31,7 @@ npm run build
 npm test
 npm run deploy:check
 ```
+
+Also run the suites in `automation/` when you change a page, a script or how the sites are served.
 
 For every pull request, check the README, `docs/` and this file against your change, fix what is stale, and summarize that in the description. Planned work is in [docs/backlog.md](docs/backlog.md): delete what you finish and add what you find.
