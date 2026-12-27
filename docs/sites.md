@@ -15,7 +15,7 @@
 
 4. Give its buttons, fields and folded parts a test in `automation/`. See [its README](../automation/README.md). Pages, addresses and links are tested without any change there.
 
-Everything in the folder is published except `site.json` and `build.mjs`.
+Everything in the folder is published except `site.json`, `build.mjs` and `worker.js`.
 
 ## Pages
 
@@ -26,7 +26,7 @@ A page is a complete HTML document with its own `<title>`, description and one `
 | `<!-- shared:head -->` | Canonical address, sharing tags, icon, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
 | `<!-- shared:head ads=off -->` | The same, without ads on this page. |
 | `<!-- shared:support -->` | Links to GitHub Sponsors and Buy Me a Coffee. Style `.shared-support`. |
-| `<!-- shared:footer -->` | The disclaimer of the site, links to o0lp.com, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer` and `.shared-disclaimer`. |
+| `<!-- shared:footer -->` | The disclaimer of the site, links to o0lp.com, the contact form with this site chosen, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer` and `.shared-disclaimer`. |
 
 `guides/index.html` is served at `/guides`, and `guides/first.html` at `/guides/first`. The build writes `robots.txt`, `sitemap.xml`, the response headers and the Cloudflare configuration.
 
@@ -48,6 +48,14 @@ export default async function build({ source, out, root, site, sites, config }) 
 
 The guides of Softly, Fetchly and Waitr are made this way. See [packages/README.md](../packages/README.md).
 
+## Code that runs on the server
+
+Add `sites/<name>/worker.js` for that. It answers addresses under `/api/`, and everything else stays a static file. `worker` in `site.json` is added to its Cloudflare configuration, and `secrets` names the environment variables that the deployment passes on. `npm run dev` runs the same code with stand-ins for Cloudflare's services, which are in `scripts/serve.mjs`. Only o0lp.com has one, for the contact form.
+
+## Contact form
+
+Every site uses the form at `https://o0lp.com/contact`. `?about=<project>` chooses a project from `sites/home/projects.json`, and `&kind=bug`, `idea`, `question` or `other` the kind of message. A project with a public `code` address there also offers GitHub issues. Never give one to a private project.
+
 ## A site in another repository
 
-Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` and a link to `https://o0lp.com/privacy`. The site must be on a subdomain of o0lp.com. Add `data-ignore="sandbox token"` to leave query parameters out of the address that Analytics gets.
+Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` and links to `https://o0lp.com/privacy` and `https://o0lp.com/contact?about=<project>`. The site must be on a subdomain of o0lp.com. Add `data-ignore="sandbox token"` to leave query parameters out of the address that Analytics gets.

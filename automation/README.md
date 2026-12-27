@@ -7,7 +7,7 @@ These suites test every site in `sites/` with [Softly.Automation](https://github
 | Smoke | Every site answers, every page opens without script errors, and the main journeys work | Every page, and the start address of every site |
 | Regression | Everything, smoke included | Every page, address and control |
 
-`Regression/Http` holds the tests without a browser, which use [Fetchly](https://fetchly.o0lp.com): addresses, redirects, headers, files, links and what search engines read. The sites have no API, so these take its place. `Regression/Ui` holds the browser tests.
+`Regression/Http` holds the tests without a browser, which use [Fetchly](https://fetchly.o0lp.com): addresses, redirects, headers, files, links and what search engines read. The only API is the address behind the contact form. `Regression/Ui` holds the browser tests.
 
 ## Run them
 
@@ -49,6 +49,7 @@ It shows that something was tested, not that the test is good. Links are not cou
 - A browser test inherits `BrowserTest`, and any other test inherits `SiteTest`. Tests run at the same time, so they may not share anything.
 - Open a page with `OpenAsync`. It waits until the page is ready. After that, wait for what you expect to see, and never for a fixed time.
 - Copy text with `CopyAsync`. All tests share one clipboard, so they take turns.
+- Never send the contact form for real. `ContactTests` answers in place of the server.
 - The tests are public. Say nothing about the unannounced game that its page doesn’t say.
 
 `npm run dev` answers like Cloudflare does: one address for each page, redirects for the others, and the same headers. Check a change to that with `npx wrangler dev -c dist/workers/<site>.json`, which runs Cloudflare’s own server.

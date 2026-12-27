@@ -28,6 +28,9 @@ const policy = (ads) => ads ? FRAMES
 
 export const headers = (site) => ({ ...SECURITY, 'Content-Security-Policy': policy(site.ads) });
 
+/** The contact page, with this site already chosen. */
+export const contactLink = ({ folder, host }) => `https://o0lp.com/contact${host === 'o0lp.com' ? '' : `?about=${folder}`}`;
+
 function fill(html, { site, config, file }) {
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim();
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
@@ -58,7 +61,7 @@ function fill(html, { site, config, file }) {
     .replace(/<nav(?=\s)(?![^>]*\sdata-testid=)([^>]*\saria-label="([^"]+)")/g, (_, rest, label) => `<nav data-testid="${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-nav"${rest}`)
     .replace(/<!-- shared:head( [^>]*)? -->/, (_, options = '') => head(options))
     .replace('<!-- shared:support -->', () => `<div class="shared-support" data-testid="support-links"><a class="shared-support-sponsor" href="${config.sponsor}" data-testid="github-sponsors">Sponsor on GitHub</a> <a class="shared-support-coffee" href="${config.coffee}" data-testid="buy-me-a-coffee">Buy me a coffee</a></div>`)
-    .replace('<!-- shared:footer -->', () => `<nav class="shared-footer" aria-label="Site" data-testid="site-links">${site.disclaimer ? `<p class="shared-disclaimer" data-testid="disclaimer">${escape(site.disclaimer)}</p>` : ''}<a href="https://o0lp.com/" data-testid="all-projects-link">${site.host === 'o0lp.com' ? 'o0lp.com' : 'More from o0lp'}</a> <a href="https://o0lp.com/legal${site.legal ? `#${site.legal}` : ''}" data-testid="legal-link">Legal and disclaimers</a> <a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> <button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button></nav>`);
+    .replace('<!-- shared:footer -->', () => `<nav class="shared-footer" aria-label="Site" data-testid="site-links">${site.disclaimer ? `<p class="shared-disclaimer" data-testid="disclaimer">${escape(site.disclaimer)}</p>` : ''}<a href="https://o0lp.com/" data-testid="all-projects-link">${site.host === 'o0lp.com' ? 'o0lp.com' : 'More from o0lp'}</a> <a href="${contactLink(site)}" data-testid="contact-link">Contact and feedback</a> <a href="https://o0lp.com/legal${site.legal ? `#${site.legal}` : ''}" data-testid="legal-link">Legal and disclaimers</a> <a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> <button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button></nav>`);
 }
 
 export async function loadSites() {
@@ -91,7 +94,7 @@ export async function build() {
       continue;
     }
 
-    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs'].includes(relative(source, path)) });
+    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs', 'worker.js'].includes(relative(source, path)) });
     // A site can make some of its own files, such as guides from Markdown.
     if (existsSync(join(source, 'build.mjs'))) await (await import(pathToFileURL(join(source, 'build.mjs')).href)).default({ source, out, root, site, sites, config });
 
@@ -118,7 +121,14 @@ export async function build() {
     // Google reads ads.txt only at the main domain. It covers the subdomains.
     if (site.host === 'o0lp.com' && config.adsensePublisherId) await writeFile(join(out, 'ads.txt'), `google.com, ${config.adsensePublisherId.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
     await writeFile(join(out, '_headers'), `/*\n${Object.entries(headers(site)).map(([name, value]) => `  ${name}: ${value}`).join('\n')}\n`);
-    await writeFile(at('dist/workers', `${site.folder}.json`), JSON.stringify({ ...worker, assets: { directory: `../${site.folder}`, not_found_handling: '404-page', html_handling: 'drop-trailing-slash' } }, null, 2));
+    const assets = { directory: `../${site.folder}`, not_found_handling: '404-page', html_handling: 'drop-trailing-slash' };
+    // Only addresses under /api/ run code. Pages stay static files, which are free to serve.
+    const code = existsSync(join(source, 'worker.js')) ? { main: `${site.folder}.js`, ...site.worker } : null;
+    if (code) {
+      await cp(join(source, 'worker.js'), at('dist/workers', code.main));
+      Object.assign(assets, { binding: 'ASSETS', run_worker_first: ['/api/*'] });
+    }
+    await writeFile(at('dist/workers', `${site.folder}.json`), JSON.stringify({ ...worker, ...code, assets }, null, 2));
     console.log(`${site.host}: ${listed.length} page${listed.length === 1 ? '' : 's'}`);
   }
 

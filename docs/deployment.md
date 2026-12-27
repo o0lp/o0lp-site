@@ -1,6 +1,6 @@
 # Deployment and domains
 
-Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static files, named `o0lp-<folder>`. When something lands on `main`, CI tests it, deploys every site, checks that each address answers and runs the [smoke and regression suites](../automation/README.md) on the live sites. To test the live sites without a deployment, run the CI workflow by hand on a branch that has no changes to the sites. Static files are free to serve. Only the redirect from www.o0lp.com runs code, which counts toward the free 100,000 requests a day.
+Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static files, named `o0lp-<folder>`. When something lands on `main`, CI tests it, deploys every site, checks that each address answers and runs the [smoke and regression suites](../automation/README.md) on the live sites. To test the live sites without a deployment, run the CI workflow by hand on a branch that has no changes to the sites. Static files are free to serve. Only the redirect from www.o0lp.com and the contact form run code, which counts toward the free 100,000 requests a day.
 
 ## Set it up once
 
@@ -11,8 +11,19 @@ Without these two secrets, the Deploy job skips itself and shows a warning.
 3. Add both in this repository under [**Settings > Secrets and variables > Actions**](https://github.com/o0lp/o0lp-site/settings/secrets/actions), as `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 4. Run the [**CI** workflow](https://github.com/o0lp/o0lp-site/actions/workflows/ci.yml) on `main`.
 
+## The contact form
+
+`sites/home/worker.js` mails each message from `/contact` with [Cloudflare Email Service](https://developers.cloudflare.com/email-service/). Sending to a verified address is free (checked on 27 December 2026). It keeps no copy, takes three messages a minute from one visitor and about twenty from everyone together. Set it up once:
+
+1. In Cloudflare, open **o0lp.com > Email > Email Routing** and turn it on. It replaces the mail (MX) records that are there.
+2. Add the mailbox that should get the messages as a destination address, and open the link in the email that Cloudflare sends to it.
+3. Add the same address in this repository under [**Settings > Secrets and variables > Actions**](https://github.com/o0lp/o0lp-site/settings/secrets/actions), as `CONTACT_EMAIL`. Never write it in a file, because this repository is public.
+4. Run the **CI** workflow on `main`, then send yourself a message at https://o0lp.com/contact.
+
+Until then the form says that it is not working, and the tests of the live site fail. If messages stop later, look at the logs of the Worker `o0lp-home`. They hold the reason, never a message.
+
 ## Domains
 
-`host` in `site.json` is the address. The deployment makes its DNS record and certificate, so don't add them by hand. If a record with that name already exists, for example from an earlier host, that one site fails to deploy and the others go ahead. Delete the old record under [**DNS > Records**](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records) and run the **CI** workflow again. Mail (MX) records and other names are not affected.
+`host` in `site.json` is the address. The deployment makes its DNS record and certificate, so don't add them by hand. If a record with that name already exists, for example from an earlier host, that one site fails to deploy and the others go ahead. Delete the old record under [**DNS > Records**](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records) and run the **CI** workflow again. Other names are not affected.
 
 If you delete or rename a site's folder, its old Worker stays online. Delete it in the Cloudflare dashboard.
