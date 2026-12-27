@@ -39,3 +39,12 @@ Every project also has a tile in `sites/home/projects.json`.
 | The unannounced game | `sites/soon` | Only what the owner asks for. A change to the game is never a reason to change the site. |
 
 When you add a site, add it here, and add the rule to the `AGENTS.md` of its project.
+
+## Selling licenses
+
+The `/license` pages of fetchly-app and construction-estimator say that licenses are not on sale yet. Two values in each `site.json` switch the rest on. Set them only when the owner says so, because selling needs their legal steps first.
+
+- `licenseEmail`: an address at o0lp.com that works. It replaces the link to public GitHub issues.
+- `licenseSales`: `{ "price": "$300 a year", "checkout": "https://..." }` with the confirmed price and the seller's checkout address. It shows the price and the button, and needs `licenseEmail`.
+
+Before switching sales on, also publish the terms of sale and refund policy, link them from the page, and turn on the question in both apps (`LicenseSales.AreOpen`).

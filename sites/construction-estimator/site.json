@@ -3,5 +3,7 @@
   "name": "Construction Estimator",
   "ads": true,
   "themeColor": "#123f97",
-  "release": null
+  "release": null,
+  "licenseSales": null,
+  "licenseEmail": null
 }

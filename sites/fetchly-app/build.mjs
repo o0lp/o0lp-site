@@ -2,6 +2,7 @@
 // To announce a release, set "release" in site.json to its version. Until then the pages explain how to start the app from source.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { licenseSale } from '../../scripts/license-sale.mjs';
 
 const links = [['guide', 'Guide'], ['import-openapi-and-postman', 'Import an API'], ['run-api-tests-in-ci', 'Run in CI']];
 
@@ -43,6 +44,7 @@ export function fill(html, release) {
 export default async function ({ out, site }) {
   if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/fetchly-app/site.json must look like 0.2.0, or be null.');
   for (const file of (await readdir(out)).filter((name) => name.endsWith('.html'))) {
-    await writeFile(join(out, file), fill(await readFile(join(out, file), 'utf8'), site.release));
+    const html = fill(await readFile(join(out, file), 'utf8'), site.release);
+    await writeFile(join(out, file), html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-app')));
   }
 }
