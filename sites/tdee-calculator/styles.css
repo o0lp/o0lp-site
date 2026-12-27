@@ -122,9 +122,15 @@ tbody th{font-weight:750}
 .refs li:target{outline:3px solid var(--leaf);outline-offset:10px}
 .refs cite{font-style:italic}.refs .use{display:block;margin-top:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.helper{margin-top:14px;font-weight:650}
+.result .helper{margin-top:30px}.result .actions{margin-top:16px}
+.contents{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;margin-top:26px}
+.contents a{display:flex;align-items:center;min-height:44px;font-weight:650}
+.article figure{margin:22px 0 0}
+.article figure img{display:block;max-width:100%;height:auto;border:3px solid}
 @media print{
 body{background:#fff}
-.skip,.top,.cta,.actions,.dark,#calculator,.adsbygoogle{display:none!important}
+.skip,.top,.cta,.helper,.actions,.dark,#calculator,.adsbygoogle{display:none!important}
 .hero{display:block;padding:24px 0 0}.facts{box-shadow:none;break-inside:avoid}.tag{position:static;display:block;background:none!important;color:inherit;transform:none;padding:0}
 main:has(.hero) .band{display:none}
 }
