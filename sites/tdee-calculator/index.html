@@ -18,6 +18,8 @@
       <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
       <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
       <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
     </header>
     <main id="main" data-testid="main-content">
       <div class="wrap hero">
@@ -38,12 +40,11 @@
               <div class="unit"><input id="height-ft" name="height-ft" type="number" inputmode="numeric" min="1" max="9" step="1" required disabled aria-label="Height, feet" data-testid="height-ft"><span aria-hidden="true">ft</span></div>
               <div class="unit"><input id="height-in" name="height-in" type="number" inputmode="decimal" min="0" max="11.99" step="any" disabled aria-label="Height, inches" data-testid="height-in"><span aria-hidden="true">in</span></div>
             </div></fieldset>
-            <fieldset class="wide"><legend>Which version of the equation?</legend>
+            <fieldset class="wide"><legend>Gender</legend>
               <div class="toggle">
                 <label><input type="radio" name="sex" value="female" required data-testid="sex-female"><span>Female</span></label>
                 <label><input type="radio" name="sex" value="male" data-testid="sex-male"><span>Male</span></label>
               </div>
-              <p class="hint">The equation was published with one version for each sex. It is about bodies, not gender identity, and either can be off for you.</p>
             </fieldset>
             <div class="wide"><label for="activity">A typical week</label>
               <select id="activity" name="activity" data-testid="activity">
@@ -62,22 +63,30 @@
           <noscript><p class="error">The calculator needs JavaScript. The <a href="/tdee-chart">TDEE chart</a> works without it.</p></noscript>
         </section>
 
+        <div class="result">
         <section class="facts" id="results" aria-labelledby="facts-title" aria-live="polite" data-testid="results">
           <span class="tag" id="result-tag" data-testid="result-tag">Example</span>
           <h2 id="facts-title">Energy Facts</h2>
-          <div class="who"><span id="result-person" data-testid="result-person">Age 30, 175 cm, 75 kg, male equation</span><b><span>Serving size</span><span>1 day</span></b></div>
+          <div class="who"><span id="result-person" data-testid="result-person">Age 30, 175 cm, 75 kg, male</span><b><span>Serving size</span><span>1 day</span></b></div>
           <div class="cal"><span><small>To stay at this weight</small>Calories</span><strong id="maintenance-value" data-testid="maintenance-value">2,633</strong></div>
           <dl>
             <div><dt>Resting energy</dt><dd id="resting-value" data-testid="resting-value">1,699 kcal</dd></div>
             <div><dt>Movement and exercise</dt><dd id="activity-value" data-testid="activity-value">934 kcal</dd></div>
-            <div class="in thick"><dt>Activity multiplier</dt><dd id="factor-value" data-testid="factor-value">× 1.55</dd></div>
+            <div class="in"><dt>Activity multiplier</dt><dd id="factor-value" data-testid="factor-value">× 1.55</dd></div>
+            <div class="thick"><dt>If this is 10% off</dt><dd id="margin-value" data-testid="margin-value">2,370–2,896 kcal</dd></div>
             <div class="head"><dt>Reference range a day</dt></div>
             <div><dt>Protein <small>10–35% of calories</small></dt><dd id="protein-value" data-testid="protein-value">66–230 g</dd></div>
             <div><dt>Carbohydrate <small>45–65%</small></dt><dd id="carbohydrate-value" data-testid="carbohydrate-value">296–428 g</dd></div>
             <div class="thick"><dt>Fat <small>20–35%</small></dt><dd id="fat-value" data-testid="fat-value">59–102 g</dd></div>
           </dl>
-          <p class="foot">An estimate from the Mifflin-St Jeor equation. The ranges are <a href="https://www.ncbi.nlm.nih.gov/books/NBK56068/table/summarytables.t5/" data-testid="amdr-source">general references for adults</a>, not targets chosen for you, and the three highest numbers don’t add up to one day.</p>
+          <p class="foot">An estimate from the Mifflin-St Jeor equation.<!-- cite:mifflin-1990 --> The ranges are general references for adults,<!-- cite:dri-2005 --> not targets chosen for you, and the three highest numbers don’t add up to one day.</p>
         </section>
+        <div class="actions" id="result-actions" hidden data-testid="result-actions">
+          <button type="button" id="copy-result" data-testid="copy-result">Copy result</button>
+          <button type="button" id="print-result" data-testid="print-result">Print</button>
+          <span role="status" id="copy-status" data-testid="copy-status"></span>
+        </div>
+        </div>
       </div>
 
       <section class="band white" aria-labelledby="levels-title" data-testid="activity-levels">
@@ -111,11 +120,11 @@
         <div class="wrap">
           <h2 id="faq-title">Questions people ask</h2>
           <div class="faq">
-            <div><h3>What does TDEE mean?</h3><p>Total daily energy expenditure: all the energy your body uses in a day. That is what you burn at rest, plus movement, exercise and digesting food.</p></div>
+            <div><h3>What does TDEE mean?</h3><p>Total daily energy expenditure: all the energy your body uses in a day. That is what you burn at rest, plus movement, exercise and digesting food.<!-- cite:westerterp-2004 --></p></div>
             <div><h3>Is TDEE the same as BMR?</h3><p>No. BMR, or resting energy, is what you would use lying still all day. TDEE adds everything you do on top, so it is always higher.</p></div>
-            <div><h3>How accurate is it?</h3><p>It is a starting point. Two people with the same measurements can differ by hundreds of calories. If your weight holds steady over several weeks, what you actually eat is a better guide than any formula.</p></div>
+            <div><h3>How accurate is it?</h3><p>It is a starting point. In a review of four common equations, this one came within 10% of measured resting energy for the most people, and the authors still warn of large errors for some.<!-- cite:frankenfield-2005 --> Your activity level adds more doubt. If your weight holds steady over several weeks, what you actually eat is a better guide than any formula.</p></div>
             <div><h3>Do I add my workouts to the result?</h3><p>No. The activity level already includes them, and adding them again counts them twice.</p></div>
-            <div><h3>Can it tell me what to eat to lose weight?</h3><p>It only estimates what keeps your weight the same. A safe target below that depends on your health and history, which is a question for a dietitian or doctor.</p></div>
+            <div><h3>Can it tell me what to eat to lose weight?</h3><p>It only estimates what keeps your weight the same. The old rule of 3,500 calories per pound overstates weight loss, because your body uses less energy as you get lighter.<!-- cite:hall-2011 --> The US National Institutes of Health has a free <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner" data-testid="planner-link">Body Weight Planner</a> that allows for this. Ask a doctor or dietitian about a target that is safe for you.</p></div>
             <div><h3>Why not under 18, or in pregnancy?</h3><p>Growing, pregnancy and breastfeeding change energy needs in ways this equation was not made for.</p></div>
           </div>
         </div>
@@ -128,6 +137,8 @@
             <a href="/how-tdee-is-calculated" data-testid="guide-formula"><b>How TDEE is calculated</b><span>The Mifflin-St Jeor equation, worked through step by step, and what it leaves out.</span></a>
             <a href="/activity-multipliers" data-testid="guide-activity"><b>Choosing an activity level</b><span>What 1.2, 1.375, 1.55 and 1.725 mean for an ordinary week.</span></a>
             <a href="/tdee-chart" data-testid="guide-chart"><b>TDEE chart by weight</b><span>Look up maintenance calories without filling in anything.</span></a>
+            <a href="/nutrition" data-testid="guide-nutrition"><b>Protein, carbs, fat and fiber</b><span>What the reference amounts are, and which research they come from.</span></a>
+            <a href="/references" data-testid="guide-references"><b>References</b><span>The studies and reports behind the numbers, with links to each one.</span></a>
           </div>
         </div>
       </section>
@@ -138,7 +149,7 @@
         <div>
           <!-- shared:support -->
           <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
-          <p class="fine"><a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <p class="fine"><a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
           <!-- shared:footer -->
         </div>
       </div>

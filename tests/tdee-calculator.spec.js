@@ -78,3 +78,44 @@ test('the chart agrees with the calculator', async ({ page }) => {
   // 10 × 75 + 6.25 × 178 − 5 × 35 + 5 = 1,692.5, times 1.2.
   await expect(page.getByTestId('chart-male').getByRole('row', { name: '75 kg' })).toContainText('2,031');
 });
+
+test('shows a range around the result, which can be copied', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(address);
+  await expect(page.getByTestId('margin-value')).toHaveText('2,370–2,896 kcal');
+  await expect(page.getByTestId('result-actions')).toBeHidden();
+  await fillIn(page);
+  await expect(page.getByTestId('result-person')).toHaveText('Age 30, 175 cm, 75 kg, female');
+  await expect(page.getByTestId('margin-value')).toHaveText('2,138–2,613 kcal');
+  await page.getByTestId('copy-result').click();
+  await expect(page.getByTestId('copy-status')).toHaveText('Copied');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('TDEE estimate: 2,376 kcal a day');
+  expect(copied).toContain('Age 30, 175 cm, 75 kg, female');
+});
+
+test('says so when the browser refuses to copy', async ({ page }) => {
+  await fillIn(page);
+  await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('refused')); });
+  await page.getByTestId('copy-result').click();
+  await expect(page.getByTestId('copy-status')).toContainText('didn’t allow copying');
+});
+
+test('a citation leads to the source with the same number', async ({ page }) => {
+  for (const path of ['how-tdee-is-calculated', 'activity-multipliers', 'nutrition']) {
+    await page.goto(`${address}/${path}`);
+    const cites = await page.locator('.cite a').evaluateAll((links) => links.map((link) => ({ number: Number(link.textContent), id: link.hash.slice(1) })));
+    expect(cites.length).toBeGreaterThan(4);
+    await page.goto(`${address}/references`);
+    const numbers = await page.locator('.refs').evaluateAll((lists) => Object.fromEntries(lists.flatMap((list) => [...list.children].map((item, index) => [item.id, list.start + index]))));
+    for (const { number, id } of cites) expect(numbers[id], id).toBe(number);
+  }
+});
+
+test('prints the result without the form', async ({ page }) => {
+  await fillIn(page);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByTestId('results')).toBeVisible();
+  await expect(page.getByTestId('calculator')).toBeHidden();
+  await expect(page.getByTestId('site-footer')).toBeHidden();
+});
