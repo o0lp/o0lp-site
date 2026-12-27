@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Construction Estimator: free estimating app in development</title>
+    <meta name="description" content="An open source desktop app for construction estimates, in early development. See what is planned: traceable costs, offline projects and visible markups.">
+    <link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="36" height="36">Construction Estimator</a>
+      <a href="/construction-estimate-example" data-testid="nav-example">Example estimate</a>
+      <a href="https://github.com/o0lp/construction-estimator" data-testid="nav-github">GitHub</a>
+    </header>
+    <main id="main" data-testid="main-content">
+      <section class="hero" data-testid="hero">
+        <div class="wrap">
+          <span class="status" data-testid="status">In development, not ready for real bids</span>
+          <div class="hero-text">
+            <h1>Construction estimates that show where every price came from</h1>
+            <p>A desktop app for bids and budgets that will work offline and keep each cost next to its source: the quote, the date and the assumption behind it.</p>
+          </div>
+          <svg class="plan plan-wide" viewBox="0 60 1400 530" role="img" aria-label="Line drawing of a small house frame with dimensions, and prices still to be filled in"><path class="thin" d="M40 470H1360" stroke-dasharray="14 7"/><path class="stud" d="M400 282V458"/><path class="stud" d="M432 282V458"/><path class="stud" d="M464 282V458"/><path class="stud" d="M496 282V300"/><path class="stud" d="M528 282V300"/><path class="stud" d="M560 282V300"/><path class="stud" d="M592 282V458"/><path class="stud" d="M624 282V458"/><path class="stud" d="M656 282V458"/><path class="stud" d="M688 282V458"/><path class="stud" d="M720 282V458"/><path class="stud" d="M752 282V458"/><path class="stud" d="M784 282V458"/><path class="stud" d="M816 282V312M816 402V458"/><path class="stud" d="M848 282V312M848 402V458"/><path class="stud" d="M880 282V312M880 402V458"/><path class="stud" d="M912 282V312M912 402V458"/><path class="stud" d="M944 282V312M944 402V458"/><path class="stud" d="M976 282V458"/><path class="stud" d="M1008 282V458"/><path class="stud" d="M380 265V270M1020 265V270"/><path class="stud" d="M420 244V270M980 244V270"/><path class="stud" d="M460 223V270M940 223V270"/><path class="stud" d="M500 202V270M900 202V270"/><path class="stud" d="M540 180V270M860 180V270"/><path class="stud" d="M580 159V270M820 159V270"/><path class="stud" d="M620 138V270M780 138V270"/><path class="stud" d="M660 117V270M740 117V270"/><path class="wall" d="M380 270H1020V470H380zM380 282H1020M380 458H1020M340 286 700 96l360 190M340 300 700 110l360 190M700 110V270"/><path class="wall" d="M480 458V300H584V458M796 312H948V402H796zM872 312V402M796 357H948"/><path class="wall" d="M350 470V512H420V470M980 470V512h70V470"/><path class="thin" d="M380 520V572M1020 540V572M380 560H1020M372 568l16-16M1012 568l16-16M1040 270h66M1040 470h66M1094 270V470M1086 278l16-16M1086 478l16-16"/><text x="700" y="550" text-anchor="middle">24 ft 0 in</text><text x="1106" y="378">8 ft 0 in</text><path class="mark" d="M470 420C420 440 330 420 270 392M888 300C930 220 1010 170 1090 150M560 166C480 130 400 120 330 128"/><path class="mark" d="M282 388l-12 4 6 11M1080 144l10 6-7 9M340 121l-10 7 9 8"/><text class="note" x="262" y="376" text-anchor="end">Door, 1 no. at $ ?</text><text class="note" x="1100" y="144">Window, 1 no. at $ ?</text><text class="note" x="322" y="120" text-anchor="end">Rafters at $ ?</text></svg><svg class="plan plan-small" viewBox="320 60 850 520" role="img" aria-label="Line drawing of a small house frame with dimensions, and prices still to be filled in"><path class="thin" d="M40 470H1360" stroke-dasharray="14 7"/><path class="stud" d="M400 282V458"/><path class="stud" d="M432 282V458"/><path class="stud" d="M464 282V458"/><path class="stud" d="M496 282V300"/><path class="stud" d="M528 282V300"/><path class="stud" d="M560 282V300"/><path class="stud" d="M592 282V458"/><path class="stud" d="M624 282V458"/><path class="stud" d="M656 282V458"/><path class="stud" d="M688 282V458"/><path class="stud" d="M720 282V458"/><path class="stud" d="M752 282V458"/><path class="stud" d="M784 282V458"/><path class="stud" d="M816 282V312M816 402V458"/><path class="stud" d="M848 282V312M848 402V458"/><path class="stud" d="M880 282V312M880 402V458"/><path class="stud" d="M912 282V312M912 402V458"/><path class="stud" d="M944 282V312M944 402V458"/><path class="stud" d="M976 282V458"/><path class="stud" d="M1008 282V458"/><path class="stud" d="M380 265V270M1020 265V270"/><path class="stud" d="M420 244V270M980 244V270"/><path class="stud" d="M460 223V270M940 223V270"/><path class="stud" d="M500 202V270M900 202V270"/><path class="stud" d="M540 180V270M860 180V270"/><path class="stud" d="M580 159V270M820 159V270"/><path class="stud" d="M620 138V270M780 138V270"/><path class="stud" d="M660 117V270M740 117V270"/><path class="wall" d="M380 270H1020V470H380zM380 282H1020M380 458H1020M340 286 700 96l360 190M340 300 700 110l360 190M700 110V270"/><path class="wall" d="M480 458V300H584V458M796 312H948V402H796zM872 312V402M796 357H948"/><path class="wall" d="M350 470V512H420V470M980 470V512h70V470"/><path class="thin" d="M380 520V572M1020 540V572M380 560H1020M372 568l16-16M1012 568l16-16M1040 270h66M1040 470h66M1094 270V470M1086 278l16-16M1086 478l16-16"/><text x="700" y="548" text-anchor="middle" class="big">24 ft</text><text x="1104" y="382" class="big">8 ft</text><path class="mark" d="M470 116C500 126 530 146 548 172M1000 116C960 150 910 220 892 304M534 164l15 9 3-16M884 290l8 15 12-10"/><text class="note big" x="330" y="104">Rafters at $ ?</text><text class="note big" x="1160" y="104" text-anchor="end">Window at $ ?</text></svg>
+        </div>
+      </section>
+
+      <section class="band paper" aria-labelledby="today" data-testid="current-state">
+        <div class="wrap split">
+          <div>
+            <h2 id="today">Where it is today</h2>
+            <p>The window opens and shows the planned workspace. You can’t create a project, enter a cost or save anything yet, so please don’t prepare a bid with it.</p>
+            <p>The code is public under the MIT license. It is being built for Windows, macOS and Linux.</p>
+            <a class="button" href="https://github.com/o0lp/construction-estimator" data-testid="follow-github">Follow it on GitHub</a>
+          </div>
+          <figure><img class="shot" src="/img/preview.webp" width="1600" height="673" alt="The early preview: an empty project list beside an estimate workspace with Estimate, Pricing and Takeoff tabs"><figcaption>The current preview, with its buttons still switched off.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="band paper" aria-labelledby="plan-title" data-testid="planned-features">
+        <div class="wrap">
+          <h2 id="plan-title">Planned for the first real version</h2>
+          <ul class="list">
+            <li><h3>A source for every cost</h3><p>Each line keeps its quote, supplier or assumption, with the date and place it applies to.</p></li>
+            <li><h3>Labor, material and equipment kept apart</h3><p>Overhead, tax and contingency get lines of their own, so nothing hides inside a unit price.</p></li>
+            <li><h3>Revisions you can compare</h3><p>An old revision never changes when a price does. You can see what moved the total, and why.</p></li>
+            <li><h3>Works without internet</h3><p>Projects live on your computer. No account or subscription service is needed to open them.</p></li>
+            <li><h3>Files you can share</h3><p>One readable project file for a shared folder or Git, with a warning before anyone overwrites a change.</p></li>
+            <li><h3>Codes that don’t get mixed up</h3><p>MasterFormat and UniFormat, building codes and your own cost codes stay three separate things.</p></li>
+          </ul>
+          <p>Plan measuring, PDF and spreadsheet import, and supplier comparison are meant to come later. The <a href="https://github.com/o0lp/construction-estimator/blob/main/docs/ROADMAP.md" data-testid="roadmap-link">full roadmap</a> is on GitHub.</p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="guide-title" data-testid="guide">
+        <div class="wrap split start">
+          <h2 id="guide-title">Need to write an estimate now?</h2>
+          <div>
+            <p>Follow a small concrete patio from measurements to final price, with every line added up: materials, labor, overhead, contingency, profit and tax.</p>
+            <a class="button" href="/construction-estimate-example" data-testid="example-link">See the example estimate</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="deep band" data-testid="site-footer">
+      <div class="wrap">
+        <h2>Help it get built</h2>
+        <p>Construction Estimator is open source and made by one independent developer.</p>
+        <!-- shared:support -->
+        <!-- shared:footer -->
+      </div>
+    </footer>
+  </body>
+</html>

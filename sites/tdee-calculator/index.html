@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TDEE Calculator: your daily calories, free and private</title>
+    <meta name="description" content="Work out your maintenance calories with the Mifflin-St Jeor equation. Free TDEE calculator with macro ranges, no account, and measurements that stay on your device.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TDEE Calculator","url":"https://tdee-calculator.o0lp.com/","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"o0lp","url":"https://o0lp.com/"}}</script>
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Calculator</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+    </header>
+    <main id="main" data-testid="main-content">
+      <div class="wrap hero">
+        <section id="calculator" aria-labelledby="title" data-testid="calculator">
+          <h1 id="title">How many calories do you use in a day?</h1>
+          <p class="lead">Your TDEE, or total daily energy expenditure, is roughly what you can eat to stay at your current weight. Six details give you an estimate.</p>
+          <form id="calculator-form" data-testid="calculator-form">
+            <fieldset class="wide"><legend>Units</legend>
+              <div class="toggle">
+                <label><input type="radio" name="units" value="metric" checked data-testid="units-metric"><span>Metric</span></label>
+                <label><input type="radio" name="units" value="imperial" data-testid="units-imperial"><span>US and imperial</span></label>
+              </div>
+            </fieldset>
+            <div><label for="age">Age</label><input id="age" name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required data-testid="age"></div>
+            <div><label for="weight">Weight</label><div class="unit"><input id="weight" name="weight" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="weight-unit" data-testid="weight"><span id="weight-unit">kg</span></div></div>
+            <div class="wide" id="metric-height"><label for="height-cm">Height</label><div class="unit"><input id="height-cm" name="height-cm" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="cm-unit" data-testid="height-cm"><span id="cm-unit">cm</span></div></div>
+            <fieldset class="wide" id="imperial-height" hidden><legend>Height</legend><div class="pair">
+              <div class="unit"><input id="height-ft" name="height-ft" type="number" inputmode="numeric" min="1" max="9" step="1" required disabled aria-label="Height, feet" data-testid="height-ft"><span aria-hidden="true">ft</span></div>
+              <div class="unit"><input id="height-in" name="height-in" type="number" inputmode="decimal" min="0" max="11.99" step="any" disabled aria-label="Height, inches" data-testid="height-in"><span aria-hidden="true">in</span></div>
+            </div></fieldset>
+            <fieldset class="wide"><legend>Which version of the equation?</legend>
+              <div class="toggle">
+                <label><input type="radio" name="sex" value="female" required data-testid="sex-female"><span>Female</span></label>
+                <label><input type="radio" name="sex" value="male" data-testid="sex-male"><span>Male</span></label>
+              </div>
+              <p class="hint">The equation was published with one version for each sex. It is about bodies, not gender identity, and either can be off for you.</p>
+            </fieldset>
+            <div class="wide"><label for="activity">A typical week</label>
+              <select id="activity" name="activity" data-testid="activity">
+                <option value="sedentary">Mostly sitting, little exercise</option>
+                <option value="light">Light movement, exercise 1–3 days</option>
+                <option value="moderate">Regular movement, exercise 3–5 days</option>
+                <option value="active">Physically active, exercise 6–7 days</option>
+              </select>
+              <p class="hint">Count work and exercise together. <a href="/activity-multipliers" data-testid="activity-help">Not sure which one?</a></p>
+            </div>
+            <label class="check wide"><input type="checkbox" id="eligibility" required data-testid="eligibility"><span>I’m 18 or older, not pregnant or breastfeeding, and I know this is an estimate, not medical advice.</span></label>
+            <p id="form-error" class="error wide" role="alert" hidden data-testid="form-error"></p>
+            <button class="go wide" type="submit" data-testid="calculate">Calculate my TDEE</button>
+            <button class="clear wide" type="reset" data-testid="clear">Clear my details</button>
+          </form>
+          <noscript><p class="error">The calculator needs JavaScript. The <a href="/tdee-chart">TDEE chart</a> works without it.</p></noscript>
+        </section>
+
+        <section class="facts" id="results" aria-labelledby="facts-title" aria-live="polite" data-testid="results">
+          <span class="tag" id="result-tag" data-testid="result-tag">Example</span>
+          <h2 id="facts-title">Energy Facts</h2>
+          <div class="who"><span id="result-person" data-testid="result-person">Age 30, 175 cm, 75 kg, male equation</span><b><span>Serving size</span><span>1 day</span></b></div>
+          <div class="cal"><span><small>To stay at this weight</small>Calories</span><strong id="maintenance-value" data-testid="maintenance-value">2,633</strong></div>
+          <dl>
+            <div><dt>Resting energy</dt><dd id="resting-value" data-testid="resting-value">1,699 kcal</dd></div>
+            <div><dt>Movement and exercise</dt><dd id="activity-value" data-testid="activity-value">934 kcal</dd></div>
+            <div class="in thick"><dt>Activity multiplier</dt><dd id="factor-value" data-testid="factor-value">× 1.55</dd></div>
+            <div class="head"><dt>Reference range a day</dt></div>
+            <div><dt>Protein <small>10–35% of calories</small></dt><dd id="protein-value" data-testid="protein-value">66–230 g</dd></div>
+            <div><dt>Carbohydrate <small>45–65%</small></dt><dd id="carbohydrate-value" data-testid="carbohydrate-value">296–428 g</dd></div>
+            <div class="thick"><dt>Fat <small>20–35%</small></dt><dd id="fat-value" data-testid="fat-value">59–102 g</dd></div>
+          </dl>
+          <p class="foot">An estimate from the Mifflin-St Jeor equation. The ranges are <a href="https://www.ncbi.nlm.nih.gov/books/NBK56068/table/summarytables.t5/" data-testid="amdr-source">general references for adults</a>, not targets chosen for you, and the three highest numbers don’t add up to one day.</p>
+        </section>
+      </div>
+
+      <section class="band white" aria-labelledby="levels-title" data-testid="activity-levels">
+        <div class="wrap split">
+          <div>
+            <h2 id="levels-title">Activity changes the answer most</h2>
+            <p>Your age, height and weight are easy to measure. How active you are is a guess, and it can move the result by hundreds of calories. Look at the level above and below yours before you trust one number.</p>
+            <p id="levels-note" data-testid="levels-note">The example person at each activity level.</p>
+          </div>
+          <div class="bars">
+            <div class="bar" id="level-sedentary" data-testid="level-sedentary"><b>Mostly sitting</b><strong>2,039</strong><i></i></div>
+            <div class="bar" id="level-light" data-testid="level-light"><b>Light movement, exercise 1–3 days</b><strong>2,336</strong><i></i></div>
+            <div class="bar on" id="level-moderate" data-testid="level-moderate"><b>Regular movement, exercise 3–5 days</b><strong>2,633</strong><i></i></div>
+            <div class="bar" id="level-active" data-testid="level-active"><b>Physically active, exercise 6–7 days</b><strong>2,930</strong><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band red" aria-labelledby="private-title" data-testid="privacy-section">
+        <div class="wrap">
+          <h2 id="private-title">Your measurements stay with you</h2>
+          <div class="three">
+            <div><h3>Worked out on your device</h3><p>The sums run in your browser. Your age, height and weight are never sent to us or to anyone else.</p></div>
+            <div><h3>Nothing to sign up for</h3><p>There is no account and nothing is saved. Reload the page and your details are gone.</p></div>
+            <div><h3>What we do count</h3><p>Google Analytics counts visits, and ads may help pay for the site. Neither is given what you type here.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band white" aria-labelledby="faq-title" data-testid="questions">
+        <div class="wrap">
+          <h2 id="faq-title">Questions people ask</h2>
+          <div class="faq">
+            <div><h3>What does TDEE mean?</h3><p>Total daily energy expenditure: all the energy your body uses in a day. That is what you burn at rest, plus movement, exercise and digesting food.</p></div>
+            <div><h3>Is TDEE the same as BMR?</h3><p>No. BMR, or resting energy, is what you would use lying still all day. TDEE adds everything you do on top, so it is always higher.</p></div>
+            <div><h3>How accurate is it?</h3><p>It is a starting point. Two people with the same measurements can differ by hundreds of calories. If your weight holds steady over several weeks, what you actually eat is a better guide than any formula.</p></div>
+            <div><h3>Do I add my workouts to the result?</h3><p>No. The activity level already includes them, and adding them again counts them twice.</p></div>
+            <div><h3>Can it tell me what to eat to lose weight?</h3><p>It only estimates what keeps your weight the same. A safe target below that depends on your health and history, which is a question for a dietitian or doctor.</p></div>
+            <div><h3>Why not under 18, or in pregnancy?</h3><p>Growing, pregnancy and breastfeeding change energy needs in ways this equation was not made for.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="guides-title" data-testid="guides">
+        <div class="wrap">
+          <h2 id="guides-title">Understand your number</h2>
+          <div class="guides">
+            <a href="/how-tdee-is-calculated" data-testid="guide-formula"><b>How TDEE is calculated</b><span>The Mifflin-St Jeor equation, worked through step by step, and what it leaves out.</span></a>
+            <a href="/activity-multipliers" data-testid="guide-activity"><b>Choosing an activity level</b><span>What 1.2, 1.375, 1.55 and 1.725 mean for an ordinary week.</span></a>
+            <a href="/tdee-chart" data-testid="guide-chart"><b>TDEE chart by weight</b><span>Look up maintenance calories without filling in anything.</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
