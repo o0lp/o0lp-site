@@ -1,5 +1,6 @@
 // Analytics, ads and privacy choices for every o0lp site. The build fills in the two ids from config.json.
 // Pages load it with <script src="/shared/site.js" data-ads="true|false" defer></script>.
+// data-ignore="one two" leaves those query parameters out of the address that Analytics gets.
 (() => {
   const ANALYTICS_ID = '__ANALYTICS_ID__';
   const PUBLISHER_ID = '__PUBLISHER_ID__';
@@ -41,7 +42,9 @@
     if (analyticsLoaded) return;
     analyticsLoaded = true;
     gtag('js', new Date());
-    gtag('config', ANALYTICS_ID, { cookie_domain: 'o0lp.com', allow_google_signals: false });
+    const address = new URL(location.href);
+    for (const name of (script.dataset.ignore ?? '').split(' ').filter(Boolean)) address.searchParams.delete(name);
+    gtag('config', ANALYTICS_ID, { page_location: address.href, cookie_domain: 'o0lp.com', allow_google_signals: false });
     load(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`);
   }
 
