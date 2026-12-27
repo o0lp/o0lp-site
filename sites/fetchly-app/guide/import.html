@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Import an API | Fetchly App guide</title>
+    <meta name="description" content="Import an OpenAPI or Swagger definition, a Postman collection or a cURL command into Fetchly App, step by step, and turn requests into tests.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics import -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to import an API</h1>
+      <p class="lead">Bring in the API you already have. Importing never sends a request to it.</p>
+      
+      <h2 id="address">Import from an address</h2>
+      <ol class="steps">
+        <li>Choose <strong>Import API</strong> at the top of the window.</li>
+        <li>Enter the address of an OpenAPI or Swagger file, or of a Postman collection. To practice, use <code>https://practice-automation.o0lp.com/openapi.json</code>.</li>
+        <li>Choose <strong>Import URL</strong>, or press <kbd>Enter</kbd>.</li>
+        <li>If the app says you have unsaved changes, choose <strong>Keep editing</strong> to save them first. An import replaces everything in the window.</li>
+      </ol>
+      <img class="window" src="/img/guide/import.webp" width="1320" height="720" loading="lazy" alt="The Import API menu with the address of the practice API filled in.">
+      <p>The message at the bottom left says how many operations were found.</p>
+      
+      <h2 id="file">Import a file</h2>
+      <ol class="steps">
+        <li>Choose <strong>Import API</strong>, then <strong>Choose a file</strong>.</li>
+        <li>Pick a <code>.json</code>, <code>.yaml</code> or <code>.yml</code> file. OpenAPI 3.0 and 3.1, Swagger 2.0 and Postman collections work.</li>
+      </ol>
+      
+      <h2 id="operations">Make tests from operations</h2>
+      <p>An operation is one thing the API can do, such as reading a product.</p>
+      <ol class="steps">
+        <li>Open the <strong>Operations</strong> tab on the left.</li>
+        <li>Type part of a path in <strong>Filter operations</strong>, such as <code>products</code>.</li>
+        <li>Select an operation. Below the list you see its description and its parameters.</li>
+        <li>Choose <strong>Create test</strong>, or double-click the operation.</li>
+        <li>Fill in what the definition can’t know. A path like <code>/products/{id}</code> becomes <code>/products/{{id}}</code>, and <a href="/guide/environments#variables" data-testid="to-guide-environments-variables">you give <code>id</code> a value</a>. Add query parameters to the address yourself.</li>
+      </ol>
+      <img class="window narrow" src="/img/guide/operations.webp" width="408" height="1074" loading="lazy" alt="The Operations tab, filtered on products. GET /api/products/{id} is selected.">
+      <p>The new test expects the documented success status. If the definition describes the response, the test also checks that the response matches it.</p>
+      
+      <h2 id="postman">Import a Postman collection</h2>
+      <ol class="steps">
+        <li>In Postman, export the collection in format 2.1 or 2.0.</li>
+        <li>In Fetchly App, choose <strong>Import API</strong>, then <strong>Choose a file</strong>, and pick the exported file.</li>
+        <li>Read the message at the bottom left. It lists what needs your attention.</li>
+        <li>Saved passwords and tokens were replaced by variables such as <code>{{token}}</code>. <a href="/guide/environments#private" data-testid="to-guide-environments-private">Enter them as private overrides</a>.</li>
+        <li>Rebuild scripts as <a href="/guide/checks" data-testid="to-guide-checks">checks</a> and <a href="/guide/captures" data-testid="to-guide-captures">captures</a>. Scripts are never run. Only an expected status is taken from them.</li>
+      </ol>
+      <p>Folders become <a href="/guide/options#tags" data-testid="to-guide-options-tags">tags</a>. Secrets typed into headers, addresses or bodies are kept, so look for those before you share the project.</p>
+      
+      <h2 id="curl">Add a cURL command</h2>
+      <ol class="steps">
+        <li>Copy a request as cURL. In most browsers: open the developer tools, open <strong>Network</strong>, right-click a request and choose to copy it as cURL. If you get a choice, take the one for bash.</li>
+        <li>Choose <strong>Import API</strong> and paste it under <strong>cURL command</strong>.</li>
+        <li>Choose <strong>Add as test</strong>. Your other tests stay as they are.</li>
+      </ol>
+      <img class="window" src="/img/guide/curl.webp" width="1320" height="720" loading="lazy" alt="A cURL command pasted in the Import API menu.">
+      <p>Pipes, files and options that the app doesn’t know are refused, so you never get half a request. To go the other way, select a test and choose <strong>Copy cURL</strong>.</p>
+      <p>For what is and isn’t supported, see <a href="/import-openapi-and-postman" data-testid="to-import-openapi-and-postman">Import an API</a>.</p>
+      <!-- guide:next import -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
