@@ -10,5 +10,5 @@ Work we plan to do, most important first. Delete an item in the pull request tha
 
 - Write articles or guides for o0lp.com. AdSense and search both need more than a list of projects.
 - Put trailers on `soon.o0lp.com` when they are ready to be public. Add them to `sites/soon/trailers.js`.
-- Give fetchly-app.o0lp.com a download button when Fetchly App has a published release. Until then it explains how to start the app from source.
+- Show the downloads on fetchly-app.o0lp.com once Fetchly App 0.2.0 is released: set `"release": "0.2.0"` in `sites/fetchly-app/site.json`. Until then it explains how to start the app from source. Do the same for every later release.
 - Turn on ads for construction-estimator.o0lp.com when the app can make an estimate or the site has more guides.
