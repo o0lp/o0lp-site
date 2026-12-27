@@ -15,7 +15,7 @@ Without these two secrets, the Deploy job skips itself and shows a warning.
 
 `sites/home/worker.js` mails each message from `/contact` with [Cloudflare Email Service](https://developers.cloudflare.com/email-service/). Sending to a verified address is free (checked on 27 December 2026). It keeps no copy, takes three messages a minute from one visitor and about twenty from everyone together. Set it up once:
 
-1. In Cloudflare, open **o0lp.com > Email > Email Routing** and turn it on. It replaces the mail (MX) records that are there.
+1. In Cloudflare, open **Compute > Email Service > Email Routing**, choose o0lp.com and turn it on. It replaces the mail (MX) records that are there.
 2. Add the mailbox that should get the messages as a destination address, and open the link in the email that Cloudflare sends to it.
 3. Add the same address in this repository under [**Settings > Secrets and variables > Actions**](https://github.com/o0lp/o0lp-site/settings/secrets/actions), as `CONTACT_EMAIL`. Never write it in a file, because this repository is public.
 4. Run the **CI** workflow on `main`, then send yourself a message at https://o0lp.com/contact.
