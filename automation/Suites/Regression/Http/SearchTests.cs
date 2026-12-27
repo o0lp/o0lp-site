@@ -63,7 +63,7 @@ public sealed class SearchTests : SiteTest
     {
         var html = (await RequestAsync(Site.Named("soon"), "/")).Body;
         Regex.Matches(html, "<a[^>]* href=\"(https?://[^\"]+)\"").Select(link => link.Groups[1].Value)
-            .Except(["https://o0lp.com/", "https://o0lp.com/privacy", "https://github.com/sponsors/o0lp", "https://buymeacoffee.com/greggismonb"])
+            .Except(["https://o0lp.com/", "https://o0lp.com/privacy", "https://o0lp.com/legal#soon", "https://github.com/sponsors/o0lp", "https://buymeacoffee.com/greggismonb"])
             .IsEmpty("other links");
     }
 

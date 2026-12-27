@@ -3,8 +3,10 @@
 1. Make `sites/<name>/site.json`:
 
    ```json
-   { "host": "example.o0lp.com", "name": "Example", "ads": true, "themeColor": "#ffffff" }
+   { "host": "example.o0lp.com", "name": "Example", "ads": true, "themeColor": "#ffffff", "legal": "example", "disclaimer": "One or two sentences." }
    ```
+
+   `disclaimer` appears above the links at the bottom of every page. Say what this project can't promise. `legal` is the part of `sites/home/legal.html` about it, so add that part too. The TDEE Calculator has no `disclaimer` here, because its pages already have one at the bottom.
 
    Set `ads` to `false` if the site has little content yet. A site with only `host` and `redirect` sends every visitor to another address.
 2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link).
@@ -24,7 +26,7 @@ A page is a complete HTML document with its own `<title>`, description and one `
 | `<!-- shared:head -->` | Canonical address, sharing tags, icon, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
 | `<!-- shared:head ads=off -->` | The same, without ads on this page. |
 | `<!-- shared:support -->` | Links to GitHub Sponsors and Buy Me a Coffee. Style `.shared-support`. |
-| `<!-- shared:footer -->` | Links to o0lp.com and the privacy policy, and the button for privacy choices. Style `.shared-footer`. |
+| `<!-- shared:footer -->` | The disclaimer of the site, links to o0lp.com, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer` and `.shared-disclaimer`. |
 
 `guides/index.html` is served at `/guides`, and `guides/first.html` at `/guides/first`. The build writes `robots.txt`, `sitemap.xml`, the response headers and the Cloudflare configuration.
 
