@@ -16,6 +16,7 @@
 <header class="top" data-testid="site-header">
 <a class="brand" href="/" data-testid="home-link">Softly</a>
 <nav aria-label="Main">
+<a href="/#install" data-testid="install-link">Install</a>
 <a href="/docs" data-testid="docs-link">Guides</a>
 <a href="https://www.nuget.org/packages/Softly" data-testid="nuget-link">NuGet</a>
 <a href="https://github.com/o0lp/softly" data-testid="github-link">GitHub</a>
@@ -28,7 +29,7 @@
 <p>Softly gives your .NET tests soft assertions. A failed check is written down and the test carries on, then it fails once at the end with the whole list.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Softly.NUnit</code></pre>
-<a class="button" href="/docs/getting-started" data-testid="get-started-link">Get started</a>
+<a class="button" href="#install" data-testid="get-started-link">Install and use</a>
 </div>
 <p class="note">Also for <code>Softly.MSTest</code>, <code>Softly.XUnit</code> and <code>Softly.XUnit.V3</code>.</p>
 <div class="runs" data-testid="comparison-picture">
@@ -97,6 +98,77 @@ Actual: 2
 Location: /src/OrderTests.cs:line 13
 Message: line items</code></pre>
 </div>
+</div>
+</section>
+
+<section class="band pink" id="install" data-testid="install-section">
+<div class="in">
+<h2>Install and use Softly</h2>
+<p class="lead">From an empty folder to your first report. You need the <a href="https://dotnet.microsoft.com/download" data-testid="dotnet-link">.NET SDK</a>, version 8 or later.</p>
+<ol class="steps">
+<li>
+<h3>Make a test project</h3>
+<p>Skip this if you already have one.</p>
+<pre tabindex="0"><code class="language-shell">dotnet new nunit -n Shop.Tests
+cd Shop.Tests</code></pre>
+</li>
+<li>
+<h3>Add the package</h3>
+<p>It brings the main <code>Softly</code> package with it.</p>
+<pre tabindex="0"><code class="language-shell">dotnet add package Softly.NUnit</code></pre>
+<details><summary data-testid="other-ways">Visual Studio, Rider, or the project file</summary>
+<p>In Visual Studio, right-click the test project and choose <b>Manage NuGet Packages</b>. In Rider, open the <b>NuGet</b> window. Search for <code>Softly.NUnit</code> and install it. Or add this line to an <code>&lt;ItemGroup&gt;</code> in the <code>.csproj</code> file:</p>
+<pre tabindex="0"><code class="language-xml">&lt;PackageReference Include="Softly.NUnit" Version="{{version}}" /&gt;</code></pre>
+</details>
+</li>
+<li>
+<h3>Write a test</h3>
+<p>Inherit the base class, and put this in <code>CartTests.cs</code>. Two of the three checks are wrong on purpose.</p>
+<pre tabindex="0"><code class="language-csharp">using Softly.Extensions;
+using Softly.NUnit;
+
+public sealed class CartTests : SoftlyNUnitTest
+{
+    [Test]
+    public void CartIsRight()
+    {
+        var cart = new { Total = 12, Items = new[] { "tea", "cup" }, Currency = "EUR" };
+
+        cart.Total.IsEqualTo(10, "cart total");
+        cart.Items.HasCount(3, "items in the cart");
+        cart.Currency.IsEqualTo("EUR");
+    }
+}</code></pre>
+</li>
+<li>
+<h3>Run it</h3>
+<pre tabindex="0"><code class="language-shell">dotnet test</code></pre>
+<p>The test fails once, and names both problems:</p>
+<pre data-output tabindex="0"><code>2 soft assertion(s) failed.
+[FAIL]
+Assertion #1: Equals
+Expected: 10
+Actual: 12
+Location: CartTests.cs:line 11
+Message: cart total
+[FAIL]
+Assertion #2: HasCount
+Expected: 3
+Actual: 2
+Location: CartTests.cs:line 12
+Message: items in the cart</code></pre>
+</li>
+</ol>
+<h3>With another test framework</h3>
+<div class="table" tabindex="0"><table>
+<thead><tr><th>Framework</th><th>Package</th><th>Base class</th><th>Your framework must be</th></tr></thead>
+<tbody>
+<tr><th>NUnit</th><td><code>Softly.NUnit</code></td><td><code>SoftlyNUnitTest</code></td><td>NUnit 4.3.2 or later</td></tr>
+<tr><th>MSTest</th><td><code>Softly.MSTest</code></td><td><code>SoftlyMSTest</code></td><td>MSTest 4.5.3 or later</td></tr>
+<tr><th>xUnit v2</th><td><code>Softly.XUnit</code></td><td><code>SoftlyXUnitTest(output)</code></td><td>xUnit 2</td></tr>
+<tr><th>xUnit v3</th><td><code>Softly.XUnit.V3</code></td><td><code>SoftlyXUnitTest(output)</code></td><td>xUnit v3 4.0.4 or later</td></tr>
+</tbody></table></div>
+<p class="lead">A new MSTest project can start with an older version, and then <code>dotnet test</code> says that no test is available. Run <code>dotnet add package MSTest</code> to update it. The <a href="/docs/framework-adapters" data-testid="adapters-link">framework guide</a> has a full example for each.</p>
 </div>
 </section>
 

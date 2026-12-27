@@ -16,6 +16,7 @@
 <header class="top" data-testid="site-header">
 <a class="brand" href="/" data-testid="home-link">Fetchly</a>
 <nav aria-label="Main">
+<a href="/#install" data-testid="install-link">Install</a>
 <a href="/docs" data-testid="docs-link">Guides</a>
 <a href="https://www.nuget.org/packages/Fetchly" data-testid="nuget-link">NuGet</a>
 <a href="https://github.com/o0lp/fetchly" data-testid="github-link">GitHub</a>
@@ -29,7 +30,7 @@
 <p>Fetchly sends HTTP requests from your C# API tests and brings back the status, body, headers and timing. A 404 or a 500 is a result to check, not an exception.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Fetchly</code></pre>
-<a class="button" href="/docs/getting-started" data-testid="get-started-link">Get started</a>
+<a class="button" href="#install" data-testid="get-started-link">Install and use</a>
 </div>
 </div>
 <form class="throw" id="throw" data-testid="request-form">
@@ -95,6 +96,71 @@ using var response = await request.ExecuteAsync();</code></pre></div>
 <dt>IsSuccessStatusCode</dt><dd id="success">true</dd>
 <dt>Then EnsureSuccess()</dt><dd id="ensure">returns the response</dd>
 </dl></div>
+</div>
+</section>
+
+<section class="band" id="install" data-testid="install-section">
+<div class="in">
+<h2>Install and use Fetchly</h2>
+<p class="lead">From an empty folder to a passing API test. You need the <a href="https://dotnet.microsoft.com/download" data-testid="dotnet-link">.NET SDK</a>, version 8 or later. This example uses NUnit, but Fetchly works with any test framework.</p>
+<ol class="steps">
+<li>
+<h3>Make a test project</h3>
+<p>Skip this if you already have one.</p>
+<pre tabindex="0"><code class="language-shell">dotnet new nunit -n Api.Tests
+cd Api.Tests</code></pre>
+</li>
+<li>
+<h3>Add the package</h3>
+<pre tabindex="0"><code class="language-shell">dotnet add package Fetchly</code></pre>
+<details><summary data-testid="other-ways">Visual Studio, Rider, or the project file</summary>
+<p>In Visual Studio, right-click the test project and choose <b>Manage NuGet Packages</b>. In Rider, open the <b>NuGet</b> window. Search for <code>Fetchly</code> and install it. Or add this line to an <code>&lt;ItemGroup&gt;</code> in the <code>.csproj</code> file:</p>
+<pre tabindex="0"><code class="language-xml">&lt;PackageReference Include="Fetchly" Version="{{version}}" /&gt;</code></pre>
+</details>
+</li>
+<li>
+<h3>Write a test</h3>
+<p>Put this in <code>ProductTests.cs</code>. It calls the free API of <a href="https://practice-automation.o0lp.com/" data-testid="practice-link">Practice Automation</a>, which is made for trying out tests.</p>
+<pre tabindex="0"><code class="language-csharp">using System.Net;
+using Fetchly;
+
+public sealed class ProductTests
+{
+    private const string Shop = "https://practice-automation.o0lp.com/api/";
+
+    [Test]
+    public async Task ReadsAProduct()
+    {
+        var request = new ServiceRequest { BaseUrl = Shop, Route = "products/{id}" };
+        request.PathParams["id"] = "1";
+        request.Headers["X-Sandbox-Id"] = "my-first-test"; // Your own copy of the shop's data
+
+        using var result = await request.ExecuteAsync&lt;Product&gt;();
+
+        Assert.That(result.Response.HttpStatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(result.Data?.Name, Is.Not.Empty);
+    }
+
+    [Test]
+    public async Task UnknownProductIsNotFound()
+    {
+        var request = new ServiceRequest { BaseUrl = Shop, Route = "products/999999" };
+
+        using var response = await request.ExecuteAsync();
+
+        Assert.That(response.HttpStatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+    }
+
+    private sealed record Product(int Id, string Name, decimal Price);
+}</code></pre>
+</li>
+<li>
+<h3>Run it</h3>
+<pre tabindex="0"><code class="language-shell">dotnet test</code></pre>
+<p>Both tests pass. The second one shows that a 404 is a result, not an exception. Now change the address to your own API.</p>
+</li>
+</ol>
+
 </div>
 </section>
 

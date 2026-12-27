@@ -84,3 +84,12 @@ summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; font-size: 1.08r
   .run { padding-bottom: 3rem; }
 }
 @media (max-width: 30rem) { .install .code pre { font-size: .8rem; padding-left: 1.1rem; } }
+
+.steps { list-style: none; counter-reset: step; margin: 2rem 0 3rem; padding: 0; display: grid; gap: 1.4rem; }
+.steps > li { counter-increment: step; position: relative; min-width: 0; background: #fff; border-radius: 2.4rem; padding: 1.8rem 2rem 1.8rem 6rem; box-shadow: inset 0 -9px 0 #ff9fb0; }
+.steps > li::before { content: counter(step); position: absolute; left: 1.6rem; top: 1.4rem; width: 3rem; height: 3rem; border-radius: 50%; background: var(--navy); color: #fff; font: 900 1.4rem/3rem var(--display); text-align: center; }
+.steps h3, .steps + h3 { font-size: 1.45rem; margin-bottom: .5rem; }
+.steps details { background: var(--soft); max-width: none; }
+.pink .table { background: #fff; border-radius: 1.6rem; padding: .6rem 1.4rem; }
+@media (max-width: 40rem) { .steps > li { padding: 5rem 1.2rem 1.8rem; } }
+@media (max-width: 30rem) { .top nav { gap: 0 1.1rem; } .top nav a { padding: .55rem 0; } }

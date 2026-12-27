@@ -16,6 +16,7 @@
 <header class="top" data-testid="site-header">
 <a class="brand" href="/" data-testid="home-link">Waitr</a>
 <nav aria-label="Main">
+<a href="/#install" data-testid="install-link">Install</a>
 <a href="/docs" data-testid="docs-link">Guides</a>
 <a href="https://www.nuget.org/packages/Waitr" data-testid="nuget-link">NuGet</a>
 <a href="https://github.com/o0lp/waitr" data-testid="github-link">GitHub</a>
@@ -29,7 +30,7 @@
 <p>Waitr polls until a condition is true, then carries on at once. If the time runs out, it tells you what it was waiting for. No Thread.Sleep.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Waitr</code></pre>
-<a href="/docs/getting-started" data-testid="get-started-link">Get started</a>
+<a href="#install" data-testid="get-started-link">Install and use</a>
 </div>
 </div>
 <svg viewBox="14 14 230 226" role="img" aria-label="A waiter carrying a clock on a tray">
@@ -45,6 +46,66 @@
 </svg>
 </div>
 <div class="floor"></div>
+</section>
+
+<section class="band" id="install" data-testid="install-section">
+<div class="in">
+<h2>Install and use Waitr</h2>
+<p class="lead">From an empty folder to a test that waits for slow work. You need the <a href="https://dotnet.microsoft.com/download" data-testid="dotnet-link">.NET SDK</a>, version 8 or later. This example uses NUnit, but Waitr works with any test framework.</p>
+<ol class="steps">
+<li>
+<h3>Make a test project</h3>
+<p>Skip this if you already have one.</p>
+<pre tabindex="0"><code class="language-shell">dotnet new nunit -n Jobs.Tests
+cd Jobs.Tests</code></pre>
+</li>
+<li>
+<h3>Add the package</h3>
+<pre tabindex="0"><code class="language-shell">dotnet add package Waitr</code></pre>
+<details><summary data-testid="other-ways">Visual Studio, Rider, or the project file</summary>
+<p>In Visual Studio, right-click the test project and choose <b>Manage NuGet Packages</b>. In Rider, open the <b>NuGet</b> window. Search for <code>Waitr</code> and install it. Or add this line to an <code>&lt;ItemGroup&gt;</code> in the <code>.csproj</code> file:</p>
+<pre tabindex="0"><code class="language-xml">&lt;PackageReference Include="Waitr" Version="{{version}}" /&gt;</code></pre>
+</details>
+<p>For browser tests, there are also <code>Waitr.Selenium</code> and <code>Waitr.Playwright</code>. Install only the ones you use.</p>
+</li>
+<li>
+<h3>Write a test</h3>
+<p>Put this in <code>ExportTests.cs</code>. The file appears after two seconds, and the test may wait up to ten.</p>
+<pre tabindex="0"><code class="language-csharp">using Waitr;
+
+public sealed class ExportTests
+{
+    [Test]
+    public async Task ExportIsWritten()
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.csv");
+        _ = StartExport(file);
+
+        var waiter = new Waiter(TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(100))
+        {
+            Description = "the export file to appear",
+        };
+        await waiter.UntilAsync(() =&gt; File.Exists(file));
+
+        Assert.That(File.Exists(file), Is.True);
+    }
+
+    // Stands in for the slow work that your app does.
+    private static async Task StartExport(string file)
+    {
+        await Task.Delay(2000);
+        await File.WriteAllTextAsync(file, "id,total");
+    }
+}</code></pre>
+</li>
+<li>
+<h3>Run it</h3>
+<pre tabindex="0"><code class="language-shell">dotnet test</code></pre>
+<p>The test passes after about two seconds, not ten. Change the ten seconds to one, and it fails with a message that names the export file.</p>
+</li>
+</ol>
+
+</div>
 </section>
 
 <section class="band" data-testid="demo">

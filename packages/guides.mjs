@@ -85,6 +85,7 @@ function page(site, { slug, title, description, body, headings = [], source }) {
 <header class="top" data-testid="site-header">
 <a class="brand" href="/" data-testid="home-link">${site.name}</a>
 <nav aria-label="Main">
+<a href="/#install" data-testid="install-link">Install</a>
 <a href="/docs" data-testid="docs-link">Guides</a>
 <a href="https://www.nuget.org/packages/${site.name}" data-testid="nuget-link">NuGet</a>
 <a href="https://github.com/o0lp/${site.repo}" data-testid="github-link">GitHub</a>
@@ -140,6 +141,6 @@ export default async function buildGuides(name, out) {
 
   for (const asset of ['docs.css', 'copy.js']) await cp(path.join(here, asset), path.join(out, asset));
   const home = path.join(out, 'index.html');
-  await writeFile(home, (await readFile(home, 'utf8')).replace(/(<code class="language-(\w+)">)([\s\S]*?)<\/code>/g,
+  await writeFile(home, (await readFile(home, 'utf8')).replaceAll('{{version}}', site.ref.slice(1)).replace(/(<code class="language-(\w+)">)([\s\S]*?)<\/code>/g,
     (_, open, language, code) => `${open}${highlight(unescape(code), language)}</code>`));
 }

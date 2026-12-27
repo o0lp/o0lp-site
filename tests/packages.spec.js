@@ -25,3 +25,14 @@ test('the Copy button copies the command', async ({ page, context }) => {
   await page.getByTestId('copy-code').first().click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('dotnet add package Softly.NUnit');
 });
+
+for (const [site, name] of [['softly', 'Softly.NUnit'], ['fetchly', 'Fetchly'], ['waitr', 'Waitr']]) {
+  test(`${site} shows how to install and use the package, from every page`, async ({ page }) => {
+    await page.goto(`http://${site}.localhost:4173/docs/getting-started`);
+    await page.getByTestId('install-link').click();
+    const section = page.getByTestId('install-section');
+    await expect(section).toBeInViewport();
+    await section.getByTestId('other-ways').click();
+    await expect(section.getByText(new RegExp(`<PackageReference Include="${name}" Version="\\d+\\.\\d+\\.\\d+" />`))).toBeVisible();
+  });
+}
