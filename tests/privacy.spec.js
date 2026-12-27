@@ -1,0 +1,109 @@
+// Runs the real script at the real addresses, with every answer coming from this computer.
+import { expect, test } from '@playwright/test';
+
+const PUBLISHER = 'ca-pub-0000000000000000';
+
+/** Opens the main site as a visitor. Returns the Google addresses that the page asked for. */
+async function visit(page, { ads = false, robot = false, signal = false, path = '/' } = {}) {
+  const google = [];
+  await page.context().route(/^https:/, async (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname !== 'o0lp.com') { google.push(url.hostname + url.pathname); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
+    const response = await route.fetch({ url: `http://localhost:4173${url.pathname}`, headers: { ...route.request().headers(), host: 'home.localhost:4173' } });
+    if (url.pathname !== '/shared/site.js') return route.fulfill({ response });
+    const body = (await response.text()).replace(/PUBLISHER_ID = '[^']*'/, `PUBLISHER_ID = '${ads ? PUBLISHER : ''}'`);
+    return route.fulfill({ response, body });
+  });
+  await page.addInitScript(({ robot, signal }) => {
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => robot });
+    Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => signal, configurable: true });
+  }, { robot, signal });
+  await page.goto(`https://o0lp.com${path}`);
+  await page.waitForLoadState('networkidle');
+  return google;
+}
+const ANALYTICS = 'www.googletagmanager.com/gtag/js';
+const ADS = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+const message = (page) => page.getByTestId('privacy-message');
+
+test('a visitor outside Europe is counted without a question', async ({ page }) => {
+  expect(await visit(page)).toEqual([ANALYTICS]);
+  await expect(message(page)).toHaveCount(0);
+});
+
+test('a site can keep parts of its addresses from Analytics', async ({ page }) => {
+  await visit(page);
+  const locations = () => page.evaluate(() => window.dataLayer.map((call) => [...call]).filter(([name]) => name === 'config').map(([, , options]) => options.page_location));
+  await page.evaluate(() => {
+    history.replaceState(null, '', '/?token=1&page=2');
+    const script = Object.assign(document.createElement('script'), { src: '/shared/site.js?ignore' });
+    script.dataset.ignore = 'sandbox token';
+    document.head.append(script);
+  });
+  await expect.poll(async () => (await locations()).at(-1)).toBe('https://o0lp.com/?page=2');
+});
+
+test('an automated browser is never counted and sees no ads', async ({ page }) => {
+  expect(await visit(page, { ads: true, robot: true })).toEqual([]);
+});
+
+test('a browser that sends Global Privacy Control is not counted', async ({ page }) => {
+  expect(await visit(page, { signal: true })).toEqual([]);
+  await expect(message(page)).toHaveCount(0);
+});
+
+test('a visitor can turn counting off, which also deletes the cookies', async ({ page, context }) => {
+  const google = await visit(page);
+  await context.addCookies([{ name: '_ga', value: 'x', domain: '.o0lp.com', path: '/' }]);
+  google.length = 0;
+  await page.getByTestId('privacy-choices').click();
+  await page.getByTestId('privacy-denied').click();
+  await expect(message(page)).toHaveCount(0);
+  await page.waitForLoadState('networkidle');
+  expect(google).toEqual([]);
+  const cookies = await context.cookies('https://softly.o0lp.com');
+  expect(cookies.map(({ name, value }) => `${name}=${value}`)).toEqual(['o0lp_privacy=denied']);
+});
+
+test('ads load only on pages that allow them', async ({ page }) => {
+  expect((await visit(page, { ads: true })).sort()).toEqual([ADS, ANALYTICS]);
+  expect(await visit(page, { ads: true, path: '/privacy' })).not.toContain(ADS);
+});
+
+test.describe('in Europe', () => {
+  test.use({ timezoneId: 'Europe/Copenhagen' });
+
+  test('nothing loads until the visitor allows it', async ({ page }) => {
+    const google = await visit(page);
+    expect(google).toEqual([]);
+    await page.getByTestId('privacy-granted').click();
+    await expect.poll(() => google).toEqual([ANALYTICS]);
+    await expect(message(page)).toHaveCount(0);
+  });
+
+  test('saying no is remembered', async ({ page }) => {
+    const google = await visit(page);
+    await page.getByTestId('privacy-denied').click();
+    await expect(message(page)).toHaveCount(0);
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    expect(google).toEqual([]);
+    await expect(message(page)).toHaveCount(0);
+  });
+
+  test('with ads on, Google asks instead, and counting waits for its answer', async ({ page }) => {
+    const google = await visit(page, { ads: true });
+    expect(google).toEqual([ADS]);
+    await expect(message(page)).toHaveCount(0);
+    const answer = (status) => page.evaluate((status) => {
+      const { googlefc } = window;
+      googlefc.ConsentModePurposeStatusEnum = { UNKNOWN: 0, GRANTED: 1, DENIED: 2, NOT_APPLICABLE: 3, NOT_CONFIGURED: 4 };
+      googlefc.getGoogleConsentModeValues = () => ({ analyticsStoragePurposeConsentStatus: status });
+      googlefc.callbackQueue.forEach((entry) => entry.CONSENT_MODE_DATA_READY?.());
+    }, status);
+    await answer(2);
+    expect(google).toEqual([ADS]);
+    await answer(1);
+    await expect.poll(() => google).toEqual([ADS, ANALYTICS]);
+  });
+});
