@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to use Fetchly App: a step-by-step guide</title>
+    <meta name="description" content="Learn Fetchly App with a real API: import it, make a test, add checks, sign in, use values from a response, run everything and save a report.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <nav class="toc" aria-label="On this page" data-testid="contents"><h2>On this page</h2><ul><li><a href="#first-test" data-testid="to-first-test">Your first test</a></li><li><a href="#chain" data-testid="to-chain">Use a value in the next test</a></li><li><a href="#save" data-testid="to-save">Save, run and report</a></li><li><a href="#environments" data-testid="to-environments">Environments and variables</a></li><li><a href="#secrets" data-testid="to-secrets">Passwords and tokens</a></li><li><a href="#checks" data-testid="to-checks">All the checks</a></li><li><a href="#more-options" data-testid="to-more-options">Data tables, retries and tags</a></li><li><a href="#shortcuts" data-testid="to-shortcuts">Keyboard shortcuts</a></li><li><a href="#problems" data-testid="to-problems">When something goes wrong</a></li></ul></nav>
+      <div class="text">
+      <h1>How to use Fetchly App</h1>
+      <p class="lead">You’ll test a real API in about ten minutes. It belongs to the free <a href="https://practice-automation.o0lp.com" data-testid="practice-link">practice site</a>, all its data is made up, and you don’t need an account.</p>
+      <p>Don’t have the app yet? <a href="/download" data-testid="get-app">Get it first</a>.</p>
+
+      <h2 id="first-test">Your first test</h2>
+      <h3>1. Import the API</h3>
+      <p>Choose <strong>Import API</strong>, enter this address and choose <strong>Import URL</strong>:</p>
+      <pre tabindex="0" data-testid="import-address">https://practice-automation.o0lp.com/openapi.json</pre>
+      <img class="window" src="/img/guide/import.webp" width="1240" height="620" loading="lazy" alt="The Import API menu with the address of the practice API filled in.">
+      <p>With your own API, use the address of its OpenAPI definition, or <strong>Choose a file</strong> to open one. <a href="/import-openapi-and-postman" data-testid="import-link">Postman collections and cURL commands</a> work too.</p>
+
+      <h3>2. Pick a request</h3>
+      <p>The <strong>Operations</strong> tab lists everything the API can do. Type <code>products</code> in the filter, select <strong>GET /api/products/{id}</strong> and choose <strong>Create test</strong>.</p>
+      <img class="window narrow" src="/img/guide/operations.webp" width="408" height="1080" loading="lazy" alt="The Operations tab, filtered on products. GET /api/products/{id} is selected.">
+
+      <h3>3. Fill in the blank</h3>
+      <p>The address of your test now ends in <code>{{id}}</code>. Double braces mark a variable. Open the <strong>Environment</strong> tab and enter its value under <strong>Shared variables</strong>:</p>
+      <pre tabindex="0" data-testid="id-variable">id=1</pre>
+
+      <h3>4. Run it</h3>
+      <p>Choose <strong>Run test</strong>. The checks and the response appear on the right. You didn’t write any checks yet, but there are already three: the status, the duration, and whether the response matches the API’s own definition.</p>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/first-run-phone.webp" width="660" height="1080"><img class="window" src="/img/guide/first-run.webp" width="1800" height="1000" loading="lazy" alt="The test passed. Three of three checks passed, and the response shows a product named Canvas Backpack."></picture>
+
+      <h3>5. Add your own check</h3>
+      <p>Choose <strong>+ Add check</strong> and fill in:</p>
+      <dl class="fields">
+        <div><dt>Check name</dt><dd>Name is right</dd></div>
+        <div><dt>Check type</dt><dd>JSON equals</dd></div>
+        <div><dt>JSON path</dt><dd><code>$.name</code></dd></div>
+        <div><dt>Expected value</dt><dd><code>"Canvas Bag"</code></dd></div>
+      </dl>
+      <p>Text needs the quotation marks. Numbers don’t. Run the test again and it fails, because that isn’t the product’s name. The app shows both values and marks the line in the response.</p>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/failed-phone.webp" width="660" height="1080"><img class="window" src="/img/guide/failed.webp" width="1800" height="1000" loading="lazy" alt="The test failed. The check Name is right expected Canvas Bag and received Canvas Backpack."></picture>
+      <p>Change the expected value to <code>"Canvas Backpack"</code> and run it once more. It passes.</p>
+
+      <h2 id="chain">Use a value in the next test</h2>
+      <p>Many APIs want you to sign in first and send a token with every request after that. A <strong>capture</strong> takes the token from one response and gives it to the next test.</p>
+      <h3>1. Sign in</h3>
+      <p>In <strong>Operations</strong>, make a test from <strong>POST /api/auth/login</strong>. Replace its body with:</p>
+      <pre tabindex="0" data-testid="login-body">{
+  "username": "standard",
+  "password": "{{password}}"
+}</pre>
+      <p>In the <strong>Environment</strong> tab, add the password under <strong>Private overrides</strong>. It stays in memory and is never saved. This one is public, for practice only:</p>
+      <pre tabindex="0" data-testid="password-variable">password=Practice123!</pre>
+      <h3>2. Keep the token</h3>
+      <p>In the <strong>Captures</strong> tab, enter a name and where to find the value:</p>
+      <img class="window" src="/img/guide/captures.webp" width="1105" height="680" loading="lazy" alt="The Captures tab of the login test, with token = $.accessToken.">
+      <h3>3. Use it</h3>
+      <p>Make a test from <strong>GET /api/auth/me</strong>. In its <strong>Auth</strong> tab, choose <strong>Bearer token</strong> and enter <code>{{token}}</code>.</p>
+      <h3>4. Run everything</h3>
+      <p>Choose <strong>Run collection</strong> at the top right. The tests run from top to bottom, so the sign-in has to be above the tests that need its token. Right-click a test to move it.</p>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/collection-phone.webp" width="660" height="860"><img class="window" src="/img/guide/collection.webp" width="1800" height="1000" loading="lazy" alt="All three tests passed. The last one used the captured token to read the signed-in user."></picture>
+      <p>The practice API is shared by everybody. Before you try requests that change data, add the header <code>X-Sandbox-Id: any-name-you-like</code> to your tests. That gives you a private copy.</p>
+
+      <h2 id="save">Save, run and report</h2>
+      <ul>
+        <li><strong>Save</strong> writes the project to one <code>.fetchly.json</code> file. Put it in Git next to your code. Responses and private overrides are never in it.</li>
+        <li><strong>Report</strong> saves the latest results as an HTML page for people or JUnit XML for other tools.</li>
+        <li><strong>In your build</strong>, the command line runs the same file. <a href="/run-api-tests-in-ci" data-testid="ci-link">Set that up</a>.</li>
+      </ul>
+
+      <h2 id="environments">Environments and variables</h2>
+      <p>Every request starts with <code>{{baseUrl}}</code>, so you can point all your tests at another server in one place. In the <strong>Environment</strong> tab, choose <strong>+ Add</strong>, name it <code>Staging</code> and give it its own address. Variables you set there replace the ones in <strong>Default</strong>. Switch with the list above your tests.</p>
+      <p>These make a new value each time they are used:</p>
+      <div class="scroll"><table data-testid="generated-values"><thead><tr><th scope="col">Write</th><th scope="col">Get</th></tr></thead><tbody>
+        <tr><th scope="row"><code>{{$guid}}</code></th><td>A unique id</td></tr>
+        <tr><th scope="row"><code>{{$randomInt}}</code></th><td>A random whole number from 0 to 999</td></tr>
+        <tr><th scope="row"><code>{{$timestamp}}</code></th><td>The time in seconds since 1970</td></tr>
+        <tr><th scope="row"><code>{{$isoTimestamp}}</code></th><td>The date and time as text</td></tr>
+      </tbody></table></div>
+
+      <h2 id="secrets">Passwords and tokens</h2>
+      <p>A project is a plain text file, so never type a real password into a request. Write <code>{{password}}</code> and give the value in one of two ways:</p>
+      <ul>
+        <li>Under <strong>Private overrides</strong>. You enter it again when you reopen the project.</li>
+        <li>As an environment variable of your computer or build server, named <code>FETCHLY_VAR_password</code>.</li>
+      </ul>
+      <p>Both are masked in results. Values captured from a response are not, so look through a report before you share it.</p>
+      <p>To sign in the same way for every test, set <strong>Workspace sign-in</strong> in the <strong>Environment</strong> tab. Tests use it unless their own <strong>Auth</strong> tab says something else.</p>
+
+      <h2 id="checks">All the checks</h2>
+      <p>Status and duration are checked on every test. Add as many of these as you need. A test passes only when all of its checks do.</p>
+      <div class="scroll"><table data-testid="check-types"><thead><tr><th scope="col">Check type</th><th scope="col">Passes when</th></tr></thead><tbody>
+        <tr><th scope="row">HTTP status, Maximum duration</th><td>The status is the one you expect, or the response was fast enough</td></tr>
+        <tr><th scope="row">Response contains</th><td>The text is somewhere in the response. Capitals matter</td></tr>
+        <tr><th scope="row">JSON equals</th><td>The value at the path is exactly this</td></tr>
+        <tr><th scope="row">JSON exists, JSON missing</th><td>The path is there, or is not there</td></tr>
+        <tr><th scope="row">JSON type</th><td>The value is an object, array, string, number, boolean or null</td></tr>
+        <tr><th scope="row">JSON contains</th><td>A text has this part, or a list has this item</td></tr>
+        <tr><th scope="row">JSON matches</th><td>The text fits a regular expression</td></tr>
+        <tr><th scope="row">JSON at least, JSON at most</th><td>The number is not lower, or not higher</td></tr>
+        <tr><th scope="row">JSON length</th><td>The list or text has this length</td></tr>
+        <tr><th scope="row">JSON schema</th><td>The value fits a schema. The app adds this one from your API definition when it can</td></tr>
+        <tr><th scope="row">Header equals, contains, exists</th><td>A response header has this value, has this part, or is there</td></tr>
+      </tbody></table></div>
+      <p>A path starts at <code>$</code>, the whole response. <code>$.items[0].id</code> is the id of the first item. Use <code>$['any name']</code> for names with spaces or other special characters.</p>
+
+      <h2 id="more-options">Data tables, retries and tags</h2>
+      <p>These are in the <strong>Options</strong> tab of a test.</p>
+      <h3>Data table</h3>
+      <p>Runs the test once for each row. The first row has the names, which you use as variables:</p>
+      <pre tabindex="0" data-testid="data-table">id,expected
+1,Canvas Backpack
+2,Leather Messenger Bag</pre>
+      <h3>Retries and timeout</h3>
+      <p>Retries help with systems that need a moment before new data shows up. The request is sent again each time, so be careful with requests that change something. The results say how often it was sent.</p>
+      <h3>Tags</h3>
+      <p>Tag your most important tests <code>smoke</code>, for example. You can filter the list on a tag, and the command line can run only those tests.</p>
+      <h3>Include in collection runs</h3>
+      <p>Clear this to switch a test off without deleting it. Reports list it as skipped.</p>
+
+      <h2 id="shortcuts">Keyboard shortcuts</h2>
+      <p>On a Mac, use Command in place of Ctrl.</p>
+      <div class="scroll"><table data-testid="shortcuts-table"><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>Enter</kbd></th><td>Run this test</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd></th><td>Run all tests</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>S</kbd></th><td>Save</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd></th><td>Save as a new file</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>O</kbd></th><td>Open a project</td></tr>
+      </tbody></table></div>
+
+      <h2 id="problems">When something goes wrong</h2>
+      <p>Messages appear at the bottom left of the window.</p>
+      <dl class="problems">
+        <div><dt>“Missing variable”</dt><dd>A name in double braces has no value. Add it in the <strong>Environment</strong> tab, or run the whole collection if another test captures it.</dd></div>
+        <div><dt>My private values are gone</dt><dd>They are cleared when you close the app or open another project. Set them as <code>FETCHLY_VAR_</code> environment variables to keep them.</dd></div>
+        <div><dt>The response is a redirect, such as 301 or 302</dt><dd>The app doesn’t follow redirects, so that you can test them. Use the final address.</dd></div>
+        <div><dt>The certificate isn’t trusted</dt><dd>The app always checks certificates. Add your company’s or your test server’s certificate to the ones your computer trusts.</dd></div>
+        <div><dt>The app doesn’t start</dt><dd>See the steps for your computer on the <a href="/download" data-testid="install-help">download page</a>.</dd></div>
+      </dl>
+      <p>Something else? <a href="https://github.com/o0lp/fetchly-app/issues" data-testid="report-problem">Report it on GitHub</a>. Issues are public, so leave out passwords and private addresses.</p>
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Download Fetchly App for Windows, macOS and Linux</title>
+    <meta name="description" content="Get Fetchly App for Windows, macOS or Linux: how to install it, start it the first time, check the download, update it and remove it.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header download -->
+    <main id="main" class="article" data-testid="main-content"><div class="wrap wide">
+      <h1><!-- if:release -->Download Fetchly App<!-- else -->Get Fetchly App<!-- end --></h1>
+      <!-- if:release -->
+      <p class="lead">Version <!-- version -->. Everything the app needs is in the file, so there is nothing else to install. Free for personal use and small companies.</p>
+      <div class="downloads" data-testid="downloads">
+        <section><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p><a href="#windows" data-testid="windows-steps-link">How to install</a></p></section>
+        <section><h2>macOS</h2><p>macOS 15 or later. Choose <strong>Apple menu &gt; About This Mac</strong> to see which chip you have.</p><a class="button" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-macos-apple-silicon.zip" data-testid="download-mac-arm">Download for Apple silicon</a><a class="button quiet" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-macos-intel.zip" data-testid="download-mac-intel">Download for Intel</a><p><a href="#macos" data-testid="mac-steps-link">How to install</a></p></section>
+        <section><h2>Linux</h2><p>64-bit desktop with X11 or XWayland</p><a class="button" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a><p><a href="#linux" data-testid="linux-steps-link">How to install</a></p></section>
+      </div>
+      <p class="caption">See <a href="https://github.com/o0lp/fetchly-app/releases/tag/v<!-- version -->" data-testid="release-notes">what’s new in this version</a>, or read the <a href="https://github.com/o0lp/fetchly-app/blob/main/LICENSE.md" data-testid="license-link">license</a>.</p>
+
+      <h2 id="windows">Install on Windows</h2>
+      <ol>
+        <li>Right-click <code>Fetchly-windows-x64.zip</code> and choose <strong>Extract All</strong>.</li>
+        <li>Move the <code>Fetchly</code> folder to where you want to keep it.</li>
+        <li>Open the folder and double-click <code>Fetchly.exe</code>.</li>
+        <li>If Windows says that it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      </ol>
+      <p>Windows shows that message because the app doesn’t have a publisher certificate yet. If <strong>Smart App Control</strong> is on, Windows 11 can block the app completely, and it has no way to allow a single app.</p>
+
+      <h2 id="macos">Install on a Mac</h2>
+      <ol>
+        <li>Double-click the downloaded file, then drag <code>Fetchly</code> to your <strong>Applications</strong> folder.</li>
+        <li>Open Fetchly. macOS says that it can’t check the app. Close that message.</li>
+        <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>.</li>
+        <li>Choose <strong>Open Anyway</strong> and enter your password. The button is there for about an hour after you tried to open the app.</li>
+      </ol>
+      <p>You do this once. It is needed because Apple has not checked the app. Apple <a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac" data-testid="apple-help">explains these steps and the risk</a>.</p>
+
+      <h2 id="linux">Install on Linux</h2>
+      <pre tabindex="0" data-testid="linux-commands">tar -xzf Fetchly-linux-x64.tar.gz
+./Fetchly/Fetchly</pre>
+      <p>If it doesn’t start on Debian or Ubuntu, install the desktop libraries it uses:</p>
+      <pre tabindex="0" data-testid="linux-libraries">sudo apt install libx11-6 libice6 libsm6 libfontconfig1</pre>
+
+      <h2 id="verify">Check the download</h2>
+      <p>To make sure that your file is the one that was published, compare its checksum with the line in <a href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>.</p>
+      <pre tabindex="0" data-testid="checksum-commands"><s># Windows, in PowerShell</s>
+Get-FileHash Fetchly-windows-x64.zip
+<s># macOS</s>
+shasum -a 256 Fetchly-macos-apple-silicon.zip
+<s># Linux</s>
+sha256sum Fetchly-linux-x64.tar.gz</pre>
+
+      <h2 id="update">Update or remove it</h2>
+      <p>The app doesn’t update itself. To update, download the new version and replace the old one. Your projects are separate files, so they stay as they are.</p>
+      <p>To remove the app, delete it. It also keeps your choice of theme in a small <code>Fetchly</code> folder: in <code>%APPDATA%</code> on Windows, <code>~/Library/Application Support</code> on a Mac and <code>~/.config</code> on Linux.</p>
+
+      <h2 id="source">Start it from source</h2>
+      <!-- else -->
+      <p class="lead">The first ready-made download is on its way. Until then, you can start the app from its source in a few minutes, on Windows, macOS or Linux.</p>
+      <h2 id="source">Start it from source</h2>
+      <!-- end -->
+      <ol>
+        <li>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" data-testid="dotnet-link">.NET 10 SDK</a> and <a href="https://git-scm.com/downloads" data-testid="git-link">Git</a>.</li>
+        <li>Open a terminal and run these commands. The last one builds the app and opens it.</li>
+      </ol>
+      <pre tabindex="0" data-testid="start-commands">git clone https://github.com/o0lp/fetchly-app
+cd fetchly-app
+dotnet run --project src/Fetchly.App.Desktop -c Release</pre>
+      <p>To update, run <code>git pull</code> in that folder and start the app again.</p>
+
+      <h2 id="command-line">Only need the command line?</h2>
+      <p>Build servers don’t need the desktop app. See <a href="/run-api-tests-in-ci" data-testid="ci-link">how to run your tests in CI</a>.</p>
+      <div class="actions"><a class="button" href="/guide" data-testid="next-guide">Next: make your first test</a></div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

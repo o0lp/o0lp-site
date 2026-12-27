@@ -9,6 +9,7 @@
    Set `ads` to `false` if the site has little content yet. A site with only `host` and `redirect` sends every visitor to another address.
 2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link).
 3. If the main site should list it, add the project to `sites/home/projects.json` and a picture for it to `sites/home/build.mjs`. The tile links to the new site as soon as its folder is named after the project's `id`.
+4. Add the site to the table in [keeping-in-step.md](keeping-in-step.md), and the rule about the website to the `AGENTS.md` of its project.
 
 Everything in the folder is published except `site.json` and `build.mjs`.
 
@@ -36,6 +37,8 @@ export default async function build({ source, out, root, site, sites, config }) 
   // Write finished .html pages, with the comments above in them, into `out`.
 }
 ```
+
+The guides of Softly, Fetchly and Waitr are made this way. See [packages/README.md](../packages/README.md).
 
 ## A site in another repository
 

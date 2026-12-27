@@ -11,12 +11,7 @@
   </head>
   <body>
     <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
-    <header class="wrap top" data-testid="site-header">
-      <a class="brand" href="/" data-testid="home-link">Fetchly App</a>
-      <a href="/import-openapi-and-postman" data-testid="nav-import">Import an API</a>
-      <a href="/run-api-tests-in-ci" data-testid="nav-ci">Run in CI</a>
-      <a href="https://github.com/o0lp/fetchly-app" data-testid="nav-github">GitHub</a>
-    </header>
+    <!-- app:header import-openapi-and-postman -->
     <main id="main" class="article" data-testid="main-content"><div class="wrap">
       <h1>Start from the API you already have</h1>
       <p class="lead">Nothing is sent when you import. You choose which requests become tests, and you press Run.</p>
@@ -46,15 +41,8 @@
         <li>Sign-in flows that need a browser are not supported. Bearer tokens, Basic, API keys and OAuth client credentials are.</li>
       </ul>
       <p>The <a href="https://github.com/o0lp/fetchly-app#import-support-and-limits" data-testid="limits-link">README</a> has the complete list.</p>
-      <div class="actions"><a class="button" href="/#start" data-testid="get-started">Get started</a></div>
+      <div class="actions"><a class="button" href="/download" data-testid="get-started">Get the app</a></div>
     </div></main>
-    <footer class="band panel" data-testid="site-footer">
-      <div class="wrap">
-        <h2>Support Fetchly App</h2>
-        <p>One independent developer builds this. Sponsorship pays for the time, and is separate from a commercial license.</p>
-        <!-- shared:support -->
-        <!-- shared:footer -->
-      </div>
-    </footer>
+    <!-- app:footer -->
   </body>
 </html>

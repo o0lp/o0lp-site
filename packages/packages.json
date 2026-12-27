@@ -1,0 +1,131 @@
+{
+  "softly": {
+    "name": "Softly",
+    "repo": "softly",
+    "ref": "v1.1.1",
+    "docs": [
+      {
+        "slug": "getting-started",
+        "nav": "Getting started",
+        "title": "Getting started with soft assertions in C#",
+        "description": "Install Softly, write your first soft assertions in C#, and make a .NET test fail once with every problem it found."
+      },
+      {
+        "slug": "assertions",
+        "nav": "Assertions",
+        "title": "Soft assertions for strings, numbers, JSON and HTTP",
+        "description": "Every kind of Softly assertion for .NET tests: strings, numbers, collections, JSON, HTTP status codes, exceptions and object comparison, with C# examples."
+      },
+      {
+        "slug": "framework-adapters",
+        "nav": "MSTest, NUnit and xUnit",
+        "title": "Soft assertions in MSTest, NUnit and xUnit",
+        "description": "Set up Softly soft assertions with MSTest, NUnit, xUnit v2 or xUnit v3, by inheriting a base class or calling it from your own setup and teardown."
+      },
+      {
+        "slug": "logging",
+        "nav": "Logs and reports",
+        "title": "Test logs, reports and masked secrets",
+        "description": "Write a readable text or JSON log for each .NET test, attach screenshots to failures, and keep passwords and tokens out of the output."
+      },
+      {
+        "slug": "migration",
+        "nav": "Moving from other libraries",
+        "title": "Moving from FluentAssertions, Shouldly or Assert",
+        "description": "Softly equivalents for FluentAssertions, AwesomeAssertions, Shouldly, MSTest, NUnit and xUnit assertions, and the differences to check when you convert."
+      },
+      {
+        "slug": "troubleshooting",
+        "nav": "Troubleshooting",
+        "title": "Troubleshooting soft assertions",
+        "description": "Why a test passes although a soft assertion failed, why log files or line numbers are missing, and how to fix each one in Softly."
+      },
+      {
+        "slug": "api-reference",
+        "nav": "API map",
+        "title": "API map",
+        "description": "The public types of the Softly NuGet package, grouped by task, with links to their source code."
+      }
+    ]
+  },
+  "fetchly": {
+    "name": "Fetchly",
+    "repo": "fetchly",
+    "ref": "v1.1.0",
+    "docs": [
+      {
+        "slug": "getting-started",
+        "nav": "Getting started",
+        "title": "Getting started with API tests in C#",
+        "description": "Install Fetchly, send your first HTTP request from a .NET test, read a typed JSON response, and copy a complete MSTest example."
+      },
+      {
+        "slug": "requests",
+        "nav": "Building requests",
+        "title": "Building HTTP requests in C#",
+        "description": "URLs, path and query parameters, JSON bodies, forms, file uploads, headers and timeouts for .NET API tests with Fetchly."
+      },
+      {
+        "slug": "responses",
+        "nav": "Responses and errors",
+        "title": "Reading responses, errors and typed JSON",
+        "description": "How Fetchly returns 4xx and 5xx responses to your test, when it reads typed JSON, and how to log a failed call without leaking tokens."
+      },
+      {
+        "slug": "clients",
+        "nav": "HttpClient and parallel tests",
+        "title": "HttpClient lifetime and parallel API tests",
+        "description": "Use the shared client or bring your own HttpClient: base addresses, cookies, cancellation, disposal and safe parallel API tests in .NET."
+      },
+      {
+        "slug": "recipes",
+        "nav": "Recipes",
+        "title": "API testing recipes for C#",
+        "description": "Short C# recipes for API tests: bearer tokens, setup calls, error payloads, file upload and download, polling a job, and failure reports."
+      },
+      {
+        "slug": "api-reference",
+        "nav": "API map",
+        "title": "API map",
+        "description": "The public types of the Fetchly NuGet package, grouped by task, with links to their source code."
+      }
+    ]
+  },
+  "waitr": {
+    "name": "Waitr",
+    "repo": "waitr",
+    "ref": "v1.1.0",
+    "docs": [
+      {
+        "slug": "getting-started",
+        "nav": "Getting started",
+        "title": "Getting started: wait for a condition in C#",
+        "description": "Install Waitr and replace Thread.Sleep in a .NET test with a wait that stops as soon as the condition is true."
+      },
+      {
+        "slug": "polling",
+        "nav": "Polling",
+        "title": "Polling with timeouts and cancellation in C#",
+        "description": "Poll a condition or an async value in C# with a timeout, an interval and a cancellation token, and get a timeout message that says what was missing."
+      },
+      {
+        "slug": "browser-waits",
+        "nav": "Selenium and Playwright",
+        "title": "Selenium and Playwright waits in C#",
+        "description": "Explicit Selenium waits without a clashing implicit wait, and Playwright waits for a group of elements or for page readiness, in C#."
+      },
+      {
+        "slug": "compatibility",
+        "nav": "Compatibility",
+        "title": "Compatibility and timing guarantees",
+        "description": "Supported .NET versions, what Waitr promises not to break, how it differs from Polly, Selenium and Playwright waits, and its timing limits."
+      },
+      {
+        "slug": "api-reference",
+        "nav": "API map",
+        "title": "API map",
+        "description": "The public methods of the Waitr, Waitr.Selenium and Waitr.Playwright NuGet packages, with links to their source code."
+      }
+    ]
+  }
+}
