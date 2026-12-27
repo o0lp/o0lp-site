@@ -2,12 +2,6 @@
 
 Work we plan to do, most important first. Delete an item in the pull request that finishes it.
 
-## Next
-
-- Put the AdSense publisher ID in `config.json`. See [google.md](google.md#adsense).
-
-## Later
-
 - Write articles or guides for o0lp.com. AdSense and search both need more than a list of projects.
 - Put trailers on `soon.o0lp.com` when they are ready to be public. Add them to `sites/soon/trailers.js`.
 - Show the downloads on fetchly-app.o0lp.com once Fetchly App 0.2.0 is released: set `"release": "0.2.0"` in `sites/fetchly-app/site.json`. Until then it explains how to start the app from source. Do the same for every later release.
