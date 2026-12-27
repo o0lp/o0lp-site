@@ -20,7 +20,7 @@ const topics = (prefix, current) => guide.map(([group, pages]) => `<div><h3>${gr
 
 /** Puts the text of a guide page into the page that all of them share. */
 export function guidePage(source, name) {
-  const [, title, description, heading, body] = source.match(/^<!-- guide:page\ntitle: (.+)\ndescription: (.+)\nheading: (.+)\n-->\n([\s\S]+)$/) ?? [];
+  const [, title, description, heading, body] = source.replaceAll('\r\n', '\n').match(/^<!-- guide:page\ntitle: (.+)\ndescription: (.+)\nheading: (.+)\n-->\n([\s\S]+)$/) ?? [];
   const place = guidePages.findIndex(([page]) => page === name);
   if (!body || place < 0) throw new Error(`sites/construction-estimator/guide/${name}.html needs its title, description and heading at the top, and a place in the list in build.mjs.`);
   const next = guidePages[place + 1];

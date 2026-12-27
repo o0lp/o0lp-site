@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { fill, guide } from '../sites/construction-estimator/build.mjs';
+import { fill, guide, guidePage } from '../sites/construction-estimator/build.mjs';
 
 test('a release turns on every download, and without one the page explains the source', async () => {
   const page = readFileSync('sites/construction-estimator/download.html', 'utf8');
@@ -69,4 +69,9 @@ test('the page and its pictures change to each theme of the app', async ({ page 
   }
   expect(seen.size).toBe(4);
   expect(missing).toEqual([]);
+});
+
+test('a guide page is the same with the line endings of Windows', () => {
+  const source = readFileSync('sites/construction-estimator/guide/files.html', 'utf8').replaceAll('\r\n', '\n');
+  expect(guidePage(source.replaceAll('\n', '\r\n'), 'files')).toBe(guidePage(source, 'files'));
 });
