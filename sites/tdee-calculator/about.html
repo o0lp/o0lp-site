@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About this TDEE calculator and how it is checked</title>
+    <meta name="description" content="Who makes this TDEE calculator, how its numbers are tested, how sources are chosen, what it is not suited for, and how to report a mistake.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Calculator</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>How this site is made and checked</h1>
+      <p class="lead">A free calculator from o0lp, made by one independent developer. No diet to sell, no supplements and no account.</p>
+      <h2>Who it is for</h2>
+      <p>Adults who want an estimate of the calories that keep their weight steady. It isn’t for anyone under 18, pregnant or breastfeeding, and it can’t replace advice from someone who knows your health.</p>
+      <p>No doctor or dietitian has reviewed this site. The main claims about the science link to their sources instead, so that you can check them.</p>
+      <h2>How the numbers are checked</h2>
+      <ul>
+        <li>The formula is the one published in 1990,<!-- cite:mifflin-1990 --> without changes. <a href="/how-tdee-is-calculated" data-testid="formula-link">Work it through by hand</a> and you get the same result.</li>
+        <li>Automated tests compare the calculator with worked examples each time the site changes.</li>
+        <li>The chart is made by the same code as the calculator, so the two always agree.</li>
+        <li>The code is <a href="https://github.com/o0lp/tdee-calculator" data-testid="code-link">public</a>.</li>
+      </ul>
+      <h2>How sources are chosen</h2>
+      <p>Peer-reviewed studies, with reviews of many studies first, and reports from public health bodies. We looked up each one and compared it with the sentence it supports, most recently in December 2026. For some papers that was the published summary, not the full text. When good sources disagree, or when we found no study, the page says so. They are all on the <a href="/references" data-testid="references-link">references page</a>.</p>
+      <h2>Privacy and money</h2>
+      <p>Your measurements are worked out in your browser and never sent anywhere. The site may show ads, and people can chip in. Neither changes what it tells you.</p>
+      <h2>Report a mistake</h2>
+      <p>Open an issue <a href="https://github.com/o0lp/o0lp-site/issues" data-testid="report-link">on GitHub</a>. Issues are public, so leave out personal details.</p>
+      <a class="cta" href="/#calculator" data-testid="calculate-link">Calculate mine</a>
+    </div></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

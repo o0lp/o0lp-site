@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Protein, carbs, fat and fiber: daily amounts explained</title>
+    <meta name="description" content="How much protein, carbohydrate, fat and fiber adults need in a day, how the gram ranges are worked out, and the research and guidelines each number comes from.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Calculator</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>Protein, carbs, fat and fiber</h1>
+      <p class="lead">Your TDEE says how much energy you use. This page is about what that energy is made of, and where the usual reference amounts come from.</p>
+      <h2>The reference amounts</h2>
+      <div class="scroll" role="region" aria-label="Reference amounts by nutrient" tabindex="0"><table data-testid="nutrient-table">
+        <thead><tr><th scope="col">Nutrient</th><th scope="col">Energy per gram</th><th scope="col">Share of calories</th><th scope="col">Daily amount</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Protein</th><td>4 kcal</td><td>10–35%</td><td>0.8 g per kg</td></tr>
+          <tr><th scope="row">Carbohydrate</th><td>4 kcal</td><td>45–65%</td><td>130 g</td></tr>
+          <tr><th scope="row">Fat</th><td>9 kcal</td><td>20–35%</td><td>none set</td></tr>
+          <tr><th scope="row">Fiber, ages 19–50</th><td>in carbohydrate</td><td>none set</td><td>38 g men, 25 g women</td></tr>
+        </tbody>
+      </table></div>
+      <p>The shares and daily amounts are the US and Canadian reference intakes for healthy adults.<!-- cite:dri-2005 --> The energy values are the general factors that food tables use. Alcohol has about 7 kcal per gram.<!-- cite:fao-2003 --></p>
+      <p>To turn a share into grams, take that share of your calories and divide by the energy per gram. For 2,633 kcal, 20% from fat is 527 kcal, and 527 ÷ 9 is 59 g.</p>
+      <h2>Protein</h2>
+      <p>The recommended 0.8 g per kg of body weight is meant to cover the needs of nearly all healthy adults.<!-- cite:wolfe-2017 --> For someone of 75 kg that is 60 g a day.</p>
+      <p>People who lift weights often eat more. A review of 49 trials found that protein supplements stopped adding muscle once total protein passed about 1.6 g per kg a day. The estimate is rough, with a likely range from 1.0 to 2.2.<!-- cite:morton-2018 --></p>
+      <p>Protein also costs the most to digest: 20–30% of its energy, against 5–10% for carbohydrate and 0–3% for fat.<!-- cite:westerterp-2004 --> You don’t need to correct for that, because digestion is already part of TDEE.</p>
+      <h2>Carbohydrate and fiber</h2>
+      <p>The 130 g a day is based on how much glucose the brain uses.<!-- cite:dri-2005 --> Where carbohydrate comes from matters too. The World Health Organization advises mostly whole grains, vegetables, fruit and pulses, with at least 400 g of vegetables and fruit and 25 g of fiber a day for adults.<!-- cite:who-2023 --></p>
+      <p>A large set of reviews compared people who ate the most fiber with people who ate the least. Those who ate the most had 15–30% fewer deaths and cases of heart disease, stroke, type 2 diabetes and bowel cancer, and the benefit was clearest at 25–29 g a day.<!-- cite:reynolds-2019 --> Much of this comes from following people over time, which shows a link but can’t prove the cause.</p>
+      <h2>Fat</h2>
+      <p>Guidelines differ here. The US and Canadian range is 20–35% of calories,<!-- cite:dri-2005 --> and the World Health Organization advises adults to stay at 30% or less. It also advises no more than 10% from saturated fat and 1% from trans fat.<!-- cite:who-2023 --></p>
+      <p>On 2,633 kcal, 10% from saturated fat is about 29 g.</p>
+      <h2>What these numbers are for</h2>
+      <p>They describe what suits most healthy adults. They are not a diet plan. Kidney disease, diabetes, pregnancy and many other things change what is right, so ask a doctor or dietitian if any of these apply to you.</p>
+      <a class="cta" href="/#calculator" data-testid="calculate-link">Calculate mine</a>
+    </div></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,6 +1,7 @@
-// Fills in the tables of tdee-chart.html, so that they always agree with the calculator.
+// Fills in what would otherwise have to be kept in step by hand: the chart, the citation numbers and the breadcrumbs.
+// <!-- cite:some-id --> becomes a numbered link to the entry with that id in references.html, numbered in page order.
 // calculator.js is a copy of public/calculator.js in o0lp/tdee-calculator. Change it there first, where its own tests are.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ACTIVITY_LEVELS, calculateTdee } from './calculator.js';
 
@@ -15,11 +16,42 @@ export function chart(sex) {
     return `<tr><th scope="row">${weight} kg<br>${whole.format(weight / 0.45359237)} lb</th>${cells.join('')}</tr>`;
   });
   const heads = Object.keys(ACTIVITY_LEVELS).map((activity) => `<th scope="col">${columns[activity]}</th>`);
-  return `<div class="scroll"><table data-testid="chart-${sex}"><thead><tr><th scope="col">Weight</th>${heads.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  return `<div class="scroll" role="region" aria-label="Calories by weight, ${sex}" tabindex="0"><table data-testid="chart-${sex}"><thead><tr><th scope="col">Weight</th>${heads.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
-export default async function ({ out }) {
-  const file = join(out, 'tdee-chart.html');
-  const html = await readFile(file, 'utf8');
-  await writeFile(file, html.replace(/<!-- chart:(female|male) -->/g, (_, sex) => chart(sex)));
+const trail = (host, file, html) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'TDEE Calculator', item: `https://${host}/` },
+    { '@type': 'ListItem', position: 2, name: html.match(/<h1>(.*?)<\/h1>/)[1], item: `https://${host}/${file.replace('.html', '')}` },
+  ],
+});
+
+export default async function ({ out, site }) {
+  const references = await readFile(join(out, 'references.html'), 'utf8');
+  const sources = [...references.matchAll(/<li id="([^"]+)" data-short="([^"]+)">/g)].map(([, id, name]) => ({ id, name }));
+  const used = new Set();
+  for (const file of (await readdir(out)).filter((name) => name.endsWith('.html'))) {
+    let html = await readFile(join(out, file), 'utf8');
+    let count = 0;
+    html = html
+      .replace(/<!-- chart:(female|male) -->/g, (_, sex) => chart(sex))
+      .replace(/<!-- cite:([\w-]+) -->/g, (_, id) => {
+        const index = sources.findIndex((source) => source.id === id);
+        if (index < 0) throw new Error(`sites/tdee-calculator/${file} cites ${id}, which is not in references.html.`);
+        used.add(id);
+        count += 1;
+        return `&#8288;<span class="cite"><a href="/references#${id}" aria-label="Source ${index + 1}: ${sources[index].name}" data-testid="cite-${count}">${index + 1}</a></span>`;
+      });
+    if (file === 'references.html') {
+      html = html.replace(/<ol class="refs">\s*<li id="([^"]+)"/g, (list, id) => list.replace('<ol', `<ol start="${sources.findIndex((source) => source.id === id) + 1}"`));
+    }
+    if (!['index.html', '404.html'].includes(file)) {
+      html = html.replace('<!-- shared:head -->', (head) => `<script type="application/ld+json">${JSON.stringify(trail(site.host, file, html))}</script>\n    ${head}`);
+    }
+    await writeFile(join(out, file), html);
+  }
+  const unused = sources.filter(({ id }) => !used.has(id));
+  if (unused.length) throw new Error(`references.html lists sources that no page cites: ${unused.map(({ id }) => id).join(', ')}.`);
 }
