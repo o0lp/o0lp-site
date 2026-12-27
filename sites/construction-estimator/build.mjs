@@ -2,6 +2,7 @@
 // To announce a release, set "release" in site.json to its version. Until then the pages explain how to start the app from source.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { licenseSale } from '../../scripts/license-sale.mjs';
 
 const links = [['guide', 'Guide'], ['construction-estimate-example', 'Example estimate']];
 
@@ -66,14 +67,14 @@ const header = (current, release) => `<header class="wrap top" data-testid="site
 const footer = `<footer class="deep band" data-testid="site-footer">
       <div class="wrap">
         <h2>Support the work</h2>
-        <p>Construction Estimator is free and open source, and made by one independent developer.</p>
+        <p>Construction Estimator is made by one independent developer. Sponsorship pays for the time, and is separate from a commercial license.</p>
         <!-- shared:support -->
         <nav class="more" aria-label="More" data-testid="footer-links">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="https://github.com/o0lp/construction-estimator/blob/main/docs/ROADMAP.md" data-testid="footer-roadmap">Roadmap</a>
           <a href="https://github.com/o0lp/construction-estimator/issues" data-testid="footer-issues">Report a problem</a>
-          <a href="https://github.com/o0lp/construction-estimator/blob/main/LICENSE" data-testid="footer-license">MIT license</a>
+          <a href="/license" data-testid="footer-license">License</a>
         </nav>
         <!-- shared:footer -->
       </div>
@@ -94,6 +95,7 @@ export default async function ({ out, site }) {
   if (missing.length) throw new Error(`sites/construction-estimator/guide needs ${missing.map(([page]) => `${page}.html`).join(', ')}, because the app links there.`);
   for (const page of written) await writeFile(join(out, 'guide', `${page}.html`), guidePage(await readFile(join(out, 'guide', `${page}.html`), 'utf8'), page));
   for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
-    await writeFile(join(out, file), fill(await readFile(join(out, file), 'utf8'), site.release));
+    const html = fill(await readFile(join(out, file), 'utf8'), site.release);
+    await writeFile(join(out, file), html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'construction-estimator')));
   }
 }
