@@ -144,7 +144,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
 .prose button.busy::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: 10px; border: 3px solid rgb(255 255 255 / .4); border-top-color: #fff; border-radius: 50%; vertical-align: -.15em; animation: turn .8s linear infinite; }
 @keyframes turn { to { rotate: 1turn; } }
 .contact .sending:empty { display: none; }
-#contact-sent { padding: 26px 28px 30px; border: 2px solid #0c7a5e; border-radius: 12px; background: #eef8f4; }
+#contact-sent { padding: 26px 28px; border: 2px solid #0c7a5e; border-radius: 12px; background: #eef8f4; }
 #contact-sent h2 { display: flex; align-items: center; gap: 12px; margin: 0; }
 .contact .problem { color: #b3261e; font-weight: 600; }
 .contact .problem:empty { display: none; }
