@@ -20,12 +20,14 @@
       <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
       <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
       <a href="/references" data-testid="nav-references">References</a>
+      <a href="/help" data-testid="nav-help">Help</a>
     </header>
     <main id="main" data-testid="main-content">
       <div class="wrap hero">
         <section id="calculator" aria-labelledby="title" data-testid="calculator">
           <h1 id="title">How many calories do you use in a day?</h1>
           <p class="lead">Your TDEE, or total daily energy expenditure, is roughly what you can eat to stay at your current weight. Six details give you an estimate.</p>
+          <p class="helper"><a href="/help#fill-in" data-testid="help-form">How to fill this in, step by step</a></p>
           <form id="calculator-form" data-testid="calculator-form">
             <fieldset class="wide"><legend>Units</legend>
               <div class="toggle">
@@ -81,6 +83,7 @@
           </dl>
           <p class="foot">An estimate from the Mifflin-St Jeor equation.<!-- cite:mifflin-1990 --> The ranges are general references for adults,<!-- cite:dri-2005 --> not targets chosen for you, and the three highest numbers don’t add up to one day.</p>
         </section>
+        <p class="helper"><a href="/help#read-result" data-testid="help-result">How to read this label</a></p>
         <div class="actions" id="result-actions" hidden data-testid="result-actions">
           <button type="button" id="copy-result" data-testid="copy-result">Copy result</button>
           <button type="button" id="print-result" data-testid="print-result">Print</button>
@@ -95,6 +98,7 @@
             <h2 id="levels-title">Activity changes the answer most</h2>
             <p>Your age, height and weight are easy to measure. How active you are is a guess, and it can move the result by hundreds of calories. Look at the level above and below yours before you trust one number.</p>
             <p id="levels-note" data-testid="levels-note">The example person at each activity level.</p>
+            <p class="helper"><a href="/help#compare-levels" data-testid="help-levels">How to compare levels</a></p>
           </div>
           <div class="bars">
             <div class="bar" id="level-sedentary" data-testid="level-sedentary"><b>Mostly sitting</b><strong>2,039</strong><i></i></div>
@@ -134,6 +138,7 @@
         <div class="wrap">
           <h2 id="guides-title">Understand your number</h2>
           <div class="guides">
+            <a href="/help" data-testid="guide-help"><b>How to use the calculator</b><span>Every feature, step by step, with pictures.</span></a>
             <a href="/how-tdee-is-calculated" data-testid="guide-formula"><b>How TDEE is calculated</b><span>The Mifflin-St Jeor equation, worked through step by step, and what it leaves out.</span></a>
             <a href="/activity-multipliers" data-testid="guide-activity"><b>Choosing an activity level</b><span>What 1.2, 1.375, 1.55 and 1.725 mean for an ordinary week.</span></a>
             <a href="/tdee-chart" data-testid="guide-chart"><b>TDEE chart by weight</b><span>Look up maintenance calories without filling in anything.</span></a>
@@ -149,7 +154,7 @@
         <div>
           <!-- shared:support -->
           <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
-          <p class="fine"><a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <p class="fine"><a href="/help" data-testid="help-link">Step-by-step help</a> · <a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
           <!-- shared:footer -->
         </div>
       </div>
