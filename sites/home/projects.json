@@ -46,7 +46,7 @@
   },
   {
     "id": "soon", "group": "games", "name": "Untitled game", "kind": "Coming soon to Steam",
-    "text": "I’m making a game. That is all I’m saying for now. Trailers will appear on its own page.",
+    "text": "A new game is in development. The trailer and release date will be announced on its page.",
     "action": "Go to the page"
   }
 ]
