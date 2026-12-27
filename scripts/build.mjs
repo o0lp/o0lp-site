@@ -1,0 +1,125 @@
+// Turns each folder in sites/ into static files in dist/<name>/, with a Cloudflare configuration in dist/workers/.
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { join, relative, sep } from 'node:path';
+import { checkPage, checkSite } from './check.mjs';
+
+export const root = fileURLToPath(new URL('../', import.meta.url));
+const at = (...parts) => join(root, ...parts);
+const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
+const escape = (text) => text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
+
+/** "guides/index.html" is served at /guides, and "guides/first.html" at /guides/first. */
+export const pagePath = (file) => `/${file.split(sep).join('/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')}`;
+
+const SECURITY = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  // no-transform keeps Cloudflare from adding its own analytics script.
+  'Cache-Control': 'public, max-age=0, must-revalidate, no-transform',
+};
+const GOOGLE = 'https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com';
+const FRAMES = "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+// AdSense loads from addresses that Google doesn't publish and changes without notice, so a site with ads can't list them.
+const policy = (ads) => ads ? FRAMES
+  : `default-src 'self'; script-src 'self' ${GOOGLE}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com ${GOOGLE}; connect-src 'self' ${GOOGLE}; frame-src https://www.youtube-nocookie.com; ${FRAMES}`;
+
+export const headers = (site) => ({ ...SECURITY, 'Content-Security-Policy': policy(site.ads) });
+
+function fill(html, { site, config, file }) {
+  const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim();
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+  const missing = file === '404.html';
+  const url = `https://${site.host}${pagePath(file)}`;
+  const head = (options) => {
+    const ads = site.ads && !missing && !/\bads=off\b/.test(options);
+    return [
+      missing ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`,
+      `<meta property="og:type" content="website">`,
+      `<meta property="og:site_name" content="${escape(site.name)}">`,
+      `<meta property="og:title" content="${title?.replaceAll('"', '&quot;')}">`,
+      `<meta property="og:description" content="${description}">`,
+      missing ? '' : `<meta property="og:url" content="${url}">`,
+      `<meta property="og:image" content="https://${site.host}/social.png">`,
+      '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      `<meta name="theme-color" content="${site.themeColor}">`,
+      '<link rel="icon" href="/icon.svg" type="image/svg+xml">',
+      config.adsensePublisherId && site.ads ? `<meta name="google-adsense-account" content="${config.adsensePublisherId}">` : '',
+      `<script src="/shared/site.js" data-ads="${ads}" defer></script>`,
+    ].filter(Boolean).join('\n    ');
+  };
+  return html
+    .replace(/<!-- shared:head( [^>]*)? -->/, (_, options = '') => head(options))
+    .replace('<!-- shared:support -->', () => `<div class="shared-support" data-testid="support-links"><a class="shared-support-sponsor" href="${config.sponsor}" data-testid="github-sponsors">Sponsor on GitHub</a> <a class="shared-support-coffee" href="${config.coffee}" data-testid="buy-me-a-coffee">Buy me a coffee</a></div>`)
+    .replace('<!-- shared:footer -->', () => `<nav class="shared-footer" aria-label="Site" data-testid="site-links"><a href="https://o0lp.com/" data-testid="all-projects-link">${site.host === 'o0lp.com' ? 'o0lp.com' : 'More from o0lp'}</a> <a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> <button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button></nav>`);
+}
+
+export async function loadSites() {
+  const names = (await readdir(at('sites'), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map(({ name }) => name).sort();
+  return Promise.all(names.map(async (name) => ({ folder: name, ...await json(at('sites', name, 'site.json')) })));
+}
+
+export async function build() {
+  const config = await json(at('config.json'));
+  if (config.adsensePublisherId && !/^ca-pub-\d{16}$/.test(config.adsensePublisherId)) throw new Error('adsensePublisherId in config.json must look like ca-pub-0000000000000000.');
+  const sites = await loadSites();
+  await rm(at('dist'), { recursive: true, force: true });
+  await mkdir(at('dist/workers'), { recursive: true });
+  const problems = [];
+
+  for (const site of sites) {
+    const source = at('sites', site.folder);
+    const out = at('dist', site.folder);
+    const worker = {
+      name: `o0lp-${site.folder}`,
+      compatibility_date: '2026-12-01',
+      workers_dev: false,
+      preview_urls: false,
+      routes: [{ pattern: site.host, custom_domain: true }],
+    };
+
+    if (site.redirect) {
+      await writeFile(at('dist/workers', `${site.folder}.js`), `export default {\n  fetch(request) {\n    const url = new URL(request.url);\n    url.protocol = 'https:';\n    url.hostname = '${site.redirect}';\n    return Response.redirect(url.href, 301);\n  },\n};\n`);
+      await writeFile(at('dist/workers', `${site.folder}.json`), JSON.stringify({ ...worker, main: `${site.folder}.js` }, null, 2));
+      continue;
+    }
+
+    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs'].includes(relative(source, path)) });
+    // A site can make some of its own files, such as guides from Markdown.
+    if (existsSync(join(source, 'build.mjs'))) await (await import(pathToFileURL(join(source, 'build.mjs')).href)).default({ source, out, root, site, sites, config });
+
+    await mkdir(join(out, 'shared'), { recursive: true });
+    await cp(at('shared/site.css'), join(out, 'shared/site.css'));
+    const script = await readFile(at('shared/site.js'), 'utf8');
+    await writeFile(join(out, 'shared/site.js'), script.replace('__ANALYTICS_ID__', config.analyticsId).replace('__PUBLISHER_ID__', config.adsensePublisherId));
+
+    const files = (await readdir(out, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => relative(out, join(entry.parentPath, entry.name)));
+    const pages = [];
+    for (const file of files.filter((name) => name.endsWith('.html')).sort()) {
+      const before = await readFile(join(out, file), 'utf8');
+      const html = fill(before, { site, config, file });
+      await writeFile(join(out, file), html);
+      const page = { file, path: pagePath(file), html };
+      problems.push(...checkPage(before, page).map((problem) => `sites/${site.folder}/${file}: ${problem}`));
+      pages.push(page);
+    }
+    problems.push(...checkSite(pages, files.map((file) => file.split(sep).join('/'))).map((problem) => `sites/${site.folder}: ${problem}`));
+
+    const listed = pages.filter(({ file, html }) => file !== '404.html' && !/<meta name="robots" content="[^"]*noindex/.test(html));
+    await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(({ path }) => `  <url><loc>https://${site.host}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
+    await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${site.host}/sitemap.xml\n`);
+    // Google reads ads.txt only at the main domain. It covers the subdomains.
+    if (site.host === 'o0lp.com' && config.adsensePublisherId) await writeFile(join(out, 'ads.txt'), `google.com, ${config.adsensePublisherId.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
+    await writeFile(join(out, '_headers'), `/*\n${Object.entries(headers(site)).map(([name, value]) => `  ${name}: ${value}`).join('\n')}\n`);
+    await writeFile(at('dist/workers', `${site.folder}.json`), JSON.stringify({ ...worker, assets: { directory: `../${site.folder}`, not_found_handling: '404-page', html_handling: 'drop-trailing-slash' } }, null, 2));
+    console.log(`${site.host}: ${listed.length} page${listed.length === 1 ? '' : 's'}`);
+  }
+
+  if (problems.length) throw new Error(`Fix these pages:\n${problems.map((problem) => `  ${problem}`).join('\n')}`);
+  return sites;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await build().catch((error) => { console.error(error.message); process.exitCode = 1; });
