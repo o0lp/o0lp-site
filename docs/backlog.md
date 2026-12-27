@@ -14,3 +14,4 @@ Work we plan to do, most important first. Delete an item in the pull request tha
 - Point the NuGet project address of Softly, Fetchly and Waitr at their new sites in the next release of each. It is set in the package's own repository.
 - Update the package sites by themselves after a release, instead of by hand with `npm run guides`.
 - Turn on ads for construction-estimator.o0lp.com when the app can make an estimate or the site has more guides.
+- Use `CoverageEvidence` from Softly.Automation.Execution in `automation/` instead of the classes there, once version 0.6.0 is published. Do the same in practice-automation.
