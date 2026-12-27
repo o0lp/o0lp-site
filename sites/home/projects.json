@@ -6,7 +6,7 @@
   },
   {
     "id": "automation-framework", "group": "testing", "name": "Softly.Automation", "kind": "NuGet packages", "address": "https://o0lp.github.io/automation-framework/", "code": "https://github.com/o0lp/automation-framework",
-    "text": "A test framework for .NET. One base class brings API, browser and end-to-end tests together in MSTest, NUnit or xUnit.",
+    "text": "A test framework for .NET. One base class brings API, browser, mobile and end-to-end tests together in MSTest, NUnit or xUnit.",
     "action": "Read the docs"
   },
   {
