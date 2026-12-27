@@ -46,6 +46,23 @@ public sealed class OtherSiteTests : BrowserTest
         colors.HasCount(3, "different backgrounds");
     }
 
+    [Test]
+    public async Task The_estimator_and_its_pictures_follow_the_theme()
+    {
+        await OpenAsync(Site.Named("construction-estimator"));
+        var colors = new HashSet<string>();
+        foreach (var theme in new[] { "graphite", "daylight", "spruce", "blueprint" })
+        {
+            await Get($"theme-{theme}").CheckAsync();
+            await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-theme", theme);
+            await Get("building-shot").ScrollIntoViewIfNeededAsync();
+            await Page.WaitForFunctionAsync("theme => { const image = document.querySelector('[data-testid=building-shot]'); return image.complete && image.naturalWidth > 0 && image.currentSrc.includes(`/${theme}/`); }", theme);
+            colors.Add(await Page.EvaluateAsync<string>("getComputedStyle(document.body).backgroundColor"));
+        }
+
+        colors.HasCount(4, "different backgrounds");
+    }
+
     [TestCase("faq-dotnet")]
     [TestCase("faq-postman")]
     [TestCase("faq-send")]
