@@ -46,7 +46,7 @@ Every project also has a tile in `sites/home/projects.json`.
 | softly, fetchly, waitr | `sites/<name>` | After each release, follow [packages/README.md](../packages/README.md). The guides are copied from the release, and the home page is written by hand. |
 | automation-framework | In its own repository | Merging there publishes its `docs/` and `website/`. Only the tile is here. |
 | practice-automation | In its own repository | Merging there publishes it. Only the tile is here. It names the languages of the course. |
-| fetchly-app | `sites/fetchly-app` | The guide, features, import limits, commands, pictures of the app, license and downloads. `license.html` has the limits for free use. Released apps link to it, so keep its address. |
+| fetchly-app | `sites/fetchly-app` | The guide, features, import limits, commands, pictures of the app, license and downloads. After a release, set `release` in its `site.json`. `license.html` has the limits for free use. Released apps link to it, so keep its address. |
 | tdee-calculator | `sites/tdee-calculator` | `calculator.js` is a copy of `public/calculator.js` there. After a change to the formula, copy it, then check the pages that explain it and their sources in `references.html`. |
 | construction-estimator | `sites/construction-estimator` | What the app can and can’t do yet, its themes, and pictures of it. The step-by-step pages in `guide/`: the app links to them, so never rename or remove one. After a release, set `release` in its `site.json`. `license.html` has the limits for free use. Released apps link to it, so keep its address. |
 | game-starter-kit | `sites/game-starter-kit` | What is in the kit. Its repository is private, so don't link to it or copy its text. |
