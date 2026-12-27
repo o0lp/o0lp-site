@@ -23,6 +23,14 @@ This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.m
 
 Every feature has step-by-step instructions at https://tdee-calculator.o0lp.com/help (`sites/tdee-calculator/help.html`), and the calculator links to them. In every pull request that touches that site, review the guide for what you changed. Update the steps and pictures when a label, step, limit or feature changed, and add a section and a help link for a new feature. Never rename or remove a guide address or section id, because people link to it. Say in the pull request which parts of the guide you reviewed and what changed, or that nothing had to. Take its pictures again with `node scripts/tdee-help-pictures.mjs` after a build.
 
+## Backlog
+
+Planned work is in [docs/BACKLOG.md](docs/BACKLOG.md), in the format of the [backlog standard](docs/backlog-standard.md).
+
+- When asked what to do next, use its suggested order. A direct request from the owner comes first.
+- When asked for new work, look for it there first. If an item covers it, tell the owner which one. If not, add it with acceptance criteria before you build it.
+- Update the item in the same pull request. Tick it only when its acceptance criteria were checked, not when the code is written. Add follow-up work that you find but don't do.
+
 ## Before finishing
 
 ```shell
@@ -34,4 +42,4 @@ npm run deploy:check
 
 Also run the suites in `automation/` when you change a page, a script or how the sites are served.
 
-For every pull request, check the README, `docs/` and this file against your change, fix what is stale, and summarize that in the description. Planned work is in [docs/backlog.md](docs/backlog.md): delete what you finish and add what you find.
+For every pull request, check the README, `docs/` and this file against your change, fix what is stale, and summarize that in the description.
