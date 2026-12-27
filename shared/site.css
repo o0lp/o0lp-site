@@ -1,0 +1,14 @@
+.shared-privacy {
+  position: fixed; z-index: 1000; inset: auto 16px 16px auto; box-sizing: border-box; width: min(400px, calc(100vw - 32px));
+  padding: 18px 20px; border: 1px solid #16161d; border-radius: 10px; background: #fff; color: #16161d;
+  font: 400 15px/1.5 system-ui, sans-serif; text-align: left; box-shadow: 0 12px 40px rgb(0 0 0 / .22);
+}
+.shared-privacy p { margin: 0 0 14px; }
+.shared-privacy a { color: inherit; text-decoration: underline; }
+.shared-privacy div { display: flex; gap: 10px; }
+.shared-privacy button {
+  flex: 1; min-height: 44px; padding: 8px 14px; border: 1px solid #16161d; border-radius: 6px;
+  background: #fff; color: #16161d; font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer;
+}
+.shared-privacy button:hover { background: #16161d; color: #fff; }
+.shared-privacy :focus-visible { outline: 3px solid #2f5bea; outline-offset: 2px; }
