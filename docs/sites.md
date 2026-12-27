@@ -37,6 +37,8 @@ export default async function build({ source, out, root, site, sites, config }) 
 }
 ```
 
+The guides of Softly, Fetchly and Waitr are made this way. See [packages/README.md](../packages/README.md).
+
 ## A site in another repository
 
 Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` and a link to `https://o0lp.com/privacy`. The site must be on a subdomain of o0lp.com.

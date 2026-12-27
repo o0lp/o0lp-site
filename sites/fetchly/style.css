@@ -1,0 +1,84 @@
+/* A dog, a lawn and a tennis ball. */
+@font-face { font-family: Gabarito; font-weight: 500; src: url(/fonts/gabarito-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Gabarito; font-weight: 800; src: url(/fonts/gabarito-800.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/figtree-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 700; src: url(/fonts/figtree-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url(/fonts/mono-400.woff2) format("woff2"); font-display: swap; }
+:root {
+  color-scheme: light;
+  --sky: #a9dcff; --lawn: #2f7d3b; --ball: #dcf23c; --navy: #142f55; --dog: #93431f;
+  --page: #fff; --ink: #142f55; --link: #0b5fa5; --focus: #0b5fa5; --soft: #e8f5ff; --line: #c5d9e8;
+  --code: #142f55; --code-ink: #fff; --code-key: #dcf23c; --code-text: #ffc799; --code-note: #a9bdd6; --code-name: #a9dcff;
+  --mark: #dcf23c; --mark-ink: #142f55; --radius: .6rem;
+  --display: Gabarito, "Trebuchet MS", system-ui, sans-serif; --body: Figtree, system-ui, sans-serif; --mono: "DM Mono", Consolas, monospace;
+}
+h1, h2, h3 { font-weight: 800; }
+.in { max-width: 74rem; margin: 0 auto; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding: 1rem max(5vw, 1.25rem); background: var(--sky); }
+.top a { color: var(--ink); text-decoration: none; }
+.brand { font: 800 1.8rem/1.2 var(--display); }
+.brand::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .35em; border-radius: 50%; background: radial-gradient(circle at -25% 50%, #0000 56%, #fff 57% 64%, #0000 65%), radial-gradient(circle at 125% 50%, #0000 56%, #fff 57% 64%, #0000 65%), var(--ball); vertical-align: -.08em; }
+.top nav { display: flex; gap: 1.4rem; }
+.top nav a { padding: .6rem 0; font-weight: 700; }
+.top nav a:hover { text-decoration: underline; }
+
+.hero { background: linear-gradient(#a9dcff, #d6efff); overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem 4rem; padding: clamp(1.2rem, 4vw, 3rem) max(5vw, 1.25rem) 0; max-width: 84rem; }
+.hero h1 { font-size: clamp(2.7rem, 6vw, 4.6rem); line-height: 1; }
+.hero p { font-size: 1.2rem; max-width: 38rem; margin: 1.2rem 0 1.6rem; }
+.install { display: flex; flex-wrap: wrap; gap: 1rem; }
+.install .code { margin: 0; }
+.install pre { padding-right: 6rem; font-size: 1rem; }
+.install .code pre { padding-top: 1.15rem; }
+.install .code button { opacity: 1; }
+.button { display: flex; align-items: center; min-height: 3.6rem; padding: 0 1.6rem; border-radius: var(--radius); background: var(--ball); color: var(--ink); font: 800 1.15rem var(--display); text-decoration: none; }
+.button:hover { text-decoration: underline; }
+.throw { background: #fff; border-radius: 1rem; padding: 1.4rem 1.6rem; align-self: start; }
+.throw h2 { font-size: 1.4rem; margin-bottom: .8rem; }
+.throw label { display: block; font-weight: 700; margin-bottom: 1rem; }
+.throw input, .throw select { display: block; width: 100%; min-height: 3rem; margin-top: .3rem; padding: 0 .8rem; border: 2px solid var(--navy); border-radius: var(--radius); background: #fff; color: var(--ink); font: 1rem var(--mono); }
+.hero .throw p { font-size: 1rem; margin: 0; }
+.yard { background: linear-gradient(#0000 82%, var(--lawn) 82%); padding: 0 max(3vw, .75rem); }
+#dog { display: block; width: 100%; height: clamp(9rem, 27vw, 20rem); margin: 0 auto; }
+.route { font: 27px var(--mono); fill: #fff; }
+.ball { font: 800 27px var(--display); fill: #142f55; }
+
+.lawn { background: var(--lawn); color: #fff; padding: 1.5rem max(5vw, 1.25rem) clamp(2.5rem, 5vw, 4rem); }
+.lawn h2 { font-size: 1.5rem; margin-bottom: .8rem; }
+.lawn pre { min-height: 13rem; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
+dl { margin: 0; display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+dt, dd { margin: 0; padding: .75rem 0; border-top: 1px solid #ffffff66; }
+dt { font-weight: 700; }
+dd { font-family: var(--mono); font-size: .95rem; overflow-wrap: anywhere; }
+
+.band { padding: clamp(3rem, 7vw, 5.5rem) max(5vw, 1.25rem); }
+.band h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); margin-bottom: 1rem; }
+.lead { font-size: 1.15rem; max-width: 42rem; }
+.ticks { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+.ticks li { position: relative; padding: 0 0 1rem 2.2rem; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .3rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--ball); box-shadow: inset 0 0 0 2px var(--navy); }
+.navy { background: var(--navy); color: #fff; }
+.navy a { color: var(--ball); }
+.navy pre { background: #fff; color: var(--ink); align-self: center; white-space: pre-wrap; overflow-wrap: anywhere; }
+.navy :not(pre) > code { background: #ffffff26; }
+.guides { list-style: none; padding: 0; margin: 0; }
+.guides a { display: block; padding: .85rem 0; border-bottom: 2px solid var(--line); font: 500 1.3rem/1.3 var(--display); text-decoration: none; }
+.guides a:hover { border-color: var(--navy); text-decoration: underline; }
+details { border-bottom: 2px solid var(--line); }
+summary { padding: .95rem 0; font-weight: 700; cursor: pointer; }
+p.together { margin-top: 2.5rem; }
+.lost-page { min-height: 60vh; padding: 4rem max(5vw, 1.25rem); }
+.lost-page h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+
+.shared-support, .shared-footer { background: var(--lawn); color: #fff; padding: 2rem max(5vw, 1.25rem) 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; }
+.shared-footer { padding-top: .5rem; padding-bottom: 2rem; }
+.shared-support a { padding: .8rem 1.5rem; border-radius: var(--radius); background: var(--ball); color: var(--ink); font: 800 1.1rem var(--display); text-decoration: none; }
+.shared-footer a, .shared-footer button { color: #fff; font: inherit; background: none; border: 0; padding: .6rem 0; text-decoration: underline; cursor: pointer; }
+.navy :focus-visible, .lawn :focus-visible, .shared-support :focus-visible, .shared-footer :focus-visible { outline-color: var(--ball); }
+@media (max-width: 56rem) {
+  .hero-in, .split { grid-template-columns: minmax(0, 1fr); }
+  dl { grid-template-columns: minmax(0, 1fr); }
+  dd { padding-top: 0; border: 0; }
+}

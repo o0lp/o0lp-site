@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fetchly | HTTP requests for C# API tests</title>
+<meta name="description" content="Free NuGet package for API testing in C#. Build an HTTP request, send it, and check the status, body, timing and headers. Error responses never throw.">
+<link rel="preload" href="/fonts/gabarito-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs.css">
+<link rel="stylesheet" href="/style.css">
+<!-- shared:head -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fetchly","description":"HTTP request and response helpers for .NET API tests.","url":"https://fetchly.o0lp.com/","codeRepository":"https://github.com/o0lp/fetchly","programmingLanguage":"C#","runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
+<header class="top" data-testid="site-header">
+<a class="brand" href="/" data-testid="home-link">Fetchly</a>
+<nav aria-label="Main">
+<a href="/docs" data-testid="docs-link">Guides</a>
+<a href="https://www.nuget.org/packages/Fetchly" data-testid="nuget-link">NuGet</a>
+<a href="https://github.com/o0lp/fetchly" data-testid="github-link">GitHub</a>
+</nav>
+</header>
+<main id="main" data-testid="main-content">
+<section class="hero" data-testid="hero">
+<div class="in hero-in">
+<div>
+<h1>Throw a request. Get everything back.</h1>
+<p>Fetchly sends HTTP requests from your C# API tests and brings back the status, body, headers and timing. A 404 or a 500 is a result to check, not an exception.</p>
+<div class="install">
+<pre tabindex="0"><code class="language-shell">dotnet add package Fetchly</code></pre>
+<a class="button" href="/docs/getting-started" data-testid="get-started-link">Get started</a>
+</div>
+</div>
+<form class="throw" id="throw" data-testid="request-form">
+<h2>Try it</h2>
+<label for="user">User id<input id="user" data-testid="user-input" value="42" maxlength="18" autocomplete="off" spellcheck="false"></label>
+<label for="status">The server answers<select id="status" data-testid="status-select"><option value="200">200 OK</option><option value="201">201 Created</option><option value="404">404 Not Found</option><option value="500">500 Internal Server Error</option></select></label>
+<p>Try <code>a/b</code> as the id, or leave it empty. Nothing is sent.</p>
+</form>
+</div>
+<div class="yard">
+<svg id="dog" viewBox="0 0 860 300" role="img" aria-label="A long dachshund with the request written along its body, carrying a ball marked with the status code">
+<g id="rear">
+<path d="M96 150C60 140 40 112 34 74c22 22 44 34 74 38z" fill="#7d3517"/>
+<path d="M150 190h46v62q0 14-14 14h-34q-8-10 2-22z" fill="#6a2b11"/>
+<path d="M96 190h52v62q0 14-14 14H92q-8-10 4-22z" fill="#93431f"/>
+<path d="M92 246h42q14 0 14 6 0 14-14 14H92q-8-10 0-20z" fill="#e09a5b"/>
+</g>
+<rect id="body" x="84" y="104" width="590" height="112" rx="56" fill="#93431f"/>
+<g id="front" transform="translate(674 0)">
+<path d="M-62 190h46v62q0 14-14 14h-34q-8-10 2-22z" fill="#6a2b11"/>
+<path d="M-26 186h52v66q0 14-14 14h-42q-8-10 4-22z" fill="#93431f"/>
+<path d="M-30 246h42q14 0 14 6 0 14-14 14h-42q-8-10 0-20z" fill="#e09a5b"/>
+<path d="M-90 104C-50 108-44 60-10 44 24 28 60 40 72 62l58 22q18 8 12 24-6 14-24 14l-62 2C50 170 40 216-14 216h-60z" fill="#93431f"/>
+<path d="M66 96q34 14 74 6-2 18-22 20l-62 2q-6-18 10-28z" fill="#e09a5b"/>
+<path d="M-4 48c-34 4-44 40-38 78 4 26 34 30 44 6 10-26 14-60-6-84z" fill="#6a2b11"/>
+<path d="M-18 150q34 22 66-10l-6 22q-28 26-62 8z" fill="#e23b2e"/>
+<circle cx="46" cy="70" r="7" fill="#142f55"/><circle cx="48.5" cy="67.5" r="2.2" fill="#fff"/>
+<ellipse cx="138" cy="86" rx="11" ry="9" fill="#142f55"/>
+<circle cx="122" cy="146" r="40" fill="#dcf23c"/>
+<path d="M88 125q30 20 6 50M156 125q-30 20-6 50" fill="none" stroke="#fff" stroke-width="4"/>
+<text id="ball" x="122" y="155" text-anchor="middle" class="ball">200</text>
+</g>
+<text id="route" x="350" y="170" text-anchor="middle" class="route">GET /users/42/orders</text>
+</svg>
+</div>
+</section>
+<section class="lawn" data-testid="result">
+<div class="in split">
+<div><h2>Your test</h2><pre data-output tabindex="0"><code id="code">var request = new ServiceRequest
+{
+    BaseUrl = "https://example.test/",
+    Route = "users/{id}/orders"
+};
+request.PathParams["id"] = "42";
+using var response = await request.ExecuteAsync();</code></pre></div>
+<div aria-live="polite"><h2>What comes back</h2><dl id="facts">
+<dt>FinalUri</dt><dd id="uri">https://example.test/users/42/orders</dd>
+<dt>HttpStatusCode</dt><dd id="code-out">OK</dd>
+<dt>IsSuccessStatusCode</dt><dd id="success">true</dd>
+<dt>Then EnsureSuccess()</dt><dd id="ensure">returns the response</dd>
+</dl></div>
+</div>
+</section>
+
+<section class="band" data-testid="features-section">
+<div class="in">
+<h2>Made for tests, not for apps</h2>
+<div class="split">
+<div>
+<p class="lead">Typed clients are built for the happy path. A test also needs the unhappy ones, and proof of what was really sent.</p>
+<ul class="ticks">
+<li><b>Errors are results.</b> Check a 404 or a validation message without a try and catch.</li>
+<li><b>See what went out.</b> <code>SentBody</code> and <code>FinalUri</code> hold the JSON and the address that were sent.</li>
+<li><b>Escaping is done.</b> Path parameters, query strings, forms and file uploads are encoded for you.</li>
+<li><b>Never a silent retry.</b> Fetchly does not repeat a request, hide an exception or log anything by itself.</li>
+<li><b>Your HttpClient is welcome.</b> Bring your own for cookies, handlers or a base address, or use the shared one.</li>
+</ul>
+</div>
+<div>
+<pre tabindex="0"><code class="language-csharp">using Fetchly;
+using Fetchly.Extensions;
+
+using var result = await new ServiceRequest
+{
+    Route = "https://example.test/users",
+    Method = HttpMethod.Post
+}
+    .WithBearerToken(token)
+    .WithJsonBody(new { Name = "Sam" })
+    .WithTimeout(TimeSpan.FromSeconds(10))
+    .ExecuteAsync&lt;User&gt;();
+
+User? user = result.Data;
+string? sent = result.Response.SentBody;</code></pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band navy" data-testid="diagnostics-section">
+<div class="in split">
+<div>
+<h2>A failure report without the tokens</h2>
+<p class="lead"><code>ToDiagnosticString()</code> sums up the exchange for your test log. Sensitive headers and query values are blanked out by name, and bodies stay out unless you ask for them.</p>
+<p><a href="/docs/responses" data-testid="responses-link">What is and is not blanked out</a></p>
+</div>
+<pre data-output tabindex="0"><code>POST https://example.test/login?code=[REDACTED] returned 401 Unauthorized in 12 ms
+&gt; Authorization: [REDACTED]
+&gt; Content-Type: application/json; charset=utf-8
+&lt; WWW-Authenticate: [REDACTED]</code></pre>
+</div>
+</section>
+
+<section class="band" data-testid="guides-section">
+<div class="in split">
+<div>
+<h2>Guides</h2>
+<ul class="guides">
+<li><a href="/docs/getting-started" data-testid="guide-getting-started">Getting started</a></li>
+<li><a href="/docs/requests" data-testid="guide-requests">Building requests</a></li>
+<li><a href="/docs/responses" data-testid="guide-responses">Responses and errors</a></li>
+<li><a href="/docs/clients" data-testid="guide-clients">HttpClient and parallel tests</a></li>
+<li><a href="/docs/recipes" data-testid="guide-recipes">Recipes: logins, uploads, polling</a></li>
+</ul>
+</div>
+<div>
+<h2>Common questions</h2>
+<details><summary data-testid="question-httpclient">Why not use HttpClient directly?</summary><p>You can, and Fetchly uses it underneath. Fetchly saves the plumbing around it: building the address, encoding the body, reading the answer, and keeping what was sent for your failure message.</p></details>
+<details><summary data-testid="question-assert">Does it check the response for me?</summary><p>No. Use the assertions of your test framework, or <a href="https://softly.o0lp.com/" data-testid="softly-link">Softly</a> to see every failed check at once.</p></details>
+<details><summary data-testid="question-sync">Can I use it without async?</summary><p>Yes. <code>Execute()</code> does the same as <code>ExecuteAsync()</code> and waits for the result. Prefer async in async tests.</p></details>
+<details><summary data-testid="question-app">Is this the same as Fetchly App?</summary><p>No. This is a library for tests written in C#. <a href="https://fetchly-app.o0lp.com/" data-testid="fetchly-app-link">Fetchly App</a> is a separate tool for testing APIs without code.</p></details>
+<details><summary data-testid="question-versions">Which .NET versions does it support?</summary><p>.NET 8, 9, 10 and 11 with no dependencies, and .NET Standard 2.0 and 2.1.</p></details>
+</div>
+</div>
+<p class="in together">To wait for a job to finish, add <a href="https://waitr.o0lp.com/" data-testid="waitr-link">Waitr</a>. <a href="https://automation-framework.o0lp.com/" data-testid="framework-link">Softly.Automation</a> puts all three packages together.</p>
+</section>
+</main>
+<footer data-testid="site-footer">
+<!-- shared:support -->
+<!-- shared:footer -->
+</footer>
+<script src="/copy.js" type="module"></script>
+<script src="/home.js" type="module"></script>
+</body>
+</html>
