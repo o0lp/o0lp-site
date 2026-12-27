@@ -67,7 +67,7 @@ dd { font-weight: 700; text-align: right; }
 .support > div:first-child { flex: 1 1 420px; display: grid; gap: 14px; }
 
 .shared-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 20px max(var(--gutter), (100vw - 1160px) / 2); border-top: 1px solid var(--line); }
-.shared-disclaimer { flex: 0 0 100%; margin: 0; }
+.shared-disclaimer, .shared-copyright { flex: 0 0 100%; margin: 0; }
 .shared-footer :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--soft); font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
 .shared-footer :is(a, button):hover { color: #fff; background: none; }
 

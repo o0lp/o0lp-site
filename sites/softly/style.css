@@ -75,7 +75,7 @@ summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; font-size: 1.08r
 .shared-support, .shared-footer { background: var(--navy); color: #fff; padding: 1.6rem max(5vw, 1.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; }
 .shared-support { padding-top: 2.6rem; }
 .shared-support a { padding: .8rem 1.6rem; border-radius: 9rem; background: var(--pink); color: var(--ink); font-weight: 900; text-decoration: none; }
-.shared-disclaimer { flex: 0 0 100%; margin: 0; }
+.shared-disclaimer, .shared-copyright { flex: 0 0 100%; margin: 0; }
 .shared-footer a, .shared-footer button { color: #fff; font: inherit; background: none; border: 0; padding: .6rem 0; text-decoration: underline; cursor: pointer; }
 .navy :focus-visible, .shared-support :focus-visible, .shared-footer :focus-visible { outline-color: #fff; }
 @media (max-width: 56rem) {

@@ -110,6 +110,7 @@ tbody th{font-weight:750}
 .shared-support a{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;background:var(--pear);color:var(--ink);text-decoration:none;font-weight:800}
 .shared-support a:hover{background:#fff}
 .shared-footer{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}
+.shared-copyright{flex:0 0 100%;margin:0}
 .shared-footer a,.shared-footer button{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:32px;font-weight:650}
 .actions button{min-height:48px;padding:0 18px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font:750 16px Archivo,Helvetica,Arial,sans-serif;cursor:pointer}

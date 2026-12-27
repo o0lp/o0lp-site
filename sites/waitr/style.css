@@ -80,7 +80,7 @@ summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; }
 .shared-support, .shared-footer { background: var(--red); color: #fff; padding: 2rem max(5vw, 1.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 2rem; }
 .shared-support a { color: #fff; font: 1.6rem/1.2 var(--display); padding: .5rem 0; }
 .shared-footer { background: var(--black); padding-block: 1.2rem; }
-.shared-disclaimer { flex: 0 0 100%; margin: 0; }
+.shared-disclaimer, .shared-copyright { flex: 0 0 100%; margin: 0; }
 .shared-footer a, .shared-footer button { color: #fff; font: inherit; background: none; border: 0; padding: .6rem 0; text-decoration: underline; cursor: pointer; }
 .lost-page { min-height: 60vh; padding: 4rem max(5vw, 1.25rem); }
 .lost-page h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
