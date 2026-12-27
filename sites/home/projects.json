@@ -1,7 +1,7 @@
 [
   {
     "id": "practice-automation", "group": "testing", "name": "Practice Automation", "kind": "Website and course", "address": "https://practice-automation.o0lp.com/", "code": "https://github.com/o0lp/practice-automation",
-    "text": "A website and an API made for practising test automation, with a free course that shows its code in C#, Java, Python, TypeScript and JavaScript.",
+    "text": "A website and an API made for practising test automation, with a glossary of testing terms and a free course that shows its code in C#, Java, Python, TypeScript and JavaScript.",
     "action": "Start practising"
   },
   {
