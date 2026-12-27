@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Import OpenAPI, Swagger and Postman into API tests</title>
+    <meta name="description" content="Turn an OpenAPI 3 or Swagger 2.0 file, a Postman collection or a cURL command into editable API tests. What is imported, what is not, and why.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link">Fetchly App</a>
+      <a href="/import-openapi-and-postman" data-testid="nav-import">Import an API</a>
+      <a href="/run-api-tests-in-ci" data-testid="nav-ci">Run in CI</a>
+      <a href="https://github.com/o0lp/fetchly-app" data-testid="nav-github">GitHub</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>Start from the API you already have</h1>
+      <p class="lead">Nothing is sent when you import. You choose which requests become tests, and you press Run.</p>
+      <h2>OpenAPI and Swagger</h2>
+      <p>OpenAPI 3.0 and 3.1 and Swagger 2.0 work, as JSON or YAML, from a file or an address. The app lists every operation. Double-click one and you get a test with:</p>
+      <ul>
+        <li>the method and address, with path parameters turned into variables: <code>/pets/{petId}</code> becomes <code>/pets/{{petId}}</code></li>
+        <li>an example body, or one made from the schema</li>
+        <li>the documented success status as the expected status</li>
+        <li>a check that the response matches its schema, when the definition has one the app supports</li>
+      </ul>
+      <p>If the schema uses something the app can’t check, the test is made without that check. It doesn’t pretend to check it.</p>
+      <h2>Postman collections</h2>
+      <p>Export your collection in format 2.0 or 2.1 and open the file. Folders become tags, and variables, headers, bodies and sign-in come along.</p>
+      <ul>
+        <li><strong>Saved passwords and tokens</strong> in the sign-in settings are replaced by variables, so they don’t end up in your project.</li>
+        <li><strong>Secrets typed into headers, addresses, bodies or variables</strong> are kept. Look for those before you share the project.</li>
+        <li><strong>Scripts</strong> never run and are not converted. Only an expected status in a test script is used. Rebuild the rest as checks and captures.</li>
+      </ul>
+      <p>After the import, the app tells you what still needs your attention.</p>
+      <h2>cURL</h2>
+      <p>Copy a request from your browser’s developer tools as cURL and choose <strong>Add as test</strong>. Pipes and options that the app doesn’t know are refused, so you never get half a request.</p>
+      <h2>Limits</h2>
+      <ul>
+        <li>Definitions can be up to 5 MiB.</li>
+        <li>References to other files are not followed. Bundle the definition into one file first.</li>
+        <li>Sign-in flows that need a browser are not supported. Bearer tokens, Basic, API keys and OAuth client credentials are.</li>
+      </ul>
+      <p>The <a href="https://github.com/o0lp/fetchly-app#import-support-and-limits" data-testid="limits-link">README</a> has the complete list.</p>
+      <div class="actions"><a class="button" href="/#start" data-testid="get-started">Get started</a></div>
+    </div></main>
+    <footer class="band panel" data-testid="site-footer">
+      <div class="wrap">
+        <h2>Support Fetchly App</h2>
+        <p>One independent developer builds this. Sponsorship pays for the time, and is separate from a commercial license.</p>
+        <!-- shared:support -->
+        <!-- shared:footer -->
+      </div>
+    </footer>
+  </body>
+</html>

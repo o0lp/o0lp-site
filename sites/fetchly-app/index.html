@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fetchly App: API testing on your desktop and in CI</title>
+    <meta name="description" content="Import an OpenAPI file or Postman collection, add checks, and run the same API tests on your desktop and in CI. No account, no cloud, and projects are plain files.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/theme.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fetchly App","url":"https://fetchly-app.o0lp.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"A desktop app and command line runner for API tests.","image":"https://fetchly-app.o0lp.com/img/petrol.webp","author":{"@type":"Organization","name":"o0lp","url":"https://o0lp.com/"}}</script>
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link">Fetchly App</a>
+      <a href="/import-openapi-and-postman" data-testid="nav-import">Import an API</a>
+      <a href="/run-api-tests-in-ci" data-testid="nav-ci">Run in CI</a>
+      <a href="https://github.com/o0lp/fetchly-app" data-testid="nav-github">GitHub</a>
+    </header>
+    <main id="main" data-testid="main-content">
+      <section class="hero wrap" data-testid="hero">
+        <div class="hero-text">
+          <h1>API tests you can click together and run anywhere</h1>
+          <div>
+            <p>Import your API, choose what to check and press Run. The same project file then runs in your build pipeline.</p>
+            <div class="actions"><a class="button" href="#start" data-testid="get-started">Get started</a><a class="button quiet" href="https://github.com/o0lp/fetchly-app" data-testid="source-link">View the source</a></div>
+          </div>
+        </div>
+        <fieldset id="theme-picker" hidden data-testid="theme-picker"><legend>Try the app’s themes</legend>
+          <label style="--a:#0b2429;--b:#ffb38a"><input type="radio" name="theme" value="petrol" checked data-testid="theme-petrol"><span>Petrol</span></label>
+          <label style="--a:#161719;--b:#f5c542"><input type="radio" name="theme" value="graphite" data-testid="theme-graphite"><span>Graphite</span></label>
+          <label style="--a:#eef1f4;--b:#1f45d8"><input type="radio" name="theme" value="cobalt" data-testid="theme-cobalt"><span>Cobalt</span></label>
+        </fieldset>
+        <picture class="shot">
+          <source media="(max-width: 600px)" srcset="/img/petrol-result.webp" width="878" height="1215" data-themed>
+          <img class="window" src="/img/petrol.webp" width="1800" height="1085" fetchpriority="high" alt="Fetchly App after a run. Five of six tests passed. For Order a leash, the failed check shows expected 23.5, received 18.5, and the line of the response is highlighted." data-themed data-testid="app-screenshot">
+        </picture>
+        <p class="caption">A real run against a small test server. One check fails, and the app points to the line in the response.</p>
+      </section>
+
+      <section class="band" aria-labelledby="flow-title" data-testid="how-it-works">
+        <div class="wrap">
+          <h2 id="flow-title">From API definition to repeatable test</h2>
+          <ol class="flow">
+            <li><h3>Import</h3><p>Open an OpenAPI or Swagger file, a Postman collection, or paste a cURL command.</p></li>
+            <li><h3>Check</h3><p>Status, duration, headers, JSON values and whole JSON schemas. Each check gets its own result.</p></li>
+            <li><h3>Chain</h3><p>Keep an id from one response and use it in the next request.</p></li>
+            <li><h3>Run</h3><p>On your desktop with one click, or from the command line with a report for your build.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band panel" aria-labelledby="data-title" data-testid="data-tables">
+        <div class="wrap split">
+          <div>
+            <h2 id="data-title">One test, a whole table of cases</h2>
+            <p>Give a test a small table and it runs once for each row. Every row must pass, and you can open the result of each one.</p>
+            <p>Slow systems can get retries and longer timeouts. A retried test says so in the results, so a lucky pass never looks like a clean one.</p>
+          </div>
+          <picture><source media="(max-width: 600px)" srcset="/img/data-table-phone.webp" width="900" height="980"><img class="window" src="/img/data-table.webp" srcset="/img/data-table-900.webp 900w, /img/data-table.webp 1800w" sizes="(max-width: 900px) 92vw, 640px" width="1800" height="1085" loading="lazy" alt="A test with a data table of three pets. The results say 3 of 3 data rows passed."></picture>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="ci-title" data-testid="ci">
+        <div class="wrap split">
+          <div>
+            <h2 id="ci-title">The build runs what you ran</h2>
+            <p>The command line uses the same engine as the app. It writes JUnit and HTML reports, and its exit code fails the build when a test fails.</p>
+            <p><a href="/run-api-tests-in-ci" data-testid="ci-link">Set it up in GitHub Actions or another CI</a></p>
+          </div>
+          <pre tabindex="0" data-testid="run-output"><s>$ fetchly shop.fetchly.json --junit results.xml</s>
+<b>PASS</b>  Create a pet  201  45 ms
+<b>PASS</b>  Find the new pet  200  2 ms
+<b>PASS</b>  List pets  200  1 ms
+<b>PASS</b>  Every pet has the right name [1: 1, Milo]  200  1 ms
+<b>PASS</b>  Every pet has the right name [2: 2, Otis]  200  1 ms
+<b>PASS</b>  Every pet has the right name [3: 3, Pepper]  200  1 ms
+<i>FAIL</i>  Order a leash  200  1 ms
+      Total includes delivery: Expected 23.5; received 18.5 at $.total.
+<b>PASS</b>  Remove the pet  204  1 ms
+
+7 passed, 1 failed, 0 not run.</pre>
+        </div>
+      </section>
+
+      <section class="band accent" aria-labelledby="local-title" data-testid="local-first">
+        <div class="wrap split">
+          <h2 id="local-title">Your requests don’t pass through anyone’s cloud</h2>
+          <div>
+            <p>There is no account and no server of ours. A project is one readable file that you can review in Git.</p>
+            <p>Write a password as <code>{{token}}</code> and give the value only in memory or in your CI secrets. It is never saved with the project, and it is masked in results. Masking looks for the exact value, so still check a report before you share it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="start" aria-labelledby="start-title" data-testid="get-started-section">
+        <div class="wrap split">
+          <div>
+            <h2 id="start-title">Get started</h2>
+            <p>There is no installer yet. Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" data-testid="dotnet-link">.NET 10 SDK</a>, then start the app from its source. It is built for Windows, macOS and Linux.</p>
+            <p>Try it with <code>examples/pets.openapi.yaml</code> from the same folder.</p>
+          </div>
+          <pre tabindex="0" data-testid="start-commands">git clone https://github.com/o0lp/fetchly-app
+cd fetchly-app
+dotnet run --project src/Fetchly.App.Desktop -c Release</pre>
+        </div>
+      </section>
+
+      <section class="band panel" aria-labelledby="price-title" data-testid="license">
+        <div class="wrap">
+          <h2 id="price-title">Who can use it for free</h2>
+          <div class="pairs">
+            <div><h3>You, for yourself</h3><p>Study, hobby projects and other noncommercial use.</p></div>
+            <div><h3>Schools, charities and government</h3><p>Public research included, whatever the size.</p></div>
+            <div><h3>Small companies</h3><p>Fewer than 100 people and less than 1,000,000 USD revenue in the last tax year, in 2019 dollars.</p></div>
+          </div>
+          <p class="caption">Larger companies need a commercial license. This is a summary; <a href="https://github.com/o0lp/fetchly-app/blob/main/LICENSE.md" data-testid="license-link">the license itself</a> is what counts. Writing tests in C#? The separate <a href="https://github.com/o0lp/fetchly" data-testid="fetchly-link">Fetchly library</a> is MIT licensed.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="band panel" data-testid="site-footer">
+      <div class="wrap">
+        <h2>Support Fetchly App</h2>
+        <p>One independent developer builds this. Sponsorship pays for the time, and is separate from a commercial license.</p>
+        <!-- shared:support -->
+        <!-- shared:footer -->
+      </div>
+    </footer>
+  </body>
+</html>

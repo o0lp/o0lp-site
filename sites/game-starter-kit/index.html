@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Game Starter Kit: a head start for new Unity games</title>
+    <meta name="description" content="A starter kit for new Unity games, in development: project setup, safe saves, tests, a first build and a plan. Plus seven questions to answer before you start.">
+    <link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header"><a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="40" height="40">Game Starter Kit</a></header>
+    <main id="main" data-testid="main-content">
+      <div class="wrap hero" data-testid="hero">
+        <div><span class="status" data-testid="status">In development, not public yet</span>
+          <h1>Snap out the parts and start your game</h1>
+          <p>Every new game needs the same boring pieces before the fun ones. This kit puts them in a new Unity project, so day one can be about your idea.</p></div>
+        <svg class="sprue" viewBox="0 0 640 500" role="img" aria-label="A plastic model kit frame with game parts still attached: a controller, a heart, a coin, a key, a rocket and a door">
+<path class="frame" d="M34 34H606V466H34zM34 252H606M226 34V252M420 34V252M318 252V466"/>
+<path class="gate" d="M130 42V98M42 146H54M322 42V72M322 210V244M512 42V70M428 146H452M600 146H572M42 366H64M280 366H310M396 260V292M396 440V458M534 260V284M534 436V458"/>
+<g><path class="part" d="M84 88h90c30 0 46 24 48 60 2 40-10 62-30 62-16 0-22-18-34-34H98c-12 16-18 34-34 34-20 0-26-22-24-62 2-36 14-60 44-60z" transform="translate(17 18) scale(.86)"/><path class="dark" d="M78 112h14v14h14v14H92v14H78v-14H64v-14h14z"/><circle class="dark" cx="164" cy="118" r="8"/><circle class="dark" cx="184" cy="136" r="8"/></g>
+<path class="part" d="M322 214C246 160 252 74 300 74c14 0 20 10 22 18 2-8 8-18 22-18 48 0 54 86-22 140z"/><path class="dark" d="M280 98c-10 10-10 32 0 50 4-20 4-36 0-50z"/>
+<g><circle class="part" cx="512" cy="140" r="64"/><circle class="dark" cx="512" cy="140" r="46"/><path class="part" d="m512 108 10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z"/></g>
+<g transform="translate(172 362)"><path class="part" d="M-108 0a42 42 0 1 1 78-16H108V16H92v26H70V16H52v18H30V16h-60A42 42 0 0 1-108 0z"/><circle class="hole" cx="-68" cy="0" r="17"/></g>
+<g transform="translate(396 366)"><path class="part" d="M0-82c30 22 38 62 28 104h-56C-38-20-30-60 0-82z"/><path class="dark" d="M-28 8-52 44l26-4zM28 8l24 36-26-4z"/><circle class="hole" cx="0" cy="-22" r="13"/><path class="dark" d="M-14 26h28L0 76z"/></g>
+<g transform="translate(534 362)"><path class="part" d="M-44 78V-34a44 44 0 0 1 88 0V78z"/><path class="dark" d="M-30 66V-32a30 30 0 0 1 60 0V66z"/><circle class="part" cx="16" cy="18" r="6"/></g>
+<g><rect class="tab" x="198" y="20" width="56" height="30" rx="8"/><text x="226" y="42">A1</text><rect class="tab" x="290" y="237" width="56" height="30" rx="8"/><text x="318" y="259">B2</text></g></svg>
+      </div>
+      <section class="band light" aria-labelledby="box" data-testid="contents"><div class="wrap">
+        <h2 id="box">In the box</h2>
+        <ul class="parts">
+          <li data-n="1"><div><h3>A project that opens</h3><p>The folders and settings of a fresh Unity game, named after yours.</p></div></li>
+          <li data-n="2"><div><h3>Saves that survive</h3><p>Loading and saving with a backup, so one bad file doesn’t cost a player everything.</p></div></li>
+          <li data-n="3"><div><h3>Tests from the start</h3><p>Rules you can check in seconds, without opening the editor.</p></div></li>
+          <li data-n="4"><div><h3>A plan with an exit</h3><p>Stages that ask “is it fun?” before you build a hundred levels.</p></div></li>
+        </ul>
+      </div></section>
+      <section class="band sun" aria-labelledby="ask" data-testid="questions"><div class="wrap split">
+        <div><h2 id="ask">Seven questions before you write any code</h2><p>You don’t need the kit for these. Pen and paper will do.</p></div>
+        <ol>
+          <li><strong>What does the player do?</strong> One sentence, with a verb. If it needs two, the idea isn’t ready.</li>
+          <li><strong>What will it not have?</strong> Multiplayer, a story, a level editor. Saying no now is free.</li>
+          <li><strong>Is the name taken?</strong> Search the stores before you draw a logo.</li>
+          <li><strong>What is the smallest piece you could play?</strong> Build that with grey boxes and nothing else.</li>
+          <li><strong>Do you want to play it again?</strong> If not, change it. Better art won’t fix it.</li>
+          <li><strong>Who will test it?</strong> Find people who aren’t your friends and watch without helping.</li>
+          <li><strong>When would you stop?</strong> Decide what would make you drop the idea while you can still be honest about it.</li>
+        </ol>
+      </div></section>
+    </main>
+    <footer class="band night" data-testid="site-footer"><div class="wrap">
+      <h2>Chip in for the next part</h2>
+      <p>One independent developer makes this kit.</p>
+      <!-- shared:support -->
+      <!-- shared:footer -->
+    </div></footer>
+  </body>
+</html>

@@ -48,6 +48,8 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
 .tile-fetchly-app { --back: #26282c; --front: #f2f2f2; }
 .tile-tdee-calculator { --back: #cfeec0; --front: #123a1c; }
 .tile-construction-estimator { --back: #ff8a4c; --front: #2a1002; }
+.tile-game-starter-kit { --back: #5b3df0; --front: #fff; }
+@media (min-width: 681px) { #apps .tile { grid-column: span 3; } }
 .tile-soon { --back: #0b0b10; --front: #fff; grid-column: 1 / -1; min-height: 360px; flex-direction: row-reverse; align-items: flex-end; }
 
 .art-page { position: relative; display: grid; gap: 12px; width: min(420px, 100%); padding: 24px; border-radius: 10px; background: #fff; color: #16161d; }
@@ -107,9 +109,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
   .tile, .tile-practice-automation { grid-column: span 3; }
   .tile-practice-automation { grid-column: 1 / -1; }
   .tile-soon { grid-column: 1 / -1; }
-}
-@media (max-width: 1000px) and (min-width: 681px) {
-  #apps .tile:last-child { grid-column: 1 / -1; min-height: 340px; }
 }
 @media (max-width: 680px) {
   .mark { width: 240px; }

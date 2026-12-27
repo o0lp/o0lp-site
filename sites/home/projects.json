@@ -40,6 +40,11 @@
     "action": "Follow the progress"
   },
   {
+    "id": "game-starter-kit", "group": "apps", "name": "Game Starter Kit", "kind": "In development",
+    "text": "The parts every new Unity game needs before the fun ones: a project, safe saves, tests and a plan. It isn’t public yet.",
+    "action": "Look in the box"
+  },
+  {
     "id": "soon", "group": "games", "name": "Untitled game", "kind": "Coming soon to Steam",
     "text": "A new game is in development. The trailer and release date will be announced on its page.",
     "action": "Go to the page"
