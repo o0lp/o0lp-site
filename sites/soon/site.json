@@ -2,5 +2,7 @@
   "host": "soon.o0lp.com",
   "name": "o0lp",
   "ads": false,
-  "themeColor": "#06141f"
+  "themeColor": "#06141f",
+  "legal": "soon",
+  "disclaimer": "Everything about the game can change before its release. Steam is a trademark of Valve Corporation."
 }
