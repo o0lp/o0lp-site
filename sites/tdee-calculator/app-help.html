@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TDEE Calculator app guide: every feature, step by step</title>
+    <meta name="description" content="Step-by-step help for the TDEE Calculator app: log food, scan barcodes, plan meals, set a goal, use Apple Health and the watch, and save a copy of your diary.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Calculator</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+      <a href="/app" data-testid="nav-app">App</a>
+      <a href="/help" data-testid="nav-help">Help</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>How to use the app</h1>
+      <p class="lead">Every feature of the app for iPhone, iPad, Mac and Apple Watch, step by step.</p>
+      <p data-testid="app-status">The app is <a href="/app" data-testid="to-app">not in the App Store yet</a>. For the calculator on this site, read <a href="/help" data-testid="to-help">its own guide</a>.</p>
+      <nav class="contents" aria-label="On this page" data-testid="contents">
+        <a href="#start" data-testid="contents-start">Start</a>
+        <a href="#log-food" data-testid="contents-log-food">Log food</a>
+        <a href="#barcode" data-testid="contents-barcode">Look up a barcode</a>
+        <a href="#vitamins-and-minerals" data-testid="contents-vitamins-and-minerals">See vitamins and minerals</a>
+        <a href="#meal-plan" data-testid="contents-meal-plan">Plan your meals</a>
+        <a href="#recipes" data-testid="contents-recipes">Use recipes</a>
+        <a href="#shopping-list" data-testid="contents-shopping-list">Use the shopping list</a>
+        <a href="#weight" data-testid="contents-weight">Log your weight</a>
+        <a href="#goal" data-testid="contents-goal">Set a goal</a>
+        <a href="#learn-from-your-log" data-testid="contents-learn-from-your-log">Learn from your own log</a>
+        <a href="#apple-health" data-testid="contents-apple-health">Connect Apple Health</a>
+        <a href="#apple-watch" data-testid="contents-apple-watch">Use the Apple Watch</a>
+        <a href="#widgets" data-testid="contents-widgets">Add a widget</a>
+        <a href="#themes-and-points" data-testid="contents-themes-and-points">Themes and points</a>
+        <a href="#another-device" data-testid="contents-another-device">Save a copy, or use another device</a>
+        <a href="#your-data" data-testid="contents-your-data">Export or delete your data</a>
+        <a href="#problems" data-testid="contents-problems">When something doesn’t work</a>
+      </nav>
+      <h2 id="start">Start</h2>
+      <ol>
+        <li>Open the app. If you use Apple Health, tap <strong>Fill in from Apple Health</strong> and choose what the app may read.</li>
+        <li>Fill in <strong>Units</strong>, <strong>Birthday</strong>, <strong>Gender</strong>, <strong>Height</strong>, <strong>A typical week</strong> and <strong>Weight</strong>.</li>
+        <li>Read the sentence that starts with <strong>I’m 18 or older</strong>, and turn it on if it is true for you.</li>
+        <li>Tap <strong>Calculate my TDEE</strong>.</li>
+      </ol>
+      <p>The app has four pages: <strong>Today</strong>, <strong>Meals</strong>, <strong>Progress</strong> and <strong>More</strong>. Your estimate is under <strong>More</strong>, then <strong>Your TDEE</strong>. Change a detail under <strong>Your details</strong>.</p>
+      <p>Do you have a new phone and a saved copy? Tap <strong>Restore from a copy</strong> on the first page.</p>
+      <h2 id="log-food">Log food</h2>
+      <ol>
+        <li>On <strong>Today</strong>, tap <strong>+</strong> at the top, or the plus next to a meal.</li>
+        <li>Type a food, such as “oats”. Short words work best. It searches without internet.</li>
+        <li>Tap the food. Choose a <strong>Measure</strong>, such as one cup or grams, and how many.</li>
+        <li>Tap <strong>Log</strong>.</li>
+      </ol>
+      <p><strong>Eat again</strong> lists what you logged lately. The plus next to a food logs the same amount at once.</p>
+      <p>Two more ways:</p>
+      <ul>
+        <li><strong>Add a food from its label</strong> keeps a food of your own. Leave a box empty if the label doesn’t say.</li>
+        <li><strong>Only calories</strong> logs a number, for example for a restaurant meal.</li>
+      </ul>
+      <p><strong>To change or delete something,</strong> tap it. After you delete, <strong>Undo</strong> stays at the bottom for ten seconds.</p>
+      <p>At the end of the day, turn on <strong>Everything I ate is here</strong>. Averages use only the days that you mark.</p>
+      <h2 id="barcode">Look up a barcode</h2>
+      <ol>
+        <li>Tap <strong>+</strong>, then <strong>Look up a barcode</strong>.</li>
+        <li>Hold the camera over the barcode, or type the digits under it and tap <strong>Look it up</strong>.</li>
+        <li>Check the numbers against the package, choose the amount and tap <strong>Log</strong>.</li>
+      </ol>
+      <p>This needs internet. Products come from <a href="https://world.openfoodfacts.org" data-testid="open-food-facts">Open Food Facts</a>, a free database that volunteers write. Only the barcode is sent there. If a product is missing, use <strong>Add a food from its label</strong>. The Mac has no camera scanner, so type the digits.</p>
+      <h2 id="vitamins-and-minerals">See vitamins and minerals</h2>
+      <ol>
+        <li>On <strong>Today</strong>, tap <strong>Vitamins and minerals</strong> under the label.</li>
+        <li>Choose <strong>This day</strong> or <strong>Average of 7 days</strong>. The average uses days that you marked as complete.</li>
+      </ol>
+      <p>“At least” means that some of your foods don’t list this nutrient, so you probably had more. A low number is not a deficiency. Only a doctor can find one.</p>
+      <h2 id="meal-plan">Plan your meals</h2>
+      <ol>
+        <li>Open <strong>Meals</strong>, then <strong>Plan</strong>.</li>
+        <li>Tap <strong>Your choices</strong>. Set your diet, your allergies, your cooking time and for how many people you shop. Tap <strong>Save</strong>.</li>
+        <li>Tap <strong>Plan the next 7 days</strong>.</li>
+      </ol>
+      <ul>
+        <li><strong>Swap a meal:</strong> tap the two arrows next to it. The best fit is first.</li>
+        <li><strong>Keep a meal:</strong> tap the lock. A new plan leaves it as it is.</li>
+        <li><strong>Log a planned meal:</strong> on <strong>Today</strong>, tap <strong>I ate this</strong>.</li>
+      </ul>
+      <p>If no plan fits, the app says which choice is in the way. It never puts a food on your plan that you said you can’t eat.</p>
+      <p><strong>Allergies:</strong> the app leaves out ingredients that are known for them. Packages differ and can have traces, so always read the label.</p>
+      <h2 id="recipes">Use recipes</h2>
+      <ol>
+        <li>Open <strong>Meals</strong>, then <strong>Recipes</strong>. Pick a meal, or search for a name or an ingredient.</li>
+        <li>Open a recipe and set the <strong>Servings</strong>. The ingredients follow.</li>
+        <li>Tap the button at the bottom to log it.</li>
+      </ol>
+      <p>The heart keeps a favorite, and the planner uses it more often. <strong>Add your own recipe</strong> works out the nutrients from its ingredients. The app can’t tell what your own foods contain, so with an allergy set, it leaves those recipes out of plans.</p>
+      <h2 id="shopping-list">Use the shopping list</h2>
+      <ol>
+        <li>Make a plan first.</li>
+        <li>Open <strong>Meals</strong>, then <strong>Shopping</strong>. The list is sorted by aisle.</li>
+        <li>Tap what you have. <strong>Share the list</strong> sends the rest to someone else.</li>
+      </ol>
+      <p>A new plan starts a new list.</p>
+      <h2 id="weight">Log your weight</h2>
+      <ol>
+        <li>Open <strong>Progress</strong> and tap <strong>Log weight</strong>.</li>
+        <li>Enter the number, change the day if you need to, and tap <strong>Save</strong>.</li>
+      </ol>
+      <p>The dots are your readings, and the line is the trend. Follow the line. A single day says little. The same time of day works best.</p>
+      <h2 id="goal">Set a goal</h2>
+      <ol>
+        <li>Open <strong>More</strong>, then <strong>Your goal</strong>.</li>
+        <li>Choose <strong>Lose weight</strong>, <strong>Stay at my weight</strong> or <strong>Gain weight</strong>.</li>
+        <li>Enter a <strong>Goal weight</strong> and choose a <strong>Pace</strong>.</li>
+        <li>Read what it means, then tap <strong>Save this goal</strong>.</li>
+      </ol>
+      <p>If a goal isn’t suitable, the app says why and doesn’t save it. The limits are explained <a href="/app" data-testid="limits-link">on the app’s page</a>. No doctor or dietitian has reviewed them yet, so talk to one first if you have a medical condition or have or had an eating disorder.</p>
+      <h2 id="learn-from-your-log">Learn from your own log</h2>
+      <p>A formula is a guess. Your log can tell more. After 21 complete days out of 28 and at least eight weights, <strong>What your own log says</strong> on the page <strong>Progress</strong> shows how many calories you seem to use.</p>
+      <ol>
+        <li>Mark each day as complete when you logged everything.</li>
+        <li>When the number appears, tap <strong>Use … for my target</strong> if you want it.</li>
+        <li><strong>Go back to the formula</strong> undoes that.</li>
+      </ol>
+      <p>Forgotten food makes the number too low, so it is only a suggestion.</p>
+      <h2 id="apple-health">Connect Apple Health</h2>
+      <ol>
+        <li>Open <strong>More</strong>, then <strong>Apple Health</strong>.</li>
+        <li>Turn on <strong>Use Apple Health</strong> and choose each item.</li>
+      </ol>
+      <p>The app reads weights from your scale and other apps, and writes the weights and food that you log. Nothing from Apple Health is used for ads or leaves your device. To change your choice, open the Health app, tap your picture, then <strong>Apps</strong>. A Mac doesn’t have Apple Health.</p>
+      <h2 id="apple-watch">Use the Apple Watch</h2>
+      <ol>
+        <li>Fill in your details on the iPhone first.</li>
+        <li>Install the app from the <strong>Watch</strong> app on your iPhone, if it isn’t there by itself.</li>
+        <li>Open it on the watch. It shows what is left today.</li>
+      </ol>
+      <p>Tap a food under <strong>Eat again</strong> to log it. <strong>Log weight</strong> and <strong>Quick calories</strong> work with the crown. If your iPhone is out of reach, the watch sends it later.</p>
+      <h2 id="widgets">Add a widget</h2>
+      <ul>
+        <li><strong>Home screen:</strong> hold an empty spot, tap <strong>Edit</strong>, then <strong>Add Widget</strong>, and search for TDEE.</li>
+        <li><strong>Lock screen:</strong> hold it, tap <strong>Customize</strong>, and tap the row of widgets.</li>
+        <li><strong>Mac:</strong> Control-click the desktop and choose <strong>Edit Widgets</strong>.</li>
+        <li><strong>Watch face:</strong> hold the face, tap <strong>Edit</strong>, and swipe to the complications.</li>
+      </ul>
+      <p>Widgets show your calories. Anyone who sees your screen can read them.</p>
+      <h2 id="themes-and-points">Themes and points</h2>
+      <ol>
+        <li>Open <strong>More</strong>, then <strong>Themes and points</strong>.</li>
+        <li>Tap an open theme to use it. A theme with a lock costs 100 points.</li>
+      </ol>
+      <ul>
+        <li>You start with 100 points and get 5 for each day you open the app.</li>
+        <li>On iPhone and iPad, <strong>Watch an ad</strong> gives 25 points, up to three times a day. It is up to you.</li>
+        <li>One purchase opens every theme and removes the ads. <strong>Restore purchase</strong> brings it back on a new device.</li>
+      </ul>
+      <p>Points only open themes. Everything else in the app is free.</p>
+      <h2 id="another-device">Save a copy, or use another device</h2>
+      <p>Your diary is only on your device. If you lose the device and have no backup, the diary is gone, so save a copy now and then. The app reminds you once a month.</p>
+      <ol>
+        <li>Open <strong>More</strong>, then <strong>Your data</strong>.</li>
+        <li>Tap <strong>Save a copy</strong> and choose a safe place. Or tap <strong>Send a copy to another device</strong> and choose AirDrop.</li>
+        <li>On the other device, tap <strong>Restore from a copy</strong> and choose the file.</li>
+      </ol>
+      <p>Restoring never wipes what is there. Both diaries are put together, and nothing is counted twice. If the copy has something that you deleted since, the app asks whether to bring it back. Your points and themes come along too.</p>
+      <p>The file isn’t locked with a password. Anyone who has it can read your diary.</p>
+      <h2 id="your-data">Export or delete your data</h2>
+      <p>Both are under <strong>More</strong>, then <strong>Your data</strong>.</p>
+      <ul>
+        <li><strong>Save a table of your days</strong> makes a file for a spreadsheet.</li>
+        <li><strong>Delete everything</strong> removes your details, food, weights, recipes and plans from this device. You have to type the word “delete”, because it can’t be undone. What was saved to Apple Health stays there.</li>
+      </ul>
+      <h2 id="problems">When something doesn’t work</h2>
+      <h3>A food isn’t found</h3>
+      <p>Try fewer words, such as “rice” instead of a brand. Or look up its barcode, or add it from its label.</p>
+      <h3>The numbers of a product look wrong</h3>
+      <p>Volunteers type them in. Use <strong>Add a food from its label</strong> with the numbers on your package.</p>
+      <h3>The iPhone and the Mac show different days</h3>
+      <p>They don’t know about each other. <a href="#another-device" data-testid="to-copy">Send a copy</a>.</p>
+      <h3>Something else</h3>
+      <p><a href="https://o0lp.com/contact?about=tdee-calculator" data-testid="write-link">Write to me</a>. Leave out your measurements and other health details.</p>
+      <a class="cta" href="/app" data-testid="app-link">About the app</a>
+    </div></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/help" data-testid="help-link">Step-by-step help</a> · <a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
