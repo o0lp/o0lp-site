@@ -18,14 +18,14 @@
       <h2>GitHub Actions</h2>
       <pre tabindex="0" data-testid="github-actions">steps:
   - uses: actions/checkout@v7
-  - uses: o0lp/fetchly-app@main
+  - uses: o0lp/fetchly-app@<!-- if:release -->v<!-- version --><!-- else -->main<!-- end -->
     with:
       project: tests/shop.fetchly.json
       environment: Staging
       junit: results.xml
     env:
       FETCHLY_VAR_token: ${{ secrets.API_TOKEN }}</pre>
-      <p>The action builds the runner from source each time. For real use, replace <code>main</code> with a commit, so that your build changes only when you want it to. Add <code>bail: true</code> to stop at the first failure.</p>
+      <p>The action builds the runner from source each time. <!-- if:release -->It stays on this version until you change it.<!-- else -->For real use, replace <code>main</code> with a commit, so that your build changes only when you want it to.<!-- end --> Add <code>bail: true</code> to stop at the first failure.</p>
       <h2>Any other CI</h2>
       <p>With the .NET 10 SDK on the build machine, pack the runner once and install it as a tool. It is not on nuget.org yet.</p>
       <pre tabindex="0" data-testid="tool-install">git clone https://github.com/o0lp/fetchly-app
