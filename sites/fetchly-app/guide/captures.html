@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Use a value in the next test | Fetchly App guide</title>
+    <meta name="description" content="Take an id or token from one API response and use it in the next test with captures in Fetchly App, step by step with an example.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics captures -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to use a value in the next test</h1>
+      <p class="lead">A capture keeps a value from a response, such as a new id or a token. Later tests use it by name.</p>
+      
+      <h2 id="capture">Keep a value</h2>
+      <ol class="steps">
+        <li>Run the test once and find the value in the response.</li>
+        <li>Open the <strong>Captures</strong> tab.</li>
+        <li>Write a name, <code>=</code>, and where to find the value. Use one line for each value.</li>
+      </ol>
+      <pre tabindex="0" data-testid="capture-lines">token = $.accessToken
+nextPage = header Link</pre>
+      <p>The first line takes a value from JSON, with the same <a href="/guide/checks#paths" data-testid="to-guide-checks-paths">paths as checks</a>. The second takes a response header.</p>
+      <img class="window" src="/img/guide/captures.webp" width="1077" height="1074" loading="lazy" alt="The Captures tab of the login test, with token = $.accessToken.">
+      
+      <h2 id="use">Use it</h2>
+      <ol class="steps">
+        <li>Select a test that is lower in the list.</li>
+        <li>Write the name in double braces where you need it, such as <code>{{token}}</code>. It works in the address, headers, body, sign-in and checks.</li>
+      </ol>
+      
+      <h2 id="run">Run them in order</h2>
+      <ol class="steps">
+        <li>Put the test that captures above the tests that use the value. <a href="/guide/projects#order" data-testid="to-guide-projects-order">Right-click a test to move it</a>.</li>
+        <li>Choose <strong>Run collection</strong>. The tests run from top to bottom.</li>
+      </ol>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/collection-phone.webp" width="660" height="1074"><img class="window" src="/img/guide/collection.webp" width="2160" height="1200" loading="lazy" alt="All three tests passed. The last one used the captured token to read the signed-in user."></picture>
+      
+      <h2 id="example">Example: create, read and delete</h2>
+      <ol class="steps">
+        <li>Make a <strong>POST</strong> test for <code>{{baseUrl}}/api/todos</code> with the body <code>{"title": "Buy milk"}</code>. Expect status <code>201</code> and capture <code>todoId = $.id</code>.</li>
+        <li>Make a <strong>GET</strong> test for <code>{{baseUrl}}/api/todos/{{todoId}}</code>. Check that <code>$.title</code> equals <code>"Buy milk"</code>.</li>
+        <li>Make a <strong>DELETE</strong> test for the same address. Expect status <code>204</code>.</li>
+        <li>Add the header <code>X-Sandbox-Id: any-name-you-like</code> to all three, so that they use your own copy of the data.</li>
+        <li>Run the collection.</li>
+      </ol>
+      
+      <h2 id="good-to-know">Good to know</h2>
+      <ul>
+        <li>If the value isn’t in the response, the test that should capture it fails.</li>
+        <li>Captured values stay in memory. The next collection run, another environment or another project clears them.</li>
+        <li>They win over every other variable with the same name.</li>
+        <li>They are not masked. Look through a report before you share it.</li>
+      </ul>
+      <!-- guide:next captures -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

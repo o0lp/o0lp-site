@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add checks | Fetchly App guide</title>
+    <meta name="description" content="Check the status, speed, text, JSON values, schema and headers of an API response in Fetchly App. Every check type, with examples.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics checks -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to add checks</h1>
+      <p class="lead">A check says what has to be true about the response. A test passes only when all its checks do.</p>
+      
+      <h2 id="add">Add a check</h2>
+      <ol class="steps">
+        <li>Run the test once, so that you can see the response.</li>
+        <li>Choose <strong>+ Add check</strong>.</li>
+        <li>Give it a name that you’ll understand in a report, such as <code>Name is right</code>.</li>
+        <li>Choose a <strong>Check type</strong>.</li>
+        <li>Enter where to look, and what you expect.</li>
+        <li>Run the test again.</li>
+      </ol>
+      <img class="window" src="/img/guide/check.webp" width="1077" height="1074" loading="lazy" alt="A check named Name is right. It expects $.name to equal Canvas Bag.">
+      <p>When a check fails, the results show what you expected, what came back and where:</p>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/failed-phone.webp" width="660" height="1074"><img class="window" src="/img/guide/failed.webp" width="2160" height="1200" loading="lazy" alt="The test failed. The check Name is right expected Canvas Bag and received Canvas Backpack."></picture>
+      
+      <h2 id="paths">Say where to look</h2>
+      <p>For JSON, use a path. It starts at <code>$</code>, the whole response.</p>
+      <div class="scroll"><table data-testid="paths-table"><thead><tr><th scope="col">Path</th><th scope="col">Finds</th></tr></thead><tbody>
+        <tr><th scope="row"><code>$.name</code></th><td>The name</td></tr>
+        <tr><th scope="row"><code>$.address.city</code></th><td>The city inside the address</td></tr>
+        <tr><th scope="row"><code>$.items[0].id</code></th><td>The id of the first item. Counting starts at 0</td></tr>
+        <tr><th scope="row"><code>$['first name']</code></th><td>A name with a space or another special character</td></tr>
+      </tbody></table></div>
+      <p>For a header, enter its name, such as <code>Content-Type</code>.</p>
+      
+      <h2 id="types">Every check type</h2>
+      <div class="scroll"><table data-testid="check-types"><thead><tr><th scope="col">Check type</th><th scope="col">Passes when</th><th scope="col">Expected value, for example</th></tr></thead><tbody>
+        <tr><th scope="row">HTTP status</th><td>The status is the one you expect</td><td><code>200</code></td></tr>
+        <tr><th scope="row">Maximum duration</th><td>The response took no longer, in milliseconds</td><td><code>800</code></td></tr>
+        <tr><th scope="row">Response contains</th><td>The text is somewhere in the response. Capitals matter</td><td><code>Backpack</code></td></tr>
+        <tr><th scope="row">JSON equals</th><td>The value is exactly this. Put text in quotation marks</td><td><code>"ready"</code>, <code>42</code>, <code>true</code>, <code>null</code></td></tr>
+        <tr><th scope="row">JSON exists</th><td>The path is there</td><td>None</td></tr>
+        <tr><th scope="row">JSON missing</th><td>The path is not there</td><td>None</td></tr>
+        <tr><th scope="row">JSON type</th><td>The value is of this type</td><td><code>array</code>, <code>object</code>, <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code></td></tr>
+        <tr><th scope="row">JSON contains</th><td>A text has this part, or a list has this item</td><td><code>Canvas</code></td></tr>
+        <tr><th scope="row">JSON matches</th><td>The text fits a regular expression</td><td><code>^[A-Z]{3}-\d+$</code></td></tr>
+        <tr><th scope="row">JSON at least</th><td>The number is not lower</td><td><code>1</code></td></tr>
+        <tr><th scope="row">JSON at most</th><td>The number is not higher</td><td><code>100</code></td></tr>
+        <tr><th scope="row">JSON length</th><td>The list or text has this length</td><td><code>10</code></td></tr>
+        <tr><th scope="row">JSON schema</th><td>The value fits a schema</td><td>A JSON schema</td></tr>
+        <tr><th scope="row">Header equals</th><td>The header has exactly this value</td><td><code>no-store</code></td></tr>
+        <tr><th scope="row">Header contains</th><td>The header has this part</td><td><code>application/json</code></td></tr>
+        <tr><th scope="row">Header exists</th><td>The header is there</td><td>None</td></tr>
+      </tbody></table></div>
+      <p>Expected values can use <a href="/guide/environments#variables" data-testid="to-guide-environments-variables">variables</a>, such as <code>{{expected}}</code>.</p>
+      
+      <h2 id="built-in">The checks every test has</h2>
+      <ol class="steps">
+        <li>Open the <strong>Checks</strong> tab.</li>
+        <li>Set the <strong>Expected HTTP status</strong>. To test an error, enter that error, such as <code>404</code>.</li>
+        <li>Set the <strong>Maximum duration</strong>. It is 5000 ms until you change it.</li>
+        <li>If you like, fill in <strong>Response must contain</strong>, or one <strong>JSON path</strong> with its <strong>Expected JSON value</strong>. They do the same as the check types above.</li>
+      </ol>
+      
+      <h2 id="schema">Check the shape of the whole response</h2>
+      <ol class="steps">
+        <li><a href="/guide/import#operations" data-testid="to-guide-import-operations">Make the test from an operation</a>. If the definition describes the response, you get the check <strong>Matches the API definition</strong>.</li>
+        <li>Or add a <strong>JSON schema</strong> check yourself, with the path <code>$</code> and the schema as the expected value.</li>
+      </ol>
+      <p>A schema with a part that the app can’t check is refused, so a pass means that everything was checked.</p>
+      
+      <h2 id="organize">Change, copy or remove a check</h2>
+      <ol class="steps">
+        <li>In the <strong>Checks</strong> tab, select it under <strong>Named checks</strong>.</li>
+        <li>Change its fields, or choose <strong>Duplicate</strong>, <strong>Remove</strong>, <strong>Move up</strong> or <strong>Move down</strong>.</li>
+      </ol>
+      <!-- guide:next checks -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
