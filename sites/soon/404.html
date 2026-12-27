@@ -4,29 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Page not found | o0lp</title>
-    <meta name="description" content="There is no page at this address. The coming-soon page for our untitled game is one click away.">
+    <meta name="description" content="There is no page at this address. The page for our untitled game is one click away.">
     <!-- shared:head -->
     <link rel="stylesheet" href="/soon.css">
   </head>
   <body>
+    <header class="top" data-testid="site-header">
+      <a class="home" href="https://o0lp.com/" data-testid="home-link">o0lp</a>
+    </header>
     <main data-testid="main-content">
-      <section class="house" aria-labelledby="title" data-testid="stage">
-        <div class="set" aria-hidden="true">
-          <div class="cloth back"></div>
-          <div class="floor"></div>
-          <div class="pelmet"></div>
+      <section class="hero" aria-labelledby="title" data-testid="hero">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/art/hero-tall.webp">
+          <img src="/art/hero.webp" width="2400" height="1350" alt="">
+        </picture>
+        <div class="pitch">
+          <h1 id="title">Page not found</h1>
+          <p>There’s nothing at this address.</p>
+          <div class="actions"><a class="button" href="/" data-testid="back-link">Go to the game’s page</a></div>
         </div>
-        <a class="home" href="https://o0lp.com/" data-testid="home-link">o0lp</a>
-        <div class="sign" data-testid="sign">
-          <div class="panel">
-            <h1 id="title">Wrong door</h1>
-            <p>There’s no page here</p>
-          </div>
-        </div>
-        <div class="apron">
-          <a class="button" href="/" data-testid="back-link">Back to the stage</a>
-        </div>
-        <div class="seats" aria-hidden="true"></div>
       </section>
     </main>
     <!-- shared:footer -->

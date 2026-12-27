@@ -2,17 +2,14 @@ import { expect, test } from '@playwright/test';
 
 const url = 'http://soon.localhost:4173/';
 
-test('peeking only ever shows another curtain', async ({ page }) => {
+test('says that a trailer is coming while there is none', async ({ page }) => {
   await page.goto(url);
+  await expect(page.getByTestId('no-trailer')).toBeVisible();
   await expect(page.getByTestId('play-trailer-button')).toBeHidden();
-  const peek = page.getByTestId('peek-button');
-  await peek.click();
-  await expect(page.getByTestId('peek-reply')).toHaveText('Another curtain. We’re thorough.');
-  await peek.click();
-  await expect(page.getByTestId('peek-reply')).toHaveText('Also a curtain.');
+  await expect(page.getByTestId('more-trailers')).toBeHidden();
 });
 
-test('trailers play on the stage, and only after a click', async ({ page }) => {
+test('trailers play on the page, and only after a click', async ({ page }) => {
   const asked = [];
   await page.route('**/trailers.js', (route) => route.fulfill({
     contentType: 'text/javascript',
@@ -23,7 +20,7 @@ test('trailers play on the stage, and only after a click', async ({ page }) => {
     return route.fulfill({ contentType: 'text/html', body: '' });
   });
   await page.goto(url);
-  await expect(page.getByTestId('peek-button')).toBeHidden();
+  await expect(page.getByTestId('no-trailer')).toBeHidden();
   await expect(page.getByTestId('play-trailer-button')).toBeVisible();
   expect(asked).toEqual([]);
 
