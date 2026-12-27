@@ -1,6 +1,6 @@
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:light;--yolk:#ffce2e;--ink:#1a1205;--tomato:#c92a14;--paper:#fff;--rule:#1a1205}
-*{box-sizing:border-box;min-width:0}
+*,::before,::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--yolk);color:var(--ink);font:17px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
 [hidden]{display:none!important}

@@ -5,7 +5,7 @@
 :root{color-scheme:dark;--bg:#0b2429;--panel:#103137;--raised:#1b464f;--line:#2f626c;--text:#eaf4f3;--muted:#a3c0c2;--accent:#ffb38a;--on:#37170a;--pass:#6fdcb0;--fail:#ff8a8a}
 :root[data-theme=graphite]{--bg:#161719;--panel:#1c1e21;--raised:#292c31;--line:#43474e;--text:#eceded;--muted:#a3a8af;--accent:#f5c542;--on:#201a05;--pass:#5fce8c;--fail:#ff7468}
 :root[data-theme=cobalt]{color-scheme:light;--bg:#eef1f4;--panel:#fff;--raised:#dde3ea;--line:#bcc5cf;--text:#14171c;--muted:#56606d;--accent:#1f45d8;--on:#fff;--pass:#0c7a43;--fail:#c4261d}
-*{box-sizing:border-box;min-width:0}
+*,::before,::after{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:17.5px/1.6 "Instrument Sans","Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}

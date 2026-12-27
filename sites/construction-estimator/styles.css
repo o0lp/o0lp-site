@@ -2,7 +2,7 @@
 @font-face{font-family:Barlow;src:url(/fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url(/fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light;--blue:#123f97;--deep:#0b2c70;--line:#a9c4ff;--chalk:#fff;--mark:#ff9a62;--paper:#f4f6fb;--ink:#0d1c3d}
-*{box-sizing:border-box;min-width:0}
+*,::before,::after{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--blue);color:var(--chalk);font:18px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:4px}
 a:hover{text-decoration-thickness:3px}
