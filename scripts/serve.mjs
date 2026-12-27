@@ -28,10 +28,9 @@ createServer(async (request, response) => {
   const folder = request.headers.host.match(/^(.+)\.localhost/)?.[1];
   const site = sites.find((candidate) => candidate.folder === folder);
   if (site?.redirect) {
-    // Runs the same code as the deployed redirect.
-    const worker = await import(pathToFileURL(join(root, 'dist/workers', `${folder}.js`)).href);
-    const answer = worker.default.fetch(new Request(`http://${site.host}${request.url}`));
-    response.writeHead(answer.status, Object.fromEntries(answer.headers));
+    // Follows the same rule as the deployed site: "/* https://example.com/:splat 301".
+    const [, target, status] = (await readFile(join(root, 'dist', folder, '_redirects'), 'utf8')).trim().split(' ');
+    response.writeHead(Number(status), { location: target.replace('/:splat', request.url) });
     response.end();
     return;
   }
