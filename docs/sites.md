@@ -26,7 +26,7 @@ A page is a complete HTML document with its own `<title>`, description and one `
 | `<!-- shared:head -->` | Canonical address, sharing tags, icon, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
 | `<!-- shared:head ads=off -->` | The same, without ads on this page. |
 | `<!-- shared:support -->` | Links to GitHub Sponsors and Buy Me a Coffee. Style `.shared-support`. |
-| `<!-- shared:footer -->` | The disclaimer of the site, links to o0lp.com, the contact form with this site chosen, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer` and `.shared-disclaimer`. |
+| `<!-- shared:footer -->` | The disclaimer of the site, the copyright notice, links to o0lp.com, the contact form with this site chosen, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer`, `.shared-disclaimer` and `.shared-copyright`. The year in the notice is the one of first publication, so it doesn’t change every January. |
 
 `guides/index.html` is served at `/guides`, and `guides/first.html` at `/guides/first`. The build writes `robots.txt`, `sitemap.xml`, the response headers and the Cloudflare configuration.
 
@@ -58,4 +58,4 @@ Every site uses the form at `https://o0lp.com/contact`. `?about=<project>` choos
 
 ## A site in another repository
 
-Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` and links to `https://o0lp.com/privacy` and `https://o0lp.com/contact?about=<project>`. The site must be on a subdomain of o0lp.com. Add `data-ignore="sandbox token"` to leave query parameters out of the address that Analytics gets, and `data-ask="later"` on a site where no question may cover the page. Then Analytics stays off in Europe until a visitor turns it on with “Privacy choices”.
+Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` the notice `© 2026 o0lp`, and links to `https://o0lp.com/privacy` and `https://o0lp.com/contact?about=<project>`. The site must be on a subdomain of o0lp.com. Add `data-ignore="sandbox token"` to leave query parameters out of the address that Analytics gets, and `data-ask="later"` on a site where no question may cover the page. Then Analytics stays off in Europe until a visitor turns it on with “Privacy choices”.
