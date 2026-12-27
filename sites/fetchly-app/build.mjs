@@ -1,9 +1,40 @@
-// Fills in the header and footer that every page shares, and shows the downloads once there is a release.
+// Fills in the header, the footer and the menu of the guide, and shows the downloads once there is a release.
 // To announce a release, set "release" in site.json to its version. Until then the pages explain how to start the app from source.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { licenseSale } from '../../scripts/license-sale.mjs';
 
 const links = [['guide', 'Guide'], ['import-openapi-and-postman', 'Import an API'], ['run-api-tests-in-ci', 'Run in CI']];
+
+// The guide, in reading order. The app opens these addresses (HelpTopics.cs in o0lp/fetchly-app), so never rename or remove one.
+export const topics = [
+  ['guide', 'Getting started', 'Import an API, make a test, sign in and run everything'],
+  ['guide/import', 'Import an API', 'OpenAPI, Swagger, Postman and cURL'],
+  ['guide/requests', 'Write a request', 'Address, headers, JSON, forms and uploads'],
+  ['guide/sign-in', 'Sign in to an API', 'Tokens, passwords, API keys and OAuth'],
+  ['guide/checks', 'Add checks', 'Every check type, with examples'],
+  ['guide/captures', 'Use a value in the next test', 'Take an id or token from a response'],
+  ['guide/options', 'Data tables, retries and tags', 'Many values, slow systems and groups of tests'],
+  ['guide/environments', 'Environments and variables', 'Switch servers and keep secrets out'],
+  ['guide/results', 'Run tests and read results', 'Run one or all, and find out why one failed'],
+  ['guide/projects', 'Save and organize tests', 'Save, share, reorder, find and copy'],
+  ['guide/reports', 'Make a report', 'HTML for people, JUnit for tools'],
+  ['run-api-tests-in-ci', 'Run tests in CI', 'The command line and GitHub Actions'],
+  ['guide/shortcuts', 'Keyboard shortcuts', 'Work without the mouse'],
+  ['guide/problems', 'Solve a problem', 'What the messages mean and what to do'],
+];
+const id = (page) => page.split('/').at(-1);
+
+const topicMenu = (current) => `<nav class="toc" aria-label="Guides" data-testid="guide-topics"><h2>Guides</h2><ul>${topics
+  .map(([page, text]) => `<li><a href="/${page}"${id(page) === current ? ' aria-current="page"' : ''} data-testid="topic-${id(page)}">${text}</a></li>`).join('')}</ul></nav>`;
+
+const topicList = `<ul class="topics" data-testid="all-topics">${topics.slice(1)
+  .map(([page, text, detail]) => `<li><a href="/${page}" data-testid="open-${id(page)}">${text}</a><span>${detail}</span></li>`).join('')}</ul>`;
+
+const nextTopic = (current) => {
+  const next = topics[topics.findIndex(([page]) => id(page) === current) + 1];
+  return next ? `<p class="next"><a href="/${next[0]}" data-testid="next-guide">Next: ${next[1]}</a></p>` : '';
+};
 
 const header = (current, release) => `<header class="top" data-testid="site-header"><div class="wrap">
       <a class="brand" href="/" data-testid="home-link">Fetchly App</a>
@@ -26,7 +57,7 @@ const footer = `<footer class="band panel" data-testid="site-footer">
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="https://github.com/o0lp/fetchly-app/blob/main/changelog.md" data-testid="footer-changelog">What’s new</a>
           <a href="https://github.com/o0lp/fetchly-app/issues" data-testid="footer-issues">Report a problem</a>
-          <a href="https://github.com/o0lp/fetchly-app/blob/main/LICENSE.md" data-testid="footer-license">License</a>
+          <a href="/license" data-testid="footer-license">License</a>
         </nav>
         <!-- shared:footer -->
       </div>
@@ -37,12 +68,16 @@ export function fill(html, release) {
     .replace(/<!-- if:release -->([\s\S]*?)(?:<!-- else -->([\s\S]*?))?<!-- end -->/g, (_, released, waiting = '') => release ? released : waiting)
     .replaceAll('<!-- version -->', release ?? '')
     .replace(/<!-- app:header(?: ([\w-]+))? -->/, (_, current) => header(current, release))
+    .replace(/<!-- guide:topics ([\w-]+) -->/, (_, current) => topicMenu(current))
+    .replace('<!-- guide:list -->', () => topicList)
+    .replace(/<!-- guide:next ([\w-]+) -->/, (_, current) => nextTopic(current))
     .replace('<!-- app:footer -->', () => footer);
 }
 
 export default async function ({ out, site }) {
   if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/fetchly-app/site.json must look like 0.2.0, or be null.');
-  for (const file of (await readdir(out)).filter((name) => name.endsWith('.html'))) {
-    await writeFile(join(out, file), fill(await readFile(join(out, file), 'utf8'), site.release));
+  for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
+    const html = fill(await readFile(join(out, file), 'utf8'), site.release);
+    await writeFile(join(out, file), html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-app')));
   }
 }
