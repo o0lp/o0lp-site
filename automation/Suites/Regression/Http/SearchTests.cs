@@ -1,0 +1,71 @@
+using System.Buffers.Binary;
+
+namespace O0lpSites.Suites.Regression.Http;
+
+/// <summary>What search engines and chat apps read.</summary>
+[Category("Http")]
+public sealed class SearchTests : SiteTest
+{
+    [TestCaseSource(typeof(Site), nameof(Site.WithPages))]
+    public async Task Every_page_describes_itself(Site site)
+    {
+        var titles = new List<string>();
+        var descriptions = new List<string>();
+        foreach (var path in await site.PagesAsync(Http))
+        {
+            var html = (await RequestAsync(site, path)).Body;
+            var address = $"https://{site.Host}{path}";
+            var title = Find(html, "<title>([^<]+)</title>");
+            var description = Find(html, "<meta name=\"description\" content=\"([^\"]+)\"");
+            titles.Add(title);
+            descriptions.Add(description);
+            Find(html, "<link rel=\"canonical\" href=\"([^\"]+)\"").IsEqualTo(address, $"canonical address of {path}");
+            Find(html, "<meta property=\"og:url\" content=\"([^\"]+)\"").IsEqualTo(address, $"shared address of {path}");
+            Find(html, "<meta property=\"og:title\" content=\"([^\"]+)\"").IsEqualTo(title.Trim(), $"shared title of {path}");
+            Find(html, "<meta property=\"og:description\" content=\"([^\"]+)\"").IsEqualTo(description, $"shared description of {path}");
+            foreach (Match data in Regex.Matches(html, "<script type=\"application/ld\\+json\">(.*?)</script>", RegexOptions.Singleline))
+            {
+                using var json = JsonDocument.Parse(data.Groups[1].Value);
+                json.RootElement.GetProperty("@context").GetString().IsEqualTo("https://schema.org", $"structured data of {path}");
+            }
+        }
+
+        titles.Distinct().HasCount(titles.Count, "different titles");
+        descriptions.Distinct().HasCount(descriptions.Count, "different descriptions");
+    }
+
+    [TestCaseSource(typeof(Site), nameof(Site.WithPages))]
+    public async Task The_picture_for_shared_links_has_the_right_size(Site site)
+    {
+        var picture = await RequestAsync(site, "/social.png");
+        picture.Type.IsEqualTo("image/png", "content type");
+        // A PNG file starts with 16 fixed bytes, and then has its width and height.
+        BinaryPrimitives.ReadInt32BigEndian(picture.Bytes.AsSpan(16)).IsEqualTo(1200, "width");
+        BinaryPrimitives.ReadInt32BigEndian(picture.Bytes.AsSpan(20)).IsEqualTo(630, "height");
+    }
+
+    [Test]
+    public async Task Ads_txt_names_the_publisher_once_there_is_one()
+    {
+        using var config = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(Site.Repository, "config.json")));
+        var publisher = config.RootElement.GetProperty("adsensePublisherId").GetString()!;
+        if (publisher.Length == 0)
+        {
+            await RequestAsync(Site.Named("home"), "/ads.txt", HttpStatusCode.NotFound);
+            return;
+        }
+
+        (await RequestAsync(Site.Named("home"), "/ads.txt")).Body.Trim().IsEqualTo($"google.com, {publisher.Replace("ca-", "")}, DIRECT, f08c47fec0942fa0", "ads.txt");
+    }
+
+    [Test]
+    public async Task The_unannounced_game_links_only_to_the_main_site_and_the_support_pages()
+    {
+        var html = (await RequestAsync(Site.Named("soon"), "/")).Body;
+        Regex.Matches(html, "<a[^>]* href=\"(https?://[^\"]+)\"").Select(link => link.Groups[1].Value)
+            .Except(["https://o0lp.com/", "https://o0lp.com/privacy", "https://github.com/sponsors/o0lp", "https://buymeacoffee.com/greggismonb"])
+            .IsEmpty("other links");
+    }
+
+    private static string Find(string html, string pattern) => Regex.Match(html, pattern).Groups[1].Value;
+}
