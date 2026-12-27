@@ -16,12 +16,14 @@
       <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
       <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
       <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
     </header>
     <main id="main" class="article" data-testid="main-content"><div class="wrap">
       <h1>Which activity level are you?</h1>
       <p class="lead">When you hesitate between two levels, calculate both. Your real number is probably somewhere between them.</p>
       <h2>The four levels</h2>
-      <div class="scroll"><table data-testid="levels-table">
+      <div class="scroll" role="region" aria-label="The four levels" tabindex="0"><table data-testid="levels-table">
         <thead><tr><th scope="col">A typical week</th><th scope="col">Multiplier</th><th scope="col">Example, kcal a day</th></tr></thead>
         <tbody>
           <tr><th scope="row">Mostly sitting, little planned exercise</th><td>1.2</td><td>2,039</td></tr>
@@ -30,18 +32,30 @@
           <tr><th scope="row">Physically active, exercise on 6–7 days</th><td>1.725</td><td>2,930</td></tr>
         </tbody>
       </table></div>
-      <p>The example is a 30-year-old of 175 cm and 75 kg, with the male version of the equation. From the lowest level to the highest is a difference of almost 900 kcal.</p>
+      <p>The example is a 30-year-old of 175 cm and 75 kg, male. From the lowest level to the highest is a difference of almost 900 kcal.</p>
+      <h2>Where these numbers come from</h2>
+      <p>The four multipliers are a habit shared by most TDEE calculators. We looked for an original study that tested these exact steps and didn’t find one. Research groups use ranges instead, and they don’t all agree:</p>
+      <div class="scroll" role="region" aria-label="Activity ranges by source" tabindex="0"><table data-testid="pal-table">
+        <caption>Total energy divided by resting energy, in adults</caption>
+        <thead><tr><th scope="col">Source</th><th scope="col">Lowest group</th><th scope="col">Middle</th><th scope="col">Highest group</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">FAO, WHO and UNU, 2004<!-- cite:fao-2004 --></th><td>1.40–1.69</td><td>1.70–1.99</td><td>2.00–2.40</td></tr>
+          <tr><th scope="row">US National Academies, 2023<!-- cite:dri-2023 --></th><td>1.00–1.52</td><td>1.53–1.67 and 1.68–1.84</td><td>1.85–2.49</td></tr>
+        </tbody>
+      </table></div>
+      <p>So 1.2 can be too low if you are on your feet for part of the day, and 1.725 can be too low if you do hard physical work. If a level looks wrong for your week, look at the next one too.</p>
       <h2>Think about the whole week</h2>
-      <p>An hour in the gym is one hour out of about sixteen awake. What you do in the other fifteen often matters more.</p>
+      <p>An hour in the gym is one hour out of about sixteen awake. What you do in the other fifteen often matters more. Standing, walking and fidgeting vary a lot from person to person.<!-- cite:levine-2007 --></p>
       <ul>
         <li><strong>A desk job and three gym visits</strong> is closer to light than to regular if you drive to work and sit in the evening.</li>
         <li><strong>A job on your feet and no sport</strong> can be higher than you’d guess. Nurses, waiters and builders move for hours.</li>
         <li><strong>Training most days with a desk job</strong> often lands at 3–5 days, not 6–7, once the sitting is counted.</li>
       </ul>
       <h2>Don’t count workouts twice</h2>
-      <p>The multiplier already includes exercise. If your watch says you burned 400 kcal on a run, don’t add it to your TDEE as well.</p>
+      <p>The multiplier already includes exercise. If your watch says you burned 400 kcal on a run, don’t add it to your TDEE as well. Watches also guess badly: in a test of seven wrist devices, none came within 20% for calories burned.<!-- cite:shcherbina-2017 --></p>
       <h2>Check it against real life</h2>
       <p>If you know roughly what you eat and your weight has been steady for several weeks, that intake is close to your actual TDEE. Trust it over the formula, and look at the trend, because weight moves from day to day with water and meals.</p>
+      <p>Write food down as you go rather than from memory. In a small study of 10 people who struggled to lose weight, they ate about twice what they reported.<!-- cite:lichtman-1992 --></p>
       <a class="cta" href="/#calculator" data-testid="calculate-link">Calculate mine</a>
     </div></main>
     <footer class="band dark" data-testid="site-footer">
@@ -50,7 +64,7 @@
         <div>
           <!-- shared:support -->
           <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
-          <p class="fine"><a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
+          <p class="fine"><a href="/about" data-testid="about-link">How this site is made and checked</a> · <a href="https://github.com/o0lp/tdee-calculator" data-testid="source-link">Source code on GitHub</a></p>
           <!-- shared:footer -->
         </div>
       </div>

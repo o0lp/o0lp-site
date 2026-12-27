@@ -31,6 +31,7 @@ function show(input, own) {
     "resting-value": `${whole.format(result.resting)} kcal`,
     "activity-value": `${whole.format(result.activityEnergy)} kcal`,
     "factor-value": `× ${result.factor}`,
+    "margin-value": `${whole.format(result.maintenance * 0.9)}–${whole.format(result.maintenance * 1.1)} kcal`,
     "protein-value": range(result.macroRanges.protein),
     "carbohydrate-value": range(result.macroRanges.carbohydrate),
     "fat-value": range(result.macroRanges.fat),
@@ -39,6 +40,8 @@ function show(input, own) {
   };
   for (const [id, value] of Object.entries(text)) $(id).textContent = value;
   $("result-tag").classList.toggle("mine", own);
+  $("result-actions").hidden = !own;
+  $("copy-status").textContent = "";
 
   const highest = calculateTdee({ ...input, activity: "active" }).maintenance;
   for (const level of Object.keys(ACTIVITY_LEVELS)) {
@@ -55,7 +58,7 @@ function describe({ age, height, weight, sex, units: system }) {
   const size = system === "metric"
     ? `${shorten(height)} cm, ${shorten(weight)} kg`
     : `${Math.floor(height / 12)} ft ${shorten(height % 12)} in, ${shorten(weight)} lb`;
-  return `Age ${age}, ${size}, ${sex} equation`;
+  return `Age ${age}, ${size}, ${sex}`;
 }
 
 function calculate() {
@@ -94,6 +97,27 @@ function setUnits(next) {
   $("height-ft").disabled = $("height-in").disabled = metric;
   $("weight-unit").textContent = metric ? "kg" : "lb";
 }
+
+function summary() {
+  const text = (id) => $(id).textContent;
+  return [
+    `TDEE estimate: ${text("maintenance-value")} kcal a day (${text("margin-value")} if it is 10% off)`,
+    text("result-person"),
+    `Resting energy: ${text("resting-value")}, activity multiplier ${text("factor-value")}`,
+    `Reference ranges: protein ${text("protein-value")}, carbohydrate ${text("carbohydrate-value")}, fat ${text("fat-value")}`,
+    "Mifflin-St Jeor equation. An estimate, not medical advice. https://tdee-calculator.o0lp.com/",
+  ].join("\n");
+}
+
+$("copy-result").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(summary());
+    $("copy-status").textContent = "Copied";
+  } catch {
+    $("copy-status").textContent = "Your browser didn’t allow copying. You can print it instead.";
+  }
+});
+$("print-result").addEventListener("click", () => print());
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
