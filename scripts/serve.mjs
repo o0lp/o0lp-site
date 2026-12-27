@@ -3,18 +3,20 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { watch } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
-import { build, headers, root } from './build.mjs';
+import { build, headers, loadSites, root } from './build.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.mp4': 'video/mp4' };
 const port = Number(process.env.PORT ?? 4173);
-let sites = await build();
+// A page that fails its checks is still served, so you can look at it while you fix it.
+const refresh = async () => { await build().catch((error) => console.error(error.message)); return loadSites(); };
+let sites = await refresh();
 
 if (process.argv.includes('--watch')) {
   let timer;
   for (const folder of ['sites', 'shared', 'config.json']) {
     watch(join(root, folder), { recursive: true }, () => {
       clearTimeout(timer);
-      timer = setTimeout(() => build().then((built) => { sites = built; }, (error) => console.error(error.message)), 200);
+      timer = setTimeout(async () => { sites = await refresh(); }, 200);
     });
   }
 }
@@ -22,10 +24,10 @@ if (process.argv.includes('--watch')) {
 const isFile = (path) => stat(path).then((info) => info.isFile(), () => false);
 
 createServer(async (request, response) => {
-  const folder = request.headers.host.split('.localhost')[0];
+  const folder = request.headers.host.match(/^(.+)\.localhost/)?.[1];
   const site = sites.find((candidate) => candidate.folder === folder && !candidate.redirect);
   if (!site) {
-    response.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+    response.writeHead(folder ? 404 : 200, { 'content-type': 'text/html; charset=utf-8' });
     response.end(sites.filter(({ redirect }) => !redirect).map((each) => `<p><a href="http://${each.folder}.localhost:${port}/">${each.host}</a></p>`).join(''));
     return;
   }

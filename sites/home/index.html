@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>o0lp: test automation tools, apps and a game</title>
+    <meta name="description" content="The home of o0lp’s projects: free test automation tools for .NET, a practice site for testers, desktop and web apps, and a game on its way to Steam.">
+    <!-- shared:head -->
+    <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/home.css">
+    <script src="/eyes.js" defer></script>
+    <!-- data -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="top" data-testid="site-header">
+      <a href="/" aria-label="o0lp home" data-testid="home-link"><img src="/icon.svg" alt="" width="40" height="40"></a>
+      <nav aria-label="Main" data-testid="main-nav">
+        <a href="#testing" data-testid="nav-testing">Test automation</a>
+        <a href="#apps" data-testid="nav-apps">Apps</a>
+        <a href="#games" data-testid="nav-games">Game</a>
+        <a href="https://github.com/o0lp" data-testid="nav-github">GitHub</a>
+      </nav>
+    </header>
+    <main id="main" data-testid="main">
+      <section class="hero" data-testid="hero">
+        <svg class="mark" viewBox="0 0 1200 420" role="img" aria-label="o0lp">
+          <circle cx="165" cy="235" r="117" fill="none" stroke="#ff5a36" stroke-width="66"/>
+          <rect x="381" y="33" width="248" height="319" rx="124" fill="none" stroke="#3d6bff" stroke-width="66"/>
+          <path d="M737 0v385" stroke="#16161d" stroke-width="66"/>
+          <circle cx="985" cy="235" r="117" fill="none" stroke="#0c8f6f" stroke-width="66"/>
+          <path d="M868 235v185" stroke="#0c8f6f" stroke-width="66"/>
+          <g class="pupil" data-x="165" data-y="235" data-reach="42"><circle cx="165" cy="235" r="34" fill="#16161d"/></g>
+          <g class="pupil" data-x="505" data-y="192" data-reach="48"><circle cx="505" cy="192" r="34" fill="#16161d"/></g>
+        </svg>
+        <div class="intro">
+          <h1>Tools for testers, a few apps, and a game I’m keeping quiet about.</h1>
+          <p>Everything I build under the name o0lp starts here. The test tools are free and open source, and each project has a place of its own.</p>
+        </div>
+      </section>
+
+      <section id="testing" aria-labelledby="testing-title" data-testid="testing">
+        <div class="heading">
+          <h2 id="testing-title">Test automation</h2>
+          <p>Learn it on the practice site, then build your own tests with the framework, or with one package at a time.</p>
+        </div>
+        <div class="tiles">
+        <!-- projects:testing -->
+        </div>
+        <div class="choose" data-testid="choose">
+          <h3>Which one do you need?</h3>
+          <dl>
+            <div><dt>You’re learning to automate tests</dt><dd>Start with the <a href="<!-- link:practice-automation -->" data-testid="choose-practice">practice site and its course</a>. There is nothing to install.</dd></div>
+            <div><dt>You’re starting a .NET test project</dt><dd><a href="<!-- link:automation-framework -->" data-testid="choose-framework">Softly.Automation</a> has a project template and includes Softly, Fetchly and Waitr.</dd></div>
+            <div><dt>Your tests stop at the first failure</dt><dd>Add <a href="<!-- link:softly -->" data-testid="choose-softly">Softly</a> to the project you already have.</dd></div>
+            <div><dt>You call an API from your tests</dt><dd><a href="<!-- link:fetchly -->" data-testid="choose-fetchly">Fetchly</a> sends the request and keeps the whole response to check.</dd></div>
+            <div><dt>Your tests are full of sleeps</dt><dd>Replace them with <a href="<!-- link:waitr -->" data-testid="choose-waitr">Waitr</a>, with or without Selenium or Playwright.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="apps" aria-labelledby="apps-title" data-testid="apps">
+        <div class="heading">
+          <h2 id="apps-title">Apps</h2>
+          <p>Two that work today, and one that’s just getting started.</p>
+        </div>
+        <div class="tiles">
+        <!-- projects:apps -->
+        </div>
+      </section>
+
+      <section id="games" aria-labelledby="games-title" data-testid="games">
+        <h2 id="games-title" class="hidden">Game</h2>
+        <div class="tiles">
+        <!-- projects:games -->
+        </div>
+      </section>
+
+      <section class="help" aria-labelledby="help-title" data-testid="support">
+        <h2 id="help-title">Help keep these projects going</h2>
+        <p>Sponsorships and coffees pay for the time that goes into fixes, new features and answers to questions.</p>
+        <!-- shared:support -->
+      </section>
+    </main>
+    <footer class="bottom" data-testid="site-footer">
+      <!-- shared:footer -->
+    </footer>
+  </body>
+</html>
