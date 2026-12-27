@@ -1,0 +1,41 @@
+# Keep the sites in step with the projects
+
+A site describes a project that lives in another repository. When the project changes, its site has to change too. The `AGENTS.md` of each project says so and links here.
+
+## When a site needs a change
+
+Look at the site when a change to a project:
+
+- makes something on the site wrong: a feature, a limit, a command, an example, a version, a requirement, a price or a license
+- adds or removes something that a visitor would choose the project for
+- changes how the project looks, if the site shows pictures of it
+- renames or moves something that the site links to, such as a file, a heading or a download
+- is a release
+
+Fixes, refactoring, tests and dependency updates rarely need one.
+
+## How
+
+1. Search this repository for the project's name and for what changed. Look at its site, at its tile in `sites/home/projects.json`, and at the sites of projects that use it.
+2. Change what is wrong. Update `title`, the description and `social.png` too if they no longer fit. Take new pictures instead of editing old ones.
+3. Open a pull request here and one in the project, and link the two. Never link to a private repository from here.
+4. Merge the project first. Merging here publishes, and a site must not promise what people can't get yet. For something that people install, that means after its release.
+
+If you can't open a pull request here, write in the project's pull request exactly what the site needs. If the site needs nothing, say that there.
+
+## Where each project is described
+
+Every project also has a tile in `sites/home/projects.json`.
+
+| Project | Site | What to update |
+|---|---|---|
+| softly, fetchly, waitr | `sites/<name>` | After each release, follow [packages/README.md](../packages/README.md). The guides are copied from the release, and the home page is written by hand. |
+| automation-framework | In its own repository | Merging there publishes its `docs/` and `website/`. Only the tile is here. |
+| practice-automation | In its own repository | Merging there publishes it. Only the tile is here. It names the languages of the course. |
+| fetchly-app | `sites/fetchly-app` | Features, import limits, commands, pictures of the app, license and downloads |
+| tdee-calculator | `sites/tdee-calculator` | `calculator.js` is a copy of `public/calculator.js` there. After a change to the formula, copy it, then check the pages that explain it and their sources in `references.html`. |
+| construction-estimator | `sites/construction-estimator` | What the app can and can't do yet, and pictures of it. The tile says how far it is. |
+| game-starter-kit | `sites/game-starter-kit` | What is in the kit. Its repository is private, so don't link to it or copy its text. |
+| The unannounced game | `sites/soon` | Only what the owner asks for. A change to the game is never a reason to change the site. |
+
+When you add a site, add it here, and add the rule to the `AGENTS.md` of its project.
