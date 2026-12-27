@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data tables, retries and tags | Fetchly App guide</title>
+    <meta name="description" content="Run one API test with many values, retry a slow system, set a timeout, tag tests and switch a test off in Fetchly App, step by step.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics options -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to use data tables, retries and tags</h1>
+      <p class="lead">These settings are in the <strong>Options</strong> tab of a test.</p>
+      
+      <h2 id="data">Run a test with many values</h2>
+      <ol class="steps">
+        <li>Open the <strong>Options</strong> tab and go to <strong>Data table</strong>.</li>
+        <li>Write the names in the first row, with commas between them. Write one row of values for each run:
+          <pre tabindex="0" data-testid="data-table">id,expected
+1,Canvas Backpack
+2,Leather Messenger Bag</pre></li>
+        <li>Use the names in the test. Here, the address is <code>{{baseUrl}}/api/products/{{id}}</code>, and a <strong>JSON equals</strong> check on <code>$.name</code> expects <code>"{{expected}}"</code>.</li>
+        <li>Run the test. It runs once for each row, and passes when every row does.</li>
+        <li>Choose a row at the top of the results to see its response.</li>
+      </ol>
+      <picture><source media="(max-width: 600px)" srcset="/img/guide/data-table-phone.webp" width="660" height="1074"><img class="window" src="/img/guide/data-table.webp" width="2160" height="1200" loading="lazy" alt="A test with a data table. Two of two data rows passed."></picture>
+      <p>You can paste rows from a CSV file. Put quotation marks around a value that has a comma in it. A table can have up to 1,000 rows.</p>
+      
+      <h2 id="retries">Try again after a failure</h2>
+      <p>Some systems need a moment before new data shows up.</p>
+      <ol class="steps">
+        <li>Set <strong>Retries after a failure</strong>, up to 20.</li>
+        <li>Set the <strong>Delay before a retry</strong> in milliseconds.</li>
+        <li>Run the test. <strong>Attempts</strong> in the results says how often the request was sent.</li>
+      </ol>
+      <img class="window" src="/img/guide/attempts.webp" width="660" height="435" loading="lazy" alt="The test passed after 3 attempts.">
+      <p>Each retry sends the request again. Be careful with requests that change something, because that can happen more than once. To practice, call <code>{{baseUrl}}/api/flaky/any-name?failures=2</code>. It fails twice and then works.</p>
+      
+      <h2 id="timeout">Set a timeout</h2>
+      <ol class="steps">
+        <li>Set <strong>Timeout</strong> to the number of seconds to wait for a response, from 1 to 300. It is 30 until you change it.</li>
+      </ol>
+      <p>A timeout stops the request. To fail a test that is slower than you want, use the <a href="/guide/checks#built-in" data-testid="to-guide-checks-built-in">maximum duration</a>.</p>
+      
+      <h2 id="tags">Group tests with tags</h2>
+      <ol class="steps">
+        <li>Enter one or more <strong>Tags</strong>, with commas between them, such as <code>smoke, orders</code>.</li>
+        <li>Type a tag in <strong>Filter tests</strong> above the list to see only those tests.</li>
+        <li>In your build, run only those tests with <code>--tag smoke</code>. <a href="/run-api-tests-in-ci" data-testid="to-run-api-tests-in-ci">See how</a>.</li>
+      </ol>
+      <img class="window" src="/img/guide/options.webp" width="1077" height="1074" loading="lazy" alt="The Options tab with two tags and three retries.">
+      <p><strong>Run collection</strong> in the app runs all tests, also when the list is filtered.</p>
+      
+      <h2 id="off">Switch a test off</h2>
+      <ol class="steps">
+        <li>Clear <strong>Include in collection runs</strong>.</li>
+        <li>The test stays in the list in gray. Reports count it as skipped. You can still run it by itself with <strong>Run test</strong>.</li>
+      </ol>
+      <!-- guide:next options -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

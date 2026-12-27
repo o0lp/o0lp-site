@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Write a request | Fetchly App guide</title>
+    <meta name="description" content="Set the method, address, query, headers and body of an API request in Fetchly App. Send JSON, a form or a file, step by step.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics requests -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to write a request</h1>
+      <p class="lead">Every test sends one request. Here you fill in what it sends.</p>
+      
+      <h2 id="new">Make a test</h2>
+      <ol class="steps">
+        <li>Choose <strong>+ New test</strong> at the bottom left, or <a href="/guide/import#operations" data-testid="to-guide-import-operations">make one from an operation</a>.</li>
+        <li>Click <strong>Test name</strong> at the top and give it a name that says what should be true, such as <code>A new task is saved</code>.</li>
+        <li>Choose the method, such as <strong>GET</strong> or <strong>POST</strong>.</li>
+        <li>Enter the address. Start with <code>{{baseUrl}}</code>, so that you can <a href="/guide/environments" data-testid="to-guide-environments">switch servers</a> later.</li>
+      </ol>
+      
+      <h2 id="query">Add query parameters</h2>
+      <p>Write them in the address, after a question mark and with <code>&amp;</code> between them:</p>
+      <pre tabindex="0" data-testid="query-example">{{baseUrl}}/api/todos?status=done&amp;limit=2</pre>
+      
+      <h2 id="body">Send JSON or text</h2>
+      <ol class="steps">
+        <li>Open the <strong>Body</strong> tab.</li>
+        <li>Leave <strong>Body type</strong> on <strong>JSON or text</strong>.</li>
+        <li>Type or paste the body.</li>
+        <li>For something other than JSON, such as XML, set its <code>Content-Type</code> in the <strong>Headers</strong> tab.</li>
+      </ol>
+      <img class="window" src="/img/guide/body.webp" width="1077" height="1074" loading="lazy" alt="The Body tab with a JSON body that has a title and a priority.">
+      
+      <h2 id="headers">Send headers</h2>
+      <ol class="steps">
+        <li>Open the <strong>Headers</strong> tab.</li>
+        <li>Write one <code>Name: value</code> per line.</li>
+        <li>To send a token, use <a href="/guide/sign-in" data-testid="to-guide-sign-in">the <strong>Auth</strong> tab</a> instead. You can’t set <code>Authorization</code> in both.</li>
+      </ol>
+      <img class="window" src="/img/guide/headers.webp" width="1077" height="1074" loading="lazy" alt="The Headers tab with Content-Type and X-Sandbox-Id, one per line.">
+      <p>With the practice API, <code>X-Sandbox-Id</code> gives you your own copy of the data. Use any name you like, and send it with every test that has to see the same data.</p>
+      
+      <h2 id="form">Send a form</h2>
+      <ol class="steps">
+        <li>In the <strong>Body</strong> tab, set <strong>Body type</strong> to <strong>Form</strong>.</li>
+        <li>Write one <code>name=value</code> per line. The app encodes special characters.</li>
+      </ol>
+      <img class="window" src="/img/guide/form.webp" width="1077" height="1074" loading="lazy" alt="A form body with the fields name and color.">
+      
+      <h2 id="upload">Upload a file</h2>
+      <ol class="steps">
+        <li><a href="/guide/projects#save" data-testid="to-guide-projects-save">Save the project</a>, and put the file in the same folder or in a folder below it.</li>
+        <li>Set <strong>Body type</strong> to <strong>Multipart form</strong>.</li>
+        <li>Write the name of the field, then <code>=@</code> and the name of the file. Add <code>;type=</code> if the server needs to know what it is.</li>
+        <li>Remove a <code>Content-Type</code> line from the <strong>Headers</strong> tab. The app sets it.</li>
+      </ol>
+      <img class="window" src="/img/guide/upload.webp" width="1077" height="1074" loading="lazy" alt="A multipart form that uploads pets.csv as text/csv.">
+      <p>A file can be up to 50 MiB. Files outside the project folder are refused, so a project you received can’t send your other files.</p>
+      
+      <h2 id="next-steps">Then</h2>
+      <p>Choose <strong>Run test</strong>, or press <kbd>Ctrl</kbd> <kbd>Enter</kbd>. Then <a href="/guide/checks" data-testid="to-guide-checks">add checks</a>.</p>
+      <!-- guide:next requests -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
