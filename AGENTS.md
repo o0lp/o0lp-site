@@ -9,6 +9,7 @@ This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.m
 - Never publish anything about the unannounced game beyond what `sites/soon` already says: no name, genre, picture or repository, also not in file names, commits, pull requests or image metadata.
 - Never link to a private repository.
 - Say only what is true of a project today. Check its repository before you describe it.
+- When a project changes, its site changes too. Follow [docs/keeping-in-step.md](docs/keeping-in-step.md), and keep its table complete.
 - Keep analytics and ads in `shared/site.js`. Europe must be asked first, and automated browsers must never be counted or see ads. `tests/privacy.spec.js` checks both.
 - Set `"ads": false` for a site without real content. AdSense doesn't allow ads on it.
 - A change to what a site collects needs a change to `sites/home/privacy.html`.
