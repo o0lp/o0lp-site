@@ -52,7 +52,7 @@ Every project also has a tile in `sites/home/projects.json`.
 | game-starter-kit | `sites/game-starter-kit` | What is in the kit. Its repository is private, so don't link to it or copy its text. |
 | The unannounced game | `sites/soon` | Only what the owner asks for. A change to the game is never a reason to change the site. |
 
-When you add a site, add it here, and add the rule to the `AGENTS.md` of its project.
+When you add a site, add it here, and add the rule to the `AGENTS.md` of its project. The project also gets a [backlog](backlog-standard.md).
 
 ## Selling licenses
 
