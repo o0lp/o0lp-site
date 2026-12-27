@@ -31,6 +31,18 @@ test('a visitor outside Europe is counted without a question', async ({ page }) 
   await expect(message(page)).toHaveCount(0);
 });
 
+test('a site can keep parts of its addresses from Analytics', async ({ page }) => {
+  await visit(page);
+  const locations = () => page.evaluate(() => window.dataLayer.map((call) => [...call]).filter(([name]) => name === 'config').map(([, , options]) => options.page_location));
+  await page.evaluate(() => {
+    history.replaceState(null, '', '/?token=1&page=2');
+    const script = Object.assign(document.createElement('script'), { src: '/shared/site.js?ignore' });
+    script.dataset.ignore = 'sandbox token';
+    document.head.append(script);
+  });
+  await expect.poll(async () => (await locations()).at(-1)).toBe('https://o0lp.com/?page=2');
+});
+
 test('an automated browser is never counted and sees no ads', async ({ page }) => {
   expect(await visit(page, { ads: true, robot: true })).toEqual([]);
 });
