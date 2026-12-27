@@ -93,7 +93,16 @@ test('a visitor sends a message, and a failure keeps the text', async ({ page })
   await expect(page.getByTestId('contact-problem')).toHaveText('The message could not be sent. Your text is still here.');
   await expect(page.getByTestId('contact-message')).toHaveValue('It waits too long.');
   await page.unroute('**/api/contact');
+  await expect(page.getByTestId('contact-send')).toHaveText('Send message');
+
+  let answer;
+  const waiting = new Promise((resolve) => { answer = resolve; });
+  await page.route('**/api/contact', async (route) => { await waiting; await route.continue(); });
   await page.getByTestId('contact-send').click();
-  await expect(page.getByTestId('contact-sent')).toBeVisible();
+  await expect(page.getByTestId('contact-send')).toHaveText('Sending…');
+  await expect(page.getByTestId('contact-send')).toBeDisabled();
+  await expect(page.getByTestId('contact-sending')).toContainText('can take a few seconds');
+  answer();
+  await expect(page.getByTestId('contact-sent')).toBeInViewport();
   await expect(page.getByTestId('contact-form')).toBeHidden();
 });
