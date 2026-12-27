@@ -41,10 +41,9 @@ createServer(async (request, response) => {
     return;
   }
   if (request.url.startsWith('/api/') && await isFile(join(root, 'dist/workers', `${folder}.js`))) {
-    // Runs the same code as the deployed site. Mail is only printed here.
+    // Runs the same code as the deployed site. Mail is only printed here, and nobody is limited.
     const worker = await import(pathToFileURL(join(root, 'dist/workers', `${folder}.js`)).href);
-    const open = { limit: async () => ({ success: true }) };
-    const env = { CONTACT_EMAIL: 'you@example.com', PER_VISITOR: open, EVERYONE: open, EMAIL: { send: async (message) => console.log('Mail:', message) } };
+    const env = { CONTACT_EMAIL: 'you@example.com', PER_VISITOR: { limit: async () => ({ success: true }) }, MESSAGES: { idFromName: () => '', get: () => ({ fetch: async () => Response.json({ refused: null }) }) }, EMAIL: { send: async (message) => console.log('Mail:', message) } };
     const body = ['GET', 'HEAD'].includes(request.method) ? undefined : Buffer.concat(await request.toArray());
     const answer = await worker.default.fetch(new Request(`http://${site.host}${request.url}`, { method: request.method, headers: { 'content-type': request.headers['content-type'] ?? '' }, body }), env);
     response.writeHead(answer.status, Object.fromEntries(answer.headers));

@@ -5,7 +5,7 @@ namespace O0lpSites.Suites.Regression.Ui;
 public sealed class ContactTests : BrowserTest
 {
     [Test]
-    public async Task A_visitor_reports_a_bug_and_writes_another_message()
+    public async Task A_visitor_reports_a_bug()
     {
         var sent = await AnswerAsync(200, "{\"sent\":true}");
         await OpenAsync(Site.Named("home"), "/contact");
@@ -20,10 +20,7 @@ public sealed class ContactTests : BrowserTest
         using var message = JsonDocument.Parse(sent.Single());
         var values = message.RootElement.EnumerateObject().Select(field => $"{field.Name}={field.Value.GetString()}");
         values.HasSameItemsAs(["about=Softly", "kind=bug", "message=It stops.", "email=ada@example.com", "homepage="], "what the form sends");
-
-        await Get("contact-another").ClickAsync();
-        await Expect(Get("contact-message")).ToHaveValueAsync("");
-        await Expect(Get("contact-email")).ToHaveValueAsync("ada@example.com");
+        await Expect(Get("contact-form")).ToBeHiddenAsync();
     }
 
     [Test]

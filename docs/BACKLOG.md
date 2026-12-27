@@ -10,7 +10,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 - [ ] **Sell licenses for the two desktop apps (fetchly-app, construction-estimator).** Larger companies pay, and everyone else uses every feature for free. Waits for the owner, who confirms the price and opens the shop. Acceptance criteria: each app's license page shows the confirmed price, the terms of sale, the refund policy and a way to buy that works. Steps: [Selling licenses](keeping-in-step.md#selling-licenses).
 
-- [ ] **Turn on the contact form (home).** The form is built, and every site links to it. Still needed: the owner turns on Email Routing and adds the `CONTACT_EMAIL` secret, as described in [deployment.md](deployment.md#the-contact-form). Acceptance criteria: a message sent on the live site arrives in the owner's mailbox; answering it goes to the visitor; the tests of the live site pass.
+- [x] **Turn on the contact form (home).** Done on 2026-12-27: the owner got a message sent on the live site, a test checks that an answer goes to the visitor's address, and the tests of the live site passed.
 
 ## Ads and search
 
