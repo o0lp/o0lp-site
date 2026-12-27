@@ -119,3 +119,20 @@ test('prints the result without the form', async ({ page }) => {
   await expect(page.getByTestId('calculator')).toBeHidden();
   await expect(page.getByTestId('site-footer')).toBeHidden();
 });
+
+test('the help guide names everything on the calculator, and the help links open it', async ({ page }) => {
+  await page.goto(address);
+  const names = await page.locator('#calculator-form').locator('legend, label[for], .toggle span, option, button')
+    .or(page.locator('#results dl div:not(.head) dt'))
+    .or(page.locator('#result-actions button'))
+    .evaluateAll((elements) => elements.map((element) => [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.data).join('').trim()));
+  expect(names.length).toBeGreaterThan(20);
+  for (const [link, section] of [['help-form', 'fill-in'], ['help-result', 'read-result'], ['help-levels', 'compare-levels'], ['nav-help', '']]) {
+    await page.goto(address);
+    await page.getByTestId(link).click();
+    await expect(page).toHaveURL(`${address}/help${section && `#${section}`}`);
+    if (section) await expect(page.locator(`#${section}`)).toBeInViewport();
+  }
+  const guide = await page.getByTestId('main-content').textContent();
+  expect(names.filter((name) => !guide.includes(name)), 'explain these in help.html').toEqual([]);
+});
