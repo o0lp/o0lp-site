@@ -140,7 +140,7 @@ test('the help guide names everything on the calculator, and the help links open
 test('every section that the app opens exists', async ({ page }) => {
   await page.goto(`${address}/app-help`);
   // Help in app/App/TDEEApp.swift of tdee-calculator. Released apps keep these addresses, so never remove one.
-  const sections = ['start', 'log-food', 'barcode', 'vitamins-and-minerals', 'meal-plan', 'recipes', 'shopping-list', 'weight', 'goal', 'talk-to-a-professional', 'learn-from-your-log', 'apple-health', 'apple-watch', 'widgets', 'themes-and-points', 'another-device', 'your-data'];
+  const sections = ['start', 'log-food', 'barcode', 'vitamins-and-minerals', 'meal-plan', 'recipes', 'shopping-list', 'weight', 'goal', 'talk-to-a-professional', 'learn-from-your-log', 'apple-health', 'apple-watch', 'widgets', 'themes-and-points', 'another-device', 'your-data', 'rating'];
   for (const id of sections) await expect(page.locator(`h2#${id}`), id).toBeVisible();
   const links = await page.getByTestId('contents').getByRole('link').evaluateAll((items) => items.map((item) => item.hash.slice(1)));
   expect(links).toEqual([...sections, 'problems']);
