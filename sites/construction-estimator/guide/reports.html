@@ -3,7 +3,7 @@ title: How to print a construction proposal or cost report
 description: Make a client proposal without your costs, or a detailed estimate report with every price and source, and save either as a PDF. Step by step.
 heading: How to make a report or proposal
 -->
-<p class="lead">There are two: a proposal for the client, and a detailed report for you and your team.</p>
+<p class="lead">A proposal for the client, a detailed report for you and your team, and a list of materials for your supplier.</p>
 <h2 id="proposal">Make a proposal for the client</h2>
 <ol>
 <li>Look at <strong>Checks</strong> first.</li>
@@ -14,6 +14,15 @@ heading: How to make a report or proposal
 <figure><img class="shot" src="/img/proposal.webp" width="1200" height="1219" loading="lazy" alt="A proposal for a garage with a price for each part of the work, a total, and the work that is included"></figure>
 <p>The proposal has a price for each section, alternates, assumptions and exclusions. It leaves out your costs, sources and markups. The markups are shared between the sections by their direct cost.</p>
 <p>From version 0.2.0, it can also have your logo, license, insurance and own terms, and the app can put it in <a href="/guide/bid" data-testid="to-bid">one PDF with your plans and photos</a>.</p>
+<h2 id="items">Show a price for each item</h2>
+<p>From version 0.2.0, for work that the client pays by the item:</p>
+<ol>
+<li>Open <strong>Bid</strong>.</li>
+<li>Tick <strong>Show each item with its quantity, unit price and amount</strong>.</li>
+<li>Make the proposal as before.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/proposal-items.webp" width="1500" height="780" loading="lazy" alt="A proposal for a sidewalk with two items, each with its quantity, unit price and amount, and the total"></figure>
+<p>The markups are inside the prices, and the crews and materials of an item don’t show. Unit prices are rounded, so a quantity times its unit price can differ a little from the amount. The amounts always add up to the total, and the proposal says so.</p>
 <h2 id="detailed">Make a detailed report</h2>
 <ol>
 <li>Choose <strong>Reports</strong>, then <strong>Detailed report, with costs and sources</strong>.</li>
@@ -21,5 +30,15 @@ heading: How to make a report or proposal
 </ol>
 <figure><img class="shot" src="/img/guide/detail.webp" width="1200" height="1333" loading="lazy" alt="The top of a detailed report, with the project, how the total adds up and the first items"></figure>
 <p>This one shows every item, price, source, markup and open check. Don’t send it to a client by mistake.</p>
+<h2 id="materials">Make a bill of materials</h2>
+<p>From version 0.2.0:</p>
+<ol>
+<li>Choose <strong>Reports</strong>, then <strong>Bill of materials, without prices</strong>.</li>
+<li>Save it, and print it the same way.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/materials.webp" width="1500" height="900" loading="lazy" alt="A bill of materials for a sidewalk: concrete, stone, form lumber and more, each with a quantity, a unit and the items that need it"></figure>
+<p>It adds up the material of all items in the unit you buy it in. It has no prices and doesn’t name the client, so you can send it to a supplier. The same material is one line when its description and unit are the same in each item.</p>
+<p>What is only sold whole is rounded up for each item. Where fewer are enough when you buy for all items together, the list says how many. An item that isn’t <a href="/guide/inputs" data-testid="to-inputs">built from inputs</a> is listed as a whole item.</p>
+<p>For the same list with prices, equipment and the hours of each crew, choose <strong>Save as an Excel workbook</strong>. Check the quantities against the plans and the site before you order.</p>
 <h2 id="old">Report on an earlier price</h2>
 <p>Open <strong>Revisions</strong>, select one, and choose <strong>Report for this revision</strong>.</p>
