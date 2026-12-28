@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Text.Json.Nodes;
 
 namespace O0lpSites.Suites.Regression.Http;
 
@@ -42,6 +43,29 @@ public sealed class SearchTests : SiteTest
         // A PNG file starts with 16 fixed bytes, and then has its width and height.
         BinaryPrimitives.ReadInt32BigEndian(picture.Bytes.AsSpan(16)).IsEqualTo(1200, "width");
         BinaryPrimitives.ReadInt32BigEndian(picture.Bytes.AsSpan(20)).IsEqualTo(630, "height");
+    }
+
+    /// <summary>On 2026-12-28, Google showed a blank globe and the address twice. It reads no SVG icons, and takes the name from this data.</summary>
+    [TestCaseSource(typeof(Site), nameof(Site.WithPages))]
+    public async Task Google_can_show_the_icon_and_the_name(Site site)
+    {
+        var html = (await RequestAsync(site, "/")).Body;
+        Regex.Matches(html, "<link rel=\"icon\" href=\"([^\"]+)\"").Select(link => link.Groups[1].Value).SequenceEquals(["/icon-192.png"], "icons");
+        var icon = await RequestAsync(site, "/icon-192.png");
+        icon.Type.IsEqualTo("image/png", "content type");
+        BinaryPrimitives.ReadInt32BigEndian(icon.Bytes.AsSpan(16)).IsEqualTo(192, "width");
+        BinaryPrimitives.ReadInt32BigEndian(icon.Bytes.AsSpan(20)).IsEqualTo(192, "height");
+
+        // The drawing that it is made from keeps its address, because pages show it and others may link to it.
+        (await RequestAsync(site, "/icon.svg")).Type.IsEqualTo("image/svg+xml", "content type of the drawing");
+
+        var name = Find(html, "<meta property=\"og:site_name\" content=\"([^\"]+)\"");
+        var sites = Regex.Matches(html, "<script type=\"application/ld\\+json\">(.*?)</script>", RegexOptions.Singleline)
+            .Select(data => JsonNode.Parse(data.Groups[1].Value)!)
+            .SelectMany(data => data["@graph"]?.AsArray().Select(part => part!) ?? [data])
+            .Where(data => (string?)data["@type"] == "WebSite")
+            .Select(data => $"{data["name"]} at {data["url"]}");
+        sites.SequenceEquals([$"{name} at https://{site.Host}/"], "names for Google");
     }
 
     [Test]
