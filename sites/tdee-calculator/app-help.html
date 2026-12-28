@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TDEE Calculator app guide: every feature, step by step</title>
-    <meta name="description" content="Step-by-step help for the TDEE Calculator app: log food, scan barcodes, plan meals, set a goal, use Apple Health and the watch, and save a copy of your diary.">
+    <meta name="description" content="Step-by-step help for the TDEE Calculator app: log food and workouts, plan meals, set a goal, use Apple Health and the watch, and save a copy of your diary.">
     <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <!-- shared:head -->
@@ -33,6 +33,10 @@
         <a href="#meal-plan" data-testid="contents-meal-plan">Plan your meals</a>
         <a href="#recipes" data-testid="contents-recipes">Use recipes</a>
         <a href="#shopping-list" data-testid="contents-shopping-list">Use the shopping list</a>
+        <a href="#workouts" data-testid="contents-workouts">Log a workout</a>
+        <a href="#training-plans" data-testid="contents-training-plans">Follow a training plan</a>
+        <a href="#training-stats" data-testid="contents-training-stats">Read your training stats</a>
+        <a href="#profile-card" data-testid="contents-profile-card">Make a profile card</a>
         <a href="#weight" data-testid="contents-weight">Log your weight</a>
         <a href="#goal" data-testid="contents-goal">Set a goal</a>
         <a href="#talk-to-a-professional" data-testid="contents-talk-to-a-professional">Talk to a professional</a>
@@ -54,7 +58,7 @@
         <li>Read the sentence that starts with <strong>I’m 18 or older</strong>, and turn it on if it is true for you.</li>
         <li>Tap <strong>Calculate my TDEE</strong>.</li>
       </ol>
-      <p>The app has four pages: <strong>Today</strong>, <strong>Meals</strong>, <strong>Progress</strong> and <strong>More</strong>. Your estimate is under <strong>More</strong>, then <strong>Your TDEE</strong>. Change a detail under <strong>Your details</strong>.</p>
+      <p>The app has five pages: <strong>Today</strong>, <strong>Meals</strong>, <strong>Workouts</strong>, <strong>Progress</strong> and <strong>More</strong>. Your estimate is under <strong>More</strong>, then <strong>Your TDEE</strong>. Change a detail under <strong>Your details</strong>.</p>
       <p>Do you have a new phone and a saved copy? Tap <strong>Restore from a copy</strong> on the first page.</p>
       <h2 id="log-food">Log food</h2>
       <ol>
@@ -111,6 +115,60 @@
         <li>Tap what you have. <strong>Share the list</strong> sends the rest to someone else.</li>
       </ol>
       <p>A new plan starts a new list.</p>
+      <h2 id="workouts">Log a workout</h2>
+      <ol>
+        <li>Open <strong>Workouts</strong>. Tap <strong>Start</strong> for the next workout of your plan, or <strong>Empty workout</strong>.</li>
+        <li>In an empty workout, tap <strong>Add exercise</strong>. Search for a name, a muscle or equipment. There are 152 exercises.</li>
+        <li>Enter the weight and the reps of a set. Runs count distance and time, and holds such as a plank count seconds.</li>
+        <li>Tap the box at the end of the row when the set is done. The rest timer starts at the top. <strong>+30 s</strong> gives you more time, and <strong>Skip</strong> ends it.</li>
+        <li>Tap <strong>Finish workout</strong>. Only sets with a tick are saved.</li>
+      </ol>
+      <ul>
+        <li><strong>Reps left:</strong> after a set, you can note how many more you could have done. It makes the estimates better.</li>
+        <li><strong>Warm-ups and drop sets:</strong> tap the number of a set to change its kind or remove it. In the menu of an exercise, <strong>Add warm-up sets</strong> works them out from your weight.</li>
+        <li><strong>Rest:</strong> the same menu has <strong>Rest between sets</strong>, and moves or removes the exercise.</li>
+        <li><strong>Plates:</strong> for a barbell, <strong>Plates</strong> shows what goes on each side. Choose the weight of your bar there.</li>
+        <li><strong>An exercise that is missing:</strong> tap <strong>Add your own exercise</strong> in the list, and choose what it counts and which muscles it trains.</li>
+      </ul>
+      <p>You can close the app in the middle of a workout and go on later. The timer makes no sound and sends no notification, so keep the page open to see it.</p>
+      <p><strong>To change, repeat or delete a workout,</strong> tap it under <strong>Last workouts</strong> or <strong>Every workout</strong>. A deleted one comes back with <strong>Undo</strong>.</p>
+      <p>Workouts don’t add calories to your target, because the activity level in your details already counts them. They are not sent to Apple Health, and you can’t log them on the watch.</p>
+      <h2 id="training-plans">Follow a training plan</h2>
+      <ol>
+        <li>Open <strong>Workouts</strong>, then <strong>Plans</strong>. There are eight, from a first plan with machines to one for the 1000 pound club, and one without equipment.</li>
+        <li>Open a plan to see its workouts. Tap <strong>Follow this plan</strong>.</li>
+        <li>Read the advice, then tap <strong>I understand</strong>.</li>
+      </ol>
+      <p>The next workout is now at the top of <strong>Workouts</strong>. It chooses the weights from how the last ones went, and says why next to each exercise:</p>
+      <ul>
+        <li>When you did every rep, the weight or the reps go up a little.</li>
+        <li>When you missed reps, it stays the same. After three times, or after more than three weeks away, it goes down by about 10%.</li>
+        <li>The plan for the 1000 pound club has heavy and light weeks instead.</li>
+      </ul>
+      <p>You can always change a weight. Take a lighter one when something feels wrong. <strong>Leave out this workout</strong> goes to the next one, and <strong>Stop this plan</strong> is on the page of the plan. Your workouts stay.</p>
+      <p><strong>Your own workout:</strong> tap <strong>Make your own workout</strong>, give it a name, and add exercises with their sets and reps. Tap its name to change or delete it.</p>
+      <h2 id="training-stats">Read your training stats</h2>
+      <p>Open <strong>Workouts</strong>, then <strong>Stats</strong>. There are eight pages, and each has its own look.</p>
+      <ul>
+        <li><strong>1000 pound club:</strong> your best squat, bench press and deadlift with a barbell, added up. Only weights that you really lifted count. The estimate from your other sets is shown apart from it.</li>
+        <li><strong>Strength:</strong> what you could lift once, how fast that changes, and when you could reach a goal. Set one under <strong>Your goal</strong>.</li>
+        <li><strong>Records:</strong> each time you beat yourself.</li>
+        <li><strong>Volume:</strong> weight and sets for each week.</li>
+        <li><strong>Muscles:</strong> how many sets each muscle got, also on a figure.</li>
+        <li><strong>Rhythm:</strong> weeks in a row and your usual days.</li>
+        <li><strong>Effort:</strong> how many reps, how heavy, and how many reps you had left.</li>
+        <li><strong>Body and food:</strong> strength for your weight, and what you eat on training days and rest days.</li>
+      </ul>
+      <p><strong>To change the look of a page,</strong> tap the palette at the top and choose a theme. The look that a page starts with is free there. Other themes show up once you have unlocked them.</p>
+      <p>What you could lift once is worked out from sets of up to ten reps. It is an estimate, so don’t load the bar with it without a spotter or safety bars.</p>
+      <h2 id="profile-card">Make a profile card</h2>
+      <ol>
+        <li>Open <strong>Workouts</strong> and tap <strong>Your profile card</strong>.</li>
+        <li>Enter a name or nickname, if you want one. Choose a look and up to six numbers.</li>
+        <li>Turn <strong>1000 pound club</strong> on or off. Before you are in it, the card shows how far you are.</li>
+        <li>Tap <strong>Share this card</strong> to send it as a picture or save it.</li>
+      </ol>
+      <p>Nothing leaves your device until you share it. Everybody who gets the picture sees what is on it. Your body weight is only on it when you turn it on.</p>
       <h2 id="weight">Log your weight</h2>
       <ol>
         <li>Open <strong>Progress</strong> and tap <strong>Log weight</strong>.</li>
@@ -134,10 +192,11 @@
         <li>you have or had an eating disorder, or food and weight worry you a lot</li>
         <li>you are pregnant, breastfeeding or trying to become pregnant, which the app isn’t made for</li>
         <li>you had surgery on your stomach or bowel, are over 65, or train very hard</li>
+        <li>you want to start lifting and haven’t trained for a long time, or have an injury, pain or a problem with your heart, joints or blood pressure</li>
         <li>you have a food allergy</li>
         <li>your weight changes and you don’t know why</li>
       </ul>
-      <p><strong>Stop and get medical help</strong> if you faint, feel dizzy or very weak, or have chest pain or an irregular heartbeat. In an emergency, call your local emergency number.</p>
+      <p><strong>Stop and get medical help</strong>, also in a workout, if you faint, feel dizzy or very weak, or have chest pain or an irregular heartbeat. In an emergency, call your local emergency number.</p>
       <p>In the United States, you can <a href="https://findanrd.eatright.org/" data-testid="find-dietitian">find a registered dietitian</a>, and <a href="https://www.nationaleatingdisorders.org/get-help/" data-testid="eating-disorder-help">get help with an eating disorder</a>. In the app, this is under <strong>More</strong>, then <strong>Talk to a professional</strong>.</p>
       <p>The app shows a warning when your log shows a very fast loss, a weight below the healthy range, or very little food. No warning doesn’t mean that all is well.</p>
       <h2 id="learn-from-your-log">Learn from your own log</h2>
@@ -209,8 +268,8 @@
       <h2 id="your-data">Export or delete your data</h2>
       <p>Both are under <strong>More</strong>, then <strong>Your data</strong>.</p>
       <ul>
-        <li><strong>Save a table of your days</strong> makes a file for a spreadsheet.</li>
-        <li><strong>Delete everything</strong> removes your details, food, weights, recipes and plans from this device. You have to type the word “delete”, because it can’t be undone. What was saved to Apple Health stays there.</li>
+        <li><strong>Save a table of your days</strong> and <strong>Save a table of your workouts</strong> make files for a spreadsheet.</li>
+        <li><strong>Delete everything</strong> removes your details, food, weights, workouts, recipes and plans from this device. You have to type the word “delete”, because it can’t be undone. What was saved to Apple Health stays there.</li>
       </ul>
       <h2 id="rating">Turn off the question for a rating</h2>
       <p>The app asks once whether you want to rate it, after you have used it for more than a week. It never asks again.</p>
