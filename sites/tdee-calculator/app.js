@@ -55,9 +55,11 @@ function show(input, own) {
 }
 
 function describe({ age, height, weight, sex, units: system }) {
+  // Round before splitting, or 5 ft 11.96 in would read as 5 ft 12 in.
+  const inches = Math.round(height * 10) / 10;
   const size = system === "metric"
     ? `${shorten(height)} cm, ${shorten(weight)} kg`
-    : `${Math.floor(height / 12)} ft ${shorten(height % 12)} in, ${shorten(weight)} lb`;
+    : `${Math.floor(inches / 12)} ft ${shorten(inches % 12)} in, ${shorten(weight)} lb`;
   return `Age ${age}, ${size}, ${sex}`;
 }
 
