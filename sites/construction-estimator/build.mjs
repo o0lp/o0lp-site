@@ -12,7 +12,7 @@ export const guide = [
   ['Start', [['index', 'How to make your first estimate'], ['project', 'How to set up a project']]],
   ['Price the work', [['estimate', 'How to enter items and prices'], ['assemblies', 'How to use assemblies'], ['library', 'How to use your library'], ['spreadsheets', 'How to import and export a spreadsheet'], ['takeoff', 'How to measure a drawing'], ['sources', 'How to record quotes and other sources']]],
   ['Finish the price', [['markups', 'How to add tax, overhead and profit'], ['scope', 'How to describe scope and alternates'], ['checks', 'How to read the checks'], ['reports', 'How to make a report or proposal'], ['revisions', 'How to use revisions']]],
-  ['The app', [['files', 'How to save, share and recover projects'], ['themes', 'How to change the theme'], ['shortcuts', 'Keyboard shortcuts']]],
+  ['The app', [['files', 'How to save, share and recover projects'], ['themes', 'How to change the theme'], ['updates', 'How to update the app'], ['shortcuts', 'Keyboard shortcuts']]],
 ];
 const guidePages = guide.flatMap(([, pages]) => pages);
 const guidePath = (page) => page === 'index' ? '/guide' : `/guide/${page}`;

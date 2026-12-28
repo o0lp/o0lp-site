@@ -117,6 +117,10 @@ export async function build() {
     const script = await readFile(at('shared/site.js'), 'utf8');
     await writeFile(join(out, 'shared/site.js'), script.replace('__ANALYTICS_ID__', config.analyticsId).replace('__PUBLISHER_ID__', config.adsensePublisherId));
 
+    // Installed copies of the desktop apps read this to tell people about a newer version, so never rename it or change its shape.
+    // "release" is only set once the downloads are there, so nobody hears about a version too early.
+    if (site.release) await writeFile(join(out, 'version.json'), `${JSON.stringify({ version: site.release })}\n`);
+
     const rules = downloadRules(site);
     if (rules.length) await writeFile(join(out, '_redirects'), rules.map(({ from, to }) => `${from} ${to} 302\n`).join(''));
 

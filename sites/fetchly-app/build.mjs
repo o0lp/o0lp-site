@@ -21,6 +21,7 @@ export const topics = [
   ['guide/reports', 'Make a report', 'HTML for people, JUnit for tools'],
   ['run-api-tests-in-ci', 'Run tests in CI', 'The command line and GitHub Actions'],
   ['guide/shortcuts', 'Keyboard shortcuts', 'Work without the mouse'],
+  ['guide/updates', 'Update the app', 'Get a newer version, or switch the check off'],
   ['guide/problems', 'Solve a problem', 'What the messages mean and what to do'],
 ];
 const id = (page) => page.split('/').at(-1);
