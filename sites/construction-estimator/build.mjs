@@ -12,7 +12,7 @@ const links = [['guide', 'Guide'], ['construction-estimate-example', 'Example es
 export const guide = [
   ['Start', [['index', 'How to make your first estimate'], ['project', 'How to set up a project']]],
   ['Price the work', [['estimate', 'How to enter items and prices'], ['inputs', 'How to build a price from crews and materials'], ['crews', 'How to set up crews and hourly rates'], ['assemblies', 'How to use assemblies'], ['library', 'How to use your library'], ['spreadsheets', 'How to import and export a spreadsheet'], ['takeoff', 'How to measure a drawing'], ['sources', 'How to record quotes and other sources'], ['price-lists', 'How to use a supplier’s price list']]],
-  ['Finish the price', [['markups', 'How to add tax, overhead and profit'], ['scope', 'How to describe scope and alternates'], ['checks', 'How to read the checks'], ['reports', 'How to make a report or proposal'], ['revisions', 'How to use revisions']]],
+  ['Finish the price', [['markups', 'How to add tax, overhead and profit'], ['scope', 'How to describe scope and alternates'], ['checks', 'How to read the checks'], ['reports', 'How to make a report or proposal'], ['revisions', 'How to use revisions'], ['job-costs', 'How to compare a job with its estimate']]],
   ['The app', [['files', 'How to save, share and recover projects'], ['sharing', 'How to work on a project together'], ['themes', 'How to change the theme'], ['updates', 'How to update the app'], ['shortcuts', 'Keyboard shortcuts']]],
 ];
 const guidePages = guide.flatMap(([, pages]) => pages);
