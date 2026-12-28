@@ -1,0 +1,38 @@
+<!-- guide:page
+title: How to use a supplier’s price list in an estimate
+description: Import a supplier’s price list from Excel or CSV, find prices for your items, convert units, and update an estimate when a newer price list arrives.
+heading: How to use a supplier’s price list
+-->
+<p class="lead">From version 0.2.0, the app keeps the price lists of your suppliers. Look up a price instead of typing it, and update an estimate when a newer list comes. The app has no prices of its own.</p>
+<h2 id="get">Get a list</h2>
+<p>Ask your supplier for your prices as a spreadsheet. Excel workbooks (.xlsx) and CSV files work. A PDF doesn’t.</p>
+<h2 id="import">Import it</h2>
+<ol>
+<li>Open <strong>Price lists</strong> and choose <strong>Import a price list</strong>. Choose the file.</li>
+<li>Check the columns. If a list has a list price and your price, choose yours. If the column names are wrong, choose the right row under <strong>Row with the column names</strong>.</li>
+<li>Read which rows are left out and why. A row that says “Call” has no price to use, for example.</li>
+<li>Enter the supplier, the day the prices are from and, if the list says it, until when they are valid.</li>
+<li>Tick <strong>Includes freight</strong> or <strong>Includes sales tax</strong> if they do, and choose <strong>Save price list</strong>.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/price-import.webp" width="1500" height="1611" loading="lazy" alt="A list with its columns for description, price, unit and item number, two prices that are ready, and one row that is left out because Call is not a price"></figure>
+<p>The list stays on your computer and works in all your projects.</p>
+<h2 id="use">Use a price</h2>
+<ol>
+<li>Select an item under <strong>Estimate</strong> and choose <strong>Find a price in a price list</strong>.</li>
+<li>Select a line. To find another one, type a few words or the item number. Tick <strong>In all my lists</strong> to compare suppliers.</li>
+<li>If the list uses another unit, say how many of yours are in one. A sheet of 4 by 8 feet covers <code>4*8</code> square feet. The app keeps the calculation beside the price.</li>
+<li>Choose <strong>Use for this item</strong>. <strong>Add as a new item</strong> adds a line instead.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/price-use.webp" width="1500" height="395" loading="lazy" alt="A price for one sheet, and the question how many square feet are in one sheet, answered with 32"></figure>
+<p>The price has the list as its source, with its date.</p>
+<h2 id="update">Update an estimate with a newer list</h2>
+<ol>
+<li>Import the newer list. Keep the older one.</li>
+<li>Select the newer list. Under <strong>Bring this estimate up to date</strong>, choose the older one.</li>
+<li>Look at the old and new price of each item, and choose <strong>Update these prices</strong>.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/price-update.webp" width="1500" height="388" loading="lazy" alt="Two lists of one supplier. One price goes from 0.5 to 0.625, and one is not in the newer list by the same unit"></figure>
+<p>Only prices with the same item and unit change. A price that you typed yourself stays, and so does every <a href="/guide/revisions" data-testid="to-revisions">revision</a>. <strong>Undo</strong> brings the old prices back.</p>
+<h2 id="delete">Delete a list</h2>
+<p>Choose <strong>Delete list</strong>. Your estimates keep the prices and their source.</p>
+<p>Some suppliers limit who may see their prices. Write that under <strong>License terms or limits on sharing</strong>, because a project file has the prices that you used.</p>
