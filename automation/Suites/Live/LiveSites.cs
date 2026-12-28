@@ -65,7 +65,7 @@ public sealed class LiveSites : BrowserTest
     }
 
     [TestCase("fetchly-app")]
-    [TestCase("construction-estimator")]
+    [TestCase("bidcarver")]
     public async Task The_downloads_are_there(string folder)
     {
         var page = await RequestAsync(Site.Named(folder), "/download");

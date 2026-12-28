@@ -9,7 +9,7 @@ public sealed class Journeys : BrowserTest
     [TestCase("waitr")]
     [TestCase("fetchly-app")]
     [TestCase("tdee-calculator")]
-    [TestCase("construction-estimator")]
+    [TestCase("bidcarver")]
     [TestCase("game-starter-kit")]
     [TestCase("soon")]
     public async Task A_visitor_finds_a_project_from_the_main_site(string folder)

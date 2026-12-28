@@ -1,6 +1,6 @@
 # Downloads of the desktop apps
 
-People download Fetchly App and Construction Estimator from our own addresses, such as `https://fetchly-app.o0lp.com/download/Fetchly-windows-x64.zip`. The files are 42 to 50 MB, and a static site on Cloudflare allows [25 MiB per file](https://developers.cloudflare.com/workers/platform/limits/). So each address forwards to a release on GitHub, which has [no limit on downloads](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) and costs nothing. Checked on 2026-12-28.
+People download Fetchly App and Bidcarver from our own addresses, such as `https://fetchly-app.o0lp.com/download/Fetchly-windows-x64.zip`. The files are 42 to 50 MB, and a static site on Cloudflare allows [25 MiB per file](https://developers.cloudflare.com/workers/platform/limits/). So each address forwards to a release on GitHub, which has [no limit on downloads](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) and costs nothing. Checked on 2026-12-28.
 
 `downloads` in the app's `site.json` says where the files are:
 

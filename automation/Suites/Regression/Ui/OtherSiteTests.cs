@@ -49,7 +49,7 @@ public sealed class OtherSiteTests : BrowserTest
     [Test]
     public async Task The_estimator_and_its_pictures_follow_the_theme()
     {
-        await OpenAsync(Site.Named("construction-estimator"));
+        await OpenAsync(Site.Named("bidcarver"));
         var colors = new HashSet<string>();
         foreach (var theme in new[] { "graphite", "daylight", "spruce", "blueprint" })
         {

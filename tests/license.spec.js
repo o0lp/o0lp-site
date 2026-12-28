@@ -5,7 +5,7 @@ import { licenseSale } from '../scripts/license-sale.mjs';
 const email = 'licenses@o0lp.com';
 const licenseSales = { price: '$1 a year', checkout: 'https://example.com/buy' };
 
-for (const site of ['construction-estimator', 'fetchly-app']) {
+for (const site of ['bidcarver', 'fetchly-app']) {
   test(`${site} shows what its settings switch on`, async ({ page }) => {
     const settings = JSON.parse(readFileSync(`sites/${site}/site.json`, 'utf8'));
     await page.goto(`http://${site}.localhost:4173/license`);

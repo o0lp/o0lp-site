@@ -8,7 +8,7 @@ on:
       app:
         description: Which app
         type: choice
-        options: [fetchly-app, construction-estimator]
+        options: [fetchly-app, bidcarver]
         required: true
       version:
         description: Its version, such as 0.2.1
@@ -35,8 +35,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "Give a version such as 0.2.1." >&2; exit 1; fi
+          # The repository of Bidcarver still has the name that the app had first.
+          case $APP in bidcarver) repository=construction-estimator ;; *) repository=$APP ;; esac
           mkdir files
-          gh release download "v$VERSION" --repo "o0lp/$APP" --dir files
+          gh release download "v$VERSION" --repo "o0lp/$repository" --dir files
           cd files
           sha256sum --check --strict SHA256SUMS.txt
           # Every file has to be in the list, not only the other way around.
@@ -50,7 +52,7 @@ jobs:
         run: |
           case $APP in
             fetchly-app) name="Fetchly App" ;;
-            construction-estimator) name="Construction Estimator" ;;
+            bidcarver) name="Bidcarver" ;;
           esac
           printf 'Get it at https://%s.o0lp.com/download, which also says how to install it.\n\nLicense: https://%s.o0lp.com/license\n\nThe source code below is that of the websites, not of the app.\n' "$APP" "$APP" > notes.md
           # Fails when this version is already here, so published files never change.

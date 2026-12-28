@@ -24,7 +24,7 @@ const topics = (prefix, current) => guide.map(([group, pages]) => `<div><h3>${gr
 export function guidePage(source, name) {
   const [, title, description, heading, body] = source.replaceAll('\r\n', '\n').match(/^<!-- guide:page\ntitle: (.+)\ndescription: (.+)\nheading: (.+)\n-->\n([\s\S]+)$/) ?? [];
   const place = guidePages.findIndex(([page]) => page === name);
-  if (!body || place < 0) throw new Error(`sites/construction-estimator/guide/${name}.html needs its title, description and heading at the top, and a place in the list in build.mjs.`);
+  if (!body || place < 0) throw new Error(`sites/bidcarver/guide/${name}.html needs its title, description and heading at the top, and a place in the list in build.mjs.`);
   const next = guidePages[place + 1];
   return `<!doctype html>
 <html lang="en">
@@ -57,7 +57,7 @@ export function guidePage(source, name) {
 }
 
 const header = (current, release) => `<header class="wrap top" data-testid="site-header">
-      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="36" height="36">Construction Estimator</a>
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="36" height="36">Bidcarver</a>
       <nav aria-label="Main" data-testid="site-nav">
         ${links.map(([page, text]) => `<a href="/${page}"${page === current ? ' aria-current="page"' : ''} data-testid="nav-${page}">${text}</a>`).join('\n        ')}
         <a class="cta" href="/download"${current === 'download' ? ' aria-current="page"' : ''} data-testid="nav-download">${release ? 'Download' : 'Get the app'}</a>
@@ -67,13 +67,13 @@ const header = (current, release) => `<header class="wrap top" data-testid="site
 const footer = `<footer class="deep band" data-testid="site-footer">
       <div class="wrap">
         <h2>Support the work</h2>
-        <p>Construction Estimator is made by one independent developer. Sponsorship pays for the time, and is separate from a commercial license.</p>
+        <p>Bidcarver is made by one independent developer. Sponsorship pays for the time, and is separate from a commercial license.</p>
         <!-- shared:support -->
         <nav class="more" aria-label="More" data-testid="footer-links">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="/whats-new" data-testid="footer-whats-new">What’s new</a>
-          <a href="https://o0lp.com/contact?about=construction-estimator&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
+          <a href="https://o0lp.com/contact?about=bidcarver&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
         </nav>
         <!-- shared:footer -->
@@ -89,13 +89,13 @@ export function fill(html, release) {
 }
 
 export default async function ({ out, site }) {
-  if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/construction-estimator/site.json must look like 0.1.0, or be null.');
+  if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/bidcarver/site.json must look like 0.1.0, or be null.');
   const written = (await readdir(join(out, 'guide'))).map((file) => file.replace('.html', ''));
   const missing = guidePages.filter(([page]) => !written.includes(page));
-  if (missing.length) throw new Error(`sites/construction-estimator/guide needs ${missing.map(([page]) => `${page}.html`).join(', ')}, because the app links there.`);
+  if (missing.length) throw new Error(`sites/bidcarver/guide needs ${missing.map(([page]) => `${page}.html`).join(', ')}, because the app links there.`);
   for (const page of written) await writeFile(join(out, 'guide', `${page}.html`), guidePage(await readFile(join(out, 'guide', `${page}.html`), 'utf8'), page));
   for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
     const html = fill(await readFile(join(out, file), 'utf8'), site.release);
-    await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'construction-estimator')), out));
+    await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'bidcarver')), out));
   }
 }

@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install webkit
-      - run: echo "127.0.0.1 fetchly-app.localhost construction-estimator.localhost" | sudo tee -a /etc/hosts
+      - run: echo "127.0.0.1 fetchly-app.localhost bidcarver.localhost" | sudo tee -a /etc/hosts
       - name: Play them in Safari's engine
         run: npx playwright test tests/apple.spec.js
         env:

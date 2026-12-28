@@ -53,7 +53,7 @@ test('an older file keeps its address after a newer release', () => {
 });
 
 // UpdateCheck.cs in both apps reads this address. Installed copies keep doing that, so never change it.
-for (const app of ['fetchly-app', 'construction-estimator']) test(`${app} gives installed copies the released version, which has its downloads`, async ({ page }) => {
+for (const app of ['fetchly-app', 'bidcarver']) test(`${app} gives installed copies the released version, which has its downloads`, async ({ page }) => {
   const { release, downloads } = JSON.parse(readFileSync(`sites/${app}/site.json`, 'utf8'));
   const response = await page.goto(`http://${app}.localhost:4173/version.json`);
   expect(response.status()).toBe(200);

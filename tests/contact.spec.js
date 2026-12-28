@@ -147,11 +147,17 @@ test('every site links to the form, with its own project chosen', async ({ page 
   }
 });
 
+test('an app that has a new name still opens the form for itself', async ({ page }) => {
+  await page.goto(`${FORM}?about=construction-estimator&kind=bug`);
+  await expect(page.getByTestId('contact-about')).toHaveValue('bidcarver');
+  await expect(page.getByTestId('contact-kind')).toHaveValue('bug');
+});
+
 test('only public projects offer GitHub', async ({ page }) => {
   await page.goto(`${FORM}?about=softly&kind=bug`);
   await expect(page.getByTestId('contact-kind')).toHaveValue('bug');
   await expect(page.getByTestId('contact-github-link')).toHaveAttribute('href', 'https://github.com/o0lp/softly/issues/new/choose');
-  for (const project of ['soon', 'game-starter-kit', 'fetchly-app', 'tdee-calculator', 'construction-estimator', '']) {
+  for (const project of ['soon', 'game-starter-kit', 'fetchly-app', 'tdee-calculator', 'bidcarver', '']) {
     await page.getByTestId('contact-about').selectOption(project);
     await expect(page.getByTestId('contact-github')).toBeHidden();
   }
