@@ -38,7 +38,7 @@ test('a phone gets pictures that can be read', async ({ page }) => {
 
 // Released versions of the app open these addresses: HelpTopics.cs in o0lp/construction-estimator. Add new ones, but never change or remove one.
 test('every guide page that the app opens is there', async ({ page }) => {
-  const opened = ['', '/project', '/estimate', '/takeoff', '/sources', '/price-lists', '/markups', '/scope', '/revisions', '/checks', '/crews', '/inputs', '/assemblies', '/library', '/spreadsheets', '/reports', '/bid', '/contract', '/files', '/sharing', '/themes', '/updates', '/shortcuts'];
+  const opened = ['', '/project', '/estimate', '/takeoff', '/sources', '/price-lists', '/markups', '/scope', '/revisions', '/job-costs', '/checks', '/crews', '/inputs', '/assemblies', '/library', '/spreadsheets', '/reports', '/bid', '/contract', '/files', '/sharing', '/themes', '/updates', '/shortcuts'];
   expect(guide.flatMap(([, pages]) => pages).map(([page]) => page === 'index' ? '' : `/${page}`).sort()).toEqual([...opened].sort());
   for (const path of opened) {
     const response = await page.goto(`http://construction-estimator.localhost:4173/guide${path}`);
