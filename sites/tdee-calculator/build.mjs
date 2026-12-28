@@ -44,6 +44,12 @@ export default async function ({ out, site }) {
         count += 1;
         return `&#8288;<span class="cite"><a href="/references#${id}" aria-label="Source ${index + 1}: ${sources[index].name}" data-testid="cite-${count}">${index + 1}</a></span>`;
       });
+    // The themes work the same on every page, so they are added here.
+    const themed = html
+      .replace('<link rel="stylesheet" href="/styles.css">', (link) => `${link}\n    <link rel="stylesheet" href="/themes.css">\n    <script src="/theme.js"></script>\n    <script type="module" src="/theme-picker.js"></script>`)
+      .replace(/<a class="brand".*<\/a>/, (brand) => `${brand}\n      <button type="button" aria-haspopup="dialog" data-testid="theme-button">Theme</button>`);
+    if (!themed.includes('/theme-picker.js') || !themed.includes('theme-button')) throw new Error(`sites/tdee-calculator/${file} has no place for the themes.`);
+    html = themed;
     if (file === 'references.html') {
       html = html.replace(/<ol class="refs">\s*<li id="([^"]+)"/g, (list, id) => list.replace('<ol', `<ol start="${sources.findIndex((source) => source.id === id) + 1}"`));
     }
