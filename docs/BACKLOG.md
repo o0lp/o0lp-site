@@ -23,6 +23,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Upkeep
 
+- [ ] **Watch the forecast on many-skies.o0lp.com (Scripts).** Asked for by the owner on 2026-12-27, after a slow weather service kept the page at “Getting the forecast…”. `live-weather.yml` opens the site every hour. Acceptance criteria: it failed while the site was slow, passes on GitHub by its schedule, and a run that fails sends the owner an email.
 - [x] **Copyright notice on every site (Shared).** Asked for by the owner on 2026-12-27. Done that day: every page of every site here shows “© 2026 o0lp” at the bottom, a test checks each site, and the legal page says what the notice covers.
 - [ ] **Two guide pictures without the copyright notice (fetchly-app, construction-estimator).** The next release of each app shows it beside the version. Acceptance criteria: once each is released, `img/guide/help.webp` of Fetchly App and `img/guide/home.webp` of Construction Estimator are taken again and show it.
 - [x] **Forwarding addresses without code (Scripts).** Asked for by the owner on 2026-12-27. Done that day: www.o0lp.com and manyskies.o0lp.com forward with a `_redirects` file, and the suites on the live sites found that both answer 301 and keep the path and the query.
