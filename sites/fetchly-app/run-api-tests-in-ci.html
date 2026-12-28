@@ -15,25 +15,29 @@
     <main id="main" class="article" data-testid="main-content"><div class="wrap">
       <h1>Run your API tests in CI</h1>
       <p class="lead">Save a project in the app, commit the <code>.fetchly.json</code> file, and let every build run it.</p>
+      <!-- if:release -->
       <h2>GitHub Actions</h2>
       <pre tabindex="0" data-testid="github-actions">steps:
   - uses: actions/checkout@v7
-  - uses: o0lp/fetchly-app@<!-- if:release -->v<!-- version --><!-- else -->main<!-- end -->
+  - uses: actions/setup-dotnet@v6
     with:
-      project: tests/shop.fetchly.json
-      environment: Staging
-      junit: results.xml
+      dotnet-version: 10.0.x
+  - run: |
+      curl -fsSLO https://fetchly-app.o0lp.com/download/Fetchly.Cli.<!-- version -->.nupkg
+      dotnet tool install Fetchly.Cli --version <!-- version --> --tool-path fetchly-cli --source .
+      ./fetchly-cli/fetchly tests/shop.fetchly.json --env Staging --junit results.xml
     env:
       FETCHLY_VAR_token: ${{ secrets.API_TOKEN }}</pre>
-      <p>The action builds the runner from source each time. <!-- if:release -->It stays on this version until you change it.<!-- else -->For real use, replace <code>main</code> with a commit, so that your build changes only when you want it to.<!-- end --> Add <code>bail: true</code> to stop at the first failure.</p>
+      <p>Your build stays on this version until you change the number. Add <code>--bail</code> to stop at the first failure.</p>
       <h2>Any other CI</h2>
-      <p>With the .NET 10 SDK on the build machine, pack the runner once and install it as a tool. It is not on nuget.org yet.</p>
-      <pre tabindex="0" data-testid="tool-install">git clone https://github.com/o0lp/fetchly-app
-cd fetchly-app
-dotnet pack src/Fetchly.App.Cli -c Release -o artifacts/cli
-dotnet tool install Fetchly.Cli --tool-path artifacts/tool --source "$PWD/artifacts/cli"
-artifacts/tool/fetchly path/to/shop.fetchly.json --env Staging --junit results.xml</pre>
-      <p>Prefer a container? The repository has a Dockerfile: <code>docker build -t fetchly-cli .</code></p>
+      <p>With the .NET 10 SDK on the build machine, download the runner and install it as a tool. It is not on nuget.org.</p>
+      <pre tabindex="0" data-testid="tool-install">curl -fsSLO https://fetchly-app.o0lp.com/download/Fetchly.Cli.<!-- version -->.nupkg
+dotnet tool install Fetchly.Cli --version <!-- version --> --tool-path fetchly-cli --source .
+./fetchly-cli/fetchly path/to/shop.fetchly.json --env Staging --junit results.xml</pre>
+      <p>You can also <a href="/download/Fetchly.Cli.<!-- version -->.nupkg" data-testid="download-cli">download the runner here</a>. Its checksum is in <a href="/download/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>.</p>
+      <!-- else -->
+      <p>The first download of the runner is on its way.</p>
+      <!-- end -->
       <h2>What a run looks like</h2>
       <pre tabindex="0" data-testid="run-output"><s>$ fetchly shop.fetchly.json --junit results.xml</s>
 <b>PASS</b>  Create a pet  201  45 ms

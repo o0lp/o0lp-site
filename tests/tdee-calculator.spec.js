@@ -40,6 +40,16 @@ test('converts measurements when the units change', async ({ page }) => {
   await expect(page.getByTestId('weight')).toHaveValue('165.3');
 });
 
+test('never shows 12 inches', async ({ page }) => {
+  await fillIn(page);
+  await page.getByTestId('units-imperial').check();
+  await page.getByTestId('height-ft').fill('5');
+  await page.getByTestId('height-in').fill('11.96');
+  await expect(page.getByTestId('result-person')).toContainText('6 ft 0 in');
+  await page.getByTestId('height-in').fill('11.94');
+  await expect(page.getByTestId('result-person')).toContainText('5 ft 11.9 in');
+});
+
 test('explains measurements that give no usable estimate', async ({ page }) => {
   await fillIn(page);
   await page.getByTestId('height-cm').fill('1');

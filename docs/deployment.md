@@ -1,8 +1,6 @@
 # Deployment and domains
 
-Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static files, named `o0lp-<folder>`. When something lands on `main`, CI tests it, deploys every site, checks that each address answers and runs the [smoke and regression suites](../automation/README.md) on the live sites. To test the live sites without a deployment, run the CI workflow by hand on a branch that has no changes to the sites. Static files and the forwarding addresses are free to serve. Only the contact form runs code, which counts toward the free 100,000 requests a day. See [Costs and limits](costs.md).
-
-About twice an hour, the [Live sites](../.github/workflows/live-sites.yml) workflow checks that every published site is up and does the main thing that people come for, also the sites from other repositories. It is free, because this repository is public. When it fails three times in a row, GitHub sends the owner an email. [What it checks](../automation/README.md#the-checks-through-the-day). GitHub turns a schedule off after 60 days without a commit, and says so by email first.
+Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static files, named `o0lp-<folder>`. When something lands on `main`, CI tests it, deploys every site, checks that each address answers and runs the [smoke and regression suites](../automation/README.md) on the live sites. To test the live sites without a deployment, run the CI workflow by hand on a branch that has no changes to the sites. Static files and the forwarding addresses are free to serve. Only the contact form and a timer run code, which counts toward the free 100,000 requests a day. See [Costs and limits](costs.md).
 
 ## Set it up once
 
@@ -23,6 +21,18 @@ Without these two secrets, the Deploy job skips itself and shows a warning.
 4. Run the **CI** workflow on `main`, then send yourself a message at https://o0lp.com/contact.
 
 Until then the form says that it is not working, and the tests of the live site fail. If messages stop later, look at the logs of the Worker `o0lp-home`. They hold the reason, never a message.
+
+## Checks of the live sites
+
+Twice an hour, the [Live sites](../.github/workflows/live-sites.yml) workflow checks that every published site is up and does the main thing that people come for, also the sites from other repositories. [What it checks](../automation/README.md#the-checks-through-the-day). When it fails three times in a row, GitHub emails the owner. It is free, because this repository is public.
+
+A [timer](https://developers.cloudflare.com/workers/configuration/cron-triggers/) of the Worker `o0lp-home` starts it. GitHub's own schedule is only the spare: on 28 December 2026 it had started none of the runs of the first seven hours. The free plan allows five timers in the account, and this uses one. The timer needs a key:
+
+1. In GitHub, make a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only this repository, with **Actions** set to **Read and write** and nothing else.
+2. Add it in this repository under [**Settings > Secrets and variables > Actions**](https://github.com/o0lp/o0lp-site/settings/secrets/actions), as `LIVE_CHECKS_TOKEN`.
+3. Run the **CI** workflow on `main`.
+
+When the key runs out, o0lp.com sends one email a day that says so. Repeat these steps then. Until there is a key, only the spare works.
 
 ## Domains
 

@@ -37,7 +37,7 @@ To test one site while you work on it, run `dotnet test Suites --filter Name~wai
 
 ## The checks through the day
 
-The [Live sites](../.github/workflows/live-sites.yml) workflow runs the live suite about twice an hour. It fails after three failures in a row, two minutes apart, and GitHub then emails the owner. GitHub starts these runs late and skips some, so an outage can go unnoticed for an hour or more.
+The [Live sites](../.github/workflows/live-sites.yml) workflow runs the live suite twice an hour. It fails after three failures in a row, two minutes apart, and GitHub then emails the owner. A timer of o0lp.com starts it, as [Checks of the live sites](../docs/deployment.md#checks-of-the-live-sites) explains.
 
 - A new site or project joins the check that it is up by itself. Give it a test in `Live/LiveSites.cs` when it does more than show pages.
 - Keep each test quick. It may not save, send or finish anything, and may ask code with a daily limit only a few times. See [Costs and limits](../docs/costs.md).

@@ -129,6 +129,7 @@ jobs:
         run: npm run deploy
         env:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          LIVE_CHECKS_TOKEN: ${{ secrets.LIVE_CHECKS_TOKEN }}
       # A new address needs a few minutes for its DNS record and certificate.
       - name: Check that every site answers
         if: ${{ steps.secrets.outputs.present }}
