@@ -59,23 +59,11 @@ sha256sum Fetchly-linux-x64.tar.gz</pre>
       <h2 id="update">Update or remove it</h2>
       <p>The app doesn’t update itself. To update, download the new version and replace the old one. Your projects are separate files, so they stay as they are.</p>
       <p>To remove the app, delete it. It also keeps your choice of theme in a small <code>Fetchly</code> folder: in <code>%APPDATA%</code> on Windows, <code>~/Library/Application Support</code> on a Mac and <code>~/.config</code> on Linux.</p>
-
-      <h2 id="source">Start it from source</h2>
       <!-- else -->
-      <p class="lead">The first ready-made download is on its way. Until then, you can start the app from its source in a few minutes, on Windows, macOS or Linux.</p>
-      <h2 id="source">Start it from source</h2>
+      <p class="lead">The first download is on its way.</p>
       <!-- end -->
-      <ol>
-        <li>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" data-testid="dotnet-link">.NET 10 SDK</a> and <a href="https://git-scm.com/downloads" data-testid="git-link">Git</a>.</li>
-        <li>Open a terminal and run these commands. The last one builds the app and opens it.</li>
-      </ol>
-      <pre tabindex="0" data-testid="start-commands">git clone https://github.com/o0lp/fetchly-app
-cd fetchly-app
-dotnet run --project src/Fetchly.App.Desktop -c Release</pre>
-      <p>To update, run <code>git pull</code> in that folder and start the app again.</p>
-
       <h2 id="command-line">Only need the command line?</h2>
-      <p>Build servers don’t need the desktop app. See <a href="/run-api-tests-in-ci" data-testid="ci-link">how to run your tests in CI</a>.</p>
+      <p>Build servers don’t need the desktop app.<!-- if:release --> Get the <a href="/download/Fetchly.Cli.<!-- version -->.nupkg" data-testid="download-cli">command line runner</a>, which needs the .NET 10 SDK.<!-- end --> See <a href="/run-api-tests-in-ci" data-testid="ci-link">how to run your tests in CI</a>.</p>
       <div class="actions"><a class="button" href="/guide" data-testid="next-guide">Next: make your first test</a></div>
     </div></main>
     <!-- app:footer -->

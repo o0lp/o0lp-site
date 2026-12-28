@@ -66,13 +66,13 @@ public sealed class AddressTests : SiteTest
     }
 
     /// <summary>The files are too large for a static site. Our address stays the same when they move.</summary>
-    [TestCase("fetchly-app")]
-    [TestCase("construction-estimator")]
-    public async Task A_download_leads_to_the_file_of_that_name(string folder)
+    [TestCase("fetchly-app", 6)]
+    [TestCase("construction-estimator", 5)]
+    public async Task A_download_leads_to_the_file_of_that_name(string folder, int count)
     {
         var page = await RequestAsync(Site.Named(folder), "/download");
         var links = Regex.Matches(page.Body, "href=\"(/download/[^\"]+)\"").Select(match => match.Groups[1].Value).Distinct().ToList();
-        links.HasCount(5, "downloads");
+        links.HasCount(count, "downloads");
         foreach (var link in links)
         {
             var reply = await RequestAsync(Site.Named(folder), link, HttpStatusCode.Redirect);
