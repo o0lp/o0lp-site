@@ -32,9 +32,32 @@
               <option value="other">Something else</option>
             </select></p>
         </div>
-        <p><label for="message">Your message</label>
+        <p><label for="message" id="message-label">Your message</label>
           <span class="hint" id="message-hint" data-testid="contact-hint">Leave out passwords and other secrets.</span>
           <textarea id="message" name="message" rows="9" maxlength="5000" required aria-describedby="message-hint" data-testid="contact-message"></textarea></p>
+        <fieldset id="report" data-testid="contact-report" hidden>
+          <legend class="hidden">More about the problem</legend>
+          <p><label for="steps">How can I make it happen? (optional)</label>
+            <span class="hint" id="steps-hint">Every step from the start, also the ones that seem obvious. This helps the most.</span>
+            <textarea id="steps" name="steps" rows="4" maxlength="1200" aria-describedby="steps-hint" data-testid="contact-steps"></textarea></p>
+          <p><label for="often">How often does it happen?</label>
+            <select id="often" name="often" data-testid="contact-often">
+              <option selected>I don’t know</option>
+              <option>Every time</option>
+              <option>Sometimes</option>
+              <option>Only once so far</option>
+            </select></p>
+          <p><label for="details">About your device</label>
+            <span class="hint" id="details-hint">Filled in for you. Correct it if the problem was on another device, and add the version if it is about an app or a package.</span>
+            <textarea id="details" name="details" rows="4" maxlength="700" aria-describedby="details-hint" data-testid="contact-details"></textarea></p>
+          <details class="example" data-testid="contact-example">
+            <summary data-testid="contact-example-open">Show me a good report</summary>
+            <p><b>What went wrong?</b><br>The Next button does nothing after the last question. I expected to see my score.</p>
+            <p><b>How can I make it happen?</b><br>1. Open the game in Safari and start today’s questions.<br>2. Answer all five.<br>3. Tap Next below the fifth card.</p>
+            <p><b>How often does it happen?</b><br>Every time</p>
+            <p>One problem per report is best. If you leave your email address, I can ask you for a screenshot.</p>
+          </details>
+        </fieldset>
         <p><label for="email">Your email address (optional)</label>
           <span class="hint" id="email-hint">Only needed if you want an answer. It is used for nothing else.</span>
           <input id="email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="email-hint" data-testid="contact-email"></p>

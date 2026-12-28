@@ -37,7 +37,7 @@ test('a site can keep parts of its addresses from Analytics', async ({ page }) =
   await visit(page);
   const locations = () => page.evaluate(() => window.dataLayer.map((call) => [...call]).filter(([name]) => name === 'config').map(([, , options]) => options.page_location));
   await page.evaluate(() => {
-    history.replaceState(null, '', '/?token=1&page=2');
+    history.replaceState(null, '', '/?token=1&page=2#details=mine');
     const script = Object.assign(document.createElement('script'), { src: '/shared/site.js?ignore' });
     script.dataset.ignore = 'sandbox token';
     document.head.append(script);

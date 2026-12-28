@@ -155,4 +155,9 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
 #contact-sent h2 { display: flex; align-items: center; gap: 12px; margin: 0; }
 .contact .problem { color: #b3261e; font-weight: 600; }
 .contact .problem:empty { display: none; }
+.contact fieldset { margin: 0; padding: 0; border: 0; }
+.contact fieldset[hidden] { display: none; }
+.contact .example { margin-top: 22px; }
+.contact .example summary { padding: 10px 0; font-weight: 600; cursor: pointer; }
+.contact .example p { margin: 0 0 14px; padding-left: 16px; border-left: 3px solid var(--line); }
 .contact .trap { position: absolute; left: -9999px; }
