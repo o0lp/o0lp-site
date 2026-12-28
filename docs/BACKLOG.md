@@ -17,7 +17,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 - [x] **A choice for people who want to buy an app (home).** Asked for by the owner on 2026-12-27. Checked that day with the tests: the form has “I’d like to buy an app”, asks who the buyer is, keeps the offer off GitHub, and the mail's subject says what it is.
 
-- [ ] **Product pages with video demos for the desktop apps (fetchly-app, construction-estimator).** Asked for by the owner on 2026-12-28: like the site of a SaaS product. Built: a new start page for each app, with four demos filmed in the real app, close-ups for phones, and chapters that jump to a moment. Acceptance criteria: the owner approved both pages; every demo plays on the live sites on a computer, and on an iPhone, where Safari has its own rules for video.
+- [x] **Product pages with video demos for the desktop apps (fetchly-app, construction-estimator).** Asked for by the owner on 2026-12-28. Done that day: the owner approved both pages, all eight demos play on the live sites in Chrome on a computer and in Safari on a simulated iPhone, and the owner played one on an iPhone.
 
 ## Ads and search
 
