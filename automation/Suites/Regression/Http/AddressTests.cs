@@ -73,6 +73,14 @@ public sealed class AddressTests : SiteTest
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
+    [TestCase("/", "https://sportscardle.o0lp.com/")]
+    [TestCase("/?from=mail", "https://sportscardle.o0lp.com/?from=mail")]
+    public async Task The_address_with_a_hyphen_leads_to_SportsCardle(string path, string target)
+    {
+        var reply = await RequestAsync(Site.Named("sports-cardle"), path, HttpStatusCode.MovedPermanently);
+        reply.Header("Location").IsEqualTo(target, "target of the redirect");
+    }
+
     private async Task RedirectsAsync(Site site, string from, string to)
     {
         var reply = await RequestAsync(site, from, HttpStatusCode.TemporaryRedirect);
