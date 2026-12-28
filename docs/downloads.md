@@ -14,7 +14,7 @@ The build turns it into a `_redirects` file, so no code runs. If the files move 
 
 1. The app's own repository has a release with the files and `SHA256SUMS.txt`.
 2. The owner starts **Publish downloads** under [Actions](https://github.com/o0lp/o0lp-site/actions/workflows/publish-downloads.yml), and chooses the app and the version. It checks every file against `SHA256SUMS.txt` and makes a release here, named after the app and the version. It never replaces one.
-3. Set `release` and `downloads` in `sites/<app>/site.json`, and add the version to `whats-new.html`.
+3. Set `release` and `downloads` in `sites/<app>/site.json`, and add the version to `whats-new.html`. For Fetchly App, move the old `Fetchly.Cli` package to `older`, because builds of other people ask for it by its version: `"older": { "fetchly-app-0.2.1": ["Fetchly.Cli.0.2.1.nupkg"] }`.
 4. After the merge, the live suite checks that every download is there.
 
 The workflow can only read a public repository. The files of an app with private source have to be added here in another way, such as `gh release create fetchly-app-0.3.0 <files> --repo o0lp/o0lp-site --latest=false` on the computer that built them.

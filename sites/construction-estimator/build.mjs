@@ -1,5 +1,5 @@
 // Fills in the header and footer that every page shares, and shows the downloads once there is a release.
-// To announce a release, set "release" in site.json to its version. Until then the pages explain how to start the app from source.
+// To announce a release, set "release" in site.json to its version. Until then the pages say that the download is on its way.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { licenseSale } from '../../scripts/license-sale.mjs';

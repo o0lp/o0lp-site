@@ -34,9 +34,10 @@ export const contactLink = ({ folder, host }) => `https://o0lp.com/contact${host
 /** Files that are too large for a static site have an address here that leads to a release on GitHub. A rule for static files does that, so it is free and runs no code. */
 export function downloadRules({ folder, downloads }) {
   if (!downloads) return [];
-  const { repository, tag, files } = downloads;
+  const { repository, tag, files, older = {} } = downloads;
   if (!/^o0lp\/[\w-]+$/.test(repository ?? '') || !/^[\w.-]+$/.test(tag ?? '') || !files?.length || !files.every((file) => /^[\w.-]+$/.test(file))) throw new Error(`"downloads" in sites/${folder}/site.json needs a "repository" of o0lp, a "tag" and the names of the "files".`);
-  return files.map((file) => ({ from: `/download/${file}`, to: `https://github.com/${repository}/releases/download/${tag}/${file}` }));
+  // Builds of other people ask for a file by its version, so it stays after a newer release.
+  return [[tag, files], ...Object.entries(older)].flatMap(([release, names]) => names.map((file) => ({ from: `/download/${file}`, to: `https://github.com/${repository}/releases/download/${release}/${file}` })));
 }
 
 function fill(html, { site, config, file }) {

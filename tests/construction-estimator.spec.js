@@ -5,7 +5,7 @@ import { downloadRules } from '../scripts/build.mjs';
 
 const site = JSON.parse(readFileSync('sites/construction-estimator/site.json', 'utf8'));
 
-test('a release turns on every download, and without one the page explains the source', async () => {
+test('a release turns on every download, and without one the page offers none', async () => {
   const page = readFileSync('sites/construction-estimator/download.html', 'utf8');
   const released = fill(page, '1.2.3');
   const files = [...released.matchAll(/href="\/download\/([^"]+)"/g)].map(([, file]) => file);
@@ -16,7 +16,8 @@ test('a release turns on every download, and without one the page explains the s
   const waiting = fill(page, null);
   expect(waiting).not.toContain('href="/download/');
   for (const html of [released, waiting]) {
-    expect(html).toContain('id="source"');
+    // The source is not public, so nothing may ask for it.
+    expect(html).not.toMatch(/git clone|github\.com/);
     expect(html).not.toMatch(/<!-- (if|else|end|version|app)/);
   }
 });

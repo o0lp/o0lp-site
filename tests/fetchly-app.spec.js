@@ -18,20 +18,38 @@ test('each theme changes the page and the screenshot together', async ({ page })
   expect(seen.size).toBe(3);
 });
 
-test('a release turns on every download, and without one the page explains the source', async () => {
+test('a release turns on every download, and without one the page offers none', async () => {
   const page = readFileSync('sites/fetchly-app/download.html', 'utf8');
-  const released = fill(page, '1.2.3');
+  const released = fill(page, site.release);
   const files = [...released.matchAll(/href="\/download\/([^"]+)"/g)].map(([, file]) => file);
   // scripts/package-desktop.sh in o0lp/fetchly-app makes files with these names.
-  expect(files.sort()).toEqual(['Fetchly-linux-x64.tar.gz', 'Fetchly-macos-apple-silicon.zip', 'Fetchly-macos-intel.zip', 'Fetchly-windows-x64.zip', 'SHA256SUMS.txt']);
+  expect(files.sort()).toEqual(['Fetchly-linux-x64.tar.gz', 'Fetchly-macos-apple-silicon.zip', 'Fetchly-macos-intel.zip', 'Fetchly-windows-x64.zip', `Fetchly.Cli.${site.release}.nupkg`, 'SHA256SUMS.txt']);
   // Each file that the page offers has an address that leads to it.
   expect(downloadRules(site).map(({ from }) => from.replace('/download/', ''))).toEqual(expect.arrayContaining(files));
   const waiting = fill(page, null);
   expect(waiting).not.toContain('href="/download/');
   for (const html of [released, waiting]) {
-    expect(html).toContain('id="source"');
+    // The source is not public, so nothing may ask for it.
+    expect(html).not.toMatch(/git clone|github\.com/);
     expect(html).not.toMatch(/<!-- (if|else|end|version|app)/);
   }
+});
+
+test('the page about CI installs the released runner from a download that is there', () => {
+  const html = fill(readFileSync('sites/fetchly-app/run-api-tests-in-ci.html', 'utf8'), site.release);
+  const runners = [...html.matchAll(/\/download\/(Fetchly\.Cli\.[\d.]+\.nupkg)/g)].map(([, file]) => file);
+  expect(new Set(runners)).toEqual(new Set([`Fetchly.Cli.${site.release}.nupkg`]));
+  expect(downloadRules(site).map(({ from }) => from)).toContain(`/download/${runners[0]}`);
+  // The source is not public, so a build can't use it.
+  expect(html).not.toMatch(/git clone|uses: o0lp\/|dotnet pack|docker build/);
+});
+
+test('an older file keeps its address after a newer release', () => {
+  const downloads = { repository: 'o0lp/o0lp-site', tag: 'app-2.0.0', files: ['new.zip'], older: { 'app-1.0.0': ['old.1.0.0.nupkg'] } };
+  expect(downloadRules({ folder: 'app', downloads })).toEqual([
+    { from: '/download/new.zip', to: 'https://github.com/o0lp/o0lp-site/releases/download/app-2.0.0/new.zip' },
+    { from: '/download/old.1.0.0.nupkg', to: 'https://github.com/o0lp/o0lp-site/releases/download/app-1.0.0/old.1.0.0.nupkg' },
+  ]);
 });
 
 test('the header marks the current page', async ({ page }) => {
