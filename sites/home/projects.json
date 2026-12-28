@@ -50,6 +50,11 @@
     "action": "Look in the box"
   },
   {
+    "id": "sportscardle", "group": "games", "name": "SportsCardle", "kind": "Daily game", "address": "https://sportscardle.o0lp.com/",
+    "text": "Five real games from NFL, NBA, NHL, MLB and sometimes World Cup history. Name one player from each, and collect their card. The more forgotten the player, the rarer the card.",
+    "action": "Play today’s five"
+  },
+  {
     "id": "soon", "group": "games", "name": "Untitled game", "kind": "Coming soon to Steam",
     "text": "A new game is in development. The trailer and release date will be announced on its page.",
     "action": "Go to the page"
