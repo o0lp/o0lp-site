@@ -5,7 +5,8 @@ These suites test every site in `sites/` with [Softly.Automation](https://github
 | Suite | What it holds | What must be covered |
 | --- | --- | --- |
 | Smoke | Every site answers, every page opens without script errors, and the main journeys work | Every page, and the start address of every site |
-| Regression | Everything, smoke included | Every page, address and control |
+| Regression | Everything in smoke, and more | Every page, address and control |
+| Live | The few things that must work at any time on every published site, also on those from other repositories | Nothing is measured |
 
 `Regression/Http` holds the tests without a browser, which use [Fetchly](https://fetchly.o0lp.com): addresses, redirects, headers, files, links and what search engines read. The only API is the address behind the contact form. `Regression/Ui` holds the browser tests.
 
@@ -18,6 +19,7 @@ dotnet build
 pwsh Suites/bin/Debug/net10.0/playwright.ps1 install chromium
 dotnet run --project Runner -- smoke
 dotnet run --project Runner -- regression
+LIVE=true dotnet run --project Runner -- live
 ```
 
 | Variable | What it does |
@@ -32,6 +34,15 @@ The runner exits with 0 when every test passed and nothing is missing, 1 when a 
 The results hold `summary.md`, `coverage.md`, `junit.xml`, and a Playwright trace for each browser test that failed.
 
 To test one site while you work on it, run `dotnet test Suites --filter Name~waitr`. That doesn’t check coverage, and it leaves out tests that don’t have the site in their name.
+
+## The checks through the day
+
+The [Live sites](../.github/workflows/live-sites.yml) workflow runs the live suite about twice an hour. It fails after three failures in a row, two minutes apart, and GitHub then emails the owner. GitHub starts these runs late and skips some, so an outage can go unnoticed for an hour or more.
+
+- A new site or project joins the check that it is up by itself. Give it a test in `Live/LiveSites.cs` when it does more than show pages.
+- Keep each test quick. It may not save, send or finish anything, and may ask code with a daily limit only a few times. See [Costs and limits](../docs/costs.md).
+- Test what a visitor came for, not wording or looks. A false alarm teaches people to ignore the next one.
+- A brand new site can cause one false alarm, when a run starts between its merge and its deployment.
 
 ## What coverage means
 
