@@ -1,15 +1,15 @@
 <!-- guide:page
-title: How to import and export an estimate as CSV
-description: Bring items from Excel or Google Sheets into a construction estimate as a CSV file, export them again, and fix the problems that an import reports.
+title: How to import and export an estimate in Excel or CSV
+description: Bring items and prices from Excel or Google Sheets into a construction estimate, save an estimate as an Excel workbook, and fix what an import reports.
 heading: How to import and export a spreadsheet
 -->
-<p class="lead">The app reads and writes CSV files. Excel, Google Sheets and LibreOffice can all save one.</p>
+<p class="lead">The app reads and writes Excel workbooks and CSV files. You don’t need Excel on the computer. Google Sheets and LibreOffice can save both.</p>
 <h2 id="prepare">Prepare the sheet</h2>
 <ol>
 <li>Put the column names in the first row. Only <strong>Description</strong> is required.</li>
 <li>Use these names for the other columns. The prices are for one unit.</li>
 <li>Remove other columns, empty titles and total rows.</li>
-<li>Save the sheet as CSV.</li>
+<li>Save it as an Excel workbook (.xlsx) or as CSV.</li>
 </ol>
 <div class="scroll" tabindex="0" role="region" aria-label="Column names" data-testid="column-table"><table class="words"><thead><tr><th scope="col">Column</th><th scope="col">Example</th></tr></thead><tbody>
 <tr><td>Description</td><td>Ready-mix concrete</td></tr>
@@ -20,15 +20,32 @@ heading: How to import and export a spreadsheet
 <tr><td>Classification code, Cost code, Notes</td><td>03 30 00</td></tr></tbody></table></div>
 <h2 id="import">Import it</h2>
 <ol>
-<li>Open <strong>Estimate</strong> and choose <strong>Import CSV</strong>.</li>
+<li>Open <strong>Estimate</strong> and choose <strong>Import Excel or CSV</strong>.</li>
 <li>Choose the file. The items are added to the ones you have.</li>
 <li>If a row can’t be read, nothing is imported, and the app lists what to fix. Fix the sheet, save it and try again.</li>
 </ol>
+<h3 id="excel-files">What to know about Excel files</h3>
+<ul>
+<li>If more than one sheet is visible, the app reads the one with a <strong>Description</strong> column and tells you which. Hide the others if several have one.</li>
+<li>Hidden rows are imported too. The app tells you how many.</li>
+<li>Formulas give their last result. The app never runs a formula or a macro.</li>
+<li>The app can’t use merged cells, errors such as #REF!, or a code that Excel turned into a date. Format codes as text.</li>
+<li>Old files (.xls) and files with a password have to be saved as .xlsx without a password first.</li>
+<li>A CSV file from Excel has to be “CSV UTF-8”. Letters such as é get lost in the other kind.</li>
+</ul>
 <p>Each imported price gets the name of the file as its assumption. Choose a real source for it when you can. If the result isn’t what you wanted, choose <strong>Undo</strong>.</p>
-<h2 id="export">Export the items</h2>
+<h2 id="workbook">Save an estimate as an Excel workbook</h2>
+<ol>
+<li>Choose <strong>Reports</strong>, then <strong>Save as an Excel workbook</strong>.</li>
+<li>Choose where to save it, and open it.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/workbook.webp" width="1200" height="1072" loading="lazy" alt="The Summary sheet of a garage estimate, with how the total adds up, the alternates, assumptions and exclusions"></figure>
+<p><strong>Summary</strong> has the same total as the detailed report. <strong>Items</strong> has every item with its prices and sources.</p>
+<p>The amounts are numbers, not formulas. If you change a price in Excel, the total stays the same, so change it in the app and save again. The workbook shows your costs. Send a client the <a href="/guide/reports" data-testid="proposal-guide">proposal</a> instead.</p>
+<h2 id="export">Export the items as CSV</h2>
 <ol>
 <li>Choose <strong>Reports</strong>, then <strong>Export items to a spreadsheet (CSV)</strong>.</li>
 <li>Choose where to save it, and open it in your spreadsheet.</li>
 </ol>
-<figure><img class="shot" src="/img/guide/menu-reports.webp" width="1180" height="400" loading="lazy" alt="The Reports menu, with the detailed report, the proposal and Export items to a spreadsheet"></figure>
-<p>You can import an exported file again, but its links to sources, drawings and alternates are not kept. Markups are not in it.</p>
+<figure><img class="shot" src="/img/guide/menu-reports.webp" width="1180" height="450" loading="lazy" alt="The Reports menu, with the detailed report, the proposal, Save as an Excel workbook and Export items to a spreadsheet"></figure>
+<p>You can import both kinds of file again, but links to sources, drawings and alternates, and the mark of an allowance, are not kept. Markups are not imported.</p>
