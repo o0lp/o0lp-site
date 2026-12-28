@@ -1,0 +1,55 @@
+name: Live sites
+
+# GitHub sends the owner an email when a scheduled run fails. It starts scheduled runs late and skips some
+# when it is busy, so this asks for two an hour. Minutes away from the full hour are skipped less often.
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+  # Tries a change to the checks before it is merged.
+  pull_request:
+    paths:
+      - .github/workflows/live-sites.yml
+      - automation/Suites/Live/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-sites-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Every live site works
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LIVE: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build -c Release
+        working-directory: automation
+      - run: pwsh automation/Suites/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+      # Three failures in a row, minutes apart, are an outage. One alone is usually a hiccup.
+      - name: Check the sites
+        working-directory: automation
+        run: |
+          for attempt in 1 2 3; do
+            if dotnet run --project Runner -c Release --no-build -- live; then exit 0; fi
+            echo "::warning::Attempt $attempt of 3 failed"
+            if [ "$attempt" -lt 3 ]; then sleep 120; fi
+          done
+          exit 1
+      - name: Show the results
+        if: ${{ !cancelled() }}
+        run: cat automation/results/live/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: live-sites
+          path: automation/results
+          retention-days: 7

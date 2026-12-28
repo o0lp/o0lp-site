@@ -2,7 +2,7 @@
 
 Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static files, named `o0lp-<folder>`. When something lands on `main`, CI tests it, deploys every site, checks that each address answers and runs the [smoke and regression suites](../automation/README.md) on the live sites. To test the live sites without a deployment, run the CI workflow by hand on a branch that has no changes to the sites. Static files and the forwarding addresses are free to serve. Only the contact form runs code, which counts toward the free 100,000 requests a day. See [Costs and limits](costs.md).
 
-Every hour, the [Live weather](../.github/workflows/live-weather.yml) workflow opens many-skies.o0lp.com like a visitor. It fails when the forecast took more than 10 seconds or the page doesn't show it, three times in a row, and GitHub then sends the owner an email. That site depends on weather services that can break without a deployment. GitHub turns a schedule off after 60 days without a commit, and says so by email first.
+About twice an hour, the [Live sites](../.github/workflows/live-sites.yml) workflow checks that every published site is up and does the main thing that people come for, also the sites from other repositories. It is free, because this repository is public. When it fails three times in a row, GitHub sends the owner an email. [What it checks](../automation/README.md#the-checks-through-the-day). GitHub turns a schedule off after 60 days without a commit, and says so by email first.
 
 ## Set it up once
 
