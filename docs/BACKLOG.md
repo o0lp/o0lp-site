@@ -17,6 +17,8 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 - [x] **A choice for people who want to buy an app (home).** Asked for by the owner on 2026-12-27. Checked that day with the tests: the form has “I’d like to buy an app”, asks who the buyer is, keeps the offer off GitHub, and the mail's subject says what it is.
 
+- [ ] **Product pages with video demos for the desktop apps (fetchly-app, construction-estimator).** Asked for by the owner on 2026-12-28: like the site of a SaaS product. Built: a new start page for each app, with four demos filmed in the real app, close-ups for phones, and chapters that jump to a moment. Acceptance criteria: the owner approved both pages; every demo plays on the live sites on a computer, and on an iPhone, where Safari has its own rules for video.
+
 ## Ads and search
 
 - [ ] **Turn on AdSense (Shared).** Built: the publisher ID, `ads.txt`, and the question to visitors in Europe, as described in [google.md](google.md#adsense). Still needed: the owner keeps Auto ads off and asks Google to approve o0lp.com. Acceptance criteria: AdSense shows the site as ready; Google's message asks a visitor in Europe first; sites with `"ads": false` load no ad script.

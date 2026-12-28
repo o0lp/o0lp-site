@@ -6,7 +6,7 @@ import { basename, extname, join, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build, downloadRules, headers, loadSites, root } from './build.mjs';
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.mp4': 'video/mp4' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 const port = Number(process.env.PORT ?? 4173);
 // A page that fails its checks is still served, so you can look at it while you fix it.
 const refresh = async () => { await build().catch((error) => console.error(error.message)); return loadSites(); };
