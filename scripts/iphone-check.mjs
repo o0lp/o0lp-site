@@ -1,0 +1,64 @@
+// Taps the play button of every demo in Safari on a simulated iPhone, and fails when a video doesn't play.
+// It needs a Mac with Xcode, a started simulator and the sites on port 4173. See .github/workflows/apple-videos.yml.
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const demos = {
+  'fetchly-app': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
+  'construction-estimator': [['tour'], ['takeoff'], ['sources'], ['revisions']],
+};
+const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
+const driver = spawn('safaridriver', ['-p', '4755'], { stdio: 'inherit' });
+const call = async (method, path, body) => {
+  const answer = await (await fetch(`http://localhost:4755${path}`, { method, body: body && JSON.stringify(body) })).json();
+  if (answer.value?.error) throw new Error(`${path}: ${answer.value.error}. ${answer.value.message}`);
+  return answer.value;
+};
+const until = async (what, check) => {
+  for (let tries = 0; tries < 60; tries++) {
+    const found = await check().catch(() => false);
+    if (found) return found;
+    await wait(500);
+  }
+  throw new Error(`Waited too long for ${what}.`);
+};
+
+let session;
+let failed = 0;
+mkdirSync('results/iphone', { recursive: true });
+try {
+  await until('safaridriver', () => call('GET', '/status'));
+  const { sessionId, capabilities } = await call('POST', '/session', {
+    capabilities: { alwaysMatch: { browserName: 'Safari', platformName: 'iOS', 'safari:useSimulator': true } },
+  });
+  session = `/session/${sessionId}`;
+  console.log(capabilities);
+  const run = (script, ...args) => call('POST', `${session}/execute/sync`, { script, args });
+  const find = (id) => until(id, () => call('POST', `${session}/element`, { using: 'css selector', value: `[data-testid="${id}"]` }));
+  const tap = async (id) => {
+    const element = await find(id);
+    await run('arguments[0].scrollIntoView({ block: "center" })', element);
+    await wait(500);
+    await call('POST', `${session}/element/${Object.values(element)[0]}/click`, {});
+  };
+  for (const [site, films] of Object.entries(demos)) {
+    for (const [name, tab] of films) {
+      await call('POST', `${session}/url`, { url: `http://${site}.localhost:4173/` });
+      if (tab) await tap(tab);
+      await tap(`demo-${name}-play`);
+      const look = () => run(`const video = document.querySelector('[data-testid="demo-${name}-video"]');
+        return { time: video.currentTime, paused: video.paused, state: video.closest('.demo').dataset.state, error: video.error?.message };`);
+      const plays = await until('the video', async () => { const now = await look(); return !now.paused && now.time > 1; }).catch(() => false);
+      if (!plays) failed++;
+      console.log(plays ? 'Plays:' : 'DOES NOT PLAY:', site, name, await look());
+      writeFileSync(`results/iphone/${site}-${name}.png`, Buffer.from(await call('GET', `${session}/screenshot`), 'base64'));
+    }
+  }
+} catch (problem) {
+  console.error(problem);
+  failed++;
+} finally {
+  if (session) await call('DELETE', session).catch(() => {});
+  driver.kill();
+}
+process.exit(failed ? 1 : 0);
