@@ -17,11 +17,11 @@
       <!-- if:release -->
       <p class="lead">Version <!-- version -->. Everything the app needs is in the file. <a href="/license" data-testid="license-link">Free for individuals, schools and smaller companies</a>.</p>
       <div class="downloads" data-testid="downloads">
-        <div><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="https://github.com/o0lp/construction-estimator/releases/download/v<!-- version -->/ConstructionEstimator-windows-x64.zip" data-testid="download-windows">Download for Windows</a></div>
-        <div><h2>Mac</h2><p>macOS 14 or later. See <strong>Apple menu &gt; About This Mac</strong> for your chip.</p><a class="button" href="https://github.com/o0lp/construction-estimator/releases/download/v<!-- version -->/ConstructionEstimator-macos-apple-silicon.zip" data-testid="download-mac-arm">For Apple silicon</a><a class="button" href="https://github.com/o0lp/construction-estimator/releases/download/v<!-- version -->/ConstructionEstimator-macos-intel.zip" data-testid="download-mac-intel">For Intel</a></div>
-        <div><h2>Linux</h2><p>64-bit, with a desktop</p><a class="button" href="https://github.com/o0lp/construction-estimator/releases/download/v<!-- version -->/ConstructionEstimator-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a></div>
+        <div><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="/download/ConstructionEstimator-windows-x64.zip" data-testid="download-windows">Download for Windows</a></div>
+        <div><h2>Mac</h2><p>macOS 14 or later. See <strong>Apple menu &gt; About This Mac</strong> for your chip.</p><a class="button" href="/download/ConstructionEstimator-macos-apple-silicon.zip" data-testid="download-mac-arm">For Apple silicon</a><a class="button" href="/download/ConstructionEstimator-macos-intel.zip" data-testid="download-mac-intel">For Intel</a></div>
+        <div><h2>Linux</h2><p>64-bit, with a desktop</p><a class="button" href="/download/ConstructionEstimator-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a></div>
       </div>
-      <p>See <a href="https://github.com/o0lp/construction-estimator/releases/tag/v<!-- version -->" data-testid="release-notes">what is in this version</a>.</p>
+      <p>See <a href="/whats-new" data-testid="release-notes">what is in this version</a>.</p>
 
       <h2 id="windows">Start it on Windows</h2>
       <ol>
@@ -43,7 +43,7 @@
 ./ConstructionEstimator-linux-x64/construction-estimator</pre>
 
       <h2 id="verify">Check the download</h2>
-      <p>Compare the checksum of your file with the one in <a href="https://github.com/o0lp/construction-estimator/releases/download/v<!-- version -->/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>. Use <code>Get-FileHash</code> on Windows, <code>shasum -a 256</code> on a Mac or <code>sha256sum</code> on Linux, followed by the name of the file.</p>
+      <p>Compare the checksum of your file with the one in <a href="/download/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>. Use <code>Get-FileHash</code> on Windows, <code>shasum -a 256</code> on a Mac or <code>sha256sum</code> on Linux, followed by the name of the file.</p>
 
       <h2 id="update">Update or remove it</h2>
       <p>The app doesn’t update itself. Download the new version and replace the old one. It opens your older projects.</p>

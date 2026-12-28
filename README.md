@@ -25,6 +25,7 @@ npm run deploy:check    # checks the Cloudflare configuration without deploying
 - [Smoke and regression suites](automation/README.md)
 - [Guides of the package sites](packages/README.md)
 - [Deployment and domains](docs/deployment.md)
+- [Downloads of the desktop apps](docs/downloads.md)
 - [Costs and limits](docs/costs.md)
 - [Google Analytics, AdSense and Search Console](docs/google.md)
 - [Keep the sites in step with the projects](docs/keeping-in-step.md)

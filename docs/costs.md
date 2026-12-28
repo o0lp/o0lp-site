@@ -7,7 +7,7 @@ The sites must stay free to run, also with many visitors, until they earn money.
 - **Pages are static files.** Cloudflare serves them [free and without a limit](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). The forwarding addresses, such as www.o0lp.com, are rules in a file and count as static files too.
 - **The free plan can't send a bill.** When a [daily limit](https://developers.cloudflare.com/workers/platform/limits/) is reached, the code stops until midnight UTC and the pages stay up.
 - **All sites share those limits**, because they are in one Cloudflare account: 100,000 requests a day that run code, 100,000 to Durable Objects, and 100,000 saved rows. The practice site, Many Skies and SportsCardle count too, from their own repositories.
-- **Downloads of the desktop apps** come from GitHub Releases, and trailers from YouTube. Neither costs us anything.
+- **Downloads of the desktop apps** have an address of ours that [forwards to a GitHub release](downloads.md), and trailers come from YouTube. Neither costs us anything.
 - **automation-framework.o0lp.com** is on GitHub Pages, which is free and has a [soft limit of 100 GB a month](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). A first visit takes about 0.7 MB, so that is roughly 150,000 first visits. Move it to Cloudflare before then.
 
 ## Rules

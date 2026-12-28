@@ -6,6 +6,11 @@
   "legal": "construction-estimator",
   "disclaimer": "The app does arithmetic with your numbers. An estimate is not a guarantee of what work will cost, and the app doesn’t check codes, wages or taxes. Have a qualified person check it before you bid, sign or order.",
   "release": "0.1.0",
+  "downloads": {
+    "repository": "o0lp/construction-estimator",
+    "tag": "v0.1.0",
+    "files": ["ConstructionEstimator-windows-x64.zip", "ConstructionEstimator-macos-apple-silicon.zip", "ConstructionEstimator-macos-intel.zip", "ConstructionEstimator-linux-x64.tar.gz", "SHA256SUMS.txt"]
+  },
   "licenseSales": null,
   "licenseEmail": null
 }

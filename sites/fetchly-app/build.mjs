@@ -40,7 +40,6 @@ const header = (current, release) => `<header class="top" data-testid="site-head
       <a class="brand" href="/" data-testid="home-link">Fetchly App</a>
       <nav aria-label="Main">
         ${links.map(([page, text]) => `<a href="/${page}"${page === current ? ' aria-current="page"' : ''} data-testid="nav-${page}">${text}</a>`).join('\n        ')}
-        <a href="https://github.com/o0lp/fetchly-app" data-testid="nav-github">GitHub</a>
         <a class="button small" href="/download"${current === 'download' ? ' aria-current="page"' : ''} data-testid="nav-download">${release ? 'Download' : 'Get the app'}</a>
       </nav>
     </div></header>`;
@@ -55,7 +54,7 @@ const footer = `<footer class="band panel" data-testid="site-footer">
         <nav aria-label="More" data-testid="footer-links">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
-          <a href="https://github.com/o0lp/fetchly-app/blob/main/changelog.md" data-testid="footer-changelog">What’s new</a>
+          <a href="/whats-new" data-testid="footer-changelog">What’s new</a>
           <a href="https://o0lp.com/contact?about=fetchly-app&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
         </nav>

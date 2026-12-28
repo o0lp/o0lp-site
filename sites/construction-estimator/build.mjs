@@ -59,7 +59,6 @@ const header = (current, release) => `<header class="wrap top" data-testid="site
       <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="36" height="36">Construction Estimator</a>
       <nav aria-label="Main" data-testid="site-nav">
         ${links.map(([page, text]) => `<a href="/${page}"${page === current ? ' aria-current="page"' : ''} data-testid="nav-${page}">${text}</a>`).join('\n        ')}
-        <a href="https://github.com/o0lp/construction-estimator" data-testid="nav-github">GitHub</a>
         <a href="/download"${current === 'download' ? ' aria-current="page"' : ''} data-testid="nav-download">${release ? 'Download' : 'Get the app'}</a>
       </nav>
     </header>`;
@@ -72,7 +71,7 @@ const footer = `<footer class="deep band" data-testid="site-footer">
         <nav class="more" aria-label="More" data-testid="footer-links">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
-          <a href="https://github.com/o0lp/construction-estimator/blob/main/docs/ROADMAP.md" data-testid="footer-roadmap">Roadmap</a>
+          <a href="/whats-new" data-testid="footer-whats-new">What’s new</a>
           <a href="https://o0lp.com/contact?about=construction-estimator&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
         </nav>

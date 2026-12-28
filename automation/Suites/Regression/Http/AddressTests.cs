@@ -65,6 +65,24 @@ public sealed class AddressTests : SiteTest
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
+    /// <summary>The files are too large for a static site. Our address stays the same when they move.</summary>
+    [TestCase("fetchly-app")]
+    [TestCase("construction-estimator")]
+    public async Task A_download_leads_to_the_file_of_that_name(string folder)
+    {
+        var page = await RequestAsync(Site.Named(folder), "/download");
+        var links = Regex.Matches(page.Body, "href=\"(/download/[^\"]+)\"").Select(match => match.Groups[1].Value).Distinct().ToList();
+        links.HasCount(5, "downloads");
+        foreach (var link in links)
+        {
+            var reply = await RequestAsync(Site.Named(folder), link, HttpStatusCode.Redirect);
+            reply.Header("Location")!.StartsWith("https://github.com/o0lp/", StringComparison.Ordinal).IsTrue($"{link} leads to our files");
+            reply.Header("Location")!.EndsWith(link["/download".Length..], StringComparison.Ordinal).IsTrue($"{link} leads to the file of that name");
+        }
+
+        await RequestAsync(Site.Named(folder), "/download/no-such-file.zip", HttpStatusCode.NotFound);
+    }
+
     [TestCase("/", "https://many-skies.o0lp.com/")]
     [TestCase("/radar?from=mail", "https://many-skies.o0lp.com/radar?from=mail")]
     public async Task The_address_without_a_hyphen_leads_to_Many_Skies(string path, string target)
