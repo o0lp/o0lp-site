@@ -1,10 +1,10 @@
 name: Live sites
 
-# GitHub sends the owner an email when a scheduled run fails. It starts scheduled runs late and skips some
-# when it is busy, so this asks for two an hour. Minutes away from the full hour are skipped less often.
+# o0lp.com starts this twice an hour, with a timer in sites/home/worker.js. GitHub's own schedule is only the spare,
+# because it starts most runs hours late or never. GitHub sends the owner an email when a run fails.
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '28 */3 * * *'
   workflow_dispatch:
   # Tries a change to the checks before it is merged.
   pull_request:

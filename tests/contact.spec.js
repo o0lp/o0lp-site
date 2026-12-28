@@ -227,3 +227,39 @@ test('a visitor sends a message, and a failure keeps the text', async ({ page })
   await expect(page.getByTestId('contact-sent')).toBeInViewport();
   await expect(page.getByTestId('contact-form')).toBeHidden();
 });
+
+test.describe('The timer that starts the checks of the live sites', () => {
+  // Node has one fetch for the whole process, so each of these puts it back.
+  async function tick(time, { status = 204, token = 'key', broken = false } = {}) {
+    const [asked, mail, real, log] = [[], [], globalThis.fetch, console.error];
+    globalThis.fetch = async (url, options) => { asked.push({ url, ...options }); if (broken) throw new TypeError('no network'); return new Response(null, { status }); };
+    console.error = () => {};
+    try {
+      await worker.scheduled({ scheduledTime: Date.parse(time) }, { LIVE_CHECKS_TOKEN: token, CONTACT_EMAIL: 'owner@example.com', EMAIL: { send: async (message) => { mail.push(message); } } });
+    } finally { globalThis.fetch = real; console.error = log; }
+    return { asked, mail };
+  }
+
+  test('It asks GitHub to run them, and mails nothing', async () => {
+    const { asked, mail } = await tick('2026-12-28T14:13:00Z');
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toMatchObject({ url: 'https://api.github.com/repos/o0lp/o0lp-site/actions/workflows/live-sites.yml/dispatches', method: 'POST', body: '{"ref":"main"}' });
+    expect(asked[0].headers.authorization).toBe('Bearer key');
+    expect(mail).toEqual([]);
+  });
+
+  test('It says once a day when they do not start', async () => {
+    for (const problem of [{ status: 401 }, { broken: true }]) {
+      const { mail } = await tick('2026-12-28T14:13:00Z', problem);
+      expect(mail).toHaveLength(1);
+      expect(mail[0].subject).toContain('not being checked');
+      expect(mail[0].text).not.toContain('Bearer');
+      expect((await tick('2026-12-28T14:43:00Z', problem)).mail).toEqual([]);
+      expect((await tick('2026-12-28T15:13:00Z', problem)).mail).toEqual([]);
+    }
+  });
+
+  test('Without a key it asks nothing and mails nothing', async () => {
+    expect(await tick('2026-12-28T14:13:00Z', { token: undefined })).toMatchObject({ mail: [] });
+  });
+});
