@@ -11,9 +11,9 @@ const links = [['guide', 'Guide'], ['construction-estimate-example', 'Example es
 // "index" is /guide, and "project" is /guide/project. The texts are the same as the links in the app.
 export const guide = [
   ['Start', [['index', 'How to make your first estimate'], ['project', 'How to set up a project']]],
-  ['Price the work', [['estimate', 'How to enter items and prices'], ['assemblies', 'How to use assemblies'], ['library', 'How to use your library'], ['spreadsheets', 'How to import and export a spreadsheet'], ['takeoff', 'How to measure a drawing'], ['sources', 'How to record quotes and other sources']]],
+  ['Price the work', [['estimate', 'How to enter items and prices'], ['assemblies', 'How to use assemblies'], ['library', 'How to use your library'], ['spreadsheets', 'How to import and export a spreadsheet'], ['takeoff', 'How to measure a drawing'], ['sources', 'How to record quotes and other sources'], ['price-lists', 'How to use a supplier’s price list']]],
   ['Finish the price', [['markups', 'How to add tax, overhead and profit'], ['scope', 'How to describe scope and alternates'], ['checks', 'How to read the checks'], ['reports', 'How to make a report or proposal'], ['revisions', 'How to use revisions']]],
-  ['The app', [['files', 'How to save, share and recover projects'], ['themes', 'How to change the theme'], ['shortcuts', 'Keyboard shortcuts']]],
+  ['The app', [['files', 'How to save, share and recover projects'], ['sharing', 'How to work on a project together'], ['themes', 'How to change the theme'], ['updates', 'How to update the app'], ['shortcuts', 'Keyboard shortcuts']]],
 ];
 const guidePages = guide.flatMap(([, pages]) => pages);
 const guidePath = (page) => page === 'index' ? '/guide' : `/guide/${page}`;

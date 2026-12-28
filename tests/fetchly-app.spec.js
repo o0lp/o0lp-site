@@ -52,6 +52,15 @@ test('an older file keeps its address after a newer release', () => {
   ]);
 });
 
+// UpdateCheck.cs in both apps reads this address. Installed copies keep doing that, so never change it.
+for (const app of ['fetchly-app', 'construction-estimator']) test(`${app} gives installed copies the released version, which has its downloads`, async ({ page }) => {
+  const { release, downloads } = JSON.parse(readFileSync(`sites/${app}/site.json`, 'utf8'));
+  const response = await page.goto(`http://${app}.localhost:4173/version.json`);
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toBe(`{"version":"${release}"}\n`);
+  expect(downloads.tag).toBe(`${app}-${release}`);
+});
+
 test('the header marks the current page', async ({ page }) => {
   await page.goto('http://fetchly-app.localhost:4173/guide');
   await expect(page.locator('header [aria-current=page]')).toHaveText('Guide');
@@ -60,7 +69,7 @@ test('the header marks the current page', async ({ page }) => {
 test('every guide that the app opens exists and is in the menu', async ({ page }) => {
   // HelpTopics.cs in o0lp/fetchly-app has the same list. Installed copies keep using these addresses, so never remove one.
   const addresses = ['/guide', '/guide/import', '/guide/requests', '/guide/requests#headers', '/guide/sign-in', '/guide/checks', '/guide/captures',
-    '/guide/options', '/guide/environments', '/guide/results', '/guide/projects', '/guide/reports', '/run-api-tests-in-ci', '/guide/shortcuts', '/guide/problems'];
+    '/guide/options', '/guide/environments', '/guide/results', '/guide/projects', '/guide/reports', '/run-api-tests-in-ci', '/guide/shortcuts', '/guide/updates', '/guide/problems'];
   for (const address of addresses) {
     const response = await page.goto(`http://fetchly-app.localhost:4173${address}`);
     expect(response?.status() ?? 200, address).toBe(200);
