@@ -76,10 +76,14 @@ public sealed class SearchTests : SiteTest
         if (publisher.Length == 0)
         {
             await RequestAsync(Site.Named("home"), "/ads.txt", HttpStatusCode.NotFound);
+            await RequestAsync(Site.Named("home"), "/app-ads.txt", HttpStatusCode.NotFound);
             return;
         }
 
-        (await RequestAsync(Site.Named("home"), "/ads.txt")).Body.Trim().IsEqualTo($"google.com, {publisher.Replace("ca-", "")}, DIRECT, f08c47fec0942fa0", "ads.txt");
+        foreach (var name in new[] { "ads.txt", "app-ads.txt" })
+        {
+            (await RequestAsync(Site.Named("home"), $"/{name}")).Body.Trim().IsEqualTo($"google.com, {publisher.Replace("ca-", "")}, DIRECT, f08c47fec0942fa0", name);
+        }
     }
 
     [Test]
