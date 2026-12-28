@@ -44,6 +44,8 @@
     gtag('js', new Date());
     const address = new URL(location.href);
     for (const name of (script.dataset.ignore ?? '').split(' ').filter(Boolean)) address.searchParams.delete(name);
+    // What a site hands over to the contact form is for the form only.
+    address.hash = '';
     gtag('config', ANALYTICS_ID, { page_location: address.href, cookie_domain: 'o0lp.com', allow_google_signals: false });
     load(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`);
   }

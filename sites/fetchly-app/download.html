@@ -17,11 +17,11 @@
       <!-- if:release -->
       <p class="lead">Version <!-- version -->. Everything the app needs is in the file, so there is nothing else to install. Free for personal use and small companies.</p>
       <div class="downloads" data-testid="downloads">
-        <section data-testid="card-windows"><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p><a href="#windows" data-testid="windows-steps-link">How to install</a></p></section>
-        <section data-testid="card-macos"><h2>macOS</h2><p>macOS 15 or later. Choose <strong>Apple menu &gt; About This Mac</strong> to see which chip you have.</p><a class="button" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-macos-apple-silicon.zip" data-testid="download-mac-arm">Download for Apple silicon</a><a class="button quiet" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-macos-intel.zip" data-testid="download-mac-intel">Download for Intel</a><p><a href="#macos" data-testid="mac-steps-link">How to install</a></p></section>
-        <section data-testid="card-linux"><h2>Linux</h2><p>64-bit desktop with X11 or XWayland</p><a class="button" href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/Fetchly-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a><p><a href="#linux" data-testid="linux-steps-link">How to install</a></p></section>
+        <section data-testid="card-windows"><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="/download/Fetchly-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p><a href="#windows" data-testid="windows-steps-link">How to install</a></p></section>
+        <section data-testid="card-macos"><h2>macOS</h2><p>macOS 15 or later. Choose <strong>Apple menu &gt; About This Mac</strong> to see which chip you have.</p><a class="button" href="/download/Fetchly-macos-apple-silicon.zip" data-testid="download-mac-arm">Download for Apple silicon</a><a class="button quiet" href="/download/Fetchly-macos-intel.zip" data-testid="download-mac-intel">Download for Intel</a><p><a href="#macos" data-testid="mac-steps-link">How to install</a></p></section>
+        <section data-testid="card-linux"><h2>Linux</h2><p>64-bit desktop with X11 or XWayland</p><a class="button" href="/download/Fetchly-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a><p><a href="#linux" data-testid="linux-steps-link">How to install</a></p></section>
       </div>
-      <p class="caption">See <a href="https://github.com/o0lp/fetchly-app/releases/tag/v<!-- version -->" data-testid="release-notes">what’s new in this version</a>, or read the <a href="/license" data-testid="license-link">license</a>.</p>
+      <p class="caption">See <a href="/whats-new" data-testid="release-notes">what’s new in this version</a>, or read the <a href="/license" data-testid="license-link">license</a>.</p>
 
       <h2 id="windows">Install on Windows</h2>
       <ol>
@@ -48,7 +48,7 @@
       <pre tabindex="0" data-testid="linux-libraries">sudo apt install libx11-6 libice6 libsm6 libfontconfig1</pre>
 
       <h2 id="verify">Check the download</h2>
-      <p>To make sure that your file is the one that was published, compare its checksum with the line in <a href="https://github.com/o0lp/fetchly-app/releases/download/v<!-- version -->/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>.</p>
+      <p>To make sure that your file is the one that was published, compare its checksum with the line in <a href="/download/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>.</p>
       <pre tabindex="0" data-testid="checksum-commands"><s># Windows, in PowerShell</s>
 Get-FileHash Fetchly-windows-x64.zip
 <s># macOS</s>

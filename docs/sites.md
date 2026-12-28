@@ -9,7 +9,7 @@
    `disclaimer` appears above the links at the bottom of every page. Say what this project can't promise. `legal` is the part of `sites/home/legal.html` about it, so add that part too. The TDEE Calculator has no `disclaimer` here, because its pages already have one at the bottom.
 
    Set `ads` to `false` if the site has little content yet. A site with only `host` and `redirect` sends every visitor to another address.
-2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link).
+2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link). Then run `node scripts/icons.mjs`, which draws `icon-192.png` from `icon.svg`. Browsers and Google use that one, because [Google shows no SVG icons](https://developers.google.com/search/docs/appearance/favicon-in-search). Run it again when an icon changes.
 3. If the main site should list it, add the project to `sites/home/projects.json` and a picture for it to `sites/home/build.mjs`. The tile links to the new site as soon as its folder is named after the project's `id`.
 4. Add the site to the table in [keeping-in-step.md](keeping-in-step.md), and the rule about the website to the `AGENTS.md` of its project.
 
@@ -23,7 +23,7 @@ A page is a complete HTML document with its own `<title>`, description and one `
 
 | Comment | Becomes |
 |---|---|
-| `<!-- shared:head -->` | Canonical address, sharing tags, icon, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
+| `<!-- shared:head -->` | Canonical address, sharing tags, icon, the site’s `name` for Google on the start page, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
 | `<!-- shared:head ads=off -->` | The same, without ads on this page. |
 | `<!-- shared:support -->` | Links to GitHub Sponsors and Buy Me a Coffee. Style `.shared-support`. |
 | `<!-- shared:footer -->` | The disclaimer of the site, the copyright notice, links to o0lp.com, the contact form with this site chosen, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer`, `.shared-disclaimer` and `.shared-copyright`. The year in the notice is the one of first publication, so it doesn’t change every January. |
@@ -35,6 +35,10 @@ The build stops when a page lacks one of these, when a title or description is m
 When all scripts of a page have run and its fonts are in place, `<html>` gets `data-ready="true"`. Tests wait for that. A module script that never finishes keeps the page from being ready.
 
 The tests also open every page at two widths, check it with axe, and make sure that it loads nothing from other sites by itself.
+
+## Large files
+
+A file over 25 MiB can't be part of a site. `downloads` in `site.json` gives it an address under `/download/` that forwards to a GitHub release. See [downloads.md](downloads.md).
 
 ## Pages made from other files
 
@@ -55,6 +59,8 @@ Add `sites/<name>/worker.js` for that. It answers addresses under `/api/`, and e
 ## Contact form
 
 Every site uses the form at `https://o0lp.com/contact`. `?about=<project>` chooses a project from `sites/home/projects.json`, and `&kind=bug`, `idea`, `question`, `buy` or `other` the kind of message. `buy` is for somebody who wants to buy a whole app or project from the owner. A project with a public `code` address there also offers GitHub issues, except for `buy`. Never give one to a private project.
+
+`bug` has a box for each thing that a fix needs: what went wrong, the steps, how often, and the device, which is filled in. They arrive as one message with headings. A site or app can add what it knows with `#details=<text>` (URL-encoded, 350 characters at most), such as its version. The visitor sees that text and can change it. Never put a name, an address or an account in it.
 
 ## A site in another repository
 

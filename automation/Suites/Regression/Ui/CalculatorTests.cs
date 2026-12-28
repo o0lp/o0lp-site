@@ -118,7 +118,7 @@ public sealed class CalculatorTests : BrowserTest
         Page.Request += (_, request) => requests.Add(request.Url);
         await FillInAsync();
         await ShowsAsync("result-tag", "Your estimate");
-        requests.Where(address => !address.EndsWith("/icon.svg", StringComparison.Ordinal)).IsEmpty("requests while using the calculator");
+        requests.Where(address => !address.EndsWith("/icon-192.png", StringComparison.Ordinal)).IsEmpty("requests while using the calculator");
         (await Page.EvaluateAsync<int>("localStorage.length + sessionStorage.length")).IsEqualTo(0, "stored values");
         Page.Url.IsEqualTo($"{Calculator.Address}/", "address");
         await Page.ReloadAsync();

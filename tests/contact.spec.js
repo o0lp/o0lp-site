@@ -151,7 +151,7 @@ test('only public projects offer GitHub', async ({ page }) => {
   await page.goto(`${FORM}?about=softly&kind=bug`);
   await expect(page.getByTestId('contact-kind')).toHaveValue('bug');
   await expect(page.getByTestId('contact-github-link')).toHaveAttribute('href', 'https://github.com/o0lp/softly/issues/new/choose');
-  for (const project of ['soon', 'game-starter-kit', '']) {
+  for (const project of ['soon', 'game-starter-kit', 'fetchly-app', 'tdee-calculator', 'construction-estimator', '']) {
     await page.getByTestId('contact-about').selectOption(project);
     await expect(page.getByTestId('contact-github')).toBeHidden();
   }
@@ -164,6 +164,46 @@ test('an offer to buy asks who the buyer is, and stays off GitHub', async ({ pag
   await expect(page.getByTestId('contact-github')).toBeHidden();
   await page.getByTestId('contact-kind').selectOption('question');
   await expect(page.getByTestId('contact-github')).toBeVisible();
+});
+
+test('a report of a problem asks for everything that a fix needs, and sends it with headings', async ({ page }) => {
+  const known = 'SportsCardle, website\nTheme: contrast';
+  await page.goto(`${FORM}?about=sportscardle&kind=bug#details=${encodeURIComponent(known)}`);
+  const details = page.getByTestId('contact-details');
+  await expect(details).toHaveValue(new RegExp(`^${known}\nBrowser: Mozilla.+\nScreen: \\d+ × \\d+$`));
+  expect(new URL(page.url()).hash, 'the details stay out of the address').toBe('');
+  await page.getByTestId('contact-example-open').click();
+  await expect(page.getByTestId('contact-example')).toContainText('The Next button does nothing');
+
+  let sent;
+  await page.route('**/api/contact', (route) => { sent = route.request().postDataJSON(); return route.fulfill({ json: { sent: true } }); });
+  await page.getByTestId('contact-message').fill('My cards are gone.');
+  await page.getByTestId('contact-steps').fill('1. Open the binder.\n2. Look.');
+  await page.getByTestId('contact-often').selectOption('Every time');
+  await details.fill('iPhone');
+  await page.getByTestId('contact-send').click();
+  await expect(page.getByTestId('contact-sent')).toBeVisible();
+  expect(sent.message).toBe('Problem: My cards are gone.\n\nSteps:\n1. Open the binder.\n2. Look.\n\nHow often: Every time\n\nDevice: iPhone');
+});
+
+test('the longest report fits in one message, and other messages have one box', async ({ page }) => {
+  await page.goto(`${FORM}?kind=bug`);
+  let sent;
+  await page.route('**/api/contact', (route) => { sent = route.request().postDataJSON(); return route.fulfill({ json: { sent: true } }); });
+  for (const name of ['message', 'steps', 'details']) {
+    const field = page.getByTestId(`contact-${name}`);
+    await field.fill('x'.repeat(await field.evaluate((element) => element.maxLength)));
+  }
+  await page.getByTestId('contact-send').click();
+  await expect(page.getByTestId('contact-sent')).toBeVisible();
+  expect(sent.message.length).toBeLessThanOrEqual(5000);
+
+  await page.goto(`${FORM}?kind=question`);
+  await expect(page.getByTestId('contact-report')).toBeHidden();
+  await page.getByTestId('contact-message').fill('How?');
+  await page.getByTestId('contact-send').click();
+  await expect(page.getByTestId('contact-sent')).toBeVisible();
+  expect(sent.message).toBe('How?');
 });
 
 test('a visitor sends a message, and a failure keeps the text', async ({ page }) => {

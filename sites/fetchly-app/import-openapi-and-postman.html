@@ -38,9 +38,12 @@
       <ul>
         <li>Definitions can be up to 5 MiB.</li>
         <li>References to other files are not followed. Bundle the definition into one file first.</li>
+        <li>YAML aliases are refused, and so is a definition nested more than 64 levels deep.</li>
+        <li>An address that redirects is refused. Use the final address of the definition.</li>
+        <li>From a documentation page, only Scalar pages work that name one definition on the same site.</li>
+        <li>Servers of a single operation and sign-in settings in the definition are not read. Set them in the app.</li>
         <li>Sign-in flows that need a browser are not supported. Bearer tokens, Basic, API keys and OAuth client credentials are.</li>
       </ul>
-      <p>The <a href="https://github.com/o0lp/fetchly-app#import-support-and-limits" data-testid="limits-link">README</a> has the complete list.</p>
       <div class="actions"><a class="button" href="/download" data-testid="get-started">Get the app</a></div>
     </div></main>
     <!-- app:footer -->

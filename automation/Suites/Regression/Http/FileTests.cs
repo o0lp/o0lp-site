@@ -53,7 +53,9 @@ public sealed class FileTests : SiteTest
             var html = await Http.SendAsync(new(HttpMethod.Get, site.Address + path));
             var from = new Uri(site.Address + path);
             links.UnionWith(Regex.Matches(await html.Content.ReadAsStringAsync(), "<a[^>]*? href=\"([^\"]+)\"").Select(match => new Uri(from, WebUtility.HtmlDecode(match.Groups[1].Value)))
-                .Where(link => link.Scheme is "http" or "https").Select(link => link.AbsoluteUri));
+                .Where(link => link.Scheme is "http" or "https")
+                // A download leads to a file on GitHub. AddressTests checks each one.
+                .Where(link => !link.AbsolutePath.StartsWith("/download/", StringComparison.Ordinal)).Select(link => link.AbsoluteUri));
         }
 
         // Four sites have a repository of their own. An o0lp.com address that nobody knows is a dead link.

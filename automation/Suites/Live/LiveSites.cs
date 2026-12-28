@@ -69,12 +69,14 @@ public sealed class LiveSites : BrowserTest
     public async Task The_downloads_are_there(string folder)
     {
         var page = await RequestAsync(Site.Named(folder), "/download");
-        var links = Regex.Matches(page.Body, "href=\"(https://github\\.com/[^\"]+/releases/download/[^\"]+)\"").Select(match => match.Groups[1].Value).Distinct().ToList();
+        var links = Regex.Matches(page.Body, "href=\"(/download/[^\"]+|https://github\\.com/[^\"]+/releases/download/[^\"]+)\"").Select(match => match.Groups[1].Value).Distinct().ToList();
         links.IsNotEmpty("downloads");
         foreach (var link in links)
         {
-            // GitHub sends the browser on to the file. A file that is missing is a 404 here.
-            using var response = await Http.SendAsync(new(HttpMethod.Head, link));
+            // The live page can be older than this test for some minutes after a merge, so both kinds of link count.
+            var file = link.StartsWith('/') ? (await RequestAsync(Site.Named(folder), link, HttpStatusCode.Redirect)).Header("Location") : link;
+            // GitHub sends the browser on to the file. A file that is missing, or in a private repository, is a 404 here.
+            using var response = await Http.SendAsync(new(HttpMethod.Head, file));
             response.StatusCode.IsEqualTo(HttpStatusCode.Redirect, $"status of {link}");
         }
     }

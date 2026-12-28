@@ -31,6 +31,14 @@ export const headers = (site) => ({ ...SECURITY, 'Content-Security-Policy': poli
 /** The contact page, with this site already chosen. */
 export const contactLink = ({ folder, host }) => `https://o0lp.com/contact${host === 'o0lp.com' ? '' : `?about=${folder}`}`;
 
+/** Files that are too large for a static site have an address here that leads to a release on GitHub. A rule for static files does that, so it is free and runs no code. */
+export function downloadRules({ folder, downloads }) {
+  if (!downloads) return [];
+  const { repository, tag, files } = downloads;
+  if (!/^o0lp\/[\w-]+$/.test(repository ?? '') || !/^[\w.-]+$/.test(tag ?? '') || !files?.length || !files.every((file) => /^[\w.-]+$/.test(file))) throw new Error(`"downloads" in sites/${folder}/site.json needs a "repository" of o0lp, a "tag" and the names of the "files".`);
+  return files.map((file) => ({ from: `/download/${file}`, to: `https://github.com/${repository}/releases/download/${tag}/${file}` }));
+}
+
 function fill(html, { site, config, file }) {
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim();
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
@@ -49,7 +57,10 @@ function fill(html, { site, config, file }) {
       '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
       '<meta name="twitter:card" content="summary_large_image">',
       `<meta name="theme-color" content="${site.themeColor}">`,
-      '<link rel="icon" href="/icon.svg" type="image/svg+xml">',
+      // Google's results show no SVG icons (developers.google.com/search/docs/appearance/favicon-in-search, 2026-12-28).
+      '<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">',
+      // The name above the address in Google's results. It reads this from the start page only.
+      file === 'index.html' && !/"@type":\s*"WebSite"/.test(html) ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url }).replaceAll('<', '\\u003c')}</script>` : '',
       config.adsensePublisherId && site.ads ? `<meta name="google-adsense-account" content="${config.adsensePublisherId}">` : '',
       `<script src="/shared/site.js" data-ads="${ads}" defer></script>`,
       '<script src="/shared/ready.js" type="module"></script>',
@@ -105,6 +116,9 @@ export async function build() {
     const script = await readFile(at('shared/site.js'), 'utf8');
     await writeFile(join(out, 'shared/site.js'), script.replace('__ANALYTICS_ID__', config.analyticsId).replace('__PUBLISHER_ID__', config.adsensePublisherId));
 
+    const rules = downloadRules(site);
+    if (rules.length) await writeFile(join(out, '_redirects'), rules.map(({ from, to }) => `${from} ${to} 302\n`).join(''));
+
     const files = (await readdir(out, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => relative(out, join(entry.parentPath, entry.name)));
     const pages = [];
     for (const file of files.filter((name) => name.endsWith('.html')).sort()) {
@@ -115,7 +129,7 @@ export async function build() {
       problems.push(...checkPage(before, page).map((problem) => `sites/${site.folder}/${file}: ${problem}`));
       pages.push(page);
     }
-    problems.push(...checkSite(pages, files.map((file) => file.split(sep).join('/'))).map((problem) => `sites/${site.folder}: ${problem}`));
+    problems.push(...checkSite(pages, [...files.map((file) => file.split(sep).join('/')), ...rules.map(({ from }) => from.slice(1))]).map((problem) => `sites/${site.folder}: ${problem}`));
 
     const listed = pages.filter(({ file, html }) => file !== '404.html' && !/<meta name="robots" content="[^"]*noindex/.test(html));
     await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(({ path }) => `  <url><loc>https://${site.host}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
