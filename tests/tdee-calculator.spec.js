@@ -1,4 +1,6 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { THEMES } from '../sites/tdee-calculator/themes.js';
 
 const address = 'http://tdee-calculator.localhost:4173';
 
@@ -162,4 +164,68 @@ test('the app’s page doesn’t promise a download before there is one', async 
   await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0);
   await page.getByTestId('app-guide').click();
   await expect(page).toHaveURL(/\/app-help$/);
+});
+
+test('a theme stays on every page, and the usual look can come back', async ({ page }) => {
+  await page.goto(address);
+  const root = page.locator('html');
+  const color = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const usual = await color();
+  await page.getByTestId('theme-button').click();
+  await expect(page.getByTestId('theme-greens')).toBeChecked();
+  await expect(page.getByTestId('themes').getByRole('radio')).toHaveCount(THEMES.length);
+  await page.getByTestId('theme-midnight').check();
+  await expect(root).toHaveAttribute('data-theme', 'midnight');
+  await page.getByTestId('themes-done').click();
+  await expect(page.getByTestId('themes')).toBeHidden();
+  await expect(page.getByTestId('theme-button')).toBeFocused();
+  await page.goto(`${address}/nutrition`);
+  await expect(root).toHaveAttribute('data-theme', 'midnight');
+  expect(await color()).not.toBe(usual);
+  await page.getByTestId('theme-button').click();
+  await page.getByTestId('theme-greens').check();
+  await page.reload();
+  await expect(root).not.toHaveAttribute('data-theme');
+  expect(await color()).toBe(usual);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test('a theme that no longer exists gives the usual look', async ({ page }) => {
+  await page.goto(address);
+  await page.evaluate(() => localStorage.setItem('tdee-theme', 'gone'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+});
+
+test('every theme can be read', async ({ page }) => {
+  test.setTimeout(240_000);
+  // The darkest spot of a pattern counts as the whole background, because axe can't measure text on a pattern.
+  const style = 'html[data-theme] body{background:color-mix(in srgb,var(--leaf) 18%,var(--pear))!important}*{transition:none!important}';
+  const found = [];
+  const check = async (where) => {
+    const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+    found.push(...violations.flatMap(({ nodes }) => nodes.map(({ target, any }) => `${where}: ${target} ${any[0]?.message}`)));
+  };
+  for (const path of ['', '/tdee-chart', '/help']) {
+    if (path) await page.goto(address + path); else await fillIn(page);
+    await page.addStyleTag({ content: style }).catch(() => page.evaluate((css) => { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); document.adoptedStyleSheets = [sheet]; }, style));
+    for (const { id } of THEMES.slice(1)) {
+      await page.evaluate((theme) => { document.documentElement.dataset.theme = theme; }, id);
+      await check(`${id} ${path || '/'}`);
+    }
+  }
+  await page.getByTestId('theme-button').click();
+  await check('the list');
+  expect(found).toEqual([]);
+});
+
+test('a dark theme prints black on white', async ({ page }) => {
+  await page.goto(address);
+  await page.evaluate(() => localStorage.setItem('tdee-theme', 'terminal'));
+  await fillIn(page);
+  await page.emulateMedia({ media: 'print' });
+  const look = await page.getByTestId('results').evaluate((element) => [element, document.body].map((one) => { const { color, backgroundColor, backgroundImage } = getComputedStyle(one); return { color, backgroundColor, backgroundImage }; }));
+  for (const { color, backgroundImage } of look) expect([color, backgroundImage]).toEqual(['rgb(17, 17, 17)', 'none']);
+  expect(look[1].backgroundColor).toBe('rgb(255, 255, 255)');
 });

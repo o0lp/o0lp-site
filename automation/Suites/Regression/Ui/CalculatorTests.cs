@@ -127,6 +127,27 @@ public sealed class CalculatorTests : BrowserTest
     }
 
     [Test]
+    public async Task A_theme_is_remembered_and_can_be_undone()
+    {
+        await Get("theme-button").ClickAsync();
+        await Expect(Get("theme-greens")).ToBeCheckedAsync();
+        await Get("theme-ocean").CheckAsync();
+        await Get("themes-done").ClickAsync();
+        await Expect(Get("themes")).ToBeHiddenAsync();
+        await OpenAsync(Calculator, "/nutrition");
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-theme", "ocean");
+
+        await Get("theme-button").ClickAsync();
+        await Expect(Get("theme-ocean")).ToBeCheckedAsync();
+        await Get("theme-greens").CheckAsync();
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(Get("themes")).ToBeHiddenAsync();
+        await OpenAsync(Calculator);
+        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("data-theme", "ocean");
+        (await Page.EvaluateAsync<int>("localStorage.length")).IsEqualTo(0, "stored values");
+    }
+
+    [Test]
     public async Task The_chart_agrees_with_the_calculator()
     {
         await FillInAsync("male", "35", "75", "178", "sedentary");
