@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { fill } from '../sites/fetchly-app/build.mjs';
+import { downloadRules } from '../scripts/build.mjs';
+
+const site = JSON.parse(readFileSync('sites/fetchly-app/site.json', 'utf8'));
 
 test('each theme changes the page and the screenshot together', async ({ page }) => {
   await page.goto('http://fetchly-app.localhost:4173');
@@ -18,11 +21,13 @@ test('each theme changes the page and the screenshot together', async ({ page })
 test('a release turns on every download, and without one the page explains the source', async () => {
   const page = readFileSync('sites/fetchly-app/download.html', 'utf8');
   const released = fill(page, '1.2.3');
-  const files = [...released.matchAll(/releases\/download\/v1\.2\.3\/([^"]+)"/g)].map(([, file]) => file);
+  const files = [...released.matchAll(/href="\/download\/([^"]+)"/g)].map(([, file]) => file);
   // scripts/package-desktop.sh in o0lp/fetchly-app makes files with these names.
   expect(files.sort()).toEqual(['Fetchly-linux-x64.tar.gz', 'Fetchly-macos-apple-silicon.zip', 'Fetchly-macos-intel.zip', 'Fetchly-windows-x64.zip', 'SHA256SUMS.txt']);
+  // Each file that the page offers has an address that leads to it.
+  expect(downloadRules(site).map(({ from }) => from.replace('/download/', ''))).toEqual(expect.arrayContaining(files));
   const waiting = fill(page, null);
-  expect(waiting).not.toContain('releases/download');
+  expect(waiting).not.toContain('href="/download/');
   for (const html of [released, waiting]) {
     expect(html).toContain('id="source"');
     expect(html).not.toMatch(/<!-- (if|else|end|version|app)/);

@@ -36,6 +36,10 @@ When all scripts of a page have run and its fonts are in place, `<html>` gets `d
 
 The tests also open every page at two widths, check it with axe, and make sure that it loads nothing from other sites by itself.
 
+## Large files
+
+A file over 25 MiB can't be part of a site. `downloads` in `site.json` gives it an address under `/download/` that forwards to a GitHub release. See [downloads.md](downloads.md).
+
 ## Pages made from other files
 
 Add `sites/<name>/build.mjs` for that. It runs before the shared pieces are filled in:

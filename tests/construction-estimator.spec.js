@@ -1,15 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { fill, guide, guidePage } from '../sites/construction-estimator/build.mjs';
+import { downloadRules } from '../scripts/build.mjs';
+
+const site = JSON.parse(readFileSync('sites/construction-estimator/site.json', 'utf8'));
 
 test('a release turns on every download, and without one the page explains the source', async () => {
   const page = readFileSync('sites/construction-estimator/download.html', 'utf8');
   const released = fill(page, '1.2.3');
-  const files = [...released.matchAll(/releases\/download\/v1\.2\.3\/([^"]+)"/g)].map(([, file]) => file);
+  const files = [...released.matchAll(/href="\/download\/([^"]+)"/g)].map(([, file]) => file);
   // eng/package.sh and eng/release.sh in o0lp/construction-estimator make files with these names.
   expect(files.sort()).toEqual(['windows-x64.zip', 'macos-apple-silicon.zip', 'macos-intel.zip', 'linux-x64.tar.gz'].map((name) => `ConstructionEstimator-${name}`).concat('SHA256SUMS.txt').sort());
+  // Each file that the page offers has an address that leads to it.
+  expect(downloadRules(site).map(({ from }) => from.replace('/download/', ''))).toEqual(expect.arrayContaining(files));
   const waiting = fill(page, null);
-  expect(waiting).not.toContain('releases/download');
+  expect(waiting).not.toContain('href="/download/');
   for (const html of [released, waiting]) {
     expect(html).toContain('id="source"');
     expect(html).not.toMatch(/<!-- (if|else|end|version|app)/);

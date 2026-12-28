@@ -6,6 +6,11 @@
   "legal": "fetchly-app",
   "disclaimer": "Test only APIs that you have permission to test. A run sends real requests, and a pass doesn’t prove that an API is correct or secure.",
   "release": "0.2.0",
+  "downloads": {
+    "repository": "o0lp/fetchly-app",
+    "tag": "v0.2.0",
+    "files": ["Fetchly-windows-x64.zip", "Fetchly-macos-apple-silicon.zip", "Fetchly-macos-intel.zip", "Fetchly-linux-x64.tar.gz", "SHA256SUMS.txt"]
+  },
   "licenseSales": null,
   "licenseEmail": null
 }

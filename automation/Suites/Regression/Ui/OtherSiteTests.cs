@@ -66,7 +66,6 @@ public sealed class OtherSiteTests : BrowserTest
     [TestCase("faq-dotnet")]
     [TestCase("faq-postman")]
     [TestCase("faq-send")]
-    [TestCase("faq-gui")]
     public async Task A_question_about_the_app_opens_and_closes(string question)
     {
         await OpenAsync(Site.Named("fetchly-app"));

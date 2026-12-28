@@ -30,17 +30,17 @@
     "action": "See the weather"
   },
   {
-    "id": "fetchly-app", "group": "apps", "name": "Fetchly App", "kind": "Desktop app", "code": "https://github.com/o0lp/fetchly-app",
+    "id": "fetchly-app", "group": "apps", "name": "Fetchly App", "kind": "Desktop app",
     "text": "Import an OpenAPI or Postman file, turn its requests into tests, and run them on your desktop or in a pipeline.",
     "action": "See Fetchly App"
   },
   {
-    "id": "tdee-calculator", "group": "apps", "name": "TDEE Calculator", "kind": "Web app", "code": "https://github.com/o0lp/tdee-calculator",
+    "id": "tdee-calculator", "group": "apps", "name": "TDEE Calculator", "kind": "Web app",
     "text": "Estimates how much energy an adult uses in a day, from height, weight, age and activity. An app with a food diary and meal plans is being made.",
     "action": "See the calculator"
   },
   {
-    "id": "construction-estimator", "group": "apps", "name": "Construction Estimator", "kind": "Desktop app", "code": "https://github.com/o0lp/construction-estimator",
+    "id": "construction-estimator", "group": "apps", "name": "Construction Estimator", "kind": "Desktop app",
     "text": "Price anything from a handyman visit to a multi-million-dollar building. Measure drawings, keep the quote behind every cost, and print a proposal. Free for smaller companies.",
     "action": "See the estimator"
   },
