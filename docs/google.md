@@ -15,6 +15,10 @@ The publisher ID is `adsensePublisherId` in `config.json`. With it, the build wr
 3. In **Privacy & messaging**, publish the **European regulations** message for o0lp.com with a button to refuse, and turn on [consent mode for advertising and analytics](https://support.google.com/adsense/answer/16053245). Google [requires a certified consent tool](https://support.google.com/adsense/answer/13554116) for ads in the EEA, the UK and Switzerland, and this one is free. Without this step, visitors there are not counted on pages with ads.
 4. Keep **Auto ads** off for o0lp.com. In AdSense, open **Ads**, click the pencil next to o0lp.com, turn off **Auto ads**, and apply it. With it on, Google [chooses the places itself](https://support.google.com/adsense/answer/9305577), including full-screen ads, bars that stick to the screen and links inside the text.
 
+### Ads in apps
+
+The phone apps get their ads from AdMob, which has the same publisher ID. The build also writes `app-ads.txt` at o0lp.com, which tells advertisers that those ads are ours. AdMob [looks for it](https://support.google.com/admob/answer/9363762) at the website in an app's store page and then at the main domain, so it covers every app with a subdomain.
+
 ### Where ads may be
 
 An ad must never annoy a visitor or get in the way of what the page says:
