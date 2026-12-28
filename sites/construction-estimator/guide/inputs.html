@@ -1,0 +1,39 @@
+<!-- guide:page
+title: How to build a unit price from crews, yields and materials
+description: Build a pay item from crews with production rates, materials with waste and yields, and equipment. Convert purchase units and mark up labor and material.
+heading: How to build a price from crews and materials
+-->
+<p class="lead">From version 0.2.0, an item can be built from everything that goes into it. The app works out the price for one unit, and your client sees only the item. For simple work, <a href="/guide/estimate" data-testid="to-estimate">one price of each kind</a> is quicker.</p>
+<p>The example <strong>Sidewalk replacement</strong> on the start page shows a finished one. Its prices, wages and production rates are made up.</p>
+<h2 id="start">Start</h2>
+<ol>
+<li>Open <strong>Estimate</strong>, add an item, and enter its quantity and unit.</li>
+<li>In the panel on the right, choose <strong>Build the price from inputs</strong>. Prices that you already entered become the first inputs.</li>
+<li>Choose <strong>Add labor</strong>, <strong>Add material</strong> or <strong>Add other</strong> for each thing the work needs. Enter amounts for the whole item, not for one unit.</li>
+</ol>
+<figure class="narrow"><img class="shot" src="/img/guide/inputs.webp" width="655" height="1404" loading="lazy" alt="1,200 square feet of sidewalk built from seven inputs, among them a crew of 3 for 8 hours and 15.704 cubic yards of concrete, with a markup of 35 percent on labor and 15 percent on material"></figure>
+<h2 id="labor">Labor from a production rate</h2>
+<ol>
+<li>Open the labor input and choose a <strong>Crew</strong>. <a href="/guide/crews" data-testid="to-crews">Set up your crews</a> first if there are none.</li>
+<li>Enter how much the crew does in an hour. For 900 square feet in a day of 8 hours, type <kbd>900/8</kbd>.</li>
+<li>Say where the rate comes from, with a source or an assumption.</li>
+</ol>
+<figure class="narrow"><img class="shot" src="/img/guide/input-crew.webp" width="655" height="1155" loading="lazy" alt="A crew of 3 that breaks out 1,200 square feet at 150 an hour, which takes 8 hours and costs 1,773.68 dollars"></figure>
+<p>The app works out the hours and what they cost. Trucks and equipment of the crew count as equipment. Each crew keeps its own rate for this work, so you can switch between a crew of 2 and a crew of 5 and compare.</p>
+<h2 id="yield">Material, waste and yield</h2>
+<ol>
+<li>Enter the amount you need. It can use the quantity of the item: <kbd>quantity*4/12/27</kbd> is the concrete in cubic yards for a slab of 4 inches.</li>
+<li>Enter the waste in percent. It is added before anything is rounded.</li>
+<li>If you buy in another unit, type it in <strong>Bought by the</strong>, and enter how much one of them gives. A pail that covers 1,000 square feet gives <kbd>1000</kbd>.</li>
+<li>Tick <strong>Only sold whole, so round up</strong> when you pay for the last one in full.</li>
+<li>Enter the price for one unit that you buy, and its source.</li>
+</ol>
+<figure class="narrow"><img class="shot" src="/img/guide/input-material.webp" width="655" height="1180" loading="lazy" alt="Curing compound for 1,200 square feet. One pail gives 1,000, so 2 pails are bought at 62 dollars each"></figure>
+<h2 id="parts">Leave out a part of the work</h2>
+<p>Give inputs a <strong>Part</strong>, such as Remove or Pour. The parts appear as boxes above the inputs. Untick one to leave it out of this estimate, for example when there is nothing to remove. An input without a part always counts.</p>
+<h2 id="markup">Mark up labor and material separately</h2>
+<p>Enter <strong>Markup on labor</strong> and <strong>Markup on material</strong> below the inputs. They are for this item only, and are added to the <a href="/guide/markups" data-testid="to-markups">markups of the whole estimate</a>. The total shows them on lines of their own. <strong>Checks</strong> tells you when overhead or profit is added to the same costs too.</p>
+<h2 id="again">Use it again</h2>
+<p>Choose <strong>Save to library</strong>. In the next estimate, add it <a href="/guide/library" data-testid="to-library">from your library</a> and enter the quantity. The rest follows. Check that the prices and rates still hold.</p>
+<h2 id="back">Go back to simple prices</h2>
+<p>Choose <strong>Go back to one price of each kind</strong>. The prices for one unit stay, without the inputs and the markups of the item. <strong>Undo</strong> brings them back.</p>
