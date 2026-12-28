@@ -56,6 +56,8 @@ Add `sites/<name>/worker.js` for that. It answers addresses under `/api/`, and e
 
 Every site uses the form at `https://o0lp.com/contact`. `?about=<project>` chooses a project from `sites/home/projects.json`, and `&kind=bug`, `idea`, `question`, `buy` or `other` the kind of message. `buy` is for somebody who wants to buy a whole app or project from the owner. A project with a public `code` address there also offers GitHub issues, except for `buy`. Never give one to a private project.
 
+`bug` has a box for each thing that a fix needs: what went wrong, the steps, how often, and the device, which is filled in. They arrive as one message with headings. A site or app can add what it knows with `#details=<text>` (URL-encoded, 350 characters at most), such as its version. The visitor sees that text and can change it. Never put a name, an address or an account in it.
+
 ## A site in another repository
 
 Load `https://o0lp.com/shared/site.js` with `defer` and `data-ads="true"` or `"false"`, and add `<button type="button" data-privacy-choices>Privacy choices</button>` the notice `© 2026 o0lp`, and links to `https://o0lp.com/privacy` and `https://o0lp.com/contact?about=<project>`. The site must be on a subdomain of o0lp.com. Add `data-ignore="sandbox token"` to leave query parameters out of the address that Analytics gets, and `data-ask="later"` on a site where no question may cover the page. Then Analytics stays off in Europe until a visitor turns it on with “Privacy choices”.

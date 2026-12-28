@@ -1,17 +1,35 @@
 // The contact form. Links from other sites choose the project and the kind: /contact?about=softly&kind=bug.
 // Its message goes to worker.js, which mails it.
 const HINTS = {
-  bug: 'What did you do, what did you expect, and what happened instead? Name the version, and your browser or operating system. Leave out passwords and other secrets.',
+  bug: 'What happened, and what did you expect instead? If you saw an error, copy its exact words. Leave out passwords and other secrets.',
   buy: 'This is for buying a whole app or project, not a license to use one. Which one is it? Give your name, your company and its website, what you plan to do with it, and a price range. Leave your email address below. Send no files, passwords or payment details.',
   other: 'Leave out passwords and other secrets.',
 };
 const find = (id) => document.getElementById(id);
 const form = find('contact-form');
-const { about, kind, message, email, homepage } = form.elements;
+const { about, kind, message, steps, often, details, email, homepage } = form.elements;
 const problem = form.querySelector('.problem');
 const send = form.querySelector('[type=submit]');
 
+/** Says which browser and screen this is. A site or app can add what it knows: /contact?about=…&kind=bug#details=<text>. */
+function device() {
+  const known = new URLSearchParams(location.hash.slice(1)).get('details');
+  if (known) history.replaceState(null, '', location.pathname + location.search);
+  return [known?.slice(0, 350), `Browser: ${navigator.userAgent.slice(0, 250)}`, `Screen: ${screen.width} × ${screen.height}`].filter(Boolean).join('\n');
+}
+details.value = device();
+
+/** A report has the same headings each time, so that nothing has to be asked again. */
+const report = () => [['Problem', message], ['Steps', steps], ['How often', often], ['Device', details]]
+  .filter(([, field]) => field.value.trim()).map(([title, field]) => `${title}:${field.value.trim().includes('\n') ? '\n' : ' '}${field.value.trim()}`).join('\n\n');
+
 function update() {
+  const bug = kind.value === 'bug';
+  find('report').hidden = !bug;
+  find('message-label').textContent = bug ? 'What went wrong?' : 'Your message';
+  message.rows = bug ? 4 : 9;
+  // Together, the parts of a report have to fit in one message.
+  message.maxLength = bug ? 2800 : 5000;
   find('message-hint').textContent = HINTS[kind.value] ?? HINTS.other;
   const code = about.selectedOptions[0].dataset.code;
   // Issues are public, so an offer doesn't belong there.
@@ -44,7 +62,7 @@ form.addEventListener('submit', async (event) => {
     const response = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ about: about.selectedOptions[0].text, kind: kind.value, message: message.value, email: email.value, homepage: homepage.value }),
+      body: JSON.stringify({ about: about.selectedOptions[0].text, kind: kind.value, message: kind.value === 'bug' && message.value.trim() ? report() : message.value, email: email.value, homepage: homepage.value }),
       signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) throw new Error((await response.json()).error);

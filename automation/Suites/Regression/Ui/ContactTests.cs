@@ -11,15 +11,21 @@ public sealed class ContactTests : BrowserTest
         await OpenAsync(Site.Named("home"), "/contact");
         await Get("contact-about").SelectOptionAsync("softly");
         await Get("contact-kind").SelectOptionAsync("bug");
-        await Expect(Get("contact-hint")).ToContainTextAsync("what happened instead");
+        await Expect(Get("contact-hint")).ToContainTextAsync("what did you expect instead");
+        await Expect(Get("contact-details")).ToHaveValueAsync(new Regex("Browser: .+\nScreen: "));
+        await Get("contact-example-open").ClickAsync();
+        await Expect(Get("contact-example")).ToContainTextAsync("One problem per report is best.");
         await Get("contact-message").FillAsync("It stops.");
+        await Get("contact-steps").FillAsync("Run it.");
+        await Get("contact-often").SelectOptionAsync("Every time");
+        await Get("contact-details").FillAsync("Windows");
         await Get("contact-email").FillAsync("ada@example.com");
         await Get("contact-send").ClickAsync();
         await ShowsAsync("contact-sent-text", "Thank you. If it needs an answer, it goes to ada@example.com.");
 
         using var message = JsonDocument.Parse(sent.Single());
         var values = message.RootElement.EnumerateObject().Select(field => $"{field.Name}={field.Value.GetString()}");
-        values.HasSameItemsAs(["about=Softly", "kind=bug", "message=It stops.", "email=ada@example.com", "homepage="], "what the form sends");
+        values.HasSameItemsAs(["about=Softly", "kind=bug", "message=Problem: It stops.\n\nSteps: Run it.\n\nHow often: Every time\n\nDevice: Windows", "email=ada@example.com", "homepage="], "what the form sends");
         await Expect(Get("contact-form")).ToBeHiddenAsync();
     }
 
