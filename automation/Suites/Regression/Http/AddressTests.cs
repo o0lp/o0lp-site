@@ -99,11 +99,16 @@ public sealed class AddressTests : SiteTest
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
-    [TestCase("/", "https://bidcarver.o0lp.com/")]
-    [TestCase("/guide/takeoff?from=app", "https://bidcarver.o0lp.com/guide/takeoff?from=app")]
-    public async Task The_address_of_the_old_name_leads_to_Bidcarver(string path, string target)
+    [TestCase("construction-estimator", "/")]
+    [TestCase("construction-estimator", "/guide/takeoff?from=app")]
+    [TestCase("bidcarver-com", "/")]
+    [TestCase("bidcarver-com", "/download?from=mail")]
+    [TestCase("www-bidcarver-com", "/")]
+    [TestCase("www-bidcarver-com", "/download?from=mail")]
+    public async Task The_other_addresses_lead_to_Bidcarver(string folder, string path)
     {
-        var reply = await RequestAsync(Site.Named("construction-estimator"), path, HttpStatusCode.MovedPermanently);
+        var target = $"https://bidcarver.o0lp.com{path}";
+        var reply = await RequestAsync(Site.Named(folder), path, HttpStatusCode.MovedPermanently);
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
