@@ -1,16 +1,9 @@
 name: Videos on an iPhone
 
-# Safari and every browser on an iPhone play videos in their own way, and only a Mac has the same player. This is apart
-# from CI, because a Mac can take long to start and would hold up a deployment.
+# Safari and every browser on an iPhone play videos in their own way, and only a Mac has the same player. Start this by
+# hand after a change to a video or its player. It doesn't run by itself, because GitHub had no free Mac three times on
+# 2026-12-28, which would look like a failure.
 on:
-  pull_request:
-    paths:
-      - shared/demo.js
-      - scripts/demo.mjs
-      - scripts/iphone-check.mjs
-      - sites/*/video/**
-      - tests/apple.spec.js
-      - .github/workflows/apple-videos.yml
   workflow_dispatch:
 
 permissions:
