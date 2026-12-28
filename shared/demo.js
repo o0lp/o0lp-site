@@ -2,6 +2,8 @@
 // Cloudflare's static files don't answer requests for a part of a file, and Safari plays no video without that. So a
 // video is fetched as a whole and played from memory. Nothing is fetched before a visitor plays it or it starts by itself.
 const phone = matchMedia('(max-width: 620px)');
+// Apple's browsers, also Chrome on an iPhone, get H.264. They have had trouble with WebM from memory.
+const apple = navigator.vendor.startsWith('Apple');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 
 for (const demo of document.querySelectorAll('[data-demo]')) {
@@ -11,32 +13,45 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
   const file = `/video/${demo.dataset.demo}${phone.matches ? '-phone' : ''}`;
   let loading;
 
+  video.replaceChildren(); // The sources are for browsers without scripts.
   video.controls = false;
   video.poster = `${file}.webp`;
   cover.hidden = false;
 
   const load = () => loading ??= (async () => {
-    const type = video.canPlayType('video/webm; codecs="av01.0.08M.08"') ? 'webm' : 'mp4';
+    const type = !apple && video.canPlayType('video/webm; codecs="av01.0.08M.08"') ? 'webm' : 'mp4';
     const answer = await fetch(`${file}.${type}`);
     if (!answer.ok) throw new Error(`The demo answered ${answer.status}.`);
     video.src = URL.createObjectURL(await answer.blob());
-    await new Promise((resolve, reject) => { video.onloadedmetadata = resolve; video.onerror = () => reject(video.error); });
   })();
 
   const play = async (from) => {
     demo.dataset.state = 'loading';
     try {
-      await load();
-      if (from !== undefined) video.currentTime = from;
-      else if (video.ended) video.currentTime = 0;
+      if (!video.src) {
+        video.load(); // It has nothing to load yet, but this tells an iPhone that the visitor asked for the video.
+        await load();
+      }
+      // Never wait for the video before this: Apple's browsers don't even read its length until it plays.
+      const started = video.play();
+      if (from !== undefined) {
+        if (!video.readyState) await Promise.race([new Promise((resolve) => { video.addEventListener('loadedmetadata', resolve, { once: true }); }), started]);
+        video.currentTime = from;
+      }
+      await started;
       video.controls = true;
       cover.hidden = true;
-      await video.play();
     } catch (problem) {
       // Another click can stop a start that was still under way. That is not a failure.
       if (problem?.name === 'AbortError') return;
-      loading = undefined;
       cover.hidden = false;
+      // The browser wants another tap, for example on an iPhone that saves power. The video is ready for it.
+      if (problem?.name === 'NotAllowedError') {
+        demo.dataset.state = 'paused';
+        return;
+      }
+      loading = undefined;
+      video.removeAttribute('src');
       demo.dataset.state = 'failed';
     }
   };
