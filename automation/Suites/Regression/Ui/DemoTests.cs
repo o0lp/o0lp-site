@@ -1,0 +1,40 @@
+namespace O0lpSites.Suites.Regression.Ui;
+
+/// <summary>The demo videos of the desktop apps. They play from memory, because Cloudflare's static files can't be read in parts.</summary>
+[Category("Ui")]
+public sealed class DemoTests : BrowserTest
+{
+    [TestCase("fetchly-app", "tour")]
+    [TestCase("fetchly-app", "chain", "job-chain")]
+    [TestCase("fetchly-app", "data-table", "job-table")]
+    [TestCase("fetchly-app", "curl", "job-curl")]
+    [TestCase("construction-estimator", "tour")]
+    [TestCase("construction-estimator", "takeoff")]
+    [TestCase("construction-estimator", "sources")]
+    [TestCase("construction-estimator", "revisions")]
+    public async Task A_demo_plays_and_each_chapter_jumps_to_its_moment(string site, string demo, string? tab = null)
+    {
+        // Otherwise the first demo starts by itself.
+        await Page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
+        await OpenAsync(Site.Named(site));
+        if (tab is not null)
+        {
+            await Get(tab).ClickAsync();
+            await Expect(Get(tab)).ToHaveAttributeAsync("aria-selected", "true");
+        }
+
+        await Get($"demo-{demo}-play").ClickAsync();
+        await Expect(Get($"demo-{demo}")).ToHaveAttributeAsync("data-state", "playing");
+        await Expect(Get($"demo-{demo}-play")).ToBeHiddenAsync();
+
+        var chapters = Get($"demo-{demo}").Locator("[data-at]");
+        var count = await chapters.CountAsync();
+        (count >= 2).IsTrue("a demo has chapters");
+        for (var number = count; number > 0; number--)
+        {
+            var chapter = Get($"demo-{demo}-chapter-{number}");
+            await chapter.ClickAsync();
+            await Expect(chapter).ToHaveAttributeAsync("aria-current", "");
+        }
+    }
+}

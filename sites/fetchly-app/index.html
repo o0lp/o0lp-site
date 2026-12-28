@@ -7,7 +7,10 @@
     <meta name="description" content="Import an OpenAPI file or Postman collection, add checks, and run the same API tests on your desktop and in CI. No account, no cloud, and projects are plain files.">
     <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
+    <link rel="preload" href="/video/tour.webp" as="image" media="(min-width: 621px)">
     <script type="module" src="/theme.js"></script>
+    <script type="module" src="/tabs.js"></script>
+    <script type="module" src="/shared/demo.js"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fetchly App","url":"https://fetchly-app.o0lp.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"A desktop app and command line runner for API tests.","softwareHelp":"https://fetchly-app.o0lp.com/guide","downloadUrl":"https://fetchly-app.o0lp.com/download","image":"https://fetchly-app.o0lp.com/img/petrol.webp","author":{"@type":"Organization","name":"o0lp","url":"https://o0lp.com/"}}</script>
     <!-- shared:head -->
   </head>
@@ -15,50 +18,41 @@
     <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
     <!-- app:header -->
     <main id="main" data-testid="main-content">
-      <section class="hero wrap" data-testid="hero">
-        <div class="hero-text">
+      <section class="hero" data-testid="hero">
+        <div class="wrap hero-text">
           <h1>API testing on your desktop and in your pipeline</h1>
           <p>Import an OpenAPI file or Postman collection, choose what to check, and run it. The same project file then runs in every build.</p>
           <div class="actions"><a class="button" href="/download" data-testid="get-started"><!-- if:release -->Download <!-- version --><!-- else -->Get the app<!-- end --></a><a class="button quiet" href="/guide" data-testid="guide-link">Read the guide</a></div>
           <p class="facts">Windows, macOS and Linux. No account. Free for personal use and small companies.</p>
         </div>
-        <picture class="shot">
-          <source media="(max-width: 600px)" srcset="/img/petrol-result.webp" width="878" height="1215" data-themed>
-          <img class="window" src="/img/petrol.webp" width="1800" height="1085" fetchpriority="high" alt="Fetchly App after a run. Five of six tests passed. For Order a leash, the failed check shows expected 23.5, received 18.5, and the line of the response is highlighted." data-themed data-testid="app-screenshot">
-        </picture>
-        <div class="under-shot"><p class="caption">One check failed. The app shows what it expected, what it received, and the line in the response.</p>
-        <fieldset id="theme-picker" hidden data-testid="theme-picker"><legend>Theme</legend>
-          <label style="--a:#0b2429;--b:#ffb38a"><input type="radio" name="theme" value="petrol" checked data-testid="theme-petrol"><span>Petrol</span></label>
-          <label style="--a:#161719;--b:#f5c542"><input type="radio" name="theme" value="graphite" data-testid="theme-graphite"><span>Graphite</span></label>
-          <label style="--a:#eef1f4;--b:#1f45d8"><input type="radio" name="theme" value="cobalt" data-testid="theme-cobalt"><span>Cobalt</span></label>
-        </fieldset></div>
+        <div class="stage"><div class="wrap">
+          <!-- demo:tour autoplay label="Fetchly App imports an API, runs a request for a product, and checks its price. The check fails, because it expected 49.99 and received 59.99. After a correction, all four checks pass." -->
+        </div></div>
       </section>
 
-      <section class="band" aria-labelledby="flow-title" data-testid="how-it-works">
+      <section class="works" aria-labelledby="works-title" data-testid="works-with">
+        <div class="wrap"><h2 id="works-title">Works with</h2><ul><li>OpenAPI 3</li><li>Swagger 2.0</li><li>Postman collections</li><li>cURL</li><li>JUnit XML</li><li>GitHub Actions</li></ul></div>
+      </section>
+
+      <section class="band" aria-labelledby="jobs-title" data-testid="jobs">
         <div class="wrap">
-          <h2 id="flow-title">From API definition to repeatable test</h2>
-          <ol class="flow">
-            <li><h3>Import</h3><p>Open an OpenAPI or Swagger file, a Postman collection, or paste a cURL command.</p></li>
-            <li><h3>Check</h3><p>Status, duration, headers, JSON values and whole JSON schemas. Each check gets its own result.</p></li>
-            <li><h3>Chain</h3><p>Keep an id from one response and use it in the next request.</p></li>
-            <li><h3>Run</h3><p>On your desktop with one click, or from the command line with a report for your build.</p></li>
-          </ol>
-          <p class="more"><a href="/guide#first-test" data-testid="first-test-link">Make your first test, step by step</a></p>
-        </div>
-      </section>
-
-      <section class="band panel" aria-labelledby="data-title" data-testid="data-tables">
-        <div class="wrap split">
-          <div>
-            <h2 id="data-title">One test, a whole table of cases</h2>
-            <p>Give a test a small table and it runs once for each row. Every row must pass, and you can open the result of each one.</p>
-            <p>Slow systems can get retries and longer timeouts. A retried test says so in the results, so a lucky pass never looks like a clean one.</p>
+          <div class="section-head"><h2 id="jobs-title">Watch it do the tedious parts</h2><p><a href="/guide#first-test" data-testid="first-test-link">Make your first test, step by step</a></p></div>
+          <div class="jobs" id="jobs">
+            <div class="job-tabs" data-tabs>
+              <button type="button" id="job-chain" data-panel="panel-chain" data-testid="job-chain"><b>Sign in once, use the token everywhere</b><span>Keep a value from one response and use it in the next request.</span></button>
+              <button type="button" id="job-table" data-panel="panel-table" data-testid="job-table"><b>One test, a whole table of cases</b><span>A test runs once for each row, and you see which row is wrong.</span></button>
+              <button type="button" id="job-curl" data-panel="panel-curl" data-testid="job-curl"><b>From cURL to a test in seconds</b><span>Paste a command from the docs or your browser, and run it.</span></button>
+            </div>
+            <div class="job-panels">
+              <div id="panel-chain" data-job="job-chain"><!-- demo:chain eager play="Watch it chain requests" label="The sign-in test keeps the access token from its response. The next test sends it as a bearer token. Run collection runs both, and both pass." --></div>
+              <div id="panel-table" data-job="job-table"><!-- demo:data-table eager play="Watch a data table run" label="A table of four product names is typed into the options of a test. The test runs four times. The row for product 3 fails, because it expected Packable Totes and received Packable Tote." --></div>
+              <div id="panel-curl" data-job="job-curl"><!-- demo:curl eager play="Watch a cURL import" label="A cURL command is pasted into Import API. It becomes a test with its address and header filled in, and passes when it runs." --></div>
+            </div>
           </div>
-          <picture><source media="(max-width: 600px)" srcset="/img/data-table-phone.webp" width="900" height="980"><img class="window" src="/img/data-table.webp" srcset="/img/data-table-900.webp 900w, /img/data-table.webp 1800w" sizes="(max-width: 900px) 92vw, 640px" width="1800" height="1085" loading="lazy" alt="A test with a data table of three pets. The results say 3 of 3 data rows passed."></picture>
         </div>
       </section>
 
-      <section class="band" aria-labelledby="ci-title" data-testid="ci">
+      <section class="band panel" aria-labelledby="ci-title" data-testid="ci">
         <div class="wrap split">
           <div>
             <h2 id="ci-title">The build runs what you ran</h2>
@@ -80,7 +74,7 @@
         </div>
       </section>
 
-      <section class="band accent" aria-labelledby="local-title" data-testid="local-first">
+      <section class="band local" aria-labelledby="local-title" data-testid="local-first">
         <div class="wrap split">
           <h2 id="local-title">Your requests don’t pass through anyone’s cloud</h2>
           <div>
@@ -104,19 +98,38 @@
         </div>
       </section>
 
-<section class="band panel" aria-labelledby="price-title" data-testid="license">
+      <section class="band panel" aria-labelledby="themes-title" data-testid="themes">
         <div class="wrap">
-          <h2 id="price-title">Who can use it for free</h2>
-          <div class="pairs">
-            <div><h3>You, for yourself</h3><p>Study, hobby projects and other noncommercial use.</p></div>
-            <div><h3>Schools, charities and government</h3><p>Public research included, whatever the size.</p></div>
-            <div><h3>Small companies</h3><p>Fewer than 100 people and less than 1,000,000 USD revenue in the last tax year, in 2019 dollars.</p></div>
-          </div>
-          <p class="caption">Larger companies need a <a href="/license" data-testid="license-link">commercial license</a>. Writing tests in C#? The separate <a href="https://github.com/o0lp/fetchly" data-testid="fetchly-link">Fetchly library</a> is MIT licensed.</p>
+          <div class="section-head"><div><h2 id="themes-title">Three themes, easy on the eyes</h2><p>Pick one and this page changes with the app.</p></div>
+        <fieldset id="theme-picker" hidden data-testid="theme-picker"><legend>Theme</legend>
+          <label style="--a:#0b2429;--b:#ffb38a"><input type="radio" name="theme" value="petrol" checked data-testid="theme-petrol"><span>Petrol</span></label>
+          <label style="--a:#161719;--b:#f5c542"><input type="radio" name="theme" value="graphite" data-testid="theme-graphite"><span>Graphite</span></label>
+          <label style="--a:#eef1f4;--b:#1f45d8"><input type="radio" name="theme" value="cobalt" data-testid="theme-cobalt"><span>Cobalt</span></label>
+        </fieldset></div>
+        <picture class="shot">
+          <source media="(max-width: 600px)" srcset="/img/petrol-result.webp" width="878" height="1215" data-themed>
+          <img class="window" src="/img/petrol.webp" width="1800" height="1085" loading="lazy" alt="Fetchly App after a run. Five of six tests passed. For Order a leash, the failed check shows expected 23.5, received 18.5, and the line of the response is highlighted." data-themed data-testid="app-screenshot">
+        </picture>
+          <p class="caption">One check failed. The app shows what it expected, what it received, and the line in the response.</p>
         </div>
       </section>
 
-      <section class="band" aria-labelledby="faq-title" data-testid="questions">
+      <section class="band" aria-labelledby="price-title" data-testid="license">
+        <div class="wrap">
+          <div class="section-head"><div><h2 id="price-title">Free for most people</h2><p>Larger companies pay for a license, which funds the work.</p></div></div>
+          <div class="plans">
+            <div class="plan free"><h3>Free</h3><p>For most people and small companies.</p>
+              <ul><li>You, for study, hobby projects and other noncommercial use</li><li>Schools, charities, public research and government, whatever the size</li><li>Companies with fewer than 100 people and less than 1,000,000 USD revenue in the last tax year, in 2019 dollars</li></ul>
+              <a class="button" href="/download" data-testid="plan-download"><!-- if:release -->Download <!-- version --><!-- else -->Get the app<!-- end --></a></div>
+            <div class="plan"><h3>Commercial license</h3><p>For larger companies.</p>
+              <ul><li>Every company that isn’t in the free group</li><li>One download for everyone</li></ul>
+              <a class="button quiet" href="/license" data-testid="license-link">Read about the license</a></div>
+          </div>
+          <p class="caption">Writing tests in C#? The separate <a href="https://github.com/o0lp/fetchly" data-testid="fetchly-link">Fetchly library</a> is MIT licensed.</p>
+        </div>
+      </section>
+
+      <section class="band panel" aria-labelledby="faq-title" data-testid="questions">
         <div class="wrap split top-aligned">
           <h2 id="faq-title">Questions</h2>
           <div class="faq">
@@ -125,6 +138,11 @@
             <details data-testid="faq-send"><summary data-testid="faq-send-question">Does the app send anything by itself?</summary><p>Your tests only run when you press Run, and gets an API definition when you import one from an address. From version 0.3.0, it also asks this website for the number of the newest version when it starts. That request has nothing about you or your projects, and you can <a href="/guide/updates#off" data-testid="faq-updates">switch it off</a>.</p></details>
           </div>
         </div>
+      </section>
+
+      <section class="band accent closing" aria-labelledby="end-title" data-testid="closing">
+        <div class="wrap"><h2 id="end-title">Your first test takes a few minutes</h2>
+          <div class="actions"><a class="button dark" href="/download" data-testid="end-download"><!-- if:release -->Download Fetchly App<!-- else -->Get the app<!-- end --></a><a class="button line" href="/guide" data-testid="end-guide">Read the guide</a></div></div>
       </section>
     </main>
     <!-- app:footer -->

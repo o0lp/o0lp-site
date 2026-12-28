@@ -24,7 +24,7 @@ const GOOGLE = 'https://*.googletagmanager.com https://*.google-analytics.com ht
 const FRAMES = "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 // AdSense loads from addresses that Google doesn't publish and changes without notice, so a site with ads can't list them.
 const policy = (ads) => ads ? FRAMES
-  : `default-src 'self'; script-src 'self' ${GOOGLE}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com ${GOOGLE}; connect-src 'self' ${GOOGLE}; frame-src https://www.youtube-nocookie.com; ${FRAMES}`;
+  : `default-src 'self'; script-src 'self' ${GOOGLE}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com ${GOOGLE}; connect-src 'self' ${GOOGLE}; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; ${FRAMES}`;
 
 export const headers = (site) => ({ ...SECURITY, 'Content-Security-Policy': policy(site.ads) });
 
@@ -113,7 +113,7 @@ export async function build() {
     if (existsSync(join(source, 'build.mjs'))) await (await import(pathToFileURL(join(source, 'build.mjs')).href)).default({ source, out, root, site, sites, config });
 
     await mkdir(join(out, 'shared'), { recursive: true });
-    for (const file of ['site.css', 'ready.js']) await cp(at('shared', file), join(out, 'shared', file));
+    for (const file of ['site.css', 'ready.js', 'demo.js']) await cp(at('shared', file), join(out, 'shared', file));
     const script = await readFile(at('shared/site.js'), 'utf8');
     await writeFile(join(out, 'shared/site.js'), script.replace('__ANALYTICS_ID__', config.analyticsId).replace('__PUBLISHER_ID__', config.adsensePublisherId));
 

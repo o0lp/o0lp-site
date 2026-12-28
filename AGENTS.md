@@ -14,6 +14,7 @@ This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.m
 - Ads must never annoy visitors or block what a page says. Follow [Where ads may be](docs/google.md#where-ads-may-be).
 - Set `"ads": false` for a site without real content. AdSense doesn't allow ads on it.
 - Feedback goes through the one form at o0lp.com/contact. Never publish the owner's email address or put it in a file, and never send the form from a test. See [docs/sites.md](docs/sites.md#contact-form).
+- Demo videos show the released app and follow [docs/demo-videos.md](docs/demo-videos.md). Film them again when what they show changes.
 - A change to what a site collects needs a change to `sites/home/privacy.html`.
 - Every project has a disclaimer that fits its risk, in its `site.json` and in `sites/home/legal.html`. Update both when a project can do something new that could cost people money, data or health. Released apps link to the ids in `legal.html`, so never rename or remove one. Change the date at the top of a legal or privacy page with its text.
 - Every link, button, field and section needs a `data-testid`, also when a script makes it. The build and the tests check this.

@@ -30,7 +30,9 @@ test('the header marks the current page', async ({ page }) => {
 test('a phone gets pictures that can be read', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('http://construction-estimator.localhost:4173/');
-  const shown = () => page.locator('[data-testid=estimate-section] img').evaluate((image) => new URL(image.currentSrc).pathname);
+  const picture = page.locator('[data-testid=estimate-section] img');
+  await picture.scrollIntoViewIfNeeded(); // It loads when it comes near the screen.
+  const shown = () => picture.evaluate((image) => image.currentSrc && new URL(image.currentSrc).pathname);
   await expect.poll(shown).toBe('/img/blueprint/estimate-phone.webp');
 });
 
