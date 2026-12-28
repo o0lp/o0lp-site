@@ -38,7 +38,7 @@ internal static class Coverage
         {
             var pages = await site.PagesAsync(client);
             items.AddRange(pages.Append("/404").Select(path => new CoverageItem("Pages", site.Folder + path, facts.Contains($"page {site.Folder}{path}"))));
-            var addresses = everything ? pages.Concat(["/robots.txt", "/sitemap.xml", "/social.png", "/icon.svg", "/shared/site.js", "/shared/ready.js"]) : ["/"];
+            var addresses = everything ? pages.Concat(["/robots.txt", "/sitemap.xml", "/social.png", "/icon.svg", "/icon-192.png", "/shared/site.js", "/shared/ready.js"]) : ["/"];
             items.AddRange(addresses.Select(path => new CoverageItem("Addresses", site.Folder + path, facts.Contains($"reply {site.Folder}{path}"))));
         }
 

@@ -9,7 +9,7 @@
    `disclaimer` appears above the links at the bottom of every page. Say what this project can't promise. `legal` is the part of `sites/home/legal.html` about it, so add that part too. The TDEE Calculator has no `disclaimer` here, because its pages already have one at the bottom.
 
    Set `ads` to `false` if the site has little content yet. A site with only `host` and `redirect` sends every visitor to another address.
-2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link).
+2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link). Then run `node scripts/icons.mjs`, which draws `icon-192.png` from `icon.svg`. Browsers and Google use that one, because [Google shows no SVG icons](https://developers.google.com/search/docs/appearance/favicon-in-search). Run it again when an icon changes.
 3. If the main site should list it, add the project to `sites/home/projects.json` and a picture for it to `sites/home/build.mjs`. The tile links to the new site as soon as its folder is named after the project's `id`.
 4. Add the site to the table in [keeping-in-step.md](keeping-in-step.md), and the rule about the website to the `AGENTS.md` of its project.
 
@@ -23,7 +23,7 @@ A page is a complete HTML document with its own `<title>`, description and one `
 
 | Comment | Becomes |
 |---|---|
-| `<!-- shared:head -->` | Canonical address, sharing tags, icon, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
+| `<!-- shared:head -->` | Canonical address, sharing tags, icon, the site’s `name` for Google on the start page, analytics, privacy choices, and ads if the site has them. Put it in `<head>`, after the title and description. |
 | `<!-- shared:head ads=off -->` | The same, without ads on this page. |
 | `<!-- shared:support -->` | Links to GitHub Sponsors and Buy Me a Coffee. Style `.shared-support`. |
 | `<!-- shared:footer -->` | The disclaimer of the site, the copyright notice, links to o0lp.com, the contact form with this site chosen, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer`, `.shared-disclaimer` and `.shared-copyright`. The year in the notice is the one of first publication, so it doesn’t change every January. |

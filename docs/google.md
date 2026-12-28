@@ -37,3 +37,9 @@ No page has a place for an ad yet, so with Auto ads off, no ads show.
 ## Search Console
 
 Add a **Domain** property for `o0lp.com`, which covers the subdomains. Then submit `https://o0lp.com/sitemap.xml` and the `/sitemap.xml` of each subdomain.
+
+### The icon and the name in the results
+
+Google shows an icon and a name above each result. It takes the icon from `<link rel="icon">` on the start page, which [can't be an SVG](https://developers.google.com/search/docs/appearance/favicon-in-search), and the name from the [`WebSite` data](https://developers.google.com/search/docs/appearance/site-names) there. The build adds both, with `name` from `site.json`. Checked on 2026-12-28.
+
+A change takes Google days to weeks. To ask for it sooner, put the address of the start page into **URL Inspection** and choose **Request indexing**. Google decides in the end, and may show the address instead of a name that is too general.

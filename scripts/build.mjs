@@ -49,7 +49,10 @@ function fill(html, { site, config, file }) {
       '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
       '<meta name="twitter:card" content="summary_large_image">',
       `<meta name="theme-color" content="${site.themeColor}">`,
-      '<link rel="icon" href="/icon.svg" type="image/svg+xml">',
+      // Google's results show no SVG icons (developers.google.com/search/docs/appearance/favicon-in-search, 2026-12-28).
+      '<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">',
+      // The name above the address in Google's results. It reads this from the start page only.
+      file === 'index.html' && !/"@type":\s*"WebSite"/.test(html) ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url }).replaceAll('<', '\\u003c')}</script>` : '',
       config.adsensePublisherId && site.ads ? `<meta name="google-adsense-account" content="${config.adsensePublisherId}">` : '',
       `<script src="/shared/site.js" data-ads="${ads}" defer></script>`,
       '<script src="/shared/ready.js" type="module"></script>',

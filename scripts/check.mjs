@@ -38,7 +38,7 @@ export function checkPage(before, { file, html }) {
 
 export function checkSite(pages, files) {
   const problems = [];
-  for (const file of ['index.html', '404.html', 'icon.svg', 'social.png']) if (!files.includes(file)) problems.push(`needs ${file}`);
+  for (const file of ['index.html', '404.html', 'icon.svg', 'icon-192.png', 'social.png']) if (!files.includes(file)) problems.push(`needs ${file}`);
   for (const [what, pattern] of [['title', /<title>([\s\S]*?)<\/title>/], ['description', /<meta name="description" content="([^"]*)"/]]) {
     const seen = new Map();
     for (const { path, html } of pages) {

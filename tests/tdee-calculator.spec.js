@@ -68,7 +68,7 @@ test('never sends or stores measurements', async ({ page }) => {
   await page.getByTestId('calculate').click();
   await expect(page.getByTestId('result-tag')).toHaveText('Your estimate');
   // The browser may still fetch the tab icon. Nothing else, and nothing with data in it.
-  expect(requests.filter((url) => url !== `${address}/icon.svg`)).toEqual([]);
+  expect(requests.filter((url) => url !== `${address}/icon-192.png`)).toEqual([]);
   expect(await page.evaluate(() => [window.name, location.search, localStorage.length, sessionStorage.length])).toEqual(['same page', '', 0, 0]);
 });
 
