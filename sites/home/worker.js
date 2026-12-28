@@ -104,7 +104,37 @@ async function contact(request, env) {
   return reply(200, { sent: true });
 }
 
+/**
+ * Starts the checks of all live sites on GitHub, because GitHub's own schedule skips most of them. LIVE_CHECKS_TOKEN is a key that may do that.
+ * When it can't, one email a day says so, because otherwise nobody would notice that nothing is checked.
+ */
+async function startLiveChecks(at, env) {
+  let problem;
+  if (!env.LIVE_CHECKS_TOKEN) problem = 'the key is missing';
+  else {
+    try {
+      const response = await fetch('https://api.github.com/repos/o0lp/o0lp-site/actions/workflows/live-sites.yml/dispatches', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${env.LIVE_CHECKS_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'o0lp-site' },
+        body: JSON.stringify({ ref: 'main' }),
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (!response.ok) problem = `GitHub answered ${response.status}`;
+    } catch (error) { problem = `GitHub could not be reached (${error.name})`; }
+  }
+  if (!problem) return;
+  console.error(`The checks of the live sites did not start: ${problem}`);
+  if (!env.LIVE_CHECKS_TOKEN || !env.CONTACT_EMAIL || at.getUTCHours() !== 14 || at.getUTCMinutes() >= 30) return;
+  await env.EMAIL.send({
+    from: 'contact@o0lp.com',
+    to: env.CONTACT_EMAIL,
+    subject: '[o0lp] The live sites are not being checked',
+    text: `The checks of the live sites did not start: ${problem}.\n\nThe key LIVE_CHECKS_TOKEN may have run out. https://github.com/o0lp/o0lp-site/blob/main/docs/deployment.md#checks-of-the-live-sites says how to replace it.`,
+  });
+}
+
 export default {
+  scheduled({ scheduledTime }, env) { return startLiveChecks(new Date(scheduledTime), env); },
   fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/contact') return contact(request, env);
