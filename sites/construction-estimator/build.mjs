@@ -3,6 +3,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { licenseSale } from '../../scripts/license-sale.mjs';
+import { fillDemos } from '../../scripts/demo.mjs';
 
 const links = [['guide', 'Guide'], ['construction-estimate-example', 'Example estimate']];
 
@@ -59,7 +60,7 @@ const header = (current, release) => `<header class="wrap top" data-testid="site
       <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="36" height="36">Construction Estimator</a>
       <nav aria-label="Main" data-testid="site-nav">
         ${links.map(([page, text]) => `<a href="/${page}"${page === current ? ' aria-current="page"' : ''} data-testid="nav-${page}">${text}</a>`).join('\n        ')}
-        <a href="/download"${current === 'download' ? ' aria-current="page"' : ''} data-testid="nav-download">${release ? 'Download' : 'Get the app'}</a>
+        <a class="cta" href="/download"${current === 'download' ? ' aria-current="page"' : ''} data-testid="nav-download">${release ? 'Download' : 'Get the app'}</a>
       </nav>
     </header>`;
 
@@ -95,6 +96,6 @@ export default async function ({ out, site }) {
   for (const page of written) await writeFile(join(out, 'guide', `${page}.html`), guidePage(await readFile(join(out, 'guide', `${page}.html`), 'utf8'), page));
   for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
     const html = fill(await readFile(join(out, file), 'utf8'), site.release);
-    await writeFile(join(out, file), html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'construction-estimator')));
+    await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'construction-estimator')), out));
   }
 }

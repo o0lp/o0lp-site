@@ -3,6 +3,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { licenseSale } from '../../scripts/license-sale.mjs';
+import { fillDemos } from '../../scripts/demo.mjs';
 
 const links = [['guide', 'Guide'], ['import-openapi-and-postman', 'Import an API'], ['run-api-tests-in-ci', 'Run in CI']];
 
@@ -77,6 +78,6 @@ export default async function ({ out, site }) {
   if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/fetchly-app/site.json must look like 0.2.0, or be null.');
   for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
     const html = fill(await readFile(join(out, file), 'utf8'), site.release);
-    await writeFile(join(out, file), html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-app')));
+    await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-app')), out));
   }
 }

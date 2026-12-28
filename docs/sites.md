@@ -40,6 +40,10 @@ The tests also open every page at two widths, check it with axe, and make sure t
 
 A file over 25 MiB can't be part of a site. `downloads` in `site.json` gives it an address under `/download/` that forwards to a GitHub release. See [downloads.md](downloads.md).
 
+## Demo videos
+
+`<!-- demo:name label="…" -->` becomes a video with chapters. See [demo-videos.md](demo-videos.md).
+
 ## Pages made from other files
 
 Add `sites/<name>/build.mjs` for that. It runs before the shared pieces are filled in:

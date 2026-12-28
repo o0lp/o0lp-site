@@ -17,7 +17,7 @@ The sites must stay free to run, also with many visitors, until they earn money.
 - Never let a page ask the server again and again. Keep answers in the browser when they don't change.
 - Limit each visitor before anything is stored or mailed, as the contact form does.
 - Don't turn on [Workers Cache](https://developers.cloudflare.com/workers/cache/) for a site with static files. It makes them count as paid requests.
-- Don't put videos or other large files here.
+- Don't put large files here. Short demos of a few MB are fine, because static files are free: see [demo-videos.md](demo-videos.md). Trailers go on YouTube.
 - Don't add a service that bills by use without asking the owner.
 
 ## If a limit gets close
