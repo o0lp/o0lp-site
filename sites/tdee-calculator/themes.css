@@ -1,0 +1,48 @@
+/* Made from the list of themes of the app. Change them there, not here. */
+html[data-theme="label"]{color-scheme:light;--pear:#ededea;--paper:#ffffff;--ink:#111111;--leaf:#111111}
+html[data-theme="midnight"]{color-scheme:dark;--pear:#10161f;--paper:#1b2430;--ink:#eef3f8;--leaf:#7cc4ff}
+html[data-theme="oatmeal"]{color-scheme:light;--pear:#efe4d2;--paper:#fffbf4;--ink:#3a2a1a;--leaf:#8a5a24;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="sage"]{color-scheme:light;--pear:#cfdacb;--paper:#fbfdf9;--ink:#26332a;--leaf:#44634d;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="graphite"]{color-scheme:dark;--pear:#1a1c1f;--paper:#26282b;--ink:#ecf3fa;--leaf:#b9c2cc}
+html[data-theme="charcoal"]{color-scheme:dark;--pear:#191c1b;--paper:#252827;--ink:#ebf4f0;--leaf:#7fe0b8}
+html[data-theme="blueprint"]{color-scheme:dark;--pear:#001c44;--paper:#0b2952;--ink:#ecf3fa;--leaf:#a9d2ff;--font:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}html[data-theme="blueprint"] body{background-image:var(--grid)}
+html[data-theme="avocado"]{color-scheme:light;--pear:#d6e2a0;--paper:#fbfbea;--ink:#2b3310;--leaf:#4f6411;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="blueberry"]{color-scheme:light;--pear:#c9d4f5;--paper:#ffffff;--ink:#1b2352;--leaf:#3b4db8;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="espresso"]{color-scheme:dark;--pear:#231712;--paper:#34241c;--ink:#f8ebdd;--leaf:#e0a66b;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="grape"]{color-scheme:light;--pear:#dccbf2;--paper:#fcfaff;--ink:#2c1846;--leaf:#6b3ba8;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="citrus"]{color-scheme:light;--pear:#ffe2a3;--paper:#fffdf6;--ink:#402a00;--leaf:#9c4d00}
+html[data-theme="gingham"]{color-scheme:light;--pear:#f9d5d5;--paper:#fef9f8;--ink:#2d1919;--leaf:#a3161f;--font:ui-serif,Georgia,"Times New Roman",serif}html[data-theme="gingham"] body{background-image:var(--checks)}
+html[data-theme="honey"]{color-scheme:light;--pear:#f7e09b;--paper:#fffaec;--ink:#281e01;--leaf:#7a4b00;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}html[data-theme="honey"] body{background-image:var(--dots)}
+html[data-theme="matcha"]{color-scheme:light;--pear:#cadcaa;--paper:#f7fcf0;--ink:#1a2302;--leaf:#1f5a44;--font:ui-serif,Georgia,"Times New Roman",serif}html[data-theme="matcha"] body{background-image:var(--waves)}
+html[data-theme="candy"]{color-scheme:light;--pear:#ffd9e4;--paper:#fff8fa;--ink:#2d181f;--leaf:#b3123f;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}html[data-theme="candy"] body{background-image:var(--stripes)}
+html[data-theme="popsicle"]{color-scheme:light;--pear:#c4ecff;--paper:#f5fbff;--ink:#07232e;--leaf:#b0246e;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}html[data-theme="popsicle"] body{background-image:var(--stripes)}
+html[data-theme="ocean"]{color-scheme:dark;--pear:#06263a;--paper:#0b3650;--ink:#e4f6ff;--leaf:#5fd3e8}
+html[data-theme="harbor"]{color-scheme:light;--pear:#cfe3ee;--paper:#ffffff;--ink:#123044;--leaf:#1e678f}
+html[data-theme="forest"]{color-scheme:dark;--pear:#14251b;--paper:#1e3528;--ink:#eaf5ea;--leaf:#8fd694;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="cherry"]{color-scheme:light;--pear:#fad9e2;--paper:#fffafb;--ink:#46202e;--leaf:#ac335e;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="lavender"]{color-scheme:light;--pear:#e2d8f5;--paper:#fbf9fe;--ink:#221c2c;--leaf:#5a3d99;--font:ui-serif,Georgia,"Times New Roman",serif}html[data-theme="lavender"] body{background-image:var(--dots)}
+html[data-theme="lagoon"]{color-scheme:light;--pear:#bdeee9;--paper:#f1fdfc;--ink:#012523;--leaf:#0c6470;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}html[data-theme="lagoon"] body{background-image:var(--waves)}
+html[data-theme="meadow"]{color-scheme:light;--pear:#d3f0b8;--paper:#f6fdef;--ink:#152500;--leaf:#7a2f6a;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="aurora"]{color-scheme:dark;--pear:#0b1d29;--paper:#162936;--ink:#ebf4f0;--leaf:#7df0c0}html[data-theme="aurora"] body{background-image:var(--waves)}
+html[data-theme="snow"]{color-scheme:light;--pear:#e8f1f8;--paper:#ffffff;--ink:#22313f;--leaf:#3a6ea5;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="sunset"]{color-scheme:light;--pear:#ffcdb2;--paper:#fff6f0;--ink:#4a1d2c;--leaf:#a2364e}
+html[data-theme="stars"]{color-scheme:dark;--pear:#0e0b25;--paper:#1c1840;--ink:#f0edff;--leaf:#b7a6ff;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="winter"]{color-scheme:dark;--pear:#0f1c31;--paper:#1a283e;--ink:#ecf3fa;--leaf:#bcd8f7}
+html[data-theme="storm"]{color-scheme:dark;--pear:#181a2a;--paper:#232637;--ink:#f4f2e9;--leaf:#ffe066}
+html[data-theme="puppy"]{color-scheme:light;--pear:#f5dfb3;--paper:#ffffff;--ink:#33260f;--leaf:#87570c;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="kitty"]{color-scheme:dark;--pear:#2b2430;--paper:#3d3444;--ink:#f8f0fa;--leaf:#f5a9b8;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="bee"]{color-scheme:light;--pear:#f7e19c;--paper:#fefaec;--ink:#271e01;--leaf:#3a2c00;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}html[data-theme="bee"] body{background-image:var(--stripes)}
+html[data-theme="flamingo"]{color-scheme:light;--pear:#ffc8d6;--paper:#fdf9fa;--ink:#33141d;--leaf:#7a2f8a;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}html[data-theme="flamingo"] body{background-image:var(--waves)}
+html[data-theme="bicycle"]{color-scheme:light;--pear:#cde7e1;--paper:#ffffff;--ink:#18342f;--leaf:#ae3c28;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}
+html[data-theme="swim"]{color-scheme:light;--pear:#bfe6f7;--paper:#f5fbfe;--ink:#08232d;--leaf:#003f7f}html[data-theme="swim"] body{background-image:var(--stripes)}
+html[data-theme="library"]{color-scheme:dark;--pear:#2a1e17;--paper:#3b2b21;--ink:#f7ead7;--leaf:#d9b26f;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="jazz"]{color-scheme:dark;--pear:#161326;--paper:#262040;--ink:#f5efe0;--leaf:#e7b85a;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="plaid"]{color-scheme:dark;--pear:#330d12;--paper:#401a1d;--ink:#faefec;--leaf:#f0b0a0}html[data-theme="plaid"] body{background-image:var(--checks)}
+html[data-theme="neon"]{color-scheme:dark;--pear:#0b0b12;--paper:#18182a;--ink:#f4f4ff;--leaf:#4dffc3;--font:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+html[data-theme="terminal"]{color-scheme:dark;--pear:#07120a;--paper:#0f2114;--ink:#d4fbd9;--leaf:#58e070;--font:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+html[data-theme="vapor"]{color-scheme:dark;--pear:#21103f;--paper:#2c1d4d;--ink:#e9f4f6;--leaf:#66e8ff;--font:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}html[data-theme="vapor"] body{background-image:var(--grid)}
+html[data-theme="comic"]{color-scheme:light;--pear:#fdf0a9;--paper:#fefbea;--ink:#261f00;--leaf:#c0162c;--font:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Quicksand,Nunito,"Varela Round",Archivo,sans-serif}html[data-theme="comic"] body{background-image:var(--dots)}
+html[data-theme="amber"]{color-scheme:dark;--pear:#1a1206;--paper:#261d11;--ink:#f6f1e9;--leaf:#ffbf4d;--font:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+html[data-theme="navygold"]{color-scheme:dark;--pear:#091b37;--paper:#142745;--ink:#f5f2e9;--leaf:#e8c15a;--font:ui-serif,Georgia,"Times New Roman",serif}
+html[data-theme="tealcoral"]{color-scheme:dark;--pear:#022525;--paper:#043333;--ink:#faefec;--leaf:#ffb3a0}
+html[data-theme="creamcobalt"]{color-scheme:light;--pear:#fbf4e0;--paper:#fcfaf5;--ink:#231f13;--leaf:#1a3fb0}

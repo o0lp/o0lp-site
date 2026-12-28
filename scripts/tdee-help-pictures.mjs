@@ -51,6 +51,12 @@ try {
   await save('actions', ['result-actions']);
   await at('units-imperial').check();
   await save('units', ['calculator-form']);
+  await page.setViewportSize({ width: 760, height: 560 });
+  await page.evaluate(() => scrollTo(0, 0));
+  await at('theme-button').click();
+  await at('theme-midnight').check();
+  await at('themes').evaluate((dialog) => dialog.scrollTo(0, 230));
+  await page.screenshot({ path: `${folder}help-theme.png` });
 } finally {
   await browser.close();
   server.kill();
