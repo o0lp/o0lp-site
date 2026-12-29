@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Badges for using the TDEE calculator: all 37 | TDEE Fit</title>
+    <meta name="description" content="All 37 badges of TDEE Fit and how to earn them: for reading the guides, trying themes and special days. None is for your weight or how much you eat.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Fit</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+      <a href="/app" data-testid="nav-app">App</a>
+      <a href="/help" data-testid="nav-help">Help</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap" data-badges>
+      <h1>Badges</h1>
+      <p class="lead">For looking around, reading and coming back. None of them is for your weight, or for how much you eat.</p>
+      <p class="error" data-testid="badges-broken" hidden>Your browser doesn’t let this site read or keep its badges, so nothing is counted now.</p>
+      <section class="badges-mine" aria-label="Your badges" data-testid="badges-mine">
+        <div class="facts" data-testid="badges-card">
+          <h2>Badge Facts</h2>
+          <div class="cal"><span>Badges</span><strong data-testid="badges-total">0 of <!-- badge-count --></strong></div>
+          <p class="who" data-testid="badges-none">None yet. They come by themselves while you use the site.</p>
+          <div class="badges-best" data-testid="badges-best" hidden></div>
+          <!-- badge-groups -->
+        </div>
+        <p class="actions"><button type="button" data-testid="badges-share" hidden>Share my card</button></p>
+        <p role="status" class="hint" data-testid="badges-told"></p>
+      </section>
+      <div data-testid="badges-all">
+        <p>Choose up to three of your badges for the card. The card shows your badges and nothing else about you.</p>
+        <!-- badge-list -->
+      </div>
+      <h2 id="settings">Settings</h2>
+      <ul class="badges-settings">
+        <li><label class="check"><input type="checkbox" data-testid="badges-on" checked> <span><b>Badges</b><br>For what you do on this site.</span></label></li>
+        <li><label class="check"><input type="checkbox" data-testid="badges-tell" checked> <span><b>Messages about badges</b><br>One line at the end of a page when you get one, and when there are more to earn.</span></label></li>
+      </ul>
+      <p class="fine">Your badges are kept in this browser and are sent nowhere. Clearing the data of this site in your browser removes them. What you type in the calculator is not kept. <a href="/help#badges" data-testid="badges-help">How badges work</a></p>
+    </div>
+    <dialog class="themes badges-sure" aria-labelledby="badges-sure-title" data-testid="badges-sure">
+      <h2 id="badges-sure-title" data-testid="badges-sure-title">Turn badges off?</h2>
+      <p data-testid="badges-sure-text"></p>
+      <p class="actions"><button type="button" data-testid="badges-sure-yes">Turn off</button><button type="button" data-testid="badges-sure-no" autofocus>Leave on</button></p>
+    </dialog></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/help" data-testid="help-link">Step-by-step help</a> · <a href="/about" data-testid="about-link">How this site is made and checked</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

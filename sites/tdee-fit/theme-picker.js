@@ -13,6 +13,8 @@ function use(id, keep) {
   try {
     if (theme.id === usual) localStorage.removeItem("tdee-theme"); else localStorage.setItem("tdee-theme", theme.id);
   } catch { /* Then the theme lasts until the page closes. */ }
+  const dark = getComputedStyle(root).colorScheme === "dark";
+  dispatchEvent(new CustomEvent("tdee-did", { detail: [`theme:${theme.id}`, `group:${theme.group}`, ...(dark ? ["did:dark"] : [])] }));
 }
 
 function element(tag, properties = {}, ...children) {
