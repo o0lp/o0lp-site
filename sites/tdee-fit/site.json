@@ -7,6 +7,7 @@
   "accounts": false,
   "worker": {
     "vars": { "APP_SCHEME": "tdeefit", "ACCOUNT_PAGE": "/badges" },
+    "d1_databases": [{ "binding": "DB", "database_name": "tdee-fit", "database_id": "1a7175bc-fb02-4c5f-a27e-7a24996272ba" }],
     "ratelimits": [
       { "name": "PER_ACCOUNT", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }
     ],
