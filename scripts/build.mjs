@@ -40,6 +40,9 @@ export function downloadRules({ folder, downloads }) {
   return [[tag, files], ...Object.entries(older)].flatMap(([release, names]) => names.map((file) => ({ from: `/download/${file}`, to: `https://github.com/${repository}/releases/download/${release}/${file}` })));
 }
 
+/** Only the pages in "fullScreenAds", and those below them, may ever show an ad that fills the screen. See docs/google.md. */
+export const fullScreenAds = (site, path) => (site.fullScreenAds ?? []).some((start) => path === start || path.startsWith(`${start}/`));
+
 function fill(html, { site, config, file }) {
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim();
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
@@ -63,7 +66,7 @@ function fill(html, { site, config, file }) {
       // The name above the address in Google's results. It reads this from the start page only.
       file === 'index.html' && !/"@type":\s*"WebSite"/.test(html) ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url }).replaceAll('<', '\\u003c')}</script>` : '',
       config.adsensePublisherId && site.ads ? `<meta name="google-adsense-account" content="${config.adsensePublisherId}">` : '',
-      `<script src="/shared/site.js" data-ads="${ads}" defer></script>`,
+      `<script src="/shared/site.js" data-ads="${ads}"${ads && fullScreenAds(site, pagePath(file)) ? ' data-full-screen-ads="true"' : ''} defer></script>`,
       '<script src="/shared/ready.js" type="module"></script>',
     ].filter(Boolean).join('\n    ');
   };
