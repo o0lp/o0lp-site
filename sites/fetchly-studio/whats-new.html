@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>What’s new in Fetchly App</title>
-    <meta name="description" content="What each version of Fetchly App added, changed and fixed, from sign-in and data tables to imports, reports and the command line.">
+    <meta name="description" content="What each version of Fetchly App added, changed and fixed, from test cases written for you to sign-in, imports and reports.">
     <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <!-- shared:head ads=off -->
@@ -15,6 +15,16 @@
     <main id="main" class="article" data-testid="main-content"><div class="wrap">
       <h1>What’s new</h1>
       <p>The app doesn’t update itself. <a href="/download" data-testid="text-link-1">Get the newest version</a> and replace the old one. Your projects stay as they are.</p>
+      <h2>Version 0.3.0</h2>
+      <p>December 29, 2026. The app writes tests for you, shows what is untested, and has a Pro version that you can try.</p>
+      <h3>Before you update</h3>
+      <ul><li>Reports, data tables and the command line are part of <a href="/pricing" data-testid="pro-link">Pro</a> now. They were free in 0.2.1. Everything else you had stays free, and all your projects still open.</li><li><strong>If a build server runs your tests, keep it on 0.2.1.</strong> From 0.3.0 it needs a key, and you can’t buy one yet. The <a href="/run-api-tests-in-ci" data-testid="ci-link">runner of 0.2.1</a> stays available and opens projects from the new version.</li></ul>
+      <h3>Pro, with a free trial</h3>
+      <ul><li>Choose <strong>Help</strong>, then <strong>Pro version</strong>, then <strong>Try Pro free for 14 days</strong>. You need no account and no card. It works once on each computer.</li><li>What you make stays in your project after the trial.</li><li>Buying Pro is coming soon.</li></ul>
+      <h3>New in Pro</h3>
+      <ul><li><strong>Test cases written for you</strong> from your API definition. You see each one before you add it. <a href="/guide/write-tests" data-testid="write-guide">How to let the app write tests</a></li><li><strong>API coverage and changes:</strong> see what has no test, and take over a newer definition without losing one. <a href="/guide/coverage" data-testid="coverage-guide">How to use it</a></li><li><strong>Run history:</strong> tests that newly fail, are unstable or became slow. <a href="/guide/history" data-testid="history-guide">How to read it</a></li><li><strong>CI/CD setup:</strong> a pipeline file for GitHub Actions, GitLab, Azure, Bitbucket or Jenkins. It can run once you have a key. <a href="/guide/ci-setup" data-testid="setup-guide">How to set it up</a></li><li><strong>Priority change requests:</strong> a form in the app. It sends only when you choose <strong>Send request</strong>, and shows you the exact text first.</li><li><strong>Command line:</strong> <code>--summary</code> adds a short summary to a file, such as the page of a GitHub Actions run.</li></ul>
+      <h3>New for everybody</h3>
+      <ul><li>A bar tells you when there is a newer version. The request says nothing about you or your projects, and you can switch it off. <a href="/guide/updates" data-testid="updates-guide">How updates work</a></li><li>On a Mac, menus show the Command key and the name of the app.</li></ul>
       <h2>Version 0.2.1</h2>
       <p>December 28, 2026.</p>
       <ul><li><strong>Command line:</strong> the runner for build servers is a <a href="/run-api-tests-in-ci" data-testid="text-link-2">download of its own</a>.</li><li><strong>Help:</strong> <strong>Report a problem</strong> opens our contact form, and <strong>What’s new</strong> opens this page.</li><li>A copyright notice in the <strong>Help</strong> menu.</li><li>The license links to its full text on this website. The terms are the same.</li></ul>

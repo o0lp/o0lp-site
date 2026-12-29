@@ -20,10 +20,10 @@ test('each theme changes the page and the screenshot together', async ({ page })
 
 test('a release turns on every download, and without one the page offers none', async () => {
   const page = readFileSync('sites/fetchly-studio/download.html', 'utf8');
-  const released = fill(page, site.release);
+  const released = fill(page, site.release, site.runner);
   const files = [...released.matchAll(/href="\/download\/([^"]+)"/g)].map(([, file]) => file);
   // scripts/package-desktop.sh in o0lp/fetchly-app makes files with these names.
-  expect(files.sort()).toEqual(['Fetchly-linux-x64.tar.gz', 'Fetchly-macos-apple-silicon.zip', 'Fetchly-macos-intel.zip', 'Fetchly-windows-x64.zip', `Fetchly.Cli.${site.release}.nupkg`, 'SHA256SUMS.txt']);
+  expect(files.sort()).toEqual(['Fetchly-linux-x64.tar.gz', 'Fetchly-macos-apple-silicon.zip', 'Fetchly-macos-intel.zip', 'Fetchly-windows-x64.zip', `Fetchly.Cli.${site.runner}.nupkg`, 'SHA256SUMS.txt']);
   // Each file that the page offers has an address that leads to it.
   expect(downloadRules(site).map(({ from }) => from.replace('/download/', ''))).toEqual(expect.arrayContaining(files));
   const waiting = fill(page, null);
@@ -35,11 +35,16 @@ test('a release turns on every download, and without one the page offers none', 
   }
 });
 
-test('the page about CI installs the released runner from a download that is there', () => {
-  const html = fill(readFileSync('sites/fetchly-studio/run-api-tests-in-ci.html', 'utf8'), site.release);
+// The newest runner needs a key on a build server. Until keys are sold, the steps have to install one that runs there without.
+test('the page about CI installs a runner that works on a build server, from a download that is there', () => {
+  const html = fill(readFileSync('sites/fetchly-studio/run-api-tests-in-ci.html', 'utf8'), site.release, site.runner);
   const runners = [...html.matchAll(/\/download\/(Fetchly\.Cli\.[\d.]+\.nupkg)/g)].map(([, file]) => file);
-  expect(new Set(runners)).toEqual(new Set([`Fetchly.Cli.${site.release}.nupkg`]));
-  expect(downloadRules(site).map(({ from }) => from)).toContain(`/download/${runners[0]}`);
+  expect(new Set(runners)).toEqual(new Set([`Fetchly.Cli.${site.runner}.nupkg`, `Fetchly.Cli.${site.release}.nupkg`]));
+  expect(downloadRules(site).map(({ from }) => from)).toEqual(expect.arrayContaining(runners.map((file) => `/download/${file}`)));
+  for (const steps of html.match(/<pre[\s\S]*?<\/pre>/g).filter((text) => text.includes('tool install'))) {
+    expect(steps).toContain(`--version ${site.runner} `);
+    expect(steps).not.toContain(site.release);
+  }
   // The source is not public, so a build can't use it.
   expect(html).not.toMatch(/git clone|uses: o0lp\/|dotnet pack|docker build/);
 });
@@ -94,7 +99,7 @@ test('the features page leads from its menu to each part, and to the guide for i
   await page.goto('http://fetchly-studio.localhost:4173');
   await page.getByTestId('features-link').click();
   const parts = await page.getByTestId('feature-menu').getByRole('link').evaluateAll((links) => links.map((link) => link.hash.slice(1)));
-  expect(parts).toEqual(['start', 'checks', 'data', 'sign-in', 'reports', 'ci']);
+  expect(parts).toEqual(['start', 'tools', 'checks', 'data', 'sign-in', 'reports', 'ci']);
   for (const part of parts) {
     await page.getByTestId(`jump-${part}`).click();
     await expect(page.getByTestId(`feature-${part}`).getByRole('heading')).toBeInViewport();
