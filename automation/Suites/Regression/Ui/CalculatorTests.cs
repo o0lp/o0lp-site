@@ -132,7 +132,7 @@ public sealed class CalculatorTests : BrowserTest
     public async Task A_theme_is_remembered_and_can_be_undone()
     {
         await Get("theme-button").ClickAsync();
-        await Expect(Get("theme-greens")).ToBeCheckedAsync();
+        await Expect(Get("theme-storm")).ToBeCheckedAsync();
         await Get("theme-ocean").CheckAsync();
         await Get("themes-done").ClickAsync();
         await Expect(Get("themes")).ToBeHiddenAsync();
@@ -141,11 +141,11 @@ public sealed class CalculatorTests : BrowserTest
 
         await Get("theme-button").ClickAsync();
         await Expect(Get("theme-ocean")).ToBeCheckedAsync();
-        await Get("theme-greens").CheckAsync();
+        await Get("theme-storm").CheckAsync();
         await Page.Keyboard.PressAsync("Escape");
         await Expect(Get("themes")).ToBeHiddenAsync();
         await OpenAsync(Calculator);
-        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("data-theme", "ocean");
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-theme", "storm");
         (await Page.EvaluateAsync<string?>("localStorage.getItem('tdee-theme')")).IsNull("the stored theme");
     }
 

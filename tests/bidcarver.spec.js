@@ -72,10 +72,12 @@ test('the page and its pictures change to each theme of the app', async ({ page 
   page.on('response', (response) => { if (response.status() >= 400) missing.push(response.url()); });
   await page.goto('http://bidcarver.localhost:4173/');
   const color = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  const seen = new Set([await color()]);
+  const logo = () => page.getByTestId('logo').evaluate((svg) => [...svg.children].map((shape) => { const { fill, stroke } = getComputedStyle(shape); return fill + stroke; }).join());
+  const seen = new Set([await color()]), logos = new Set([await logo()]);
   for (const theme of ['graphite', 'daylight', 'spruce', 'blueprint']) {
     await page.getByTestId(`theme-${theme}`).check();
     seen.add(await color());
+    logos.add(await logo());
     for (const shot of ['handyman-shot', 'building-shot']) {
       await page.getByTestId(shot).scrollIntoViewIfNeeded();
       await expect(page.getByTestId(shot)).toHaveJSProperty('naturalWidth', 1200);
@@ -87,6 +89,7 @@ test('the page and its pictures change to each theme of the app', async ({ page 
     }
   }
   expect(seen.size).toBe(4);
+  expect(logos.size).toBe(4);
   expect(missing).toEqual([]);
 });
 

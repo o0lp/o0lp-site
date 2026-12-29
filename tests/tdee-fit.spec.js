@@ -178,8 +178,9 @@ test('a theme stays on every page, and the usual look can come back', async ({ p
   const root = page.locator('html');
   const color = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const usual = await color();
+  await expect(root).toHaveAttribute('data-theme', 'storm');
   await page.getByTestId('theme-button').click();
-  await expect(page.getByTestId('theme-greens')).toBeChecked();
+  await expect(page.getByTestId('theme-storm')).toBeChecked();
   await expect(page.getByTestId('themes').getByRole('radio')).toHaveCount(THEMES.length);
   await page.getByTestId('theme-midnight').check();
   await expect(root).toHaveAttribute('data-theme', 'midnight');
@@ -192,7 +193,14 @@ test('a theme stays on every page, and the usual look can come back', async ({ p
   await page.getByTestId('theme-button').click();
   await page.getByTestId('theme-greens').check();
   await page.reload();
+  // Fresh greens is a choice like any other, though its colors come from styles.css.
   await expect(root).not.toHaveAttribute('data-theme');
+  expect(await color()).toBe('rgb(197, 234, 166)');
+  await page.getByTestId('theme-button').click();
+  await expect(page.getByTestId('theme-greens')).toBeChecked();
+  await page.getByTestId('theme-storm').check();
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'storm');
   expect(await color()).toBe(usual);
   expect(await page.evaluate(() => localStorage.getItem('tdee-theme'))).toBeNull();
 });
@@ -202,7 +210,26 @@ test('a theme that no longer exists gives the usual look', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('tdee-theme', 'gone'));
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
-  await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'storm');
+});
+
+test('Thunderstorm shows without scripts', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(address);
+  expect(await page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor)).toBe('rgb(24, 26, 42)');
+  await context.close();
+});
+
+test('the logo wears the colors of each theme', async ({ page }) => {
+  await page.goto(address);
+  const rgb = (hex) => `rgb(${hex.slice(1).match(/../g).map((part) => parseInt(part, 16)).join(', ')})`;
+  const logo = () => page.getByTestId('logo').evaluate((svg) => [...svg.children].map((shape) => getComputedStyle(shape).fill));
+  await page.getByTestId('theme-button').click();
+  for (const { id, colors: [background, card, ink, accent] } of THEMES) {
+    await page.getByTestId(`theme-${id}`).check();
+    expect(await logo(), id).toEqual([id === 'greens' ? background : accent, card, ink].map(rgb));
+  }
 });
 
 test('every theme can be read', async ({ page }) => {
@@ -217,8 +244,8 @@ test('every theme can be read', async ({ page }) => {
   for (const path of ['', '/tdee-chart', '/help']) {
     if (path) await page.goto(address + path); else await fillIn(page);
     await page.addStyleTag({ content: style }).catch(() => page.evaluate((css) => { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); document.adoptedStyleSheets = [sheet]; }, style));
-    for (const { id } of THEMES.slice(1)) {
-      await page.evaluate((theme) => { document.documentElement.dataset.theme = theme; }, id);
+    for (const { id } of THEMES) {
+      await page.evaluate((theme) => { if (theme === 'greens') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme; }, id);
       await check(`${id} ${path || '/'}`);
     }
   }
