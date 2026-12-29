@@ -23,7 +23,7 @@
     with:
       dotnet-version: 10.0.x
   - run: |
-      curl -fsSLO https://fetchly-app.o0lp.com/download/Fetchly.Cli.<!-- version -->.nupkg
+      curl -fsSLO https://fetchlystudio.com/download/Fetchly.Cli.<!-- version -->.nupkg
       dotnet tool install Fetchly.Cli --version <!-- version --> --tool-path fetchly-cli --source .
       ./fetchly-cli/fetchly tests/shop.fetchly.json --env Staging --junit results.xml
     env:
@@ -31,7 +31,7 @@
       <p>Your build stays on this version until you change the number. Add <code>--bail</code> to stop at the first failure.</p>
       <h2>Any other CI</h2>
       <p>With the .NET 10 SDK on the build machine, download the runner and install it as a tool. It is not on nuget.org.</p>
-      <pre tabindex="0" data-testid="tool-install">curl -fsSLO https://fetchly-app.o0lp.com/download/Fetchly.Cli.<!-- version -->.nupkg
+      <pre tabindex="0" data-testid="tool-install">curl -fsSLO https://fetchlystudio.com/download/Fetchly.Cli.<!-- version -->.nupkg
 dotnet tool install Fetchly.Cli --version <!-- version --> --tool-path fetchly-cli --source .
 ./fetchly-cli/fetchly path/to/shop.fetchly.json --env Staging --junit results.xml</pre>
       <p>You can also <a href="/download/Fetchly.Cli.<!-- version -->.nupkg" data-testid="download-cli">download the runner here</a>. Its checksum is in <a href="/download/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>.</p>

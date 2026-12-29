@@ -6,7 +6,7 @@ Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/worke
 
 Without these two secrets, the Deploy job skips itself and shows a warning.
 
-1. In Cloudflare, open [**Account API tokens**](https://dash.cloudflare.com/?to=/:account/api-tokens) and make a token with **Edit Cloudflare Workers**, for this account and the zone o0lp.com. The token that practice-automation uses works too, if you still have it.
+1. In Cloudflare, open [**Account API tokens**](https://dash.cloudflare.com/?to=/:account/api-tokens) and make a token with **Edit Cloudflare Workers**, for this account and all of its zones. The token that practice-automation uses works too, if you still have it.
 2. Copy the account ID from [**Workers & Pages**](https://dash.cloudflare.com/?to=/:account/workers-and-pages).
 3. Add both in this repository under [**Settings > Secrets and variables > Actions**](https://github.com/o0lp/o0lp-site/settings/secrets/actions), as `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 4. Run the [**CI** workflow](https://github.com/o0lp/o0lp-site/actions/workflows/ci.yml) on `main`.
@@ -38,6 +38,6 @@ When the key runs out, o0lp.com sends one email a day that says so. Repeat these
 
 `host` in `site.json` is the address. The deployment makes its DNS record and certificate, so don't add them by hand. If a record with that name already exists, for example from an earlier host, that one site fails to deploy and the others go ahead. Delete the old record under [**DNS > Records**](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records) and run the **CI** workflow again. Other names are not affected.
 
-A site can also have its own domain, such as bidcarver.com. The domain has to be in the same Cloudflare account, and the token above needs **Workers Routes** for it too ([Cloudflare](https://developers.cloudflare.com/workers/authorization/workers/)). Give the token the new domain before you merge, because that site fails to deploy without it. A domain and its `www` are two folders.
+An address outside o0lp.com, such as fetchlystudio.com or tdeefit.com, has to be an active domain in the same Cloudflare account. The token needs **Workers Routes** for it ([Cloudflare](https://developers.cloudflare.com/workers/authorization/workers/)), which ours has for every domain. Check both before the merge: otherwise that address fails to deploy, and an old address that forwards to it leads nowhere. A domain and its `www` are two folders.
 
 If you delete or rename a site's folder, its old Worker stays online. Delete it in the Cloudflare dashboard.

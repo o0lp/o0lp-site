@@ -6,7 +6,7 @@
    { "host": "example.o0lp.com", "name": "Example", "ads": true, "themeColor": "#ffffff", "legal": "example", "disclaimer": "One or two sentences." }
    ```
 
-   `disclaimer` appears above the links at the bottom of every page. Say what this project can't promise. `legal` is the part of `sites/home/legal.html` about it, so add that part too. The TDEE Calculator has no `disclaimer` here, because its pages already have one at the bottom.
+   `disclaimer` appears above the links at the bottom of every page. Say what this project can't promise. `legal` is the part of `sites/home/legal.html` about it, so add that part too. TDEE Fit has no `disclaimer` here, because its pages already have one at the bottom.
 
    Set `ads` to `false` if the site has little content yet. A site with only `host` and `redirect` sends every visitor to another address.
 2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link). Then run `node scripts/icons.mjs`, which draws `icon-192.png` from `icon.svg`. Browsers and Google use that one, because [Google shows no SVG icons](https://developers.google.com/search/docs/appearance/favicon-in-search). Run it again when an icon changes.

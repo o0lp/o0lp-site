@@ -107,7 +107,7 @@ function summary() {
     text("result-person"),
     `Resting energy: ${text("resting-value")}, activity multiplier ${text("factor-value")}`,
     `Reference ranges: protein ${text("protein-value")}, carbohydrate ${text("carbohydrate-value")}, fat ${text("fat-value")}`,
-    "Mifflin-St Jeor equation. An estimate, not medical advice. https://tdee-calculator.o0lp.com/",
+    "Mifflin-St Jeor equation. An estimate, not medical advice. https://tdeefit.com/",
   ].join("\n");
 }
 
