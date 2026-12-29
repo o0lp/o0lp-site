@@ -1,0 +1,22 @@
+/* Fetchly App: the names that pricing.css uses, from the colors of the site. */
+.pricing{--page:var(--bg);--front:var(--text);--soft:var(--muted);--edge:var(--line);--best:var(--accent);--on-best:var(--on);--card:var(--panel);--round:12px;--display:Sora,"Segoe UI",sans-serif;--weight:700}
+.pricing .button{margin-top:28px}.pricing .best .button{background:var(--on);border-color:var(--on);color:var(--accent)}
+.pricing .offer .button.quiet{color:var(--text);border-color:var(--line)}
+.pricing .intro-band .wrap{padding-block:clamp(36px,5vw,76px) clamp(28px,4vw,52px)}.pricing h1{max-width:15em}.pricing .lead{font-size:20px;margin-top:18px;max-width:36em}
+.sheet-band{background:var(--page);color:var(--front);padding-block:0 clamp(52px,6.5vw,96px)}#plans{padding-top:clamp(20px,3vw,48px)}
+.offers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.offer{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,2.6vw,34px);border:1px solid var(--edge);border-radius:var(--round);background:var(--card)}
+.offer h2{font-size:26px}.offer>p{margin-top:12px}.offer .price{margin-top:14px}.price strong{font:var(--weight) clamp(44px,4.6vw,62px)/1 var(--display);letter-spacing:-.02em;margin-right:6px}
+.offer ul{list-style:none;margin:20px 0 0;padding:0;width:100%}.offer li{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.offer.best{background:var(--best);border-color:var(--best);color:var(--on-best)}.offer.best :focus-visible{outline-color:currentColor}
+.offer .button{max-width:100%}.offer.offer.offer .off{background:none;color:inherit;border:1px dashed currentColor;box-shadow:none;cursor:default}
+.offer .price strong:only-child{font-size:clamp(30px,3vw,40px)}
+.gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,76px);margin:34px 0 0}.gains dt{font:var(--weight) 23px/1.2 var(--display)}.gains dd{margin:8px 0 0;color:var(--soft);max-width:34em}
+.ask{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,76px);align-items:start}.ask>div>p{margin-top:16px;max-width:34em}
+.slip{border:2px solid var(--best);border-radius:var(--round);padding:clamp(20px,2.6vw,32px)}.slip p+p{margin-top:18px}.slip b{display:block}.slip .slip-head{margin:0;font:var(--weight) 24px/1.2 var(--display)}
+.compare{margin-top:28px}.compare td,.compare thead th:not(:first-child){width:88px;text-align:left}.compare tbody [scope=rowgroup]{font:var(--weight) 20px/1.2 var(--display);padding-top:30px;text-align:left}
+.compare .no{color:var(--soft)}.compare .yes{font-weight:650}.compare thead th{border-bottom-color:var(--best)}
+.for-readers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.answers details{border-bottom:1px solid var(--edge)}.answers summary{padding:16px 0;font-weight:650;font-size:19px;cursor:pointer}.answers details p{margin:0 0 20px;max-width:36em}.answers .other{margin-top:28px}
+@media(max-width:900px){.offers,.ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.gains{grid-template-columns:minmax(0,1fr)}.compare td,.compare thead th:not(:first-child){width:52px}}

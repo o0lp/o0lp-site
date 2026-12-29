@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { licenseSale } from '../../scripts/license-sale.mjs';
 import { fillDemos } from '../../scripts/demo.mjs';
 
-const links = [['features', 'Features'], ['guide', 'Guide'], ['run-api-tests-in-ci', 'Run in CI']];
+const links = [['features', 'Features'], ['guide', 'Guide'], ['run-api-tests-in-ci', 'Run in CI'], ['pricing', 'Pricing']];
 
 // The guide, in reading order. The app opens these addresses (HelpTopics.cs in o0lp/fetchly-app), so never rename or remove one.
 export const topics = [

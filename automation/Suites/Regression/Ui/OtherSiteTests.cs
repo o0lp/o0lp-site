@@ -77,13 +77,17 @@ public sealed class OtherSiteTests : BrowserTest
         await Expect(answer).ToBeHiddenAsync();
     }
 
-    [TestCase("ask-when")]
-    [TestCase("ask-now")]
-    [TestCase("ask-later")]
-    [TestCase("ask-company")]
-    public async Task A_question_about_bidcarver_pro_opens_and_closes(string question)
+    [TestCase("bidcarver", "ask-when")]
+    [TestCase("bidcarver", "ask-now")]
+    [TestCase("bidcarver", "ask-later")]
+    [TestCase("bidcarver", "ask-company")]
+    [TestCase("fetchly-studio", "ask-when")]
+    [TestCase("fetchly-studio", "ask-now")]
+    [TestCase("fetchly-studio", "ask-later")]
+    [TestCase("fetchly-studio", "ask-company")]
+    public async Task A_question_about_pro_opens_and_closes(string site, string question)
     {
-        await OpenAsync(Site.Named("bidcarver"), "/pricing");
+        await OpenAsync(Site.Named(site), "/pricing");
         var answer = Get(question).Locator("p");
         await Expect(answer).ToBeHiddenAsync();
         await Get($"{question}-question").ClickAsync();
