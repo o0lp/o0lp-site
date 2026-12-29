@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pricing: free API testing app, with a Pro version</title>
+    <meta name="description" content="Fetchly App is free for making and running API tests. Pro writes test cases for you, sets up your pipeline and keeps the history of your runs.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/pricing.css">
+    <!-- shared:head ads=off -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header pricing -->
+    <main id="main" class="pricing" data-testid="main-content">
+      <section class="hero intro-band" data-testid="hero"><div class="wrap"><h1>Test for free. Let Pro do the repetitive part.</h1><p class="lead">Make and run as many API tests as you like without paying. Pro writes test cases, sets up your pipeline and reports the results.</p></div></section>
+
+      <section class="sheet-band" id="plans" aria-label="Plans" data-testid="plans"><div class="wrap offers">
+        <div class="offer" data-testid="plan-free"><h2>Free</h2><p class="price"><strong>$0</strong> without a time limit</p><ul><li>Unlimited tests and projects</li><li>Import from OpenAPI, Swagger, Postman and cURL</li><li>Every kind of check, and every sign-in</li><li>Values from one response in the next request</li><li>Environments for local, staging and production</li></ul><a class="button quiet line" href="/download" data-testid="get-free">Download</a></div>
+        <div class="offer best" data-testid="plan-pro"><h2>Pro</h2><p class="price"><strong>$49</strong> once</p><p><strong>Try it free for 14 days in the app.</strong></p><p>For one person. Everything in Free, and:</p><ul><li>Test cases written for you</li><li>Your pipeline, set up</li><li>See what has no test</li><li>Know what broke since last time</li><li>Data tables</li><li>Reports</li><li>Priority change requests</li></ul><span class="button off" data-testid="buy-pro">Buy Pro: coming soon</span></div>
+        <div class="offer" data-testid="plan-company"><h2>Company</h2><p class="price"><strong>$299</strong> a year</p><p>For companies above the <a href="/license" data-testid="company-limits">size limits</a>.</p><ul><li>Pro for everyone in the company</li><li>One license for the whole company</li></ul><span class="button quiet line off" data-testid="buy-company">Buy a license: coming soon</span></div>
+      </div><p class="wrap sale-terms">Prices are in US dollars, and tax may be added. Read the <a href="/terms" data-testid="terms-link">terms of sale</a> and the <a href="/refunds" data-testid="refunds-link">refund policy</a>.</p></section>
+
+      <section class="sheet-band" aria-labelledby="pro-title" data-testid="pro-features"><div class="wrap">
+        <h2 id="pro-title">What Pro will do for you</h2>
+        <dl class="gains"><div id="write-tests"><dt>Test cases written for you</dt><dd>Pick operations from your API definition. Pro writes tests for success, missing fields, wrong types, limits, unknown ids and requests without sign-in. You read them before anything is sent.</dd></div><div id="pipelines"><dt>Your pipeline, set up</dt><dd>Pro writes the file for GitHub Actions, GitLab, Azure, Bitbucket or Jenkins, and lists the secrets to add. The command line then runs your tests in every build.</dd></div><div id="coverage"><dt>See what has no test</dt><dd>A list of the operations without a test. When the API changes, take over the new definition without losing the tests you have.</dd></div><div id="history"><dt>Know what broke since last time</dt><dd>Pro keeps your past runs, and points out tests that fail for the first time or pass only sometimes.</dd></div><div id="data"><dt>Data tables</dt><dd>Run one test with a whole table of values, and see which row is wrong.</dd></div><div id="reports"><dt>Reports</dt><dd>Save a run as an HTML page for people or JUnit XML for other tools.</dd></div></dl>
+      </div></section>
+
+      <section class="sheet-band" id="requests" aria-labelledby="request-title" data-testid="change-requests"><div class="wrap ask">
+        <div><h2 id="request-title">Ask for the change you need</h2><p>The API you test has something Fetchly App can’t handle yet, or a step takes you too long. Tell me from inside the app.</p><p>I’ll read requests from Pro customers first. I can’t promise to build each one, but every request helps to decide what comes next.</p></div>
+        <div class="slip" role="img" aria-label="An example of a change request, with what should change and why"><p class="slip-head">Priority change request</p><p><b>What should change?</b>Read the servers of a single operation when I import a definition.</p><p><b>Why do you need it?</b>Our payments use another address than the rest. I correct 40 tests by hand after every import.</p></div>
+      </div></section>
+
+      <section class="sheet-band" aria-labelledby="compare-title" data-testid="compare"><div class="wrap">
+        <h2 id="compare-title">Free and Pro side by side</h2>
+        <table class="compare"><thead><tr><th scope="col"><span class="for-readers">Feature</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody><tr><th colspan="3" scope="rowgroup">Make tests</th></tr><tr><th scope="row">Unlimited projects, tests and environments</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Import OpenAPI, Swagger, Postman and cURL</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Every kind of check and sign-in</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Forms, uploads, and values from earlier responses</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Tags, retries and time limits</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Write test cases from the API definition</th><td>Preview only</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Data tables</th><td>Edit, not run</td><td><span class="yes">Yes</span></td></tr></tbody>
+        <tbody><tr><th colspan="3" scope="rowgroup">Run them</th></tr><tr><th scope="row">Run one test or all of them in the app</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Run from the command line or a build server</th><td>List tests only</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Pipeline file for five build systems</th><td>View only</td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">HTML and JUnit reports</th><td><span class="no">No</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Run history</th><td><span class="no">No</span></td><td>Last 50 runs</td></tr></tbody>
+        <tbody><tr><th colspan="3" scope="rowgroup">Keep up with the API</th></tr><tr><th scope="row">API coverage</th><td>Totals only</td><td>Every gap</td></tr><tr><th scope="row">Take over a newer API definition and keep your tests</th><td><span class="no">No</span></td><td><span class="yes">Yes</span></td></tr></tbody>
+        <tbody><tr><th colspan="3" scope="rowgroup">Projects and help</th></tr><tr><th scope="row">Open, show and save every project</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Step-by-step guide</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr><tr><th scope="row">Change requests</th><td>On the website</td><td>In the app, read first</td></tr></tbody>
+        </table>
+        <p class="neither">Neither version does load tests, runs scripts or signs in through a browser.</p>
+      </div></section>
+
+      <section class="sheet-band" aria-labelledby="faq-title" data-testid="questions"><div class="wrap ask">
+        <h2 id="faq-title">Good to know</h2>
+        <div class="answers"><details data-testid="ask-when"><summary data-testid="ask-when-question">When can I buy Pro?</summary><p>There is no date yet. <a href="https://o0lp.com/contact?about=fetchly-app&amp;kind=buy" data-testid="when-link">Send a message</a> with your email address, and I’ll tell you when it’s ready.</p></details><details data-testid="ask-now"><summary data-testid="ask-now-question">Can I try Pro?</summary><p>Yes. Download the app, choose <strong>Help</strong>, then <strong>Pro version</strong>, then <strong>Try Pro free for 14 days</strong>. You need no account and no card, and it works once on each computer. It doesn’t work on a build server.</p></details><details data-testid="ask-later"><summary data-testid="ask-later-question">What happens after the trial?</summary><p>The Pro features are locked again, and nothing is charged. What you made stays, and you can still open, show and save all of it. The free version has no time limit.</p></details><details data-testid="ask-company"><summary data-testid="ask-company-question">Can a company use it now?</summary><p>Companies within the limits on the <a href="/license" data-testid="limits-link">license page</a> can. Larger ones need a license, which isn’t on sale yet.</p></details>
+        </div>
+      </div></section>
+    </main>
+    <!-- app:footer -->
+  </body>
+</html>

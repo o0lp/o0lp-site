@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find unstable and slow API tests | Fetchly App guide</title>
+    <meta name="description" content="Keep the latest runs of your API tests in Fetchly App, and find tests that newly fail, are unstable or became slow.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics history -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to use the run history</h1>
+      <p class="lead">From version 0.3.0, the app keeps the latest 50 runs of each saved project on your computer, and points out what changed.</p>
+      <p>It is part of <a href="/pricing" data-testid="pro-link">Pro</a>, which you can try free for 14 days. Buying it is coming soon.</p>
+
+      <h2 id="open">Open the history</h2>
+      <ol class="steps">
+        <li><a href="/guide/projects" data-testid="to-guide-projects">Save the project</a>. Each one has its own history.</li>
+        <li>Choose <strong>Run collection</strong> as usual. The history starts with the next run after saving. A single test that you run by itself isn’t kept.</li>
+        <li>Choose <strong>Tools</strong>, then <strong>Run history</strong>.</li>
+      </ol>
+      <img class="window" src="/img/guide/history.webp" width="2160" height="1200" loading="lazy" alt="Seven tests newly fail. Below are two runs, with 18 and 25 of 25 tests passed.">
+
+      <h2 id="groups">What the groups mean</h2>
+      <p>The app compares the newest run with earlier ones in the same environment.</p>
+      <ul>
+        <li><strong>Newly failing</strong>: passed the time before, and fails now. Look at these first.</li>
+        <li><strong>Unstable</strong>: went back and forth between passed and failed at least three times lately. The result may depend on data, time or order.</li>
+        <li><strong>Slower than usual</strong>: took more than twice its usual time, and at least 0.2 seconds longer.</li>
+        <li><strong>Repaired</strong>: failed the time before, and passes now.</li>
+      </ul>
+
+      <h2 id="kept">What is kept</h2>
+      <p>The history has the names of your tests, whether they passed, and how long they took. It has no requests, responses or variables. It stays on your computer and isn’t part of the project file, so nobody gets it with the project.</p>
+      <p>To delete it, choose <strong>Clear history</strong>. Runs of the command line aren’t in it.</p>
+      <!-- guide:next history -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

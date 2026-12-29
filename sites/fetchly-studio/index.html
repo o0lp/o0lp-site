@@ -40,7 +40,7 @@
           <div class="jobs" id="jobs">
             <div class="job-tabs" data-tabs>
               <button type="button" id="job-chain" data-panel="panel-chain" data-testid="job-chain"><b>Sign in once, use the token everywhere</b><span>Keep a value from one response and use it in the next request.</span></button>
-              <button type="button" id="job-table" data-panel="panel-table" data-testid="job-table"><b>One test, a whole table of cases</b><span>A test runs once for each row, and you see which row is wrong.</span></button>
+              <button type="button" id="job-table" data-panel="panel-table" data-testid="job-table"><b>One test, a whole table of cases</b><span>A test runs once for each row, and you see which row is wrong. Part of Pro.</span></button>
               <button type="button" id="job-curl" data-panel="panel-curl" data-testid="job-curl"><b>From cURL to a test in seconds</b><span>Paste a command from the docs or your browser, and run it.</span></button>
             </div>
             <div class="job-panels">
@@ -57,6 +57,7 @@
           <div>
             <h2 id="ci-title">The build runs what you ran</h2>
             <p>The command line uses the same engine as the app. It writes JUnit and HTML reports, and its exit code fails the build when a test fails.</p>
+            <p>From version 0.3.0 it is part of <a href="/pricing" data-testid="ci-pro-link">Pro</a>. Build servers can keep using version 0.2.1, which needs no key.</p>
             <p><a href="/run-api-tests-in-ci" data-testid="ci-link">Set it up in GitHub Actions or another CI</a></p>
           </div>
           <pre tabindex="0" data-testid="run-output"><s>$ fetchly shop.fetchly.json --junit results.xml</s>
@@ -88,10 +89,12 @@
         <div class="wrap">
           <h2 id="more-title">Made for everyday API work</h2>
           <dl class="features">
+            <div><dt>Tests written for you</dt><dd>Pro reads your API definition and writes tests for success, missing fields, wrong types and limits.</dd></div>
+            <div><dt>Coverage and history</dt><dd>Pro shows which operations have no test, and which tests newly fail or became slow.</dd></div>
             <div><dt>Environments</dt><dd>Keep one set of tests and switch between local, staging and production addresses.</dd></div>
             <div><dt>Sign-in</dt><dd>Bearer tokens, Basic, API keys and OAuth 2.0 client credentials, for one test or the whole project.</dd></div>
             <div><dt>Forms and uploads</dt><dd>Send JSON, text, form fields or files from the project’s folder.</dd></div>
-            <div><dt>Reports</dt><dd>Save results as one HTML file for people or as JUnit XML for other tools.</dd></div>
+            <div><dt>Reports</dt><dd>With Pro, save results as one HTML file for people or as JUnit XML for other tools.</dd></div>
             <div><dt>cURL in and out</dt><dd>Paste a cURL command to make a test, or copy any test as cURL.</dd></div>
             <div><dt>Plain files</dt><dd>A project is one JSON file. Review changes to it like any other code.</dd></div>
           </dl>
@@ -108,7 +111,7 @@
           <label style="--a:#eef1f4;--b:#1f45d8"><input type="radio" name="theme" value="cobalt" data-testid="theme-cobalt"><span>Cobalt</span></label>
         </fieldset></div>
         <picture class="shot">
-          <source media="(max-width: 600px)" srcset="/img/petrol-result.webp" width="878" height="1215" data-themed>
+          <source media="(max-width: 600px)" srcset="/img/petrol-result.webp" width="880" height="1214" data-themed>
           <img class="window" src="/img/petrol.webp" width="1800" height="1085" loading="lazy" alt="Fetchly App after a run. Five of six tests passed. For Order a leash, the failed check shows expected 23.5, received 18.5, and the line of the response is highlighted." data-themed data-testid="app-screenshot">
         </picture>
           <p class="caption">One check failed. The app shows what it expected, what it received, and the line in the response.</p>
@@ -122,6 +125,9 @@
             <div class="plan free"><h3>Free</h3><p>For most people and small companies.</p>
               <ul><li>You, for study, hobby projects and other noncommercial use</li><li>Schools, charities, public research and government, whatever the size</li><li>Companies with fewer than 100 people and less than 1,000,000 USD revenue in the last tax year, in 2019 dollars</li></ul>
               <a class="button" href="/download" data-testid="plan-download"><!-- if:release -->Download <!-- version --><!-- else -->Get the app<!-- end --></a></div>
+            <div class="plan" data-testid="pro-card"><h3>Pro</h3><p>Try it free for 14 days. Buying is coming soon.</p>
+              <ul><li>Test cases written from your API definition</li><li>Your pipeline, set up for you</li><li>API coverage and a history of your runs</li></ul>
+              <a class="button quiet" href="/pricing" data-testid="pricing-link">See what Pro has</a></div>
             <div class="plan"><h3>Commercial license</h3><p>For larger companies.</p>
               <ul><li>Every company that isn’t in the free group</li><li>One download for everyone</li></ul>
               <a class="button quiet" href="/license" data-testid="license-link">Read about the license</a></div>
@@ -136,7 +142,7 @@
           <div class="faq">
             <!-- if:release --><details data-testid="faq-dotnet"><summary data-testid="faq-dotnet-question">Do I need to install .NET?</summary><p>Not for the desktop app. The download has everything in it. The command line runner needs the .NET 10 SDK to install it.</p></details><!-- else --><details data-testid="faq-dotnet"><summary data-testid="faq-dotnet-question">Do I need to install .NET?</summary><p>Not for the desktop app. The first download is on its way.</p></details><!-- end -->
             <details data-testid="faq-postman"><summary data-testid="faq-postman-question">Can I bring my Postman tests?</summary><p>Yes, with their folders, variables, headers, bodies and sign-in. Scripts are not converted. <a href="/import-openapi-and-postman" data-testid="faq-postman-link">See what is imported</a>.</p></details>
-            <details data-testid="faq-send"><summary data-testid="faq-send-question">Does the app send anything by itself?</summary><p>Your tests only run when you press Run, and gets an API definition when you import one from an address. From version 0.3.0, it also asks this website for the number of the newest version when it starts. That request has nothing about you or your projects, and you can <a href="/guide/updates#off" data-testid="faq-updates">switch it off</a>.</p></details>
+            <details data-testid="faq-send"><summary data-testid="faq-send-question">Does the app send anything by itself?</summary><p>Your tests only run when you press Run, and it gets an API definition when you import one from an address. From version 0.3.0, it also asks this website for the number of the newest version when it starts. That request has nothing about you or your projects, and you can <a href="/guide/updates#off" data-testid="faq-updates">switch it off</a>. A change request to the developer goes out only when you press Send request, and you see the exact text first.</p></details>
           </div>
         </div>
       </section>

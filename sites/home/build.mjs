@@ -11,7 +11,7 @@ const art = {
   'many-skies': '<div class="art-skies"><span>61°</span><span>54°</span><span>47°</span><span>38°</span></div>',
   'fetchly-studio': '<div class="art-app"><p><b>GET</b> /pets <i>Passed</i></p><p><b>POST</b> /pets <i>Passed</i></p><p><b>DELETE</b> /pets/7 <i class="bad">Failed</i></p></div>',
   'tdee-fit': '<div class="art-energy"><span></span><span></span><span></span></div>',
-  'construction-estimator': '<svg class="art-plan" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 96V48l62-32 62 32v48zM20 48h124M64 96V68h26v28M164 96V20m-6 6 6-6 6 6m-12 64 6 6 6-6M20 106h124"/></svg>',
+  'bidcarver': '<svg class="art-plan" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 96V48l62-32 62 32v48zM20 48h124M64 96V68h26v28M164 96V20m-6 6 6-6 6 6m-12 64 6 6 6-6M20 106h124"/></svg>',
   'game-starter-kit': '<svg class="art-plan" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8h220v94H10zM85 8v94M157 8v94M48 8v18M48 84v18M121 8v24M121 82v20M194 8v18M194 84v18"/><path d="M48 84C20 64 24 28 40 28c5 0 8 5 8 8 0-3 3-8 8-8 16 0 20 36-8 56zM121 32a25 25 0 1 0 .1 0zM174 84V46a20 20 0 0 1 40 0v38z"/></svg>',
   sportscardle: '<div class="art-cards"><i></i><i></i><i></i><i></i><i></i></div>',
   soon: '<div class="art-soon">?</div>',

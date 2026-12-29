@@ -8,14 +8,16 @@
 
    `disclaimer` appears above the links at the bottom of every page. Say what this project can't promise. `legal` is the part of `sites/home/legal.html` about it, so add that part too. TDEE Fit has no `disclaimer` here, because its pages already have one at the bottom.
 
-   Set `ads` to `false` if the site has little content yet. A site with only `host` and `redirect` sends every visitor to another address.
+   Set `ads` to `false` if the site has little content yet. `fullScreenAds` lists its guides and articles, such as `["/guide"]`, which may show a [full-screen ad](google.md#where-ads-may-be) now and then. A site with only `host` and `redirect` sends every visitor to another address.
 2. Add `index.html`, `404.html`, `icon.svg` and `social.png` (1200 × 630, shown when somebody shares a link). Then run `node scripts/icons.mjs`, which draws `icon-192.png` from `icon.svg`. Browsers and Google use that one, because [Google shows no SVG icons](https://developers.google.com/search/docs/appearance/favicon-in-search). Run it again when an icon changes.
 3. If the main site should list it, add the project to `sites/home/projects.json` and a picture for it to `sites/home/build.mjs`. The tile links to the new site as soon as its folder is named after the project's `id`.
 4. Add the site to the table in [keeping-in-step.md](keeping-in-step.md), and the rule about the website to the `AGENTS.md` of its project.
 
 4. Give its buttons, fields and folded parts a test in `automation/`. See [its README](../automation/README.md). Pages, addresses and links are tested without any change there.
 
-Everything in the folder is published except `site.json`, `build.mjs` and `worker.js`.
+Everything in the folder is published except `site.json`, `build.mjs`, `worker.js` and `logo.svg`.
+
+A site with themes also has a `logo.svg`: the drawing of `icon.svg` with the custom properties of the page as its colors, such as `var(--ink)`. The build puts it beside the name on every page, in place of the picture there, so the logo follows the theme. When the drawing changes, change both files.
 
 ## Pages
 

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Set up CI/CD for API tests | Fetchly App guide</title>
+    <meta name="description" content="Let Fetchly App write the pipeline that runs your API tests in GitHub Actions, GitLab, Azure Pipelines, Bitbucket or Jenkins.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics ci-setup -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to set up CI/CD</h1>
+      <p class="lead">From version 0.3.0, the app writes the file that runs your tests on every change of your code.</p>
+      <p>It is part of <a href="/pricing" data-testid="pro-link">Pro</a>, which you can try free for 14 days. The trial works on your own computer. A build server needs a key, and buying one is coming soon.</p>
+
+      <h2 id="before">Before you start</h2>
+      <p><a href="/guide/projects" data-testid="to-guide-projects">Save your project</a> in the folder of your Git repository. The pipeline runs that file.</p>
+
+      <h2 id="write">Write the pipeline</h2>
+      <ol class="steps">
+        <li>Choose <strong>Tools</strong>, then <strong>Set up CI/CD</strong>.</li>
+        <li>Choose the <strong>Build system</strong>: GitHub Actions, GitLab CI/CD, Azure Pipelines, Bitbucket Pipelines or Jenkins.</li>
+        <li>Choose the <strong>Environment of the build</strong>. The build has to be able to reach its address.</li>
+        <li>To run only some tests, enter their tag. <a href="/guide/options#tags" data-testid="to-guide-options-tags">See how tags work</a>.</li>
+        <li>If you want, choose <strong>Run every night too</strong>. Some build systems also need a schedule on their website. The file then says so.</li>
+        <li>Choose <strong>Save</strong>. The button has the name of the file.</li>
+      </ol>
+      <img class="window" src="/img/guide/ci-setup.webp" width="2160" height="1200" loading="lazy" alt="Set up CI/CD, with the settings on the left and a GitHub Actions file on the right.">
+      <p>The app doesn’t replace a file that it didn’t write. If you have one, choose <strong>Copy the text</strong> and add the steps to yours.</p>
+
+      <h2 id="secrets">Add the secrets</h2>
+      <p>Passwords and tokens never go into the file. Under <strong>Secrets</strong>, the app lists the names that your tests need, and where your build system keeps them.</p>
+      <ol class="steps">
+        <li>Open that place on the website of your build system.</li>
+        <li>Add each name with its value.</li>
+        <li>Commit and push the new file. The first run starts.</li>
+      </ol>
+
+      <h2 id="results">Read the results</h2>
+      <p>The build fails when a test fails. The pipeline keeps an HTML report and a JUnit file, which most build systems show as a list of tests.</p>
+      <p>The build stays on one version of the runner until you change the number, or save the file again with a newer app. <a href="/run-api-tests-in-ci" data-testid="to-run-api-tests-in-ci">See every option of the command line</a>.</p>
+      <!-- guide:next ci-setup -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

@@ -1,16 +1,18 @@
 // Fills in the header, the footer and the menu of the guide, and shows the downloads once there is a release.
+// "runner" in site.json is the version of the command line for build servers. Newer ones need a Pro key, so it stays at 0.2.1 until keys are sold.
 // To announce a release, set "release" in site.json to its version. Until then the pages say that the download is on its way.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { licenseSale } from '../../scripts/license-sale.mjs';
 import { fillDemos } from '../../scripts/demo.mjs';
 
-const links = [['features', 'Features'], ['guide', 'Guide'], ['run-api-tests-in-ci', 'Run in CI']];
+const links = [['features', 'Features'], ['guide', 'Guide'], ['run-api-tests-in-ci', 'Run in CI'], ['pricing', 'Pricing']];
 
 // The guide, in reading order. The app opens these addresses (HelpTopics.cs in o0lp/fetchly-app), so never rename or remove one.
 export const topics = [
   ['guide', 'Getting started', 'Import an API, make a test, sign in and run everything'],
   ['guide/import', 'Import an API', 'OpenAPI, Swagger, Postman and cURL'],
+  ['guide/write-tests', 'Let the app write tests', 'Test cases from your API definition'],
   ['guide/requests', 'Write a request', 'Address, headers, JSON, forms and uploads'],
   ['guide/sign-in', 'Sign in to an API', 'Tokens, passwords, API keys and OAuth'],
   ['guide/checks', 'Add checks', 'Every check type, with examples'],
@@ -18,8 +20,11 @@ export const topics = [
   ['guide/options', 'Data tables, retries and tags', 'Many values, slow systems and groups of tests'],
   ['guide/environments', 'Environments and variables', 'Switch servers and keep secrets out'],
   ['guide/results', 'Run tests and read results', 'Run one or all, and find out why one failed'],
+  ['guide/coverage', 'Coverage and changes', 'What has no test, and what is new in the API'],
+  ['guide/history', 'Run history', 'Tests that newly fail, are unstable or became slow'],
   ['guide/projects', 'Save and organize tests', 'Save, share, reorder, find and copy'],
   ['guide/reports', 'Make a report', 'HTML for people, JUnit for tools'],
+  ['guide/ci-setup', 'Set up CI/CD', 'A pipeline for five build systems'],
   ['run-api-tests-in-ci', 'Run tests in CI', 'The command line and GitHub Actions'],
   ['guide/shortcuts', 'Keyboard shortcuts', 'Work without the mouse'],
   ['guide/updates', 'Update the app', 'Get a newer version, or switch the check off'],
@@ -61,15 +66,19 @@ const footer = `<footer class="band panel" data-testid="site-footer">
           <a href="/whats-new" data-testid="footer-changelog">What’s new</a>
           <a href="https://o0lp.com/contact?about=fetchly-studio&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
+          <a href="/pricing" data-testid="footer-pricing">Pricing</a>
+          <a href="/terms" data-testid="footer-terms">Terms of sale</a>
+          <a href="/refunds" data-testid="footer-refunds">Refund policy</a>
         </nav>
         <!-- shared:footer -->
       </div>
     </footer>`;
 
-export function fill(html, release) {
+export function fill(html, release, runner = release) {
   return html
     .replace(/<!-- if:release -->([\s\S]*?)(?:<!-- else -->([\s\S]*?))?<!-- end -->/g, (_, released, waiting = '') => release ? released : waiting)
     .replaceAll('<!-- version -->', release ?? '')
+    .replaceAll('<!-- runner -->', runner ?? '')
     .replace(/<!-- app:header(?: ([\w-]+))? -->/, (_, current) => header(current, release))
     .replace(/<!-- guide:topics ([\w-]+) -->/, (_, current) => topicMenu(current))
     .replace('<!-- guide:list -->', () => topicList)
@@ -80,7 +89,7 @@ export function fill(html, release) {
 export default async function ({ out, site }) {
   if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/fetchly-studio/site.json must look like 0.2.0, or be null.');
   for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
-    const html = fill(await readFile(join(out, file), 'utf8'), site.release);
+    const html = fill(await readFile(join(out, file), 'utf8'), site.release, site.runner);
     await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-studio')), out));
   }
 }

@@ -28,6 +28,13 @@ const policy = (ads) => ads ? FRAMES
 
 export const headers = (site) => ({ ...SECURITY, 'Content-Security-Policy': policy(site.ads) });
 
+/** Puts logo.svg into the page in place of the picture beside the name. Its colors are the custom properties of the page, so it follows the theme. */
+export function withLogo(html, logo) {
+  const picture = /(<a class="brand"[^>]*>)<img src="\/icon\.svg" alt="" (width="\d+" height="\d+")>/;
+  if (!picture.test(html)) throw new Error('A site with a logo.svg needs <img src="/icon.svg" alt="" width="…" height="…"> beside its name on every page.');
+  return html.replace(picture, (_, link, size) => `${link}${logo.trim().replace('<svg', `<svg aria-hidden="true" data-testid="logo" ${size}`)}`);
+}
+
 /** The contact page, with this site already chosen. */
 export const contactLink = ({ folder, host }) => `https://o0lp.com/contact${host === 'o0lp.com' ? '' : `?about=${folder}`}`;
 
@@ -39,6 +46,9 @@ export function downloadRules({ folder, downloads }) {
   // Builds of other people ask for a file by its version, so it stays after a newer release.
   return [[tag, files], ...Object.entries(older)].flatMap(([release, names]) => names.map((file) => ({ from: `/download/${file}`, to: `https://github.com/${repository}/releases/download/${release}/${file}` })));
 }
+
+/** Only the pages in "fullScreenAds", and those below them, may ever show an ad that fills the screen. See docs/google.md. */
+export const fullScreenAds = (site, path) => (site.fullScreenAds ?? []).some((start) => path === start || path.startsWith(`${start}/`));
 
 function fill(html, { site, config, file }) {
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim();
@@ -63,7 +73,7 @@ function fill(html, { site, config, file }) {
       // The name above the address in Google's results. It reads this from the start page only.
       file === 'index.html' && !/"@type":\s*"WebSite"/.test(html) ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url }).replaceAll('<', '\\u003c')}</script>` : '',
       config.adsensePublisherId && site.ads ? `<meta name="google-adsense-account" content="${config.adsensePublisherId}">` : '',
-      `<script src="/shared/site.js" data-ads="${ads}" defer></script>`,
+      `<script src="/shared/site.js" data-ads="${ads}"${ads && fullScreenAds(site, pagePath(file)) ? ' data-full-screen-ads="true"' : ''} defer></script>`,
       '<script src="/shared/ready.js" type="module"></script>',
     ].filter(Boolean).join('\n    ');
   };
@@ -108,7 +118,7 @@ export async function build() {
       continue;
     }
 
-    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs', 'worker.js'].includes(relative(source, path)) });
+    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs', 'worker.js', 'logo.svg'].includes(relative(source, path)) });
     // A site can make some of its own files, such as guides from Markdown.
     if (existsSync(join(source, 'build.mjs'))) await (await import(pathToFileURL(join(source, 'build.mjs')).href)).default({ source, out, root, site, sites, config });
 
@@ -125,9 +135,11 @@ export async function build() {
     if (rules.length) await writeFile(join(out, '_redirects'), rules.map(({ from, to }) => `${from} ${to} 302\n`).join(''));
 
     const files = (await readdir(out, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => relative(out, join(entry.parentPath, entry.name)));
+    const logo = existsSync(join(source, 'logo.svg')) ? await readFile(join(source, 'logo.svg'), 'utf8') : '';
     const pages = [];
     for (const file of files.filter((name) => name.endsWith('.html')).sort()) {
-      const before = await readFile(join(out, file), 'utf8');
+      const written = await readFile(join(out, file), 'utf8');
+      const before = logo ? withLogo(written, logo) : written;
       const html = fill(before, { site, config, file });
       await writeFile(join(out, file), html);
       const page = { file, path: pagePath(file), html };

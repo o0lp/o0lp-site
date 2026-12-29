@@ -40,8 +40,8 @@
     "action": "See the calculator"
   },
   {
-    "id": "construction-estimator", "group": "apps", "name": "Construction Estimator", "kind": "Desktop app",
-    "text": "Price anything from a handyman visit to a multi-million-dollar building. Measure drawings, keep the quote behind every cost, and print a proposal. Free for smaller companies.",
+    "id": "bidcarver", "group": "apps", "name": "Bidcarver", "kind": "Desktop app",
+    "text": "Price anything from a handyman visit to a multi-million-dollar building. Measure drawings, keep the quote behind every cost, and make the bid, change orders and invoices. Free for smaller companies.",
     "action": "See the estimator"
   },
   {

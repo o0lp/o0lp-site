@@ -1,16 +1,1 @@
-{
-  "host": "construction-estimator.o0lp.com",
-  "name": "Construction Estimator",
-  "ads": true,
-  "themeColor": "#123f97",
-  "legal": "construction-estimator",
-  "disclaimer": "The app does arithmetic with your numbers. An estimate is not a guarantee of what work will cost, and the app doesn’t check codes, wages or taxes. Have a qualified person check it before you bid, sign or order.",
-  "release": "0.1.1",
-  "downloads": {
-    "repository": "o0lp/o0lp-site",
-    "tag": "construction-estimator-0.1.1",
-    "files": ["ConstructionEstimator-windows-x64.zip", "ConstructionEstimator-macos-apple-silicon.zip", "ConstructionEstimator-macos-intel.zip", "ConstructionEstimator-linux-x64.tar.gz", "SHA256SUMS.txt"]
-  },
-  "licenseSales": null,
-  "licenseEmail": null
-}
+{ "host": "construction-estimator.o0lp.com", "redirect": "bidcarver.com" }

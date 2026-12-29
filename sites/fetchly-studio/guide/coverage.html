@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>See API test coverage and changes | Fetchly App guide</title>
+    <meta name="description" content="See which operations and responses of an API have no test in Fetchly App, and update a workspace to a newer OpenAPI definition.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics coverage -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to see what is tested and what changed</h1>
+      <p class="lead">From version 0.3.0, the app compares your tests with the API definition, and the definition with a newer one.</p>
+      <p>It is part of <a href="/pricing" data-testid="pro-link">Pro</a>, which you can try free for 14 days. Buying it is coming soon.</p>
+
+      <h2 id="coverage">See what has no test</h2>
+      <ol class="steps">
+        <li><a href="/guide/import" data-testid="to-guide-import">Import an API definition</a> and add some tests.</li>
+        <li>Choose <strong>Tools</strong>, then <strong>API coverage and changes</strong>.</li>
+        <li>Read the first line. It says how many operations have a test, and how many documented responses a test expects.</li>
+        <li>Look at <strong>Without a test</strong> and <strong>With responses that no test expects</strong>.</li>
+        <li>To fill the gaps, choose <strong>Write tests for these</strong>. <a href="/guide/write-tests" data-testid="to-guide-write-tests">See what the app writes</a>.</li>
+      </ol>
+      <img class="window" src="/img/guide/coverage.webp" width="2160" height="1200" loading="lazy" alt="Two of five operations have a test. Three operations are listed without one.">
+      <p>The numbers say what your tests expect. They don’t say whether the tests pass. A test that is switched off doesn’t count.</p>
+
+      <h2 id="changes">Take over a newer version of the API</h2>
+      <ol class="steps">
+        <li>On the same page, enter the <strong>URL of the newer definition</strong> and choose <strong>Compare with URL</strong>, or choose <strong>Compare with a file</strong>.</li>
+        <li>Read the list of added, changed and removed operations, and the tests that call them.</li>
+        <li>Choose <strong>Take over this version</strong>.</li>
+        <li>Run the collection, and write tests for the new operations.</li>
+      </ol>
+      <p>No test is lost, also when its operation was removed. Schema checks that you didn’t edit are updated. Nothing changes until you choose the button.</p>
+      <!-- guide:next coverage -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

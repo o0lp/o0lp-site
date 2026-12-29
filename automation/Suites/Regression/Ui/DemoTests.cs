@@ -8,10 +8,10 @@ public sealed class DemoTests : BrowserTest
     [TestCase("fetchly-studio", "chain", "job-chain")]
     [TestCase("fetchly-studio", "data-table", "job-table")]
     [TestCase("fetchly-studio", "curl", "job-curl")]
-    [TestCase("construction-estimator", "tour")]
-    [TestCase("construction-estimator", "takeoff")]
-    [TestCase("construction-estimator", "sources")]
-    [TestCase("construction-estimator", "revisions")]
+    [TestCase("bidcarver", "tour")]
+    [TestCase("bidcarver", "takeoff")]
+    [TestCase("bidcarver", "sources")]
+    [TestCase("bidcarver", "revisions")]
     public async Task A_demo_plays_and_each_chapter_jumps_to_its_moment(string site, string demo, string? tab = null)
     {
         // Otherwise the first demo starts by itself.
