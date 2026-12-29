@@ -106,6 +106,31 @@ test('ads load only on pages that allow them', async ({ page }) => {
   expect(await visit(page, { ads: true, path: '/privacy' })).not.toContain(ADS);
 });
 
+test('only guides and articles can show a full-screen ad, and never before a download', async ({ page }) => {
+  // Google opens one from a link without this attribute.
+  const open = page.locator('a[href]:not([data-google-vignette="false"])');
+  for (const [folder, path] of [['home', '/'], ['tdee-fit', '/'], ['softly', '/'], ['fetchly-studio', '/download'], ['construction-estimator', '/']]) {
+    expect(await visit(page, { ads: true, folder, path }), `${folder}${path}`).toContain(ADS);
+    await expect(open, `${folder}${path}`).toHaveCount(0);
+  }
+  for (const [folder, path] of [['tdee-fit', '/help'], ['softly', '/docs/getting-started'], ['fetchly-studio', '/guide/import'], ['construction-estimator', '/guide'], ['construction-estimator', '/guide/bid']]) {
+    expect(await visit(page, { ads: true, folder, path }), `${folder}${path}`).toContain(ADS);
+    expect(await open.count(), `${folder}${path}`).toBeGreaterThan(0);
+    await expect(page.locator('a[href*="/download"]:not([data-google-vignette="false"])'), `${folder}${path}`).toHaveCount(0);
+  }
+});
+
+test('a link that a script adds later can’t open a full-screen ad either', async ({ page }) => {
+  await visit(page, { ads: true });
+  const mark = await page.evaluate(() => {
+    const link = Object.assign(document.createElement('a'), { href: '#later', textContent: 'Later' });
+    document.body.append(link);
+    link.click();
+    return link.dataset.googleVignette;
+  });
+  expect(mark).toBe('false');
+});
+
 test('Google can check that the ads are ours', async ({ page, request }) => {
   const { adsensePublisherId: id } = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
   expect(id).toMatch(/^ca-pub-\d{16}$/);

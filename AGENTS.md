@@ -11,7 +11,7 @@ This public repository holds o0lp.com, the sites on its subdomains, fetchlystudi
 - Say only what is true of a project today. Check its repository before you describe it.
 - When a project changes, its site changes too. Follow [docs/keeping-in-step.md](docs/keeping-in-step.md), and keep its table complete.
 - Keep analytics and ads in `shared/site.js`. Europe must be asked first, and automated browsers must never be counted or see ads. `tests/privacy.spec.js` checks both.
-- Ads must never annoy visitors or block what a page says. Follow [Where ads may be](docs/google.md#where-ads-may-be).
+- Ads must never annoy visitors or block what a page says. They go at the edges, never in the middle of a page, and only guides and articles may show a full-screen one now and then. Follow [Where ads may be](docs/google.md#where-ads-may-be).
 - An account is always optional, no page asks for one, and it never holds anything about food, body or training. Read [docs/accounts.md](docs/accounts.md) before you change `server/` or `account.js` of TDEE Fit.
 - Set `"ads": false` for a site without real content. AdSense doesn't allow ads on it.
 - Feedback goes through the one form at o0lp.com/contact. Never publish the owner's email address or put it in a file, and never send the form from a test. See [docs/sites.md](docs/sites.md#contact-form).

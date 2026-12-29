@@ -1,1 +1,1 @@
-{ "host": "fetchly.o0lp.com", "name": "Fetchly", "ads": true, "themeColor": "#a9dcff", "legal": "packages", "disclaimer": "Provided as is, without a warranty. Send requests only to APIs that you have permission to test." }
+{ "host": "fetchly.o0lp.com", "name": "Fetchly", "ads": true, "fullScreenAds": ["/docs"], "themeColor": "#a9dcff", "legal": "packages", "disclaimer": "Provided as is, without a warranty. Send requests only to APIs that you have permission to test." }

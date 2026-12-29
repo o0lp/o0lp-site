@@ -2,6 +2,7 @@
   "host": "fetchlystudio.com",
   "name": "Fetchly App",
   "ads": true,
+  "fullScreenAds": ["/guide", "/import-openapi-and-postman", "/run-api-tests-in-ci"],
   "themeColor": "#0b2429",
   "legal": "fetchly-app",
   "disclaimer": "Test only APIs that you have permission to test. A run sends real requests, and a pass doesn’t prove that an API is correct or secure.",
