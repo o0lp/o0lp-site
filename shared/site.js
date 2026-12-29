@@ -8,7 +8,9 @@
   const CONSENT_REGIONS = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
 
   const script = document.currentScript;
-  const live = /(^|\.)o0lp\.com$/.test(location.hostname);
+  // Our domains. A cookie can't be shared between them, so each has its own privacy choice and its own Analytics cookies.
+  const domain = ['o0lp.com', 'bidcarver.com', 'sportscardle.com'].find((name) => location.hostname === name || location.hostname.endsWith(`.${name}`));
+  const live = Boolean(domain);
   const ads = script.dataset.ads === 'true' && PUBLISHER_ID !== '';
 
   // Google tells the region from the visitor's address, which a page can't see. The time zone decides only whether to ask first.
@@ -16,10 +18,10 @@
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
   const askFirst = !zone || /^(Etc\/|UTC|GMT|Europe\/|Arctic\/|Atlantic\/(Azores|Canary|Faroe|Faeroe|Madeira|Reykjavik)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\/(Mayotte|Reunion))/.test(zone);
 
-  // One answer covers every subdomain.
+  // One answer covers every subdomain of a domain.
   const readChoice = () => document.cookie.match(/(?:^|; )o0lp_privacy=(granted|denied)/)?.[1];
   const saveChoice = (choice) => {
-    document.cookie = `o0lp_privacy=${choice}; path=/; max-age=15552000; samesite=lax${live ? '; domain=o0lp.com; secure' : ''}`;
+    document.cookie = `o0lp_privacy=${choice}; path=/; max-age=15552000; samesite=lax${live ? `; domain=${domain}; secure` : ''}`;
   };
   const choice = readChoice();
   const refused = choice === 'denied' || (!choice && navigator.globalPrivacyControl === true);
@@ -46,7 +48,7 @@
     for (const name of (script.dataset.ignore ?? '').split(' ').filter(Boolean)) address.searchParams.delete(name);
     // What a site hands over to the contact form is for the form only.
     address.hash = '';
-    gtag('config', ANALYTICS_ID, { page_location: address.href, cookie_domain: 'o0lp.com', allow_google_signals: false });
+    gtag('config', ANALYTICS_ID, { page_location: address.href, cookie_domain: domain, allow_google_signals: false });
     load(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`);
   }
 
@@ -80,7 +82,7 @@
   function forgetAnalytics() {
     for (const name of document.cookie.split('; ').map((cookie) => cookie.split('=')[0]).filter((name) => /^_ga/.test(name))) {
       document.cookie = `${name}=; path=/; max-age=0`;
-      document.cookie = `${name}=; path=/; max-age=0; domain=o0lp.com`;
+      document.cookie = `${name}=; path=/; max-age=0; domain=${domain}`;
     }
   }
 
