@@ -42,7 +42,8 @@ The [Live sites](../.github/workflows/live-sites.yml) workflow runs the live sui
 - A new site or project joins the check that it is up by itself. Give it a test in `Live/LiveSites.cs` when it does more than show pages.
 - Keep each test quick. It may not save, send or finish anything, and may ask code with a daily limit only a few times. See [Costs and limits](../docs/costs.md).
 - Test what a visitor came for, not wording or looks. A false alarm teaches people to ignore the next one.
-- A brand new site can cause one false alarm, when a run starts between its merge and its deployment.
+- While a merge is being published, the check waits for up to 25 minutes, so that it doesn’t look for what isn’t online yet. It doesn’t run on pull requests. To try a change to these tests, start the workflow by hand on your branch.
+- A site from another repository that moves can still cause a false alarm, until its new address is in `projects.json` here.
 
 ## What coverage means
 
