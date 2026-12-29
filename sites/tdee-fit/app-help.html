@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TDEE Fit app guide: every feature, step by step</title>
-    <meta name="description" content="Step-by-step help for the TDEE Fit app: log food, workouts, mood and sleep, plan meals, set a goal, use Apple Health, and save a copy.">
+    <meta name="description" content="Step-by-step help for the TDEE Fit app: log food, workouts, mood and sleep, plan meals, set a goal, use Apple Health, and save a copy of your diary.">
     <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <!-- shared:head -->
@@ -26,360 +26,517 @@
       <p class="lead">Every feature of the app for iPhone, iPad, Mac and Apple Watch, step by step.</p>
       <p data-testid="app-status">The app is <a href="/app" data-testid="to-app">not in the App Store yet</a>. For the calculator on this site, read <a href="/help" data-testid="to-help">its own guide</a>.</p>
       <nav class="contents" aria-label="On this page" data-testid="contents">
-        <a href="#start" data-testid="contents-start">Start</a>
-        <a href="#what-you-track" data-testid="contents-what-you-track">Choose what you track</a>
-        <a href="#log-food" data-testid="contents-log-food">Log food</a>
-        <a href="#barcode" data-testid="contents-barcode">Look up a barcode</a>
-        <a href="#vitamins-and-minerals" data-testid="contents-vitamins-and-minerals">See vitamins and minerals</a>
-        <a href="#meal-plan" data-testid="contents-meal-plan">Plan your meals</a>
-        <a href="#recipes" data-testid="contents-recipes">Use recipes</a>
-        <a href="#shopping-list" data-testid="contents-shopping-list">Use the shopping list</a>
-        <a href="#workouts" data-testid="contents-workouts">Log a workout</a>
-        <a href="#training-plans" data-testid="contents-training-plans">Follow a training plan</a>
-        <a href="#training-stats" data-testid="contents-training-stats">Read your training stats</a>
-        <a href="#profile-card" data-testid="contents-profile-card">Make a profile card</a>
-        <a href="#weight" data-testid="contents-weight">Log your weight</a>
-        <a href="#goal" data-testid="contents-goal">Set a goal</a>
-        <a href="#talk-to-a-professional" data-testid="contents-talk-to-a-professional">Talk to a professional</a>
-        <a href="#learn-from-your-log" data-testid="contents-learn-from-your-log">Learn from your own log</a>
-        <a href="#measurements" data-testid="contents-measurements">Measure your body</a>
-        <a href="#mood" data-testid="contents-mood">Log your mood and energy</a>
-        <a href="#sleep" data-testid="contents-sleep">Follow your sleep</a>
-        <a href="#heart-rate" data-testid="contents-heart-rate">Follow your heart rate</a>
-        <a href="#5-km-time" data-testid="contents-5-km-time">Follow your 5 km time</a>
-        <a href="#insights" data-testid="contents-insights">See what your numbers say</a>
-        <a href="#progress-pictures" data-testid="contents-progress-pictures">Take progress pictures</a>
-        <a href="#apple-health" data-testid="contents-apple-health">Connect Apple Health</a>
-        <a href="#apple-watch" data-testid="contents-apple-watch">Use the Apple Watch</a>
-        <a href="#widgets" data-testid="contents-widgets">Add a widget</a>
-        <a href="#reminders" data-testid="contents-reminders">Set reminders</a>
-        <a href="#themes-and-points" data-testid="contents-themes-and-points">Themes and points</a>
-        <a href="#achievements" data-testid="contents-achievements">Earn and share badges</a>
-        <a href="#another-device" data-testid="contents-another-device">Save a copy, or use another device</a>
-        <a href="#your-data" data-testid="contents-your-data">Export or delete your data</a>
-        <a href="#rating" data-testid="contents-rating">Turn off the question for a rating</a>
-        <a href="#problems" data-testid="contents-problems">When something doesn’t work</a>
+<!-- guide:contents -->
+<a href="#start" data-testid="contents-start">Start</a>
+<a href="#what-you-track" data-testid="contents-what-you-track">Choose what you track</a>
+<a href="#help" data-testid="contents-help">Choose how much help you see</a>
+<a href="#glossary" data-testid="contents-glossary">Look up a word</a>
+<a href="#log-food" data-testid="contents-log-food">Log food</a>
+<a href="#barcode" data-testid="contents-barcode">Look up a barcode</a>
+<a href="#vitamins-and-minerals" data-testid="contents-vitamins-and-minerals">See vitamins and minerals</a>
+<a href="#meal-plan" data-testid="contents-meal-plan">Plan your meals</a>
+<a href="#recipes" data-testid="contents-recipes">Use recipes</a>
+<a href="#shopping-list" data-testid="contents-shopping-list">Use the shopping list</a>
+<a href="#workouts" data-testid="contents-workouts">Log a workout</a>
+<a href="#exercises" data-testid="contents-exercises">Learn how to do an exercise</a>
+<a href="#kinds-of-cardio" data-testid="contents-kinds-of-cardio">Choose a kind of cardio</a>
+<a href="#training-plans" data-testid="contents-training-plans">Follow a training plan</a>
+<a href="#training-stats" data-testid="contents-training-stats">Read your training stats</a>
+<a href="#profile-card" data-testid="contents-profile-card">Make a profile card</a>
+<a href="#weight" data-testid="contents-weight">Log your weight</a>
+<a href="#goal" data-testid="contents-goal">Set a goal</a>
+<a href="#talk-to-a-professional" data-testid="contents-talk-to-a-professional">Talk to a professional</a>
+<a href="#learn-from-your-log" data-testid="contents-learn-from-your-log">Learn from your own log</a>
+<a href="#measurements" data-testid="contents-measurements">Measure your body</a>
+<a href="#mood" data-testid="contents-mood">Log your mood and energy</a>
+<a href="#sleep" data-testid="contents-sleep">Follow your sleep</a>
+<a href="#heart-rate" data-testid="contents-heart-rate">Follow your heart rate</a>
+<a href="#5-km-time" data-testid="contents-5-km-time">Follow your 5 km time</a>
+<a href="#insights" data-testid="contents-insights">See what your numbers say</a>
+<a href="#trends-and-forecasts" data-testid="contents-trends-and-forecasts">See trends and forecasts</a>
+<a href="#progress-pictures" data-testid="contents-progress-pictures">Take progress pictures</a>
+<a href="#coach-report" data-testid="contents-coach-report">Make a report for a coach</a>
+<a href="#apple-health" data-testid="contents-apple-health">Connect Apple Health</a>
+<a href="#apple-watch" data-testid="contents-apple-watch">Use the Apple Watch</a>
+<a href="#widgets" data-testid="contents-widgets">Add a widget</a>
+<a href="#reminders" data-testid="contents-reminders">Set reminders</a>
+<a href="#plus-and-pro" data-testid="contents-plus-and-pro">See what Plus and Pro have</a>
+<a href="#themes-and-points" data-testid="contents-themes-and-points">Themes and points</a>
+<a href="#achievements" data-testid="contents-achievements">Earn and share badges</a>
+<a href="#rating" data-testid="contents-rating">Turn off the question for a rating</a>
+<a href="#another-device" data-testid="contents-another-device">Save a copy, or use another device</a>
+<a href="#your-data" data-testid="contents-your-data">Export or delete your data</a>
+<a href="#problems" data-testid="contents-problems">When something doesn’t work</a>
+<!-- /guide -->
       </nav>
-      <h2 id="start">Start</h2>
-      <ol>
-        <li>Open the app. If you use Apple Health, tap <strong>Fill in from Apple Health</strong> and choose what the app may read.</li>
-        <li>Fill in <strong>Units</strong>, <strong>Birthday</strong>, <strong>Gender</strong>, <strong>Height</strong>, <strong>A typical week</strong> and <strong>Weight</strong>.</li>
-        <li>Read the sentence that starts with <strong>I’m 18 or older</strong>, and turn it on if it is true for you.</li>
-        <li>Tap <strong>Calculate my TDEE</strong>.</li>
-        <li>Choose what you would like to track, or tap <strong>Skip</strong>. You can change it at any time.</li>
-      </ol>
-      <p>The app has five pages: <strong>Today</strong>, <strong>Meals</strong>, <strong>Workouts</strong>, <strong>Progress</strong> and <strong>More</strong>. <strong>Meals</strong> and <strong>Workouts</strong> are gone when you don’t track them. Your estimate is under <strong>More</strong>, then <strong>Your TDEE</strong>. Change a detail under <strong>Your details</strong>.</p>
-      <p>Do you have a new phone and a saved copy? Tap <strong>Restore from a copy</strong> on the first page.</p>
-      <h2 id="what-you-track">Choose what you track</h2>
-      <p>The app shows only what you want. Food, weight and workouts are on at the start. Measurements, mood, sleep, heart rate, 5 km time and progress pictures are off until you turn them on.</p>
-      <ol>
-        <li>Open <strong>More</strong>, then <strong>What you track</strong>.</li>
-        <li>Turn each part on or off. What is off disappears from every page, the reminders, the widgets and the watch. Nothing is deleted, and it comes back when you turn it on again.</li>
-        <li>For measurements and mood, also choose the single items.</li>
-      </ol>
-      <p><strong>To add your own,</strong> such as water, steps, pain or a walk, tap <strong>Add your own</strong>. Give it a name, and choose whether it is a number, 1 to 10, yes or no, or a time. Then choose how often you want to log it. It shows up in the check-in on <strong>Today</strong>. To change or delete it, tap the pencil beside it.</p>
-      <p><strong>To change the order,</strong> tap <strong>Order of Today</strong> or <strong>Order of Progress</strong>, and move the cards with the arrows.</p>
-      <p>Advice to talk to a doctor can’t be turned off.</p>
-      <h2 id="log-food">Log food</h2>
-      <ol>
-        <li>On <strong>Today</strong>, tap <strong>+</strong> at the top, or the plus next to a meal.</li>
-        <li>Type a food, such as “oats”. Short words work best. It searches without internet.</li>
-        <li>Tap the food. Choose a <strong>Measure</strong>, such as one cup or grams, and how many.</li>
-        <li>Tap <strong>Log</strong>.</li>
-      </ol>
-      <p><strong>Eat again</strong> lists what you logged lately. The plus next to a food logs the same amount at once.</p>
-      <p>Two more ways:</p>
-      <ul>
-        <li><strong>Add a food from its label</strong> keeps a food of your own. Leave a box empty if the label doesn’t say.</li>
-        <li><strong>Only calories</strong> logs a number, for example for a restaurant meal.</li>
-      </ul>
-      <p><strong>To change or delete something,</strong> tap it. After you delete, <strong>Undo</strong> stays at the bottom for ten seconds.</p>
-      <p>At the end of the day, turn on <strong>Everything I ate is here</strong>. Averages use only the days that you mark.</p>
-      <h2 id="barcode">Look up a barcode</h2>
-      <ol>
-        <li>Tap <strong>+</strong>, then <strong>Look up a barcode</strong>.</li>
-        <li>Hold the camera over the barcode, or type the digits under it and tap <strong>Look it up</strong>.</li>
-        <li>Check the numbers against the package, choose the amount and tap <strong>Log</strong>.</li>
-      </ol>
-      <p>This needs internet. Products come from <a href="https://world.openfoodfacts.org" data-testid="open-food-facts">Open Food Facts</a>, a free database that volunteers write. Only the barcode is sent there. If a product is missing, use <strong>Add a food from its label</strong>. The Mac has no camera scanner, so type the digits.</p>
-      <h2 id="vitamins-and-minerals">See vitamins and minerals</h2>
-      <ol>
-        <li>On <strong>Today</strong>, tap <strong>Vitamins and minerals</strong> under the label.</li>
-        <li>Choose <strong>This day</strong> or <strong>Average of 7 days</strong>. The average uses days that you marked as complete.</li>
-      </ol>
-      <p>“At least” means that some of your foods don’t list this nutrient, so you probably had more. A low number is not a deficiency. Only a doctor can find one.</p>
-      <h2 id="meal-plan">Plan your meals</h2>
-      <ol>
-        <li>Open <strong>Meals</strong>, then <strong>Plan</strong>.</li>
-        <li>Tap <strong>Your choices</strong>. Set your diet, your allergies, your cooking time and for how many people you shop. Tap <strong>Save</strong>.</li>
-        <li>Tap <strong>Plan the next 7 days</strong>.</li>
-      </ol>
-      <ul>
-        <li><strong>Swap a meal:</strong> tap the two arrows next to it. The best fit is first.</li>
-        <li><strong>Keep a meal:</strong> tap the lock. A new plan leaves it as it is.</li>
-        <li><strong>Log a planned meal:</strong> on <strong>Today</strong>, tap <strong>I ate this</strong>.</li>
-      </ul>
-      <p>If no plan fits, the app says which choice is in the way. It never puts a food on your plan that you said you can’t eat.</p>
-      <p><strong>Allergies:</strong> the app leaves out ingredients that are known for them. Packages differ and can have traces, so always read the label.</p>
-      <h2 id="recipes">Use recipes</h2>
-      <ol>
-        <li>Open <strong>Meals</strong>, then <strong>Recipes</strong>. Pick a meal, or search for a name or an ingredient.</li>
-        <li>Open a recipe and set the <strong>Servings</strong>. The ingredients follow.</li>
-        <li>Tap the button at the bottom to log it.</li>
-      </ol>
-      <p>The heart keeps a favorite, and the planner uses it more often. <strong>Add your own recipe</strong> works out the nutrients from its ingredients. The app can’t tell what your own foods contain, so with an allergy set, it leaves those recipes out of plans.</p>
-      <h2 id="shopping-list">Use the shopping list</h2>
-      <ol>
-        <li>Make a plan first.</li>
-        <li>Open <strong>Meals</strong>, then <strong>Shopping</strong>. The list is sorted by aisle.</li>
-        <li>Tap what you have. <strong>Share the list</strong> sends the rest to someone else.</li>
-      </ol>
-      <p>A new plan starts a new list.</p>
-      <h2 id="workouts">Log a workout</h2>
-      <ol>
-        <li>Open <strong>Workouts</strong>. Tap <strong>Start</strong> for the next workout of your plan, or <strong>Empty workout</strong>.</li>
-        <li>In an empty workout, tap <strong>Add exercise</strong>. Search for a name, a muscle or equipment. There are 152 exercises.</li>
-        <li>Enter the weight and the reps of a set. Runs count distance and time, and holds such as a plank count seconds.</li>
-        <li>Tap the box at the end of the row when the set is done. The rest timer starts at the top. <strong>+30 s</strong> gives you more time, and <strong>Skip</strong> ends it.</li>
-        <li>Tap <strong>Finish workout</strong>. Only sets with a tick are saved.</li>
-      </ol>
-      <ul>
-        <li><strong>Reps left:</strong> after a set, you can note how many more you could have done. It makes the estimates better.</li>
-        <li><strong>Warm-ups and drop sets:</strong> tap the number of a set to change its kind or remove it. In the menu of an exercise, <strong>Add warm-up sets</strong> works them out from your weight.</li>
-        <li><strong>Rest:</strong> the same menu has <strong>Rest between sets</strong>, and moves or removes the exercise.</li>
-        <li><strong>Plates:</strong> for a barbell, <strong>Plates</strong> shows what goes on each side. Choose the weight of your bar there.</li>
-        <li><strong>An exercise that is missing:</strong> tap <strong>Add your own exercise</strong> in the list, and choose what it counts and which muscles it trains.</li>
-      </ul>
-      <p>You can close the app in the middle of a workout and go on later. The timer makes no sound and sends no notification, so keep the page open to see it.</p>
-      <p><strong>To change, repeat or delete a workout,</strong> tap it under <strong>Last workouts</strong> or <strong>Every workout</strong>. A deleted one comes back with <strong>Undo</strong>.</p>
-      <p>Workouts don’t add calories to your target, because the activity level in your details already counts them. They are not sent to Apple Health, and you can’t log them on the watch.</p>
-      <h2 id="training-plans">Follow a training plan</h2>
-      <ol>
-        <li>Open <strong>Workouts</strong>, then <strong>Plans</strong>. There are eight, from a first plan with machines to one for the 1000 pound club, and one without equipment.</li>
-        <li>Open a plan to see its workouts. Tap <strong>Follow this plan</strong>.</li>
-        <li>Read the advice, then tap <strong>I understand</strong>.</li>
-      </ol>
-      <p>The next workout is now at the top of <strong>Workouts</strong>. It chooses the weights from how the last ones went, and says why next to each exercise:</p>
-      <ul>
-        <li>When you did every rep, the weight or the reps go up a little.</li>
-        <li>When you missed reps, it stays the same. After three times, or after more than three weeks away, it goes down by about 10%.</li>
-        <li>The plan for the 1000 pound club has heavy and light weeks instead.</li>
-      </ul>
-      <p>You can always change a weight. Take a lighter one when something feels wrong. <strong>Leave out this workout</strong> goes to the next one, and <strong>Stop this plan</strong> is on the page of the plan. Your workouts stay.</p>
-      <p><strong>Your own workout:</strong> tap <strong>Make your own workout</strong>, give it a name, and add exercises with their sets and reps. Tap its name to change or delete it.</p>
-      <h2 id="training-stats">Read your training stats</h2>
-      <p>Open <strong>Workouts</strong>, then <strong>Stats</strong>. There are nine pages, and each has its own look.</p>
-      <ul>
-        <li><strong>1000 pound club:</strong> your best squat, bench press and deadlift with a barbell, added up. Only weights that you really lifted count. The estimate from your other sets is shown apart from it.</li>
-        <li><strong>Strength:</strong> what you could lift once, how fast that changes, and when you could reach a goal. Set one under <strong>Your goal</strong>.</li>
-        <li><strong>Month by month:</strong> your heaviest squat, bench press and deadlift of each month. Only what you really lifted counts.</li>
-        <li><strong>Records:</strong> each time you beat yourself.</li>
-        <li><strong>Volume:</strong> weight and sets for each week.</li>
-        <li><strong>Muscles:</strong> how many sets each muscle got, also on a figure.</li>
-        <li><strong>Rhythm:</strong> weeks in a row and your usual days.</li>
-        <li><strong>Effort:</strong> how many reps, how heavy, and how many reps you had left.</li>
-        <li><strong>Body and food:</strong> strength for your weight, and what you eat on training days and rest days.</li>
-      </ul>
-      <p><strong>To change the look of a page,</strong> tap the palette at the top and choose a theme. The look that a page starts with is free there. Other themes show up once you have unlocked them.</p>
-      <p>What you could lift once is worked out from sets of up to ten reps. It is an estimate, so don’t load the bar with it without a spotter or safety bars.</p>
-      <h2 id="profile-card">Make a profile card</h2>
-      <ol>
-        <li>Open <strong>Workouts</strong> and tap <strong>Your profile card</strong>.</li>
-        <li>Enter a name or nickname, if you want one. Choose a look and up to six numbers.</li>
-        <li>Turn <strong>1000 pound club</strong> on or off. Before you are in it, the card shows how far you are.</li>
-        <li>Tap <strong>Share this card</strong> to send it as a picture or save it.</li>
-      </ol>
-      <p>Nothing leaves your device until you share it. Everybody who gets the picture sees what is on it. Your body weight is only on it when you turn it on.</p>
-      <h2 id="weight">Log your weight</h2>
-      <ol>
-        <li>Open <strong>Progress</strong> and tap <strong>Log weight</strong>.</li>
-        <li>Enter the number, change the day if you need to, and tap <strong>Save</strong>.</li>
-      </ol>
-      <p>The dots are your readings, and the line is the trend. Follow the line. A single day says little. The same time of day works best.</p>
-      <h2 id="goal">Set a goal</h2>
-      <ol>
-        <li>Open <strong>More</strong>, then <strong>Your goal</strong>.</li>
-        <li>Choose <strong>Lose weight</strong>, <strong>Stay at my weight</strong> or <strong>Gain weight</strong>.</li>
-        <li>Enter a <strong>Goal weight</strong> and choose a <strong>Pace</strong>.</li>
-        <li>Read what it means, then tap <strong>Save this goal</strong>.</li>
-        <li>To lose or gain, the app asks you to talk to a professional first. Tap <strong>I understand, save it</strong>, or <strong>Go back</strong>.</li>
-      </ol>
-      <p>If a goal isn’t suitable, the app says why and doesn’t save it. The limits are explained <a href="/app" data-testid="limits-link">on the app’s page</a>. No doctor or dietitian has reviewed them yet, so talk to one first if you have a medical condition or have or had an eating disorder.</p>
-      <h2 id="talk-to-a-professional">Talk to a professional</h2>
-      <p>No doctor or dietitian has reviewed the app. It works with averages and knows nothing about your health. Talk to a doctor or registered dietitian before you change what you eat, above all if:</p>
-      <ul>
-        <li>you have a medical condition, such as diabetes, or a disease of the heart, kidneys, liver or thyroid</li>
-        <li>you take medicine, above all for blood sugar, blood pressure or weight</li>
-        <li>you have or had an eating disorder, or food and weight worry you a lot</li>
-        <li>you are pregnant, breastfeeding or trying to become pregnant, which the app isn’t made for</li>
-        <li>you had surgery on your stomach or bowel, are over 65, or train very hard</li>
-        <li>you want to start lifting and haven’t trained for a long time, or have an injury, pain or a problem with your heart, joints or blood pressure</li>
-        <li>you have a food allergy</li>
-        <li>your weight changes and you don’t know why</li>
-      </ul>
-      <p><strong>Stop and get medical help</strong>, also in a workout, if you faint, feel dizzy or very weak, or have chest pain or an irregular heartbeat. In an emergency, call your local emergency number.</p>
-      <p>In the United States, you can <a href="https://findanrd.eatright.org/" data-testid="find-dietitian">find a registered dietitian</a>, and <a href="https://www.nationaleatingdisorders.org/get-help/" data-testid="eating-disorder-help">get help with an eating disorder</a>. In the app, this is under <strong>More</strong>, then <strong>Talk to a professional</strong>.</p>
-      <p>The app shows a warning when your log shows a very fast loss, a weight below the healthy range, or very little food. No warning doesn’t mean that all is well.</p>
-      <h2 id="learn-from-your-log">Learn from your own log</h2>
-      <p>A formula is a guess. Your log can tell more. After 21 complete days out of 28 and at least eight weights, <strong>What your own log says</strong> on the page <strong>Progress</strong> shows how many calories you seem to use.</p>
-      <ol>
-        <li>Mark each day as complete when you logged everything.</li>
-        <li>When the number appears, tap <strong>Use … for my target</strong> if you want it.</li>
-        <li><strong>Go back to the formula</strong> undoes that.</li>
-      </ol>
-      <p>Forgotten food makes the number too low, so it is only a suggestion.</p>
-      <h2 id="measurements">Measure your body</h2>
-      <ol>
-        <li>Turn on <strong>Body measurements</strong> under <a href="#what-you-track" data-testid="track-measurements">What you track</a>, and choose the places.</li>
-        <li>Once a week, <strong>Today</strong> shows <strong>Measurements</strong>. Tap it. On <strong>Progress</strong>, the button is <strong>Measure now</strong>.</li>
-        <li>Enter the numbers. The gray number is your last one. Leave out what you don’t want to measure.</li>
-        <li>Tap the question mark beside a place to read where to hold the tape.</li>
-        <li>Tap <strong>Save</strong>.</li>
-      </ol>
-      <p>Hold the tape flat and snug, without pressing. Measure at the same time of day. A tape is easily off by a centimeter, so look at several weeks. The app gives no body fat percentage, because formulas with a tape are often wrong by several points.</p>
-      <h2 id="mood">Log your mood and energy</h2>
-      <ol>
-        <li>Turn on <strong>Mood and energy</strong> under <a href="#what-you-track" data-testid="track-mood">What you track</a>.</li>
-        <li>On <strong>Today</strong>, tap a number from 1 to 10 for each item in the check-in.</li>
-      </ol>
-      <p>The check-in shows a score of the day from 0 to 100. <strong>To choose how much an item counts,</strong> tap the button beside it under <strong>What you track</strong>. An item that counts 4 pulls the score twice as much as one that counts 2. There you also choose whether high or low is good, or neither. Appetite doesn’t count at first. An item that you didn’t fill in is left out. It isn’t a zero.</p>
-      <p>The score is only for you. It isn’t a test for depression or anything else. If you feel low for more than two weeks, talk to a doctor. If you think about hurting yourself, call or text 988 in the United States, or your local emergency number.</p>
-      <h2 id="sleep">Follow your sleep</h2>
-      <ol>
-        <li>Turn on <strong>Sleep</strong> under <a href="#what-you-track" data-testid="track-sleep">What you track</a>.</li>
-        <li>Tap <strong>Fill in from Apple Health</strong> and allow sleep. Wear your watch or ring at night, and nothing has to be typed.</li>
-        <li>Without a watch, tap <strong>Sleep</strong> on <strong>Today</strong> and enter when you fell asleep and woke up.</li>
-      </ol>
-      <p>A night belongs to the day you woke up on. Two devices that recorded the same night count once. A number that you typed in is never replaced.</p>
-      <h2 id="heart-rate">Follow your heart rate</h2>
-      <ol>
-        <li>Turn on <strong>Heart rate</strong> under <a href="#what-you-track" data-testid="track-heart">What you track</a>.</li>
-        <li>Tap <strong>Fill in from Apple Health</strong> and allow the heart rate and workouts.</li>
-      </ol>
-      <p>The app shows your resting heart rate for each day, and the average and highest of your workouts. An Apple Watch works out the resting heart rate by itself when you wear it during the day. Without a watch, tap <strong>Add resting heart rate</strong> on <strong>Progress</strong>.</p>
-      <p>A watch can be wrong, and the app doesn’t know what is normal for you. It is no medical device. If a number worries you or you feel unwell, ask a doctor.</p>
-      <h2 id="5-km-time">Follow your 5 km time</h2>
-      <ol>
-        <li>Turn on <strong>5 km time</strong> under <a href="#what-you-track" data-testid="track-runs">What you track</a>.</li>
-        <li>Tap <strong>Fill in from Apple Health</strong> and allow workouts and distance. Runs from Strava, Garmin and others come along when that app writes to Apple Health.</li>
-        <li>Without a watch, tap <strong>Add a run</strong> on <strong>Progress</strong>.</li>
-      </ol>
-      <p>For a run from a watch, the app finds the fastest 5 km inside it. For other runs of at least 5 km, it uses the average pace. The chart shows the average and the fastest of each week.</p>
-      <h2 id="insights">See what your numbers say</h2>
-      <p>These cards are on <strong>Progress</strong>. They use only what you track, and fill in after a few weeks.</p>
-      <ul>
-        <li><strong>Your week</strong> compares the last seven days with your own four weeks before. It also says when your sleep or resting heart rate was unusual for you, or when your weight has been steady for three weeks while you wanted a change.</li>
-        <li><strong>Body change</strong> puts your weight, waist and strength side by side.</li>
-        <li><strong>What goes together</strong> shows two things that moved together over at least 28 days, such as sleep and mood the day after. The more you track, the clearer it has to be. Many people see none.</li>
-        <li><strong>Compare any two</strong> puts two things on one chart, also a day apart.</li>
-      </ul>
-      <p>Tap any metric to see its chart, its average and every number. Two things can go together without one causing the other. The app never fills in a missing day.</p>
-      <h2 id="progress-pictures">Take progress pictures</h2>
-      <ol>
-        <li>Turn on <strong>Progress pictures</strong> under <a href="#what-you-track" data-testid="track-pictures">What you track</a>. Choose <strong>Weekly</strong> or <strong>Daily</strong>.</li>
-        <li>On <strong>Today</strong>, tap <strong>Progress pictures</strong>, then <strong>Take a picture</strong>.</li>
-        <li>Put the phone on a shelf and choose the timer. Your last picture shows as an outline, so that you can stand in the same place.</li>
-        <li>Tap <strong>Take the picture</strong>, then <strong>Keep this picture</strong>.</li>
-      </ol>
-      <p>On a Mac, or for an older photo, tap <strong>Choose one from Photos</strong>. <strong>Compare</strong> shows two days side by side or over each other. <strong>Play</strong> shows all of them from first to last.</p>
-      <p>The pictures are only in the app on this device. They aren’t in your photo library, and Face ID, Touch ID or your passcode opens them. A copy of your diary doesn’t have them. <strong>Before you change to another device,</strong> tap <strong>Save or send all pictures</strong>, and there <strong>Put back saved pictures</strong>.</p>
-      <h2 id="apple-health">Connect Apple Health</h2>
-      <ol>
-        <li>Open <strong>More</strong>, then <strong>Apple Health</strong>.</li>
-        <li>Turn on <strong>Use Apple Health</strong> and choose each item.</li>
-      </ol>
-      <p>The app asks only for what you track. It reads weights from your scale and other apps, your waist, sleep, heart rate, workouts and runs. It writes the weights, waist and food that you log. When you turn on something new later, tap <strong>Fill in from Apple Health</strong> once more. Nothing from Apple Health is used for ads or leaves your device. To change your choice, open the Health app, tap your picture, then <strong>Apps</strong>. A Mac doesn’t have Apple Health.</p>
-      <h2 id="apple-watch">Use the Apple Watch</h2>
-      <ol>
-        <li>Fill in your details on the iPhone first.</li>
-        <li>Install the app from the <strong>Watch</strong> app on your iPhone, if it isn’t there by itself.</li>
-        <li>Open it on the watch. It shows what is left today.</li>
-      </ol>
-      <p>Tap a food under <strong>Eat again</strong> to log it. <strong>Log weight</strong> and <strong>Quick calories</strong> work with the crown. If your iPhone is out of reach, the watch sends it later.</p>
-      <h2 id="widgets">Add a widget</h2>
-      <p>In the app, <strong>More</strong>, <strong>Widgets</strong> shows what they look like with your numbers.</p>
-      <ul>
-        <li><strong>Home screen:</strong> hold an empty spot, tap <strong>Edit</strong>, then <strong>Add Widget</strong>, and search for TDEE.</li>
-        <li><strong>Lock screen:</strong> hold it, tap <strong>Customize</strong>, and tap the row of widgets.</li>
-        <li><strong>Mac:</strong> Control-click the desktop and choose <strong>Edit Widgets</strong>.</li>
-        <li><strong>Watch face:</strong> hold the face, tap <strong>Edit</strong>, and swipe to the complications.</li>
-      </ul>
-      <p>Widgets show your calories, or your weight if you don’t track food. Anyone who sees your screen can read them.</p>
-      <h2 id="reminders">Set reminders</h2>
-      <p>All reminders are off until you turn them on.</p>
-      <ol>
-        <li>Open <strong>More</strong>, then <strong>Reminders</strong>.</li>
-        <li>Turn on what you want. The first time, your device asks whether the app may send notifications. Tap <strong>Allow</strong>.</li>
-        <li>Choose the time. For a weekly reminder, also choose the day.</li>
-      </ol>
-      <ul>
-        <li><strong>Breakfast, Lunch, Dinner and Snacks</strong> come each day, unless you already logged that meal or said that the day is complete.</li>
-        <li><strong>Weigh-in</strong> comes once a week, unless you already logged your weight that day.</li>
-        <li><strong>Plan next week</strong> comes once a week, unless the days after it already have a plan.</li>
-        <li><strong>Check-in</strong> comes each day while something of your sleep, mood or own items is missing.</li>
-        <li><strong>Measurements</strong> and <strong>Progress picture</strong> come once a week, or each day for pictures if you chose that.</li>
-      </ul>
-      <p>Tap a reminder to open the right page. You see only those for what you track. None of them shows your numbers, so nobody can read those on your locked screen. If you don’t open the app for two weeks, the reminders stop until you do.</p>
-      <p>If a switch goes back off, notifications are off for the app. Turn them on in the settings of your device, under <strong>Notifications</strong>.</p>
-      <h2 id="themes-and-points">Themes and points</h2>
-      <ol>
-        <li>Open <strong>More</strong>, then <strong>Themes and points</strong>.</li>
-        <li>The themes are in groups, such as <strong>From the kitchen</strong> and <strong>Outside</strong>. At the top you can show <strong>All</strong>, <strong>Mine</strong>, <strong>Light</strong> or <strong>Dark</strong> ones.</li>
-        <li>Tap an open theme to use it. A theme with a lock costs 100 points.</li>
-      </ol>
-      <ul>
-        <li>You start with 100 points and get 5 for each day you open the app.</li>
-        <li>On iPhone and iPad, <strong>Watch an ad</strong> gives 25 points, up to three times a day. It is up to you.</li>
-        <li>Each <a href="#achievements" data-testid="points-to-achievements">badge</a> gives 5 to 50 points, once.</li>
-        <li>One purchase opens every theme and removes the ads. <strong>Restore purchase</strong> brings it back on a new device.</li>
-      </ul>
-      <p>Points only open themes. Everything else in the app is free.</p>
-      <p>Above the themes, <strong>What the ads are based on</strong> says what the ads know, and <strong>Report an ad</strong> lets you tell me about a bad one. If you bought the app’s one purchase, <strong>Ask Apple for a refund</strong> is on the same page.</p>
-      <h2 id="achievements">Earn and share badges</h2>
-      <p>Badges come by themselves while you use the app. There are 386 of them, each with its own look.</p>
-      <ol>
-        <li>Open <strong>More</strong>, then <strong>Achievements</strong>.</li>
-        <li>Tap a badge to see how you get it, or how far you are.</li>
-        <li>Tap <strong>Share this badge</strong> to send friends a picture of a badge that you have.</li>
-        <li>Tap <strong>Put it in your showcase</strong> to show it at the top. There is room for three, and you can share them together.</li>
-      </ol>
-      <ul>
-        <li>A shared picture has badges on it, and nothing from your diary.</li>
-        <li>A badge stays yours, also when you delete what you earned it with.</li>
-        <li>No badge asks you to eat less, to lose weight or to do something every single day.</li>
-        <li>After an update, one line on <strong>Today</strong> says if there are new badges.</li>
-      </ul>
-      <p>To stop the messages or hide badges altogether, use the switches <strong>Messages about badges</strong> and <strong>Achievements</strong> under <strong>More</strong>. The app asks first. Badges still count while they are hidden, so nothing is lost when you turn them on again.</p>
-      <h2 id="another-device">Save a copy, or use another device</h2>
-      <p>Your diary is only on your device. If you lose the device and have no backup, the diary is gone, so save a copy now and then. The app reminds you once a month.</p>
-      <ol>
-        <li>Open <strong>More</strong>, then <strong>Your data</strong>.</li>
-        <li>Tap <strong>Save a copy</strong> and choose a safe place. Or tap <strong>Send a copy to another device</strong> and choose AirDrop.</li>
-        <li>On the other device, tap <strong>Restore from a copy</strong> and choose the file.</li>
-      </ol>
-      <p>Restoring never wipes what is there. Both diaries are put together, and nothing is counted twice. If the copy has something that you deleted since, the app asks whether to bring it back. Your points and themes come along too.</p>
-      <p>The file isn’t locked with a password. Anyone who has it can read your diary.</p>
-      <h2 id="your-data">Export or delete your data</h2>
-      <p>Both are under <strong>More</strong>, then <strong>Your data</strong>.</p>
-      <ul>
-        <li><strong>Save a table of your days</strong>, <strong>Save a table of your workouts</strong> and <strong>Save a table of everything else you track</strong> make files for a spreadsheet.</li>
-        <li><strong>Delete everything</strong> removes your details, food, weights, workouts, recipes, plans, pictures and everything else you tracked from this device. You have to type the word “delete”, because it can’t be undone. What was saved to Apple Health stays there.</li>
-      </ul>
-      <h2 id="rating">Turn off the question for a rating</h2>
-      <p>The app asks once whether you want to rate it, after you have used it for more than a week. It never asks again.</p>
-      <ol>
-        <li>To make sure that it never asks, open <strong>More</strong>.</li>
-        <li>Turn off <strong>May ask me once for a rating</strong>.</li>
-      </ol>
-      <h2 id="problems">When something doesn’t work</h2>
-      <h3>A food isn’t found</h3>
-      <p>Try fewer words, such as “rice” instead of a brand. Or look up its barcode, or add it from its label.</p>
-      <h3>The numbers of a product look wrong</h3>
-      <p>Volunteers type them in. Use <strong>Add a food from its label</strong> with the numbers on your package.</p>
-      <h3>The iPhone and the Mac show different days</h3>
-      <p>They don’t know about each other. <a href="#another-device" data-testid="to-copy">Send a copy</a>.</p>
-      <h3>Something else</h3>
-      <p><a href="https://o0lp.com/contact?about=tdee-fit" data-testid="write-link">Write to me</a>. Leave out your measurements and other health details.</p>
+      <!-- guide:topics -->
+<h2 id="start">Start</h2>
+<ol>
+<li>Open the app. If you use Apple Health, tap <strong>Fill in from Apple Health</strong> and choose what the app may read.</li>
+<li>Fill in <strong>Units</strong>, <strong>Birthday</strong>, <strong>Gender</strong>, <strong>Height</strong>, <strong>A typical week</strong> and <strong>Weight</strong>.</li>
+<li>Read the sentence that starts with <strong>I’m 18 or older</strong>, and turn it on if it is true for you.</li>
+<li>Tap <strong>Calculate my TDEE</strong>.</li>
+<li>Choose what you would like to track, or tap <strong>Skip</strong>. You can change it at any time.</li>
+</ol>
+<p>The app has five pages: <strong>Today</strong>, <strong>Meals</strong>, <strong>Workouts</strong>, <strong>Progress</strong> and <strong>More</strong>. <strong>Meals</strong> and <strong>Workouts</strong> are gone when you don’t track them. Your estimate is under <strong>More</strong>, then <strong>Your TDEE</strong>. Change a detail under <strong>Your details</strong>.</p>
+<p>Do you have a new phone and a saved copy? Tap <strong>Restore from a copy</strong> on the first page.</p>
+<h2 id="what-you-track">Choose what you track</h2>
+<p>The app shows only what you want. Food, weight and workouts are on at the start. Measurements, mood, sleep, heart rate, 5 km time and progress pictures are off until you turn them on.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>What you track</strong>.</li>
+<li>Turn each part on or off. What is off disappears from every page, the reminders, the widgets and the watch. Nothing is deleted, and it comes back when you turn it on again.</li>
+<li>For measurements and mood, also choose the single items.</li>
+</ol>
+<p>With <a href="#plus-and-pro" data-testid="to-plus-and-pro">Pro</a>, you can add your own, such as water, steps, pain or a walk. Tap <strong>Add your own</strong>. Give it a name, and choose whether it is a number, 1 to 10, yes or no, or a time. Then choose how often you want to log it. It shows up in the check-in on <strong>Today</strong>. To change or delete it, tap the pencil beside it.</p>
+<p>Under <strong>Explanations</strong>, you choose whether the app shows <a href="#exercises" data-testid="to-exercises">how to do an exercise</a> and has <a href="#glossary" data-testid="to-glossary">words with their meaning</a> on its pages. Notes on safety always stay.</p>
+<p>To change the order, tap <strong>Order of Today</strong> or <strong>Order of Progress</strong>, and move the cards with the arrows.</p>
+<p>Advice to talk to a doctor can’t be turned off.</p>
+<h2 id="help">Choose how much help you see</h2>
+<p>Most pages have a link to the steps for that page. You decide how much of that you see.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Help and guide</strong>.</li>
+<li>Choose under <strong>Help on each page</strong>.</li>
+</ol>
+<ul>
+<li><strong>Off</strong> shows no links.</li>
+<li><strong>Links</strong> shows a link to the steps.</li>
+<li><strong>Links and tips</strong> also shows a sentence that says how the page works.</li>
+</ul>
+<p>The guide stays under <strong>More</strong>, <strong>Help and guide</strong>, whatever you choose. It has a search, and it works without internet.</p>
+<p>Advice to talk to a professional isn’t part of this, and stays.</p>
+<h2 id="glossary">Look up a word</h2>
+<h3>On a page</h3>
+<p>Many pages have <strong>Words on this page</strong> at the bottom. Tap a word to see what it means. It opens above the page, so nothing that you typed gets lost. <strong>Every word</strong> goes on to the whole glossary.</p>
+<h3>In the glossary</h3>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Glossary</strong>.</li>
+<li>Search for a word or for what it means, or choose a <strong>Topic</strong>, such as food or the gym.</li>
+</ol>
+<p>Many words have an example. Where a word comes with advice about health, <strong>Where this comes from</strong> opens the source.</p>
+<p>To take the words off the pages, turn off <strong>Words on each page</strong> under <a href="#what-you-track" data-testid="to-what-you-track">What you track</a>. The glossary stays under <strong>More</strong>, and works without internet.</p>
+<p>The same words are <a href="https://tdeefit.com/glossary" data-testid="to-tdeefit-com-glossary">on the website</a>, each with its own address that you can share.</p>
+<h2 id="log-food">Log food</h2>
+<ol>
+<li>On <strong>Today</strong>, tap <strong>+</strong> at the top, or the plus next to a meal.</li>
+<li>Type a food, such as “oats”. Short words work best. It searches without internet.</li>
+<li>Tap the food. Choose a <strong>Measure</strong>, such as one cup or grams, and how many.</li>
+<li>Tap <strong>Log</strong>.</li>
+</ol>
+<p><strong>Eat again</strong> lists what you logged lately. The plus next to a food logs the same amount at once.</p>
+<p>Two more ways:</p>
+<ul>
+<li><strong>Add a food from its label</strong> keeps a food of your own. Leave a box empty if the label doesn’t say.</li>
+<li><strong>Only calories</strong> logs a number, for example for a restaurant meal.</li>
+</ul>
+<p>To change or delete something, tap it. After you delete, <strong>Undo</strong> stays at the bottom for ten seconds.</p>
+<p>At the end of the day, turn on <strong>Everything I ate is here</strong>. Averages use only the days that you mark.</p>
+<h2 id="barcode">Look up a barcode</h2>
+<ol>
+<li>Tap <strong>+</strong>, then <strong>Look up a barcode</strong>.</li>
+<li>Hold the camera over the barcode, or type the digits under it and tap <strong>Look it up</strong>.</li>
+<li>Check the numbers against the package, choose the amount and tap <strong>Log</strong>.</li>
+</ol>
+<p>This needs internet. Products come from <a href="https://world.openfoodfacts.org" data-testid="to-world-openfoodfacts-org">Open Food Facts</a>, a free database that volunteers write. Only the barcode is sent there. If a product is missing, use <strong>Add a food from its label</strong>. The Mac has no camera scanner, so type the digits.</p>
+<h2 id="vitamins-and-minerals">See vitamins and minerals</h2>
+<ol>
+<li>On <strong>Today</strong>, tap <strong>Vitamins and minerals</strong> under the label.</li>
+<li>Choose <strong>This day</strong> or <strong>Average of 7 days</strong>. The average uses days that you marked as complete.</li>
+</ol>
+<p>“At least” means that some of your foods don’t list this nutrient, so you probably had more. A low number is not a deficiency. Only a doctor can find one.</p>
+<h2 id="meal-plan">Plan your meals</h2>
+<ol>
+<li>Open <strong>Meals</strong>, then <strong>Plan</strong>.</li>
+<li>Tap <strong>Your choices</strong>. Set your diet, your allergies, your cooking time and for how many people you shop. Tap <strong>Save</strong>.</li>
+<li>Tap <strong>Plan the next 7 days</strong>.</li>
+</ol>
+<ul>
+<li>Swap a meal: tap the two arrows next to it. The best fit is first.</li>
+<li>Keep a meal: tap the lock. A new plan leaves it as it is.</li>
+<li>Log a planned meal: on <strong>Today</strong>, tap <strong>I ate this</strong>.</li>
+</ul>
+<p>If no plan fits, the app says which choice is in the way. It never puts a food on your plan that you said you can’t eat.</p>
+<p>If you change your choices, a plan that you already have stays as it is. A meal that doesn’t fit anymore, such as after a new allergy, gets a warning with a triangle. Swap it, or make a new plan.</p>
+<p><strong>Allergies</strong>: the app leaves out ingredients that are known for them. Packages differ and can have traces, so always read the label.</p>
+<h2 id="recipes">Use recipes</h2>
+<ol>
+<li>Open <strong>Meals</strong>, then <strong>Recipes</strong>. Pick a meal, or search for a name or an ingredient.</li>
+<li>Open a recipe and set the <strong>Servings</strong>. The ingredients follow.</li>
+<li>Tap the button at the bottom to log it.</li>
+</ol>
+<p>The heart keeps a favorite, and the planner uses it more often. <strong>Add your own recipe</strong> works out the nutrients from its ingredients. The app can’t tell what your own foods contain, so with an allergy set, it leaves those recipes out of plans.</p>
+<h2 id="shopping-list">Use the shopping list</h2>
+<ol>
+<li>Make a plan first.</li>
+<li>Open <strong>Meals</strong>, then <strong>Shopping</strong>. The list is sorted by aisle.</li>
+<li>Tap what you have. <strong>Share the list</strong> sends the rest to someone else.</li>
+</ol>
+<p>If a line at the top says that some meals don’t fit your choices anymore, swap them in the <a href="#meal-plan" data-testid="to-meal-plan">plan</a> before you shop.</p>
+<p>A new plan starts a new list.</p>
+<h2 id="workouts">Log a workout</h2>
+<ol>
+<li>Open <strong>Workouts</strong>. Tap <strong>Start</strong> for the next workout of your plan, or <strong>Empty workout</strong>.</li>
+<li>In an empty workout, tap <strong>Add exercise</strong>. Search for a name, a muscle or equipment. There are 152 exercises. The button with the “i” shows <a href="#exercises" data-testid="to-exercises-2">how to do one</a>.</li>
+<li>Enter the weight and the reps of a set. Runs count distance and time, and holds such as a plank count seconds.</li>
+<li>Tap the box at the end of the row when the set is done. The rest timer starts at the top. <strong>+30 s</strong> gives you more time, and <strong>Skip</strong> ends it.</li>
+<li>Tap <strong>Finish workout</strong>. Only sets with a tick and their numbers are saved. If a ticked set has no number, the app asks first.</li>
+</ol>
+<ul>
+<li><strong>Reps left</strong>: after a set, you can note how many more you could have done. It makes the estimates better.</li>
+<li>Warm-ups and drop sets: tap the number of a set to change its kind or remove it. In the menu of an exercise, <strong>Add warm-up sets</strong> works them out from your weight.</li>
+<li><strong>Rest</strong>: the same menu has <strong>Rest between sets</strong>, and moves or removes the exercise.</li>
+<li><strong>Plates</strong>: for a barbell, <strong>Plates</strong> shows what goes on each side. Choose the weight of your bar there.</li>
+<li>An exercise that is missing: tap <strong>Add your own exercise</strong> in the list, and choose what it counts and which muscles it trains.</li>
+</ul>
+<p>You can close the app in the middle of a workout and go on later. The timer makes no sound and sends no notification, so keep the page open to see it.</p>
+<p>To change, repeat or delete a workout, tap it under <strong>Last workouts</strong> or <strong>Every workout</strong>. A deleted one comes back with <strong>Undo</strong>.</p>
+<p>Workouts don’t add calories to your target, because the activity level in your details already counts them. They are not sent to Apple Health, and you can’t log them on the watch.</p>
+<h2 id="exercises">Learn how to do an exercise</h2>
+<ol>
+<li>Open <strong>Workouts</strong>, then <strong>Exercises</strong>. There are 152.</li>
+<li>Search for a name, or choose a <strong>Muscle</strong> or <strong>Equipment</strong>, such as body weight, dumbbells or machines.</li>
+<li>Tap an exercise.</li>
+</ol>
+<h3>On its page</h3>
+<ul>
+<li><strong>How to do it</strong> has the steps, and <strong>Common mistakes</strong> what often goes wrong.</li>
+<li><strong>Easier</strong> and <strong>Harder</strong> say what to change, or which other exercise to try. Tap one to open it.</li>
+<li><strong>Muscles</strong> shows a drawing of the body from the front and from behind. Filled muscles do most of the work, and striped ones help. Tap a muscle below it to see what else trains it.</li>
+<li>A line with a triangle is about safety. Read it before you start.</li>
+<li><strong>Your note</strong> is for what you want to remember, such as the height of the seat. Tap <strong>Save note</strong>.</li>
+</ul>
+<h3>During a workout or in a plan</h3>
+<p>In a workout, tap the button with the “i” beside an exercise. The page opens above the workout, and what you typed stays. In a plan, tap the name of an exercise.</p>
+<p>Don’t want this? Turn off <strong>Explain the exercises</strong> under <a href="#what-you-track" data-testid="to-what-you-track-2">What you track</a>. Notes on safety always stay.</p>
+<p>No trainer has reviewed these texts, and they can’t replace somebody who watches you. Stop when something hurts.</p>
+<h2 id="kinds-of-cardio">Choose a kind of cardio</h2>
+<ol>
+<li>Open <strong>Workouts</strong>, then <strong>Exercises</strong>.</li>
+<li>At the top, tap <strong>Kinds of cardio, with HIIT</strong>.</li>
+</ol>
+<p>There are six: <strong>Easy</strong>, <strong>Moderate and steady</strong>, <strong>Tempo</strong>, <strong>Intervals (HIIT)</strong>, <strong>Sprints</strong> and <strong>Circuit</strong>. Each has:</p>
+<ul>
+<li><strong>How it feels</strong>, from 0 (sitting) to 10 (all you have), and how well you can still talk.</li>
+<li><strong>How to do it</strong>, with times to start from.</li>
+<li><strong>What it trains</strong>.</li>
+<li>Exercises that suit it. Tap one to see <a href="#exercises" data-testid="to-exercises-3">how to do it</a>.</li>
+</ul>
+<p>If you are new, start with an easy kind and less time, and add a little at a time.</p>
+<p>Talk to a doctor before intervals or sprints if you are new to exercise, have a heart or lung problem, or are pregnant. Stop and get help if you feel chest pain, faint, or very short of breath.</p>
+<p>The link is gone while <strong>Explain the exercises</strong> is off under <a href="#what-you-track" data-testid="to-what-you-track-3">What you track</a>.</p>
+<h2 id="training-plans">Follow a training plan</h2>
+<ol>
+<li>Open <strong>Workouts</strong>, then <strong>Plans</strong>. There are eight, from a first plan with machines to one for the 1000 pound club, and one without equipment.</li>
+<li>Open a plan to see its workouts. Tap an exercise to see <a href="#exercises" data-testid="to-exercises-4">how to do it</a>. Tap <strong>Follow this plan</strong>.</li>
+<li>Read the advice, then tap <strong>I understand</strong>.</li>
+</ol>
+<p>The next workout is now at the top of <strong>Workouts</strong>. The weights of the last time are filled in, with the aim next to each exercise, and you decide when to add weight. After missing reps three times, or after more than three weeks away, it goes down by about 10%.</p>
+<p>With <a href="#plus-and-pro" data-testid="to-plus-and-pro-2">Pro</a>, the app chooses the next weights for you and says why:</p>
+<ul>
+<li>When you did every rep, the weight or the reps go up a little.</li>
+<li>When you missed reps, it stays the same.</li>
+</ul>
+<p>The plan for the 1000 pound club has heavy and light weeks instead. It says which share of your best to lift, and Pro works out the weight.</p>
+<p>You can always change a weight. Take a lighter one when something feels wrong. <strong>Leave out this workout</strong> goes to the next one, and <strong>Stop this plan</strong> is on the page of the plan. Your workouts stay.</p>
+<p><strong>Your own workout</strong>: tap <strong>Make your own workout</strong>, give it a name, and add exercises with their sets and reps. Tap its name to change or delete it.</p>
+<h2 id="training-stats">Read your training stats</h2>
+<p>Open <strong>Workouts</strong>, then <strong>Stats</strong>. There are nine pages, and each has its own look.</p>
+<ul>
+<li><strong>1000 pound club</strong>: your best squat, bench press and deadlift with a barbell, added up. Only weights that you really lifted count. The estimate from your other sets is shown apart from it.</li>
+<li><strong>Strength</strong>: what you could lift once, how fast that changes, and when you could reach a goal. Set one under <strong>Your goal</strong>.</li>
+<li><strong>Month by month</strong>: your heaviest squat, bench press and deadlift of each month. Only what you really lifted counts.</li>
+<li><strong>Records</strong>: each time you beat yourself.</li>
+<li><strong>Volume</strong>: weight and sets for each week.</li>
+<li><strong>Muscles</strong>: how many sets each muscle got, also on a figure.</li>
+<li><strong>Rhythm</strong>: weeks in a row and your usual days.</li>
+<li><strong>Effort</strong>: how many reps, how heavy, and how many reps you had left.</li>
+<li><strong>Body and food</strong>: strength for your weight, and what you eat on training days and rest days.</li>
+</ul>
+<p>To change the look of a page, tap the palette at the top and choose a theme. The look that a page starts with is free there. Other themes show up once you have unlocked them.</p>
+<p>What you could lift once is worked out from sets of up to ten reps. It is an estimate, so don’t load the bar with it without a spotter or safety bars.</p>
+<h2 id="profile-card">Make a profile card</h2>
+<ol>
+<li>Open <strong>Workouts</strong> and tap <strong>Your profile card</strong>.</li>
+<li>Enter a name or nickname, if you want one. Choose a look and up to six numbers.</li>
+<li>Turn <strong>1000 pound club</strong> on or off. Before you are in it, the card shows how far you are.</li>
+<li>Tap <strong>Share this card</strong> to send it as a picture or save it.</li>
+</ol>
+<p>Nothing leaves your device until you share it. Everybody who gets the picture sees what is on it. Your body weight is only on it when you turn it on.</p>
+<h2 id="weight">Log your weight</h2>
+<ol>
+<li>Open <strong>Progress</strong> and tap <strong>Log weight</strong>.</li>
+<li>Enter the number, change the day if you need to, and tap <strong>Save</strong>.</li>
+</ol>
+<p>The dots are your readings, and the line is the trend. Follow the line. A single day says little. The same time of day works best.</p>
+<p>To delete a weight, tap the trash can beside it under <strong>Every reading</strong>. The app counts with your weight, so you can’t delete the only one. Log another one first.</p>
+<h2 id="goal">Set a goal</h2>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Your goal</strong>.</li>
+<li>Choose <strong>Lose weight</strong>, <strong>Stay at my weight</strong> or <strong>Gain weight</strong>.</li>
+<li>Enter a <strong>Goal weight</strong> and choose a <strong>Pace</strong>.</li>
+<li>Read what it means, then tap <strong>Save this goal</strong>.</li>
+<li>To lose or gain, the app asks you to talk to a professional first. Tap <strong>I understand, save it</strong>, or <strong>Go back</strong>.</li>
+</ol>
+<p>If a goal isn’t suitable, the app says why and doesn’t save it. The limits are explained <a href="https://tdeefit.com/app" data-testid="to-tdeefit-com-app">on the app’s page</a>. No doctor or dietitian has reviewed them yet, so talk to one first if you have a medical condition or have or had an eating disorder.</p>
+<h2 id="talk-to-a-professional">Talk to a professional</h2>
+<p>No doctor or dietitian has reviewed the app. It works with averages and knows nothing about your health. Talk to a doctor or registered dietitian before you change what you eat, above all if:</p>
+<ul>
+<li>you have a medical condition, such as diabetes, or a disease of the heart, kidneys, liver or thyroid</li>
+<li>you take medicine, above all for blood sugar, blood pressure or weight</li>
+<li>you have or had an eating disorder, or food and weight worry you a lot</li>
+<li>you are pregnant, breastfeeding or trying to become pregnant, which the app isn’t made for</li>
+<li>you had surgery on your stomach or bowel, are over 65, or train very hard</li>
+<li>you want to start lifting and haven’t trained for a long time, or have an injury, pain or a problem with your heart, joints or blood pressure</li>
+<li>you have a food allergy</li>
+<li>your weight changes and you don’t know why</li>
+</ul>
+<p><strong>Stop and get medical help</strong>, also in a workout, if you faint, feel dizzy or very weak, or have chest pain or an irregular heartbeat. In an emergency, call your local emergency number.</p>
+<p>In the United States, you can <a href="https://findanrd.eatright.org/" data-testid="to-findanrd-eatright-org">find a registered dietitian</a>, and <a href="https://www.nationaleatingdisorders.org/get-help/" data-testid="to-www-nationaleatingdisorders-org-get-help">get help with an eating disorder</a>. In the app, this is under <strong>More</strong>, then <strong>Talk to a professional</strong>.</p>
+<p>The app shows a warning when your log shows a very fast loss, a weight below the healthy range, or very little food. No warning doesn’t mean that all is well.</p>
+<h2 id="learn-from-your-log">Learn from your own log</h2>
+<p>A formula is a guess. Your log can tell more. After 21 complete days out of 28 and at least eight weights, <strong>What your own log says</strong> on the page <strong>Progress</strong> shows how many calories you seem to use.</p>
+<ol>
+<li>Mark each day as complete when you logged everything.</li>
+<li>When the number appears, tap the button that starts with <strong>Use</strong> if you want it.</li>
+<li><strong>Go back to the formula</strong> undoes that.</li>
+</ol>
+<p>Forgotten food makes the number too low, so it is only a suggestion.</p>
+<h2 id="measurements">Measure your body</h2>
+<ol>
+<li>Turn on <strong>Body measurements</strong> under <a href="#what-you-track" data-testid="to-what-you-track-4">What you track</a>, and choose the places.</li>
+<li>Once a week, <strong>Today</strong> shows <strong>Measurements</strong>. Tap it. On <strong>Progress</strong>, the button is <strong>Measure now</strong>.</li>
+<li>Enter the numbers. The gray number is your last one. Leave out what you don’t want to measure.</li>
+<li>Tap the question mark beside a place to read where to hold the tape.</li>
+<li>Tap <strong>Save</strong>.</li>
+</ol>
+<p>Hold the tape flat and snug, without pressing. Measure at the same time of day. A tape is easily off by a centimeter, so look at several weeks. The app gives no body fat percentage, because formulas with a tape are often wrong by several points.</p>
+<h2 id="mood">Log your mood and energy</h2>
+<ol>
+<li>Turn on <strong>Mood and energy</strong> under <a href="#what-you-track" data-testid="to-what-you-track-5">What you track</a>.</li>
+<li>On <strong>Today</strong>, tap a number from 1 to 10 for each item in the check-in.</li>
+</ol>
+<p>The check-in shows a score of the day from 0 to 100. With <a href="#plus-and-pro" data-testid="to-plus-and-pro-3">Pro</a>, you choose how much an item counts: tap the button beside it under <strong>What you track</strong>. An item that counts 4 pulls the score twice as much as one that counts 2. There you also choose whether high or low is good, or neither. Appetite doesn’t count at first. An item that you didn’t fill in is left out. It isn’t a zero.</p>
+<p>The score is only for you. It isn’t a test for depression or anything else. If you feel low for more than two weeks, talk to a doctor. If you think about hurting yourself, call or text 988 in the United States, or your local emergency number.</p>
+<h2 id="sleep">Follow your sleep</h2>
+<ol>
+<li>Turn on <strong>Sleep</strong> under <a href="#what-you-track" data-testid="to-what-you-track-6">What you track</a>.</li>
+<li>Tap <strong>Fill in from Apple Health</strong> and allow sleep. Wear your watch or ring at night, and nothing has to be typed.</li>
+<li>Without a watch, tap <strong>Sleep</strong> on <strong>Today</strong> and enter when you fell asleep and woke up.</li>
+</ol>
+<p>A night belongs to the day you woke up on. Two devices that recorded the same night count once. A number that you typed in is never replaced.</p>
+<h2 id="heart-rate">Follow your heart rate</h2>
+<ol>
+<li>Turn on <strong>Heart rate</strong> under <a href="#what-you-track" data-testid="to-what-you-track-7">What you track</a>.</li>
+<li>Tap <strong>Fill in from Apple Health</strong> and allow the heart rate and workouts.</li>
+</ol>
+<p>The app shows your resting heart rate for each day, and the average and highest of your workouts. An Apple Watch works out the resting heart rate by itself when you wear it during the day. Without a watch, tap <strong>Add resting heart rate</strong> on <strong>Progress</strong>.</p>
+<p>A watch can be wrong, and the app doesn’t know what is normal for you. It is no medical device. If a number worries you or you feel unwell, ask a doctor.</p>
+<h2 id="5-km-time">Follow your 5 km time</h2>
+<ol>
+<li>Turn on <strong>5 km time</strong> under <a href="#what-you-track" data-testid="to-what-you-track-8">What you track</a>.</li>
+<li>Tap <strong>Fill in from Apple Health</strong> and allow workouts and distance. Runs from Strava, Garmin and others come along when that app writes to Apple Health.</li>
+<li>Without a watch, tap <strong>Add a run</strong> on <strong>Progress</strong>.</li>
+</ol>
+<p>For a run from a watch, the app finds the fastest 5 km inside it. For other runs of at least 5 km, it uses the average pace. The chart shows the average and the fastest of each week.</p>
+<h2 id="insights">See what your numbers say</h2>
+<p>These cards are on <strong>Progress</strong>. They use only what you track, and fill in after a few weeks.</p>
+<ul>
+<li><strong>Body change</strong> puts your weight, waist and strength side by side.</li>
+<li>When your sleep or resting heart rate was unusual for you, a note says so. It is always free.</li>
+</ul>
+<p>With <a href="#plus-and-pro" data-testid="to-plus-and-pro-4">Pro</a>, there is more:</p>
+<ul>
+<li><strong>Your week</strong> compares the last seven days with your own four weeks before.</li>
+<li><strong>What goes together</strong> shows two things that moved together over at least 28 days, such as sleep and mood the day after. The more you track, the clearer it has to be. Many people see none.</li>
+<li><strong>Compare any two</strong> puts two things on one chart, also a day apart.</li>
+<li><a href="#trends-and-forecasts" data-testid="to-trends-and-forecasts"><strong>Trends and forecasts</strong></a> looks at months instead of weeks.</li>
+</ul>
+<p>Tap any metric to see its chart, its average and every number. Two things can go together without one causing the other. The app never fills in a missing day.</p>
+<h2 id="trends-and-forecasts">See trends and forecasts</h2>
+<p>This is part of <a href="#plus-and-pro" data-testid="to-plus-and-pro-5">Pro</a>. Open <strong>Progress</strong>, then <strong>Trends and forecasts</strong>.</p>
+<h3>Where a number is heading</h3>
+<p>There can be a forecast of your weight, your measurements, your 5 km time and up to six lifts. Each has a sentence and a chart:</p>
+<ul>
+<li>The dots are what you logged.</li>
+<li>The dashed line goes on as in your last eight weeks, a little slower each week.</li>
+<li>The pale area shows how sure it is. The app asks the same question many times in your own past. 8 of 10 answers were at least that close.</li>
+</ul>
+<p>A forecast needs twelve weeks, with a number in most of the last eight. <strong>Not enough yet</strong> says how many weeks are missing. It looks ahead twelve weeks at most, and never more than half of the time that you logged.</p>
+<h3>Over a year</h3>
+<p>Choose a number under <strong>Over a year</strong>. You see the average of your last four weeks, and how it changed against three months, six months and a year ago. Each dot on the chart is the average of a month. Months with too few numbers have none.</p>
+<h3>What it doesn’t do</h3>
+<ul>
+<li>It is an estimate, not a promise and not a goal.</li>
+<li>The forecast of your weight ends where the healthy range for your height ends.</li>
+<li>When your log gives a reason to <a href="#talk-to-a-professional" data-testid="to-talk-to-a-professional">talk to a doctor</a>, you see that advice instead of a forecast of your weight.</li>
+<li>Mood, sleep and heart rate have no forecast, because their future depends on more than their past.</li>
+</ul>
+<h2 id="progress-pictures">Take progress pictures</h2>
+<ol>
+<li>Turn on <strong>Progress pictures</strong> under <a href="#what-you-track" data-testid="to-what-you-track-9">What you track</a>. Choose <strong>Weekly</strong> or <strong>Daily</strong>.</li>
+<li>On <strong>Today</strong>, tap <strong>Progress pictures</strong>, then <strong>Take a picture</strong>.</li>
+<li>Put the phone on a shelf and choose the timer. Your last picture shows as an outline, so that you can stand in the same place.</li>
+<li>Tap <strong>Take the picture</strong>, then <strong>Keep this picture</strong>.</li>
+</ol>
+<p>On a Mac, or for an older photo, tap <strong>Choose one from Photos</strong>. <strong>Play</strong> shows all of them from first to last. With <a href="#plus-and-pro" data-testid="to-plus-and-pro-6">Pro</a>, <strong>Compare</strong> shows two days side by side or over each other.</p>
+<p>The pictures are only in the app on this device. They aren’t in your photo library, and Face ID, Touch ID or your passcode opens them. A copy of your diary doesn’t have them. Before you change to another device, tap <strong>Save or send all pictures</strong>, and there <strong>Put back saved pictures</strong>.</p>
+<h2 id="coach-report">Make a report for a coach</h2>
+<p>This is part of <a href="#plus-and-pro" data-testid="to-plus-and-pro-7">Pro</a>.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Report for a coach</strong>.</li>
+<li>If you want, add a name, and a question or note for your coach.</li>
+<li>Choose the time: 4, 8, 12 or 26 weeks.</li>
+<li>Turn each part on or off. You see below what the report will have.</li>
+<li>Tap <strong>Share the PDF</strong>, and choose where it goes, such as a message, an email or a printer.</li>
+</ol>
+<ul>
+<li>Workouts, lifts, 5 km times and food are on at the start. Weight, measurements, sleep, heart rate, mood and your own metrics are only in it when you turn them on. Progress pictures never are.</li>
+<li>Only parts that you <a href="#what-you-track" data-testid="to-what-you-track-10">track</a> are in the list.</li>
+<li>Whoever gets the file sees everything in it, so look through it before you send it.</li>
+<li>The app makes the file on your device and sends it nowhere by itself.</li>
+<li>It says that nobody checked the numbers. It is not a medical record, and it gives no advice.</li>
+</ul>
+<p>If it says that there is nothing in this time yet, choose a longer time or another part.</p>
+<h2 id="apple-health">Connect Apple Health</h2>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Apple Health</strong>.</li>
+<li>Turn on <strong>Use Apple Health</strong> and choose each item.</li>
+</ol>
+<p>The app asks only for what you track. It reads weights from your scale and other apps, your waist, sleep, heart rate, workouts and runs. It writes the weights, waist and food that you log. When you turn on something new later, tap <strong>Fill in from Apple Health</strong> once more. Nothing from Apple Health is used for ads or leaves your device. To change your choice, open the Health app, tap your picture, then <strong>Apps</strong>. A Mac doesn’t have Apple Health.</p>
+<h2 id="apple-watch">Use the Apple Watch</h2>
+<ol>
+<li>Fill in your details on the iPhone first.</li>
+<li>Install the app from the <strong>Watch</strong> app on your iPhone, if it isn’t there by itself.</li>
+<li>Open it on the watch. It shows what is left today.</li>
+</ol>
+<p>Tap a food under <strong>Eat again</strong> to log it. <strong>Log weight</strong> and <strong>Quick calories</strong> work with the crown. If your iPhone is out of reach, the watch sends it later.</p>
+<h2 id="widgets">Add a widget</h2>
+<p>In the app, <strong>More</strong>, <strong>Widgets</strong> shows what they look like with your numbers.</p>
+<ul>
+<li>Home screen: hold an empty spot, tap <strong>Edit</strong>, then <strong>Add Widget</strong>, and search for TDEE.</li>
+<li>Lock screen: hold it, tap <strong>Customize</strong>, and tap the row of widgets.</li>
+<li><strong>Mac</strong>: Control-click the desktop and choose <strong>Edit Widgets</strong>.</li>
+<li>Watch face: hold the face, tap <strong>Edit</strong>, and swipe to the complications.</li>
+</ul>
+<p>Widgets show your calories, or your weight if you don’t track food. Anyone who sees your screen can read them.</p>
+<h2 id="reminders">Set reminders</h2>
+<p>All reminders are off until you turn them on.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Reminders</strong>.</li>
+<li>Turn on what you want. The first time, your device asks whether the app may send notifications. Tap <strong>Allow</strong>.</li>
+<li>Choose the time. For a weekly reminder, also choose the day.</li>
+</ol>
+<ul>
+<li><strong>Breakfast</strong>, <strong>Lunch</strong>, <strong>Dinner</strong> and <strong>Snacks</strong> come each day, unless you already logged that meal or said that the day is complete.</li>
+<li><strong>Weigh-in</strong> comes once a week, unless you already logged your weight that day.</li>
+<li><strong>Plan next week</strong> comes once a week, unless the days after it already have a plan.</li>
+<li><strong>Check-in</strong> comes each day while something of your sleep, mood or own items is missing.</li>
+<li><strong>Measurements</strong> and <strong>Progress picture</strong> come once a week, or each day for pictures if you chose that.</li>
+</ul>
+<p>Tap a reminder to open the right page. You see only those for what you track. None of them shows your numbers, so nobody can read those on your locked screen. If you don’t open the app for two weeks, the reminders stop until you do.</p>
+<p>If a switch goes back off, notifications are off for the app. Turn them on in the settings of your device, under <strong>Notifications</strong>.</p>
+<h2 id="plus-and-pro">See what Plus and Pro have</h2>
+<p>The app works without a purchase. Food, weight, workouts, training plans, goals, stats, badges and every warning about your health are free.</p>
+<p><strong>Plus</strong> opens every theme right away and removes the ads.</p>
+<p><strong>Pro</strong> has everything in Plus, and also:</p>
+<ul>
+<li><a href="#insights" data-testid="to-insights">your week, and what goes together</a></li>
+<li><a href="#what-you-track" data-testid="to-what-you-track-11">your own metrics and score</a></li>
+<li><a href="#trends-and-forecasts" data-testid="to-trends-and-forecasts-2">trends and forecasts</a></li>
+<li><a href="#training-plans" data-testid="to-training-plans">the next weights, chosen for you</a></li>
+<li><a href="#progress-pictures" data-testid="to-progress-pictures">pictures side by side</a></li>
+<li><a href="#coach-report" data-testid="to-coach-report">a report for your coach</a></li>
+</ul>
+<h3>To try Pro first</h3>
+<p>You can try Pro for 14 days, free.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Plus and Pro</strong>.</li>
+<li>Find <strong>Try Pro free for 14 days</strong> and tap <strong>Start the free trial</strong>.</li>
+<li>Confirm with Apple. It costs nothing.</li>
+</ol>
+<p>While it runs, that page says <strong>You are trying Pro</strong> and shows the time left. Each page of Pro shows it too, such as “Trial of Pro: 13 days, 4 hours left”.</p>
+<ul>
+<li>The trial ends by itself and never turns into a purchase, so there is nothing to cancel.</li>
+<li>Everything you made or logged stays. Only the features of Pro close.</li>
+<li>It works once for each Apple Account.</li>
+<li>Ads and themes stay as they are during the trial.</li>
+</ul>
+<h3>To buy one</h3>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Plus and Pro</strong>.</li>
+<li>Read what each has. The button shows the price in your currency.</li>
+<li>Tap the button and confirm with Apple.</li>
+</ol>
+<p>If you have Plus, the button for Pro says <strong>Go from Plus to Pro</strong>, and you only pay the rest.</p>
+<h3>Good to know</h3>
+<ul>
+<li>Each is paid once. There is no subscription.</li>
+<li>It counts on your iPhone, iPad and Mac with the same Apple Account. It isn’t shared through Family Sharing.</li>
+<li>On a new device, tap <strong>Restore purchases</strong> on the same page.</li>
+<li>To ask for your money back, use the refund button at the top of the page. Apple decides.</li>
+<li>You can also open every theme with <a href="#themes-and-points" data-testid="to-themes-and-points">points</a>, without paying.</li>
+<li>What you logged stays yours. Your own metrics from an earlier Pro stay on your pages, and you can still log, turn off and delete them.</li>
+</ul>
+<h2 id="themes-and-points">Themes and points</h2>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Themes and points</strong>.</li>
+<li>The themes are in groups, such as <strong>From the kitchen</strong> and <strong>Outside</strong>. At the top you can show <strong>All</strong>, <strong>Mine</strong>, <strong>Light</strong> or <strong>Dark</strong> ones.</li>
+<li>Tap an open theme to use it. A theme with a lock costs 100 points.</li>
+</ol>
+<ul>
+<li>You start with 100 points and get 5 for each day you open the app.</li>
+<li>On iPhone and iPad, <strong>Watch an ad</strong> gives 25 points, up to three times a day. It is up to you.</li>
+<li>Each <a href="#achievements" data-testid="to-achievements">badge</a> gives 5 to 50 points, once.</li>
+<li><a href="#plus-and-pro" data-testid="to-plus-and-pro-8">Plus</a> opens every theme at once and removes the ads.</li>
+</ul>
+<p>Every theme can be opened with points, and points are only for themes.</p>
+<p>Above the themes, <strong>What the ads are based on</strong> says what the ads know, and <strong>Report an ad</strong> lets you tell me about a bad one.</p>
+<h2 id="achievements">Earn and share badges</h2>
+<p>Badges come by themselves while you use the app. There are 386 of them, each with its own look.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Achievements</strong>.</li>
+<li>Tap a badge to see how you get it, or how far you are.</li>
+<li>Tap <strong>Share this badge</strong> to send friends a picture of a badge that you have.</li>
+<li>Tap <strong>Put it in your showcase</strong> to show it at the top. There is room for three, and you can share them together.</li>
+</ol>
+<ul>
+<li>When you get one, a message shows on the page. Tap it to see the badge, or tap the cross to close it.</li>
+<li>A shared picture has badges on it, and nothing from your diary.</li>
+<li>A badge stays yours, also when you delete what you earned it with.</li>
+<li>No badge asks you to eat less, to lose weight or to do something every single day.</li>
+<li>After an update, one line on <strong>Today</strong> says if there are new badges.</li>
+</ul>
+<p>To stop the messages or hide badges altogether, use the switches <strong>Messages about badges</strong> and <strong>Achievements</strong> under <strong>More</strong>. The app asks first. Badges still count while they are hidden, so nothing is lost when you turn them on again.</p>
+<h2 id="rating">Turn off the question for a rating</h2>
+<p>The app asks once whether you want to rate it, after you have used it for more than a week. It never asks again.</p>
+<ol>
+<li>To make sure that it never asks, open <strong>More</strong>.</li>
+<li>Turn off <strong>May ask me once for a rating</strong>.</li>
+</ol>
+<h2 id="another-device">Save a copy, or use another device</h2>
+<p>Your diary is only on your device. If you lose the device and have no backup, the diary is gone, so save a copy now and then. The app reminds you once a month.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Your data</strong>.</li>
+<li>Tap <strong>Save a copy</strong> and choose a safe place. Or tap <strong>Send a copy to another device</strong> and choose AirDrop.</li>
+<li>On the other device, tap <strong>Restore from a copy</strong> and choose the file.</li>
+</ol>
+<p>Restoring never wipes what is there. Both diaries are put together, and nothing is counted twice. If the copy has something that you deleted since, the app asks whether to bring it back. Your points and themes come along too.</p>
+<p>The file isn’t locked with a password. Anyone who has it can read your diary.</p>
+<h2 id="your-data">Export or delete your data</h2>
+<p>Both are under <strong>More</strong>, then <strong>Your data</strong>.</p>
+<ul>
+<li><strong>Save a table of your days</strong>, <strong>Save a table of your workouts</strong> and <strong>Save a table of everything else you track</strong> make files for a spreadsheet.</li>
+<li><strong>Delete everything</strong> removes your details, food, weights, workouts, recipes, plans, pictures and everything else you tracked from this device. You have to type the word “delete”, because it can’t be undone. What was saved to Apple Health stays there.</li>
+</ul>
+<h2 id="problems">When something doesn’t work</h2>
+<h3>A food isn’t found</h3>
+<p>Try fewer words, such as “rice” instead of a brand. Or look up its barcode, or add it from its label.</p>
+<h3>The numbers of a product look wrong</h3>
+<p>Volunteers type them in. Use <strong>Add a food from its label</strong> with the numbers on your package.</p>
+<h3>The iPhone and the Mac show different days</h3>
+<p>They don’t know about each other. <a href="#another-device" data-testid="to-another-device">Send a copy</a>.</p>
+<h3>Something else</h3>
+<p><a href="https://o0lp.com/contact?about=tdee-fit" data-testid="to-o0lp-com-contact-about-tdee-fit">Write to me</a>. Leave out your measurements and other health details.</p>
+<!-- /guide -->
       <a class="cta" href="/app" data-testid="app-link">About the app</a>
     </div></main>
     <footer class="band dark" data-testid="site-footer">

@@ -158,11 +158,11 @@ test('the help guide names everything on the calculator, and the help links open
 
 test('every section that the app opens exists', async ({ page }) => {
   await page.goto(`${address}/app-help`);
-  // Help in app/App/TDEEApp.swift of tdee-calculator. Released apps keep these addresses, so never remove one.
-  const sections = ['start', 'what-you-track', 'log-food', 'barcode', 'vitamins-and-minerals', 'meal-plan', 'recipes', 'shopping-list', 'workouts', 'training-plans', 'training-stats', 'profile-card', 'weight', 'goal', 'talk-to-a-professional', 'learn-from-your-log', 'measurements', 'mood', 'sleep', 'heart-rate', '5-km-time', 'insights', 'progress-pictures', 'apple-health', 'apple-watch', 'widgets', 'reminders', 'themes-and-points', 'achievements', 'another-device', 'your-data', 'rating'];
+  // Made from app/guide in tdee-calculator. Released apps and people use these addresses, so never remove one.
+  const sections = ['start', 'what-you-track', 'help', 'glossary', 'log-food', 'barcode', 'vitamins-and-minerals', 'meal-plan', 'recipes', 'shopping-list', 'workouts', 'exercises', 'kinds-of-cardio', 'training-plans', 'training-stats', 'profile-card', 'weight', 'goal', 'talk-to-a-professional', 'learn-from-your-log', 'measurements', 'mood', 'sleep', 'heart-rate', '5-km-time', 'insights', 'trends-and-forecasts', 'progress-pictures', 'coach-report', 'apple-health', 'apple-watch', 'widgets', 'reminders', 'plus-and-pro', 'themes-and-points', 'achievements', 'rating', 'another-device', 'your-data', 'problems'];
   for (const id of sections) await expect(page.locator(`h2[id="${id}"]`), id).toBeVisible();
   const links = await page.getByTestId('contents').getByRole('link').evaluateAll((items) => items.map((item) => item.hash.slice(1)));
-  expect(links).toEqual([...sections, 'problems']);
+  expect(links).toEqual(sections);
 });
 
 test('the glossary explains its words, each with an address and a source for advice', async ({ page }) => {
