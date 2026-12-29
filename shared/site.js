@@ -9,7 +9,7 @@
 
   const script = document.currentScript;
   // Our domains. A cookie can't be shared between them, so each has its own privacy choice and its own Analytics cookies.
-  const domain = ['o0lp.com', 'bidcarver.com', 'fetchlystudio.com', 'manyskiesweather.com', 'sportscardle.com'].find((name) => location.hostname === name || location.hostname.endsWith(`.${name}`));
+  const domain = ['o0lp.com', 'bidcarver.com', 'fetchlystudio.com', 'manyskiesweather.com', 'sportscardle.com', 'tdeefit.com'].find((name) => location.hostname === name || location.hostname.endsWith(`.${name}`));
   const live = Boolean(domain);
   const ads = script.dataset.ads === 'true' && PUBLISHER_ID !== '';
 

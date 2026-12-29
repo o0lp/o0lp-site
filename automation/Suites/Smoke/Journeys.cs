@@ -8,7 +8,7 @@ public sealed class Journeys : BrowserTest
     [TestCase("fetchly")]
     [TestCase("waitr")]
     [TestCase("fetchly-studio")]
-    [TestCase("tdee-calculator")]
+    [TestCase("tdee-fit")]
     [TestCase("construction-estimator")]
     [TestCase("game-starter-kit")]
     [TestCase("soon")]
@@ -25,7 +25,7 @@ public sealed class Journeys : BrowserTest
     [Test]
     public async Task A_visitor_gets_a_calorie_estimate()
     {
-        await OpenAsync(Site.Named("tdee-calculator"));
+        await OpenAsync(Site.Named("tdee-fit"));
         await Get("age").FillAsync("30");
         await Get("weight").FillAsync("75");
         await Get("height-cm").FillAsync("175");

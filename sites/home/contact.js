@@ -38,7 +38,7 @@ function update() {
 }
 
 // Links to the form keep working with the name that a project had before. Released apps use them.
-const renamed = { 'fetchly-app': 'fetchly-studio' };
+const renamed = { 'fetchly-app': 'fetchly-studio', 'tdee-calculator': 'tdee-fit' };
 const wanted = new URLSearchParams(location.search);
 for (const [field, value] of [[about, renamed[wanted.get('about')] ?? wanted.get('about')], [kind, wanted.get('kind')]]) {
   if ([...field.options].some((option) => option.value === value)) field.value = value;
