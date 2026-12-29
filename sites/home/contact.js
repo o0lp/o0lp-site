@@ -37,8 +37,8 @@ function update() {
   if (code) find('github-link').href = `${code}/issues/new/choose`;
 }
 
-// Links to the form keep working with the name that a project had before.
-const renamed = { 'tdee-calculator': 'tdee-fit' };
+// Links to the form keep working with the name that a project had before. Released apps use them.
+const renamed = { 'fetchly-app': 'fetchly-studio', 'tdee-calculator': 'tdee-fit' };
 const wanted = new URLSearchParams(location.search);
 for (const [field, value] of [[about, renamed[wanted.get('about')] ?? wanted.get('about')], [kind, wanted.get('kind')]]) {
   if ([...field.options].some((option) => option.value === value)) field.value = value;

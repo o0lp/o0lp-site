@@ -46,7 +46,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; }
 .tile-fetchly { --back: #ffd84d; --front: #1d1a05; }
 .tile-waitr { --back: #f1f1f4; --front: #16161d; }
 .tile-many-skies { --back: #b5dcfb; --front: #10263a; }
-.tile-fetchly-app { --back: #26282c; --front: #f2f2f2; }
+.tile-fetchly-studio { --back: #26282c; --front: #f2f2f2; }
 .tile-tdee-fit { --back: #cfeec0; --front: #123a1c; }
 .tile-construction-estimator { --back: #ff8a4c; --front: #2a1002; }
 .tile-game-starter-kit { --back: #5b3df0; --front: #fff; }

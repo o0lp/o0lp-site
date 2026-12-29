@@ -136,3 +136,9 @@ thead th{font-weight:650;border-bottom:3px solid var(--accent)}
 @media(max-width:900px){.jobs,.plans{grid-template-columns:minmax(0,1fr)}.works ul{justify-content:flex-start}}
 @media(max-width:620px){.demo video{aspect-ratio:1}.demo-chapters{display:grid;gap:0}.demo-chapters button{min-height:46px;padding:12px 0 8px 14px}.demo-chapters button::before,.demo-chapters button::after{inset:8px auto 8px 0;width:4px;height:auto}.demo-chapters button::after{transform:scaleY(var(--done,0));transform-origin:top}.stage::before{inset:80px 0 auto;height:62vw}.job-tabs button{padding:14px 14px 14px 18px}.demo-play{height:58px;font-size:17px;padding:0 20px 0 18px;left:12px;bottom:12px}}
 @media(max-width:360px){.demo-play{max-width:calc(100% - 24px);height:52px;padding:0 13px;gap:9px;font-size:15px}.demo-play small{font-size:14px}}
+/* The page with all features */
+.page-head{padding-bottom:clamp(28px,4vw,56px)}.page-head h1{max-width:14em}.page-head p{font-size:20px;margin-top:18px;max-width:36em}
+.jump{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:22px}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,76px);align-items:center}.feature p{margin-top:16px}
+.points{list-style:none;margin:22px 0 0;padding:0}.points li{padding:11px 0;border-top:1px solid var(--line);color:var(--muted)}.points b{color:var(--text)}
+@media(max-width:900px){.feature{grid-template-columns:minmax(0,1fr)}}
