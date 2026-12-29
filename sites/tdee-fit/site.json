@@ -7,7 +7,7 @@
   "legal": "tdee-calculator",
   "accounts": false,
   "worker": {
-    "vars": { "APP_SCHEME": "tdeefit", "ACCOUNT_PAGE": "/badges", "GOOGLE_CLIENT_ID": "1031071189170-p2rib3uchshl9aqj6bunhtrifjtpjnfa.apps.googleusercontent.com" },
+    "vars": { "APP_SCHEME": "tdeefit", "ACCOUNT_PAGE": "/badges", "GOOGLE_CLIENT_ID": "1031071189170-p2rib3uchshl9aqj6bunhtrifjtpjnfa.apps.googleusercontent.com", "APPLE_TEAM": "BZ3JB7LX2Q", "APPLE_KEY_ID": "NBWLLLAJ77", "APPLE_SERVICE": "com.o0lp.tdee.web", "APPLE_APP": "com.o0lp.tdee" },
     "d1_databases": [{ "binding": "DB", "database_name": "tdee-fit", "database_id": "1a7175bc-fb02-4c5f-a27e-7a24996272ba" }],
     "ratelimits": [
       { "name": "PER_ACCOUNT", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }
