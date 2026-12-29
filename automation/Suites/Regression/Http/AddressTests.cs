@@ -83,8 +83,8 @@ public sealed class AddressTests : SiteTest
         await RequestAsync(Site.Named(folder), "/download/no-such-file.zip", HttpStatusCode.NotFound);
     }
 
-    [TestCase("/", "https://many-skies.o0lp.com/")]
-    [TestCase("/radar?from=mail", "https://many-skies.o0lp.com/radar?from=mail")]
+    [TestCase("/", "https://manyskiesweather.com/")]
+    [TestCase("/radar?from=mail", "https://manyskiesweather.com/radar?from=mail")]
     public async Task The_address_without_a_hyphen_leads_to_Many_Skies(string path, string target)
     {
         var reply = await RequestAsync(Site.Named("manyskies"), path, HttpStatusCode.MovedPermanently);
