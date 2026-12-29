@@ -13,7 +13,12 @@ The publisher ID is `adsensePublisherId` in `config.json`. With it, the build wr
 1. In [AdSense](https://www.google.com/adsense), add the site `o0lp.com`. Subdomains are [part of it](https://support.google.com/adsense/answer/12170421) and are not added separately. A site at a domain of its own, such as bidcarver.com, needs these four steps too, in the same account, and an `ads.txt` of its own. The build writes that, and `app-ads.txt`, for the sites in this repository that have ads.
 2. Ask Google to review the site, once the build above is live. Google shows no ads until it approves the site.
 3. In **Privacy & messaging**, publish the **European regulations** message for o0lp.com with a button to refuse, and turn on [consent mode for advertising and analytics](https://support.google.com/adsense/answer/16053245). Google [requires a certified consent tool](https://support.google.com/adsense/answer/13554116) for ads in the EEA, the UK and Switzerland, and this one is free. Without this step, visitors there are not counted on pages with ads.
-4. Keep **Auto ads** off for o0lp.com. In AdSense, open **Ads**, click the pencil next to o0lp.com, turn off **Auto ads**, and apply it. With it on, Google [chooses the places itself](https://support.google.com/adsense/answer/9305577), including full-screen ads, bars that stick to the screen and links inside the text.
+4. Keep **Auto ads** off until Google approves the site. In AdSense, open **Ads**, click the pencil next to the site, turn off **Auto ads**, and apply it.
+5. After the approval, turn on **Auto ads** with only two of [its formats](https://support.google.com/adsense/answer/9305577): **Side rail ads** and **Vignette ads**, which are the full-screen ones. Everything else stays off: ad intents, anchor ads, banner ads and Multiplex ads. Each domain has its own settings.
+   - Set the [vignette ad frequency](https://support.google.com/adsense/answer/13956167) to 1 hour, the longest time there is. The default is 10 minutes.
+   - Turn off **Allow additional triggers for vignette ads**. With [these](https://support.google.com/adsense/answer/16853623), an ad also opens when somebody comes back to the tab, goes back a page or pauses for 30 seconds.
+
+Checked on 2026-12-29.
 
 ### Ads in apps
 
@@ -21,11 +26,18 @@ The phone apps get their ads from AdMob, which has the same publisher ID. The bu
 
 ### Where ads may be
 
-An ad must never annoy a visitor or get in the way of what the page says:
+An ad must never annoy a visitor or get in the way of what the page says. The owner chose the places on 2026-12-29:
 
-- No ads that cover the page, stick to the screen, open by themselves or sit inside the text.
-- An ad goes below the content of a page. Its space is reserved, so that nothing moves when it loads.
-- An ad stays away from buttons, downloads and forms, and has the label “Advertisements”. Both follow [Google’s placement rules](https://support.google.com/adsense/answer/1346295).
+- **At the edges, yes.** Side rails stand beside the page on wide screens. An ad can also go below the content of a page.
+- **In the middle, never.** No ads between paragraphs, no links inside the text, and no bars across the screen.
+- **Full screen, now and then, on detail pages only.** These are guides and articles. A start page, a calculator, a download page or a form never has one. A visitor can close it at once, and it comes at most once an hour.
+- An ad stays away from buttons, downloads and forms, and has the label “Advertisements” if we place it. Both follow [Google’s placement rules](https://support.google.com/adsense/answer/1346295). The space for it is reserved, so that nothing moves when it loads.
+
+`fullScreenAds` in `site.json` lists the detail pages of a site. A page there includes every page below it. On all other pages with ads, `shared/site.js` gives each link the [attribute](https://support.google.com/adsense/answer/17016693) that keeps it from opening a full-screen ad. Links to downloads have it everywhere. This works only while the additional triggers are off in AdSense, because those need no link.
+
+If a side rail ever covers something, put `google-side-rail-overlap="false"` on [that element](https://support.google.com/adsense/answer/16531757).
+
+A site in another repository gets no full-screen ads unless its own rules allow them and it sets `data-full-screen-ads="true"`.
 
 No page has a place for an ad yet, so with Auto ads off, no ads show.
 

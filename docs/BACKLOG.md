@@ -24,8 +24,9 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Ads and search
 
-- [ ] **Turn on AdSense (Shared).** Built: the publisher ID, `ads.txt`, and the question to visitors in Europe, as described in [google.md](google.md#adsense). Still needed: the owner keeps Auto ads off and asks Google to approve o0lp.com. Acceptance criteria: AdSense shows the site as ready; Google's message asks a visitor in Europe first; sites with `"ads": false` load no ad script.
-- [ ] **One ad on each page with ads (Shared).** Asked for by the owner on 2026-12-27: ads must not annoy anyone or block what a page says. It waits for Google's approval and an ad unit from AdSense. Acceptance criteria: each ad follows [Where ads may be](google.md#where-ads-may-be); nothing moves when it loads, on a phone and a computer; a page looks right when no ad comes.
+- [ ] **Turn on AdSense (Shared).** Built: the publisher ID, `ads.txt`, and the question to visitors in Europe, as described in [google.md](google.md#adsense). Still needed: Google’s approval of o0lp.com. Auto ads stay off until then. Acceptance criteria: AdSense shows the site as ready; Google's message asks a visitor in Europe first; sites with `"ads": false` load no ad script.
+- [ ] **Ads at the edges, and a rare full-screen one (Shared).** Asked for by the owner on 2026-12-29: ads around the borders are fine, none in the middle, and an occasional full-screen ad on detail pages if it can be closed and doesn't come back on each visit. Built: only guides and articles can open a full-screen ad. Waits for Google's approval and for the owner to turn on the two formats, as described in [google.md](google.md#adsense). Acceptance criteria: each ad follows [Where ads may be](google.md#where-ads-may-be); on a computer, side rails cover nothing on any site; a full-screen ad opens from a guide, closes at once and doesn't come back within an hour; none opens from a start page, the calculator or a download.
+- [ ] **One ad below the content (Shared).** Asked for by the owner on 2026-12-27. Phones have no side rails, so this is the ad at the edge there. It waits for Google's approval and an ad unit from AdSense. Acceptance criteria: it follows [Where ads may be](google.md#where-ads-may-be); nothing moves when it loads, on a phone and a computer; a page looks right when no ad comes.
 - [ ] **Articles or guides for o0lp.com (home).** AdSense and search both need more than a list of projects. Acceptance criteria: the owner picks the subjects; each article has its own title, description and place in the sitemap; the home page links to them.
 - [ ] **An icon and a readable name in Google's results (Shared).** Asked for by the owner on 2026-12-28, after Google showed a blank globe and the address twice. Built: each start page links a PNG icon and names its site. Acceptance criteria: the tests of the live sites pass; Google's results show the icon and the name of each site that it lists.
 
@@ -51,7 +52,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Suggested order
 
-1. **Ads:** AdSense, because it needs time to be approved, and then the ad itself.
+1. **Ads:** AdSense, because it needs time to be approved, then the edges, and then the ad below the content.
 2. **Downloads:** each app's site as soon as its release is out.
 3. **Articles,** to give visitors and search engines a reason to come.
 4. **Upkeep:** `CoverageEvidence` after its release, then the package sites.

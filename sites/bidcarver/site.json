@@ -2,6 +2,7 @@
   "host": "bidcarver.com",
   "name": "Bidcarver",
   "ads": true,
+  "fullScreenAds": ["/guide", "/construction-estimate-example"],
   "themeColor": "#123f97",
   "legal": "construction-estimator",
   "disclaimer": "The app does arithmetic with your numbers. An estimate is not a guarantee of what work will cost, and the app doesn’t check codes, wages or taxes. Have a qualified person check it before you bid, sign or order.",
