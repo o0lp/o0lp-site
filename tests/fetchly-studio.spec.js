@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { fill } from '../sites/fetchly-app/build.mjs';
+import { fill } from '../sites/fetchly-studio/build.mjs';
 import { downloadRules } from '../scripts/build.mjs';
 
-const site = JSON.parse(readFileSync('sites/fetchly-app/site.json', 'utf8'));
+const site = JSON.parse(readFileSync('sites/fetchly-studio/site.json', 'utf8'));
 
 test('each theme changes the page and the screenshot together', async ({ page }) => {
-  await page.goto('http://fetchly-app.localhost:4173');
+  await page.goto('http://fetchly-studio.localhost:4173');
   const screenshot = page.getByTestId('app-screenshot');
   const color = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const seen = new Set([await color()]);
@@ -19,7 +19,7 @@ test('each theme changes the page and the screenshot together', async ({ page })
 });
 
 test('a release turns on every download, and without one the page offers none', async () => {
-  const page = readFileSync('sites/fetchly-app/download.html', 'utf8');
+  const page = readFileSync('sites/fetchly-studio/download.html', 'utf8');
   const released = fill(page, site.release);
   const files = [...released.matchAll(/href="\/download\/([^"]+)"/g)].map(([, file]) => file);
   // scripts/package-desktop.sh in o0lp/fetchly-app makes files with these names.
@@ -36,7 +36,7 @@ test('a release turns on every download, and without one the page offers none', 
 });
 
 test('the page about CI installs the released runner from a download that is there', () => {
-  const html = fill(readFileSync('sites/fetchly-app/run-api-tests-in-ci.html', 'utf8'), site.release);
+  const html = fill(readFileSync('sites/fetchly-studio/run-api-tests-in-ci.html', 'utf8'), site.release);
   const runners = [...html.matchAll(/\/download\/(Fetchly\.Cli\.[\d.]+\.nupkg)/g)].map(([, file]) => file);
   expect(new Set(runners)).toEqual(new Set([`Fetchly.Cli.${site.release}.nupkg`]));
   expect(downloadRules(site).map(({ from }) => from)).toContain(`/download/${runners[0]}`);
@@ -53,16 +53,17 @@ test('an older file keeps its address after a newer release', () => {
 });
 
 // UpdateCheck.cs in both apps reads this address. Installed copies keep doing that, so never change it.
-for (const app of ['fetchly-app', 'bidcarver']) test(`${app} gives installed copies the released version, which has its downloads`, async ({ page }) => {
+for (const app of ['fetchly-studio', 'bidcarver']) test(`${app} gives installed copies the released version, which has its downloads`, async ({ page }) => {
   const { release, downloads } = JSON.parse(readFileSync(`sites/${app}/site.json`, 'utf8'));
   const response = await page.goto(`http://${app}.localhost:4173/version.json`);
   expect(response.status()).toBe(200);
   expect(await response.text()).toBe(`{"version":"${release}"}\n`);
-  expect(downloads.tag).toBe(`${app}-${release}`);
+  // The releases keep the name of the app's repository.
+  expect(downloads.tag).toBe(`${app.replace('fetchly-studio', 'fetchly-app')}-${release}`);
 });
 
 test('the header marks the current page', async ({ page }) => {
-  await page.goto('http://fetchly-app.localhost:4173/guide');
+  await page.goto('http://fetchly-studio.localhost:4173/guide');
   await expect(page.locator('header [aria-current=page]')).toHaveText('Guide');
 });
 
@@ -71,7 +72,7 @@ test('every guide that the app opens exists and is in the menu', async ({ page }
   const addresses = ['/guide', '/guide/import', '/guide/requests', '/guide/requests#headers', '/guide/sign-in', '/guide/checks', '/guide/captures',
     '/guide/options', '/guide/environments', '/guide/results', '/guide/projects', '/guide/reports', '/run-api-tests-in-ci', '/guide/shortcuts', '/guide/updates', '/guide/problems'];
   for (const address of addresses) {
-    const response = await page.goto(`http://fetchly-app.localhost:4173${address}`);
+    const response = await page.goto(`http://fetchly-studio.localhost:4173${address}`);
     expect(response?.status() ?? 200, address).toBe(200);
     if (address.includes('#')) await expect(page.locator(`[id="${address.split('#')[1]}"]`)).toBeInViewport();
     if (address.startsWith('/guide')) await expect(page.locator('.toc [aria-current=page]')).toHaveAttribute('href', address.split('#')[0]);
@@ -79,11 +80,23 @@ test('every guide that the app opens exists and is in the menu', async ({ page }
 });
 
 test('the guides lead from one to the next', async ({ page }) => {
-  await page.goto('http://fetchly-app.localhost:4173/guide/import');
+  await page.goto('http://fetchly-studio.localhost:4173/guide/import');
   await page.getByTestId('next-guide').click();
   await expect(page).toHaveURL(/\/guide\/requests$/);
   await page.getByTestId('all-guides').click();
   await page.getByTestId('open-problems').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Solve a problem');
   await expect(page.getByTestId('next-guide')).toHaveCount(0);
+});
+
+test('the features page leads from its menu to each part, and to the guide for it', async ({ page }) => {
+  await page.goto('http://fetchly-studio.localhost:4173');
+  await page.getByTestId('features-link').click();
+  const parts = await page.getByTestId('feature-menu').getByRole('link').evaluateAll((links) => links.map((link) => link.hash.slice(1)));
+  expect(parts).toEqual(['start', 'checks', 'data', 'sign-in', 'reports', 'ci']);
+  for (const part of parts) {
+    await page.getByTestId(`jump-${part}`).click();
+    await expect(page.getByTestId(`feature-${part}`).getByRole('heading')).toBeInViewport();
+    await expect(page.getByTestId(`${part}-guide`)).toHaveAttribute('href', /^\/(guide|import|run)/);
+  }
 });

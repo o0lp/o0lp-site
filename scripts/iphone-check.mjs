@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const demos = {
-  'fetchly-app': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
+  'fetchly-studio': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
   'bidcarver': [['tour'], ['takeoff'], ['sources'], ['revisions']],
 };
 const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });

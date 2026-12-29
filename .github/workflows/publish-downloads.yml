@@ -54,6 +54,7 @@ jobs:
             fetchly-app) name="Fetchly App" ;;
             bidcarver) name="Bidcarver" ;;
           esac
-          printf 'Get it at https://%s.o0lp.com/download, which also says how to install it.\n\nLicense: https://%s.o0lp.com/license\n\nThe source code below is that of the websites, not of the app.\n' "$APP" "$APP" > notes.md
+          case $APP in fetchly-app) address=fetchlystudio.com ;; *) address=$APP.com ;; esac
+          printf 'Get it at https://%s/download, which also says how to install it.\n\nLicense: https://%s/license\n\nThe source code below is that of the websites, not of the app.\n' "$address" "$address" > notes.md
           # Fails when this version is already here, so published files never change.
           gh release create "$APP-$VERSION" files/* --target "$GITHUB_SHA" --latest=false --title "$name $VERSION" --notes-file notes.md

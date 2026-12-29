@@ -64,7 +64,7 @@ public sealed class LiveSites : BrowserTest
         response.StatusCode.IsEqualTo(HttpStatusCode.UnprocessableEntity, "status");
     }
 
-    [TestCase("fetchly-app")]
+    [TestCase("fetchly-studio")]
     [TestCase("bidcarver")]
     public async Task The_downloads_are_there(string folder)
     {

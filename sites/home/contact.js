@@ -38,7 +38,7 @@ function update() {
 }
 
 // Released apps and old links keep opening the form with the name that a project had before.
-const renamed = { 'construction-estimator': 'bidcarver', 'tdee-calculator': 'tdee-fit' };
+const renamed = { 'construction-estimator': 'bidcarver', 'fetchly-app': 'fetchly-studio', 'tdee-calculator': 'tdee-fit' };
 const wanted = new URLSearchParams(location.search);
 for (const [field, value] of [[about, renamed[wanted.get('about')] ?? wanted.get('about')], [kind, wanted.get('kind')]]) {
   if ([...field.options].some((option) => option.value === value)) field.value = value;

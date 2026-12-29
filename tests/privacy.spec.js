@@ -81,7 +81,7 @@ test('a visitor can turn counting off, which also deletes the cookies', async ({
 });
 
 // A cookie for o0lp.com is refused on another domain, so the choice would be forgotten there.
-for (const host of ['bidcarver.com', 'manyskiesweather.com', 'sportscardle.com', 'tdeefit.com']) {
+for (const host of ['bidcarver.com', 'fetchlystudio.com', 'manyskiesweather.com', 'sportscardle.com', 'tdeefit.com']) {
   test(`on ${host}, visitors are counted and can turn it off for that domain`, async ({ page, context }) => {
     const google = await visit(page, { host });
     expect(google).toEqual([ANALYTICS]);
@@ -110,7 +110,7 @@ test('Google can check that the ads are ours', async ({ page, request }) => {
   const { adsensePublisherId: id } = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
   expect(id).toMatch(/^ca-pub-\d{16}$/);
   // Google looks at the main domain, so a site at a domain of its own has the lists too.
-  for (const [site, name] of [['home', 'ads.txt'], ['home', 'app-ads.txt'], ['bidcarver', 'ads.txt'], ['bidcarver', 'app-ads.txt'], ['tdee-fit', 'ads.txt'], ['tdee-fit', 'app-ads.txt']]) {
+  for (const [site, name] of [['home', 'ads.txt'], ['home', 'app-ads.txt'], ['bidcarver', 'ads.txt'], ['bidcarver', 'app-ads.txt'], ['fetchly-studio', 'ads.txt'], ['fetchly-studio', 'app-ads.txt'], ['tdee-fit', 'ads.txt'], ['tdee-fit', 'app-ads.txt']]) {
     const list = await request.get(`http://localhost:4173/${name}`, { headers: { host: `${site}.localhost:4173` } });
     expect(await list.text(), `${name} of ${site}`).toBe(`google.com, ${id.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
   }

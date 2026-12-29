@@ -33,7 +33,7 @@ public sealed class OtherSiteTests : BrowserTest
     [Test]
     public async Task The_app_screenshot_follows_the_theme()
     {
-        await OpenAsync(Site.Named("fetchly-app"));
+        await OpenAsync(Site.Named("fetchly-studio"));
         var colors = new HashSet<string>();
         foreach (var theme in new[] { "graphite", "cobalt", "petrol" })
         {
@@ -68,7 +68,7 @@ public sealed class OtherSiteTests : BrowserTest
     [TestCase("faq-send")]
     public async Task A_question_about_the_app_opens_and_closes(string question)
     {
-        await OpenAsync(Site.Named("fetchly-app"));
+        await OpenAsync(Site.Named("fetchly-studio"));
         var answer = Get(question).Locator("p");
         await Expect(answer).ToBeHiddenAsync();
         await Get($"{question}-question").ClickAsync();

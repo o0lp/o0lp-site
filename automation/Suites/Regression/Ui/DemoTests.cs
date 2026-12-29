@@ -4,10 +4,10 @@ namespace O0lpSites.Suites.Regression.Ui;
 [Category("Ui")]
 public sealed class DemoTests : BrowserTest
 {
-    [TestCase("fetchly-app", "tour")]
-    [TestCase("fetchly-app", "chain", "job-chain")]
-    [TestCase("fetchly-app", "data-table", "job-table")]
-    [TestCase("fetchly-app", "curl", "job-curl")]
+    [TestCase("fetchly-studio", "tour")]
+    [TestCase("fetchly-studio", "chain", "job-chain")]
+    [TestCase("fetchly-studio", "data-table", "job-table")]
+    [TestCase("fetchly-studio", "curl", "job-curl")]
     [TestCase("bidcarver", "tour")]
     [TestCase("bidcarver", "takeoff")]
     [TestCase("bidcarver", "sources")]
