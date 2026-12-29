@@ -58,8 +58,8 @@ public sealed class FileTests : SiteTest
                 .Where(link => !link.AbsolutePath.StartsWith("/download/", StringComparison.Ordinal)).Select(link => link.AbsoluteUri));
         }
 
-        // Four sites have a repository of their own. An o0lp.com address that nobody knows is a dead link.
-        links.Where(link => new Uri(link).Host is var host && host.EndsWith(".o0lp.com", StringComparison.Ordinal) && host is not ("practice-automation.o0lp.com" or "automation-framework.o0lp.com" or "many-skies.o0lp.com" or "sportscardle.o0lp.com") && Site.Localize(link) is null)
+        // Some sites have a repository of their own. An o0lp.com address that nobody knows is a dead link.
+        links.Where(link => new Uri(link).Host is var host && host.EndsWith(".o0lp.com", StringComparison.Ordinal) && host is not ("practice-automation.o0lp.com" or "automation-framework.o0lp.com" or "many-skies.o0lp.com") && Site.Localize(link) is null)
             .IsEmpty("links to o0lp sites that don't exist");
 
         foreach (var link in links.Except([site.Address + "/no-such-page"]).Select(Site.Localize).OfType<string>().Where(link => !link.Contains("/no-such-page")))
