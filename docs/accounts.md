@@ -42,6 +42,6 @@ Only the owner can do the first four, because they need the accounts at Cloudfla
 1. Make a D1 database called `tdee-fit` and put its id under `worker` in `sites/tdee-fit/site.json`:
    `"d1_databases": [{ "binding": "DB", "database_name": "tdee-fit", "database_id": "…" }]`. The id is not a secret. Done on 2026-12-29.
 2. The deploy token needs nothing more for that: [Cloudflare says](https://developers.cloudflare.com/workers/authorization/workers/) that a Worker with a database can be deployed without permission for the database (read on 2026-12-29). If a deployment is refused all the same, add **D1: Edit** to the token.
-3. Google: an OAuth client for the web that comes back to `https://tdeefit.com/api/signed-in`. Its number is `GOOGLE_CLIENT_ID` in `vars`.
+3. Google: an OAuth client for the web that comes back to `https://tdeefit.com/api/signed-in`. Its number is `GOOGLE_CLIENT_ID` in `vars`. Done on 2026-12-29.
 4. Apple: "Sign in with Apple" for the app, a Services ID that comes back to `https://tdeefit.com/api/signed-in/apple`, and a key. In `vars`: `APPLE_TEAM`, `APPLE_KEY_ID`, `APPLE_SERVICE` and `APPLE_APP`. In the Worker `o0lp-tdee-fit` at Cloudflare, as secrets: `GOOGLE_CLIENT_SECRET` and `APPLE_KEY`. A deployment keeps them. Never put them in a file or a chat.
 5. Set `"accounts": true`, and try both ways on the live site, deleting included.
