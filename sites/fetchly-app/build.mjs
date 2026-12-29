@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { licenseSale } from '../../scripts/license-sale.mjs';
 import { fillDemos } from '../../scripts/demo.mjs';
 
-const links = [['guide', 'Guide'], ['import-openapi-and-postman', 'Import an API'], ['run-api-tests-in-ci', 'Run in CI']];
+const links = [['features', 'Features'], ['guide', 'Guide'], ['run-api-tests-in-ci', 'Run in CI']];
 
 // The guide, in reading order. The app opens these addresses (HelpTopics.cs in o0lp/fetchly-app), so never rename or remove one.
 export const topics = [
@@ -55,6 +55,8 @@ const footer = `<footer class="band panel" data-testid="site-footer">
         </div>
         <nav aria-label="More" data-testid="footer-links">
           <a href="/download" data-testid="footer-download">Get the app</a>
+          <a href="/features" data-testid="footer-features">Features</a>
+          <a href="/import-openapi-and-postman" data-testid="footer-import">Import an API</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="/whats-new" data-testid="footer-changelog">What’s new</a>
           <a href="https://o0lp.com/contact?about=fetchly-app&amp;kind=bug" data-testid="footer-issues">Report a problem</a>

@@ -19,6 +19,8 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 - [x] **Product pages with video demos for the desktop apps (fetchly-app, construction-estimator).** Asked for by the owner on 2026-12-28. Done that day: the owner approved both pages, all eight demos play on the live sites in Chrome on a computer and in Safari on a simulated iPhone, and the owner played one on an iPhone.
 
+- [ ] **A page with every feature of Fetchly App (fetchly-app).** Asked for by the owner on 2026-12-29, as part of a dedicated website. Built: `/features`, a menu that leads there, and tests. Acceptance criteria: the owner approved it; every page and link works at the address that the owner picks for the site, and every old address still leads to the same page.
+
 ## Ads and search
 
 - [ ] **Turn on AdSense (Shared).** Built: the publisher ID, `ads.txt`, and the question to visitors in Europe, as described in [google.md](google.md#adsense). Still needed: the owner keeps Auto ads off and asks Google to approve o0lp.com. Acceptance criteria: AdSense shows the site as ready; Google's message asks a visitor in Europe first; sites with `"ads": false` load no ad script.

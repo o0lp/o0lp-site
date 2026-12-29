@@ -87,3 +87,15 @@ test('the guides lead from one to the next', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Solve a problem');
   await expect(page.getByTestId('next-guide')).toHaveCount(0);
 });
+
+test('the features page leads from its menu to each part, and to the guide for it', async ({ page }) => {
+  await page.goto('http://fetchly-app.localhost:4173');
+  await page.getByTestId('features-link').click();
+  const parts = await page.getByTestId('feature-menu').getByRole('link').evaluateAll((links) => links.map((link) => link.hash.slice(1)));
+  expect(parts).toEqual(['start', 'checks', 'data', 'sign-in', 'reports', 'ci']);
+  for (const part of parts) {
+    await page.getByTestId(`jump-${part}`).click();
+    await expect(page.getByTestId(`feature-${part}`).getByRole('heading')).toBeInViewport();
+    await expect(page.getByTestId(`${part}-guide`)).toHaveAttribute('href', /^\/(guide|import|run)/);
+  }
+});
