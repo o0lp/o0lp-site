@@ -99,6 +99,17 @@ public sealed class AddressTests : SiteTest
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
+    [TestCase("tdee-calculator", "/")]
+    [TestCase("tdee-calculator", "/how-tdee-is-calculated?from=mail")]
+    [TestCase("www-tdeefit-com", "/")]
+    [TestCase("www-tdeefit-com", "/app-help?from=app")]
+    public async Task The_other_addresses_lead_to_TDEE_Fit(string folder, string path)
+    {
+        var target = $"https://tdeefit.com{path}";
+        var reply = await RequestAsync(Site.Named(folder), path, HttpStatusCode.MovedPermanently);
+        reply.Header("Location").IsEqualTo(target, "target of the redirect");
+    }
+
     private async Task RedirectsAsync(Site site, string from, string to)
     {
         var reply = await RequestAsync(site, from, HttpStatusCode.TemporaryRedirect);
