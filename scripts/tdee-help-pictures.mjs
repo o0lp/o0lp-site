@@ -57,7 +57,7 @@ try {
   await at('theme-midnight').check();
   await at('themes').evaluate((dialog) => dialog.scrollTo(0, 230));
   await page.screenshot({ path: `${folder}help-theme.png` });
-  await at('theme-greens').check();
+  await at('theme-storm').check();
   await at('themes-done').click();
   await page.setViewportSize({ width: 1180, height: 900 });
   await page.goto(`${address}badges`);
