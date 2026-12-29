@@ -20,3 +20,4 @@
 .answers details{border-bottom:1px solid var(--edge)}.answers summary{padding:16px 0;font-weight:650;font-size:19px;cursor:pointer}.answers details p{margin:0 0 20px;max-width:36em}.answers .other{margin-top:28px}
 @media(max-width:900px){.offers,.ask{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.gains{grid-template-columns:minmax(0,1fr)}.compare td,.compare thead th:not(:first-child){width:52px}}
+.pricing .sale-terms{margin-top:24px}

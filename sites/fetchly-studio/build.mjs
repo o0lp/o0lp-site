@@ -65,6 +65,9 @@ const footer = `<footer class="band panel" data-testid="site-footer">
           <a href="/whats-new" data-testid="footer-changelog">What’s new</a>
           <a href="https://o0lp.com/contact?about=fetchly-studio&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
+          <a href="/pricing" data-testid="footer-pricing">Pricing</a>
+          <a href="/terms" data-testid="footer-terms">Terms of sale</a>
+          <a href="/refunds" data-testid="footer-refunds">Refund policy</a>
         </nav>
         <!-- shared:footer -->
       </div>
