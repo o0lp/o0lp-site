@@ -15,7 +15,9 @@
 
 4. Give its buttons, fields and folded parts a test in `automation/`. See [its README](../automation/README.md). Pages, addresses and links are tested without any change there.
 
-Everything in the folder is published except `site.json`, `build.mjs` and `worker.js`.
+Everything in the folder is published except `site.json`, `build.mjs`, `worker.js` and `logo.svg`.
+
+A site with themes also has a `logo.svg`: the drawing of `icon.svg` with the custom properties of the page as its colors, such as `var(--ink)`. The build puts it beside the name on every page, in place of the picture there, so the logo follows the theme. When the drawing changes, change both files.
 
 ## Pages
 

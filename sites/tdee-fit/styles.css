@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--pear:#c5eaa6;--ink:#10301f;--leaf:#1b7446;--paper:#fff;--rule:var(--ink);--shade:#86bf69;--soft:#2b4a37;--tint:#e6f1df;--font:Archivo,Helvetica,Arial,sans-serif;--mark:color-mix(in srgb,var(--leaf) 9%,transparent);}
+:root{color-scheme:light;--pear:#c5eaa6;--ink:#10301f;--leaf:#1b7446;--paper:#fff;--rule:var(--ink);--shade:#86bf69;--soft:#2b4a37;--tint:#e6f1df;--font:Archivo,Helvetica,Arial,sans-serif;--logo:var(--pear);--mark:color-mix(in srgb,var(--leaf) 9%,transparent);}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--pear);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip}
@@ -130,7 +130,7 @@ tbody th{font-weight:750}
 .article figure{margin:22px 0 0}
 .article figure img{display:block;max-width:100%;height:auto;border:3px solid}
 /* Themes. themes.css has the colors of each. */
-html[data-theme]{--shade:color-mix(in srgb,var(--leaf) 45%,var(--pear));--soft:color-mix(in srgb,var(--ink) 86%,var(--pear));--tint:color-mix(in srgb,var(--ink) 9%,var(--paper));
+html[data-theme]{--logo:var(--leaf);--shade:color-mix(in srgb,var(--leaf) 45%,var(--pear));--soft:color-mix(in srgb,var(--ink) 86%,var(--pear));--tint:color-mix(in srgb,var(--ink) 9%,var(--paper));
 --dots:radial-gradient(circle at 25% 25%,var(--mark) 0 4px,transparent 5px),radial-gradient(circle at 75% 75%,var(--mark) 0 4px,transparent 5px);
 --stripes:repeating-linear-gradient(90deg,var(--mark) 0 13px,transparent 13px 31px);
 --checks:repeating-linear-gradient(90deg,var(--mark) 0 18px,transparent 18px 36px),repeating-linear-gradient(0deg,var(--mark) 0 18px,transparent 18px 36px);
