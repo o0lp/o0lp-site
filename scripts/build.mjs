@@ -139,9 +139,10 @@ export async function build() {
     const listed = pages.filter(({ file, html }) => file !== '404.html' && !/<meta name="robots" content="[^"]*noindex/.test(html));
     await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(({ path }) => `  <url><loc>https://${site.host}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
     await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${site.host}/sitemap.xml\n`);
-    // Google reads ads.txt only at the main domain. It covers the subdomains.
+    // Google reads ads.txt only at the main domain. It covers the subdomains, so a site at a domain of its own needs one too.
     // app-ads.txt is the same for the ads in apps. AdMob and AdSense have one publisher ID.
-    if (site.host === 'o0lp.com' && config.adsensePublisherId) for (const name of ['ads.txt', 'app-ads.txt']) await writeFile(join(out, name), `google.com, ${config.adsensePublisherId.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
+    const ownDomain = site.host === 'o0lp.com' || (site.ads && !site.host.endsWith('.o0lp.com'));
+    if (ownDomain && config.adsensePublisherId) for (const name of ['ads.txt', 'app-ads.txt']) await writeFile(join(out, name), `google.com, ${config.adsensePublisherId.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
     await writeFile(join(out, '_headers'), `/*\n${Object.entries(headers(site)).map(([name, value]) => `  ${name}: ${value}`).join('\n')}\n`);
     const assets = { directory: `../${site.folder}`, not_found_handling: '404-page', html_handling: 'drop-trailing-slash' };
     // Only addresses under /api/ run code. Pages stay static files, which are free to serve.
