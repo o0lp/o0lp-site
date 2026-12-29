@@ -17,7 +17,7 @@
       <!-- if:release -->
       <p class="lead">Version <!-- version -->. Everything the app needs is in the file. <a href="/license" data-testid="license-link">Free for individuals, schools and smaller companies</a>.</p>
       <div class="downloads" data-testid="downloads">
-        <div><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="/download/Bidcarver-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p>Windows shows a blue warning the first time, because the app isn’t signed yet. <a href="#windows" data-testid="windows-warning">What to do</a></p></div>
+        <div><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="/download/Bidcarver-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p>The app is signed. Windows can still show a blue warning while a version is new. <a href="#windows" data-testid="windows-warning">What to do</a></p></div>
         <div><h2>Mac</h2><p>macOS 14 or later. See <strong>Apple menu &gt; About This Mac</strong> for your chip.</p><a class="button" href="/download/Bidcarver-macos-apple-silicon.zip" data-testid="download-mac-arm">For Apple silicon</a><a class="button" href="/download/Bidcarver-macos-intel.zip" data-testid="download-mac-intel">For Intel</a></div>
         <div><h2>Linux</h2><p>64-bit, with a desktop</p><a class="button" href="/download/Bidcarver-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a></div>
       </div>
@@ -27,7 +27,7 @@
       <ol>
         <li>Right-click the downloaded file and choose <strong>Extract All</strong>.</li>
         <li>Open <code>Bidcarver.exe</code>.</li>
-        <li>Windows says that it protected your PC, and names an unknown publisher. It says this about every app that isn’t signed and that few people have downloaded. If the file came from bidcarver.com, choose <strong>More info</strong>, then <strong>Run anyway</strong>. To be sure, <a href="#verify" data-testid="to-verify">check the download</a> first.</li>
+        <li>Windows may say that it protected your PC, because few people have downloaded this version yet. Choose <strong>More info</strong>, check that <strong>Publisher</strong> has a name, then choose <strong>Run anyway</strong>. If it says “Unknown publisher”, the file isn’t ours: delete it.</li>
       </ol>
 
       <h2 id="mac">Start it on a Mac</h2>
@@ -36,7 +36,7 @@
         <li>Open it. macOS says that it can’t check the app. Close that message.</li>
         <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down and choose <strong>Open Anyway</strong>.</li>
       </ol>
-      <p>Windows and macOS warn you because the app isn’t signed with a paid certificate yet. You do this once for each version.</p>
+      <p>macOS warns you because the Mac app isn’t signed with an Apple certificate yet. You do this once for each version.</p>
 
       <h2 id="linux">Start it on Linux</h2>
       <pre tabindex="0" data-testid="linux-commands">tar -xzf Bidcarver-linux-x64.tar.gz
