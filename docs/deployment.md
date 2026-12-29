@@ -38,6 +38,6 @@ When the key runs out, o0lp.com sends one email a day that says so. Repeat these
 
 `host` in `site.json` is the address. The deployment makes its DNS record and certificate, so don't add them by hand. If a record with that name already exists, for example from an earlier host, that one site fails to deploy and the others go ahead. Delete the old record under [**DNS > Records**](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records) and run the **CI** workflow again. Other names are not affected.
 
-An address outside o0lp.com, such as fetchlystudio.com, has to be a domain in the same Cloudflare account, and the token has to include its zone. Otherwise only that address fails to deploy.
+An address outside o0lp.com, such as fetchlystudio.com, has to be a domain in the same Cloudflare account, and the token has to include its zone. Do that before the merge: otherwise that address fails to deploy, and an old address that forwards to it leads nowhere.
 
 If you delete or rename a site's folder, its old Worker stays online. Delete it in the Cloudflare dashboard.
