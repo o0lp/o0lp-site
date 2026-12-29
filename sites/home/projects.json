@@ -30,7 +30,7 @@
     "action": "See the weather"
   },
   {
-    "id": "fetchly-app", "group": "apps", "name": "Fetchly App", "kind": "Desktop app",
+    "id": "fetchly-studio", "group": "apps", "name": "Fetchly App", "kind": "Desktop app",
     "text": "Import an OpenAPI or Postman file, turn its requests into tests, and run them on your desktop or in a pipeline.",
     "action": "See Fetchly App"
   },

@@ -1,6 +1,6 @@
 # Agent instructions
 
-This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.md` and `.github/copilot-instructions.md` point here.
+This public repository holds o0lp.com, the sites on its subdomains, and fetchlystudio.com. `CLAUDE.md` and `.github/copilot-instructions.md` point here.
 
 ## Rules
 

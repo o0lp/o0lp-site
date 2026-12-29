@@ -7,7 +7,7 @@ public sealed class Journeys : BrowserTest
     [TestCase("softly")]
     [TestCase("fetchly")]
     [TestCase("waitr")]
-    [TestCase("fetchly-app")]
+    [TestCase("fetchly-studio")]
     [TestCase("tdee-calculator")]
     [TestCase("construction-estimator")]
     [TestCase("game-starter-kit")]

@@ -59,7 +59,7 @@ const footer = `<footer class="band panel" data-testid="site-footer">
           <a href="/import-openapi-and-postman" data-testid="footer-import">Import an API</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
           <a href="/whats-new" data-testid="footer-changelog">What’s new</a>
-          <a href="https://o0lp.com/contact?about=fetchly-app&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
+          <a href="https://o0lp.com/contact?about=fetchly-studio&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>
         </nav>
         <!-- shared:footer -->
@@ -78,9 +78,9 @@ export function fill(html, release) {
 }
 
 export default async function ({ out, site }) {
-  if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/fetchly-app/site.json must look like 0.2.0, or be null.');
+  if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/fetchly-studio/site.json must look like 0.2.0, or be null.');
   for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
     const html = fill(await readFile(join(out, file), 'utf8'), site.release);
-    await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-app')), out));
+    await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-studio')), out));
   }
 }
