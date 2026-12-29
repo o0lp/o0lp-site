@@ -1,5 +1,6 @@
 // Analytics, ads and privacy choices for every o0lp site. The build fills in the two ids from config.json.
 // Pages load it with <script src="/shared/site.js" data-ads="true|false" defer></script>.
+// data-full-screen-ads="true" lets a page show Google's full-screen ads. Without it, none of its links can open one.
 // data-ignore="one two" leaves those query parameters out of the address that Analytics gets.
 (() => {
   const ANALYTICS_ID = '__ANALYTICS_ID__';
@@ -52,12 +53,26 @@
     load(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`);
   }
 
+  // Google shows a full-screen ad when somebody follows a link, unless the link has this attribute: support.google.com/adsense/answer/17016693 (2026-12-29).
+  // A download never waits for one, on any page.
+  function keepLinksFree() {
+    const free = script.dataset.fullScreenAds === 'true' ? 'a[download], a[href*="/download"]' : 'a[href]';
+    const mark = (link) => { link.dataset.googleVignette = 'false'; };
+    document.querySelectorAll(free).forEach(mark);
+    // Links that a script adds later.
+    addEventListener('click', ({ target }) => {
+      const link = target instanceof Element && target.closest(free);
+      if (link) mark(link);
+    }, true);
+  }
+
   function start() {
     const all = (state) => ({ analytics_storage: state, ad_storage: state, ad_user_data: state, ad_personalization: state });
     gtag('consent', 'default', all(refused ? 'denied' : 'granted'));
     gtag('consent', 'default', { ...all('denied'), region: CONSENT_REGIONS, wait_for_update: 500 });
 
     if (ads) {
+      keepLinksFree();
       window.adsbygoogle = window.adsbygoogle || [];
       if (refused) window.adsbygoogle.requestNonPersonalizedAds = 1;
       load(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`);
