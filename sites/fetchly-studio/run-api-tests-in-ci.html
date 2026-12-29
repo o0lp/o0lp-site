@@ -15,7 +15,7 @@
     <main id="main" class="article" data-testid="main-content"><div class="wrap">
       <h1>Run your API tests in CI</h1>
       <p class="lead">Save a project in the app, commit the <code>.fetchly.json</code> file, and let every build run it.</p>
-      <p>From version 0.3.0, the command line is part of <a href="/pricing" data-testid="pro-link">Pro</a>. A build server then needs a key, and buying one is coming soon. Version 0.2.1 runs there without a key.</p>
+      <p><strong>Use version 0.2.1 on a build server for now.</strong> It runs there without a key. From version 0.3.0, the command line is part of <a href="/pricing" data-testid="pro-link">Pro</a>. A build server then needs a key, and buying one is coming soon. The steps below install 0.2.1, which also opens projects from newer versions.</p>
       <!-- if:release -->
       <h2>GitHub Actions</h2>
       <pre tabindex="0" data-testid="github-actions">steps:
@@ -24,18 +24,20 @@
     with:
       dotnet-version: 10.0.x
   - run: |
-      curl -fsSLO https://fetchlystudio.com/download/Fetchly.Cli.<!-- version -->.nupkg
-      dotnet tool install Fetchly.Cli --version <!-- version --> --tool-path fetchly-cli --source .
+      curl -fsSLO https://fetchlystudio.com/download/Fetchly.Cli.<!-- runner -->.nupkg
+      dotnet tool install Fetchly.Cli --version <!-- runner --> --tool-path fetchly-cli --source .
       ./fetchly-cli/fetchly tests/shop.fetchly.json --env Staging --junit results.xml
     env:
       FETCHLY_VAR_token: ${{ secrets.API_TOKEN }}</pre>
-      <p>Your build stays on this version until you change the number. Add <code>--bail</code> to stop at the first failure.</p>
+      <p>Your build stays on this version until you change the number, so leave it at <!-- runner --> until you have a key. Add <code>--bail</code> to stop at the first failure.</p>
       <h2>Any other CI</h2>
       <p>With the .NET 10 SDK on the build machine, download the runner and install it as a tool. It is not on nuget.org.</p>
-      <pre tabindex="0" data-testid="tool-install">curl -fsSLO https://fetchlystudio.com/download/Fetchly.Cli.<!-- version -->.nupkg
-dotnet tool install Fetchly.Cli --version <!-- version --> --tool-path fetchly-cli --source .
+      <pre tabindex="0" data-testid="tool-install">curl -fsSLO https://fetchlystudio.com/download/Fetchly.Cli.<!-- runner -->.nupkg
+dotnet tool install Fetchly.Cli --version <!-- runner --> --tool-path fetchly-cli --source .
 ./fetchly-cli/fetchly path/to/shop.fetchly.json --env Staging --junit results.xml</pre>
-      <p>You can also <a href="/download/Fetchly.Cli.<!-- version -->.nupkg" data-testid="download-cli">download the runner here</a>. Its checksum is in <a href="/download/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>.</p>
+      <p>You can also <a href="/download/Fetchly.Cli.<!-- runner -->.nupkg" data-testid="download-cli">download the runner here</a>.</p>
+      <h2 id="own-computer">On your own computer</h2>
+      <p>With the free trial or Pro, you can run the newest version from the command line. Start the trial in the app first, on the same computer. Then install the <a href="/download/Fetchly.Cli.<!-- version -->.nupkg" data-testid="download-newest-cli">runner of version <!-- version --></a> in the same way, with its number in place of <!-- runner -->. Its checksum is in <a href="/download/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>.</p>
       <!-- else -->
       <p>The first download of the runner is on its way.</p>
       <!-- end -->
@@ -62,6 +64,7 @@ dotnet tool install Fetchly.Cli --version <!-- version --> --tool-path fetchly-c
           <tr><th scope="row"><code>--test "List pets"</code></th><td>Runs one test by its name</td></tr>
           <tr><th scope="row"><code>--junit results.xml</code></th><td>Writes a report that CI systems can show</td></tr>
           <tr><th scope="row"><code>--html report.html</code></th><td>Writes a report for people, in one file</td></tr>
+          <tr><th scope="row"><code>--summary summary.md</code></th><td>From version 0.3.0, adds a short summary to a file, such as <code>$GITHUB_STEP_SUMMARY</code></td></tr>
           <tr><th scope="row"><code>--bail</code></th><td>Stops at the first failed test</td></tr>
           <tr><th scope="row"><code>--list</code></th><td>Shows the selected tests and sends nothing</td></tr>
         </tbody>
