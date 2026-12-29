@@ -60,7 +60,7 @@ The guides of Softly, Fetchly and Waitr are made this way. See [packages/README.
 
 ## Code that runs on the server
 
-Add `sites/<name>/worker.js` for that. It answers addresses under `/api/`, and everything else stays a static file. `worker` in `site.json` is added to its Cloudflare configuration, and `secrets` names the environment variables that the deployment passes on. `npm run dev` runs the same code with stand-ins for Cloudflare's services, which are in `scripts/serve.mjs`. Only o0lp.com has one, for the contact form.
+Add `sites/<name>/worker.js` for that. It answers addresses under `/api/`, and everything else stays a static file. `worker` in `site.json` is added to its Cloudflare configuration, and `secrets` names the environment variables that the deployment passes on. `npm run dev` runs the same code with stand-ins for Cloudflare's services, which are in `scripts/serve.mjs`. o0lp.com has one for the contact form, and TDEE Fit one for its [optional accounts](accounts.md). Code that more than one site could use is in `server/`. The build puts it beside the workers, so a `worker.js` imports it as `./server/<file>.js`.
 
 ## Contact form
 

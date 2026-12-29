@@ -1,4 +1,4 @@
-// Badges for using this site. They stay in this browser, under "tdee-badges", and are sent nowhere.
+// Badges for using this site. They stay in this browser, under "tdee-badges". Only somebody who signs in sends them, with account.js.
 // Nothing about a body or a result is kept: units and activity levels are only counted while the page is open.
 import { BADGES, GROUPS } from "/badge-list.js";
 
@@ -44,6 +44,7 @@ function save(state) {
   if (!broken) try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { broken = true; }
   tell();
   page?.();
+  dispatchEvent(new Event("tdee-badges"));
 }
 /** Notes what somebody did. What starts with "unit:" or "level:" is never saved. */
 function note(...what) {
@@ -233,6 +234,11 @@ async function draw(state) {
   text("tdeefit.com", 540, 1236, 40, { align: "center", weight: 750 });
   return new Promise((done, fail) => canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error("No picture"))), "image/png"));
 }
+
+// The account is optional. Its code only loads where somebody can sign in, or has.
+let signedIn = false;
+try { signedIn = localStorage.getItem("tdee-account") !== null; } catch { /* Nothing is saved here. */ }
+if (signedIn || document.querySelector('[data-testid="account"]')) import("/account.js").catch(console.warn);
 
 // What counts.
 const today = day();

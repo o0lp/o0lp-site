@@ -35,6 +35,7 @@
         <a href="#clear" data-testid="contents-clear">Clear your details</a>
         <a href="#theme" data-testid="contents-theme">Pick a theme</a>
         <a href="#badges" data-testid="contents-badges">Earn badges</a>
+        <!-- if:accounts --><a href="#account" data-testid="contents-account">Sign in to keep your badges everywhere</a><!-- end:accounts -->
         <a href="#chart" data-testid="contents-chart">Look up a number without the form</a>
         <a href="#sources" data-testid="contents-sources">Check where a number comes from</a>
         <a href="#privacy" data-testid="contents-privacy">Change your privacy choices</a>
@@ -117,8 +118,18 @@
         <li>Choose <strong>Share my card</strong>. A phone opens its share window. A computer that has none saves a picture in your downloads. It shows your badges and nothing else about you.</li>
       </ol>
       <p>To stop the messages or hide the badges, open <a href="/badges#settings" data-testid="badge-settings">the settings at the end of that page</a>, untick <strong>Messages about badges</strong> or <strong>Badges</strong>, and confirm. Hidden badges still count, so nothing is lost when you turn them on again.</p>
-      <p>Badges stay in this browser. Another browser or device starts from zero, and so does this one after you clear its data for this site. The app has badges of its own.</p>
+      <p>Badges stay in this browser<!-- if:accounts --> unless you <a href="#account" data-testid="to-account">sign in</a><!-- end:accounts -->. Another browser or device starts from zero, and so does this one after you clear its data for this site. The app has badges of its own.</p>
       <figure><img src="/img/help-badges.png" alt="The Badge Facts card with three badges, and a count for each group, and the button Share my card" width="502" height="591" loading="lazy"></figure>
+      <!-- if:accounts --><h2 id="account">Sign in to keep your badges everywhere</h2>
+      <p>You can use everything here without an account. Sign in only if you want your badges to follow you to another device or to the TDEE Fit app.</p>
+      <ol>
+        <li>Open <a href="/badges#account" data-testid="open-account">Your account</a> on the page with the badges.</li>
+        <li>Choose <strong>Continue with Apple</strong> or <strong>Continue with Google</strong>, and follow the steps.</li>
+        <li>Do the same on your other device or in the app. Use the same sign-in there.</li>
+      </ol>
+      <p>Your badges are then the same in both places, about a minute after a change. What you type in the calculator is never sent. I keep a number that stands for you, never your name or email address.</p>
+      <p>You can add the other sign-in as a second way in. <strong>Sign out</strong> leaves your badges in this browser. <strong>Delete account</strong> deletes the account and everything in it, right away and for good, after a question.</p>
+      <!-- end:accounts -->
       <h2 id="chart">Look up a number without the form</h2>
       <ol>
         <li>Open the <a href="/tdee-chart" data-testid="chart-guide">TDEE chart</a>.</li>
@@ -134,7 +145,7 @@
       </ol>
       <p>To follow the calculation by hand, read <a href="/how-tdee-is-calculated" data-testid="formula-guide">how TDEE is calculated</a>.</p>
       <h2 id="privacy">Change your privacy choices</h2>
-      <p>What you type in the calculator never leaves your device. The theme you pick and the badges you earn are kept in your browser and aren’t sent anywhere. Visits are counted with Google Analytics, and the site may show ads. To change that, choose <strong>Privacy choices</strong> at the bottom of any page. The <a href="https://o0lp.com/privacy" data-testid="privacy-guide">privacy policy</a> explains each choice.</p>
+      <p>What you type in the calculator never leaves your device. The theme you pick and the badges you earn are kept in your browser<!-- if:accounts -->, and badges also in your account if you sign in<!-- else:accounts --> and aren’t sent anywhere<!-- end:accounts -->. Visits are counted with Google Analytics, and the site may show ads. To change that, choose <strong>Privacy choices</strong> at the bottom of any page. The <a href="https://o0lp.com/privacy" data-testid="privacy-guide">privacy policy</a> explains each choice.</p>
       <h2 id="problems">When something doesn’t work</h2>
       <h3>The button does nothing, or a box is marked</h3>
       <p>A detail is missing or out of range. Your browser points to the first one. The box that starts with “I’m 18 or older” has to be ticked too.</p>

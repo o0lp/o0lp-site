@@ -40,18 +40,32 @@
         <p>Choose up to three of your badges for the card. The card shows your badges and nothing else about you.</p>
         <!-- badge-list -->
       </div>
+      <!-- if:accounts --><section class="account" aria-labelledby="account" data-testid="account">
+        <h2 id="account" tabindex="-1">Your account</h2>
+        <div data-testid="account-out"><p>Sign in if you want your badges to follow you to your other devices and the app. You never need an account to use this site.</p></div>
+        <div data-testid="account-in" hidden><p data-testid="account-ways"></p><p data-testid="account-second">A second way in, in case you lose the first:</p></div>
+        <p class="actions sign-ins"><button type="button" disabled data-testid="sign-in-apple">Continue with Apple</button><button type="button" disabled data-testid="sign-in-google">Continue with Google</button></p>
+        <p class="actions" data-testid="account-end" hidden><button type="button" data-testid="sign-out">Sign out</button><button type="button" data-testid="delete-account">Delete account</button></p>
+        <p role="status" class="hint" data-testid="account-told"></p>
+        <p class="fine">I keep a number that stands for you, never your name or email address. What you type in the calculator is never sent. <a href="/help#account" data-testid="account-help">How the account works</a></p>
+      </section><!-- end:accounts -->
       <h2 id="settings">Settings</h2>
       <ul class="badges-settings">
         <li><label class="check"><input type="checkbox" data-testid="badges-on" checked> <span><b>Badges</b><br>For what you do on this site.</span></label></li>
         <li><label class="check"><input type="checkbox" data-testid="badges-tell" checked> <span><b>Messages about badges</b><br>One line at the end of a page when you get one, and when there are more to earn.</span></label></li>
       </ul>
-      <p class="fine">Your badges are kept in this browser and are sent nowhere. Clearing the data of this site in your browser removes them. What you type in the calculator is not kept. <a href="/help#badges" data-testid="badges-help">How badges work</a></p>
+      <p class="fine">Your badges are kept in this browser<!-- if:accounts -->, and in your account if you sign in<!-- else:accounts --> and are sent nowhere<!-- end:accounts -->. Clearing the data of this site in your browser removes them<!-- if:accounts --> here<!-- end:accounts -->. What you type in the calculator is not kept. <a href="/help#badges" data-testid="badges-help">How badges work</a></p>
     </div>
     <dialog class="themes badges-sure" aria-labelledby="badges-sure-title" data-testid="badges-sure">
       <h2 id="badges-sure-title" data-testid="badges-sure-title">Turn badges off?</h2>
       <p data-testid="badges-sure-text"></p>
       <p class="actions"><button type="button" data-testid="badges-sure-yes">Turn off</button><button type="button" data-testid="badges-sure-no" autofocus>Leave on</button></p>
-    </dialog></main>
+    </dialog>
+    <!-- if:accounts --><dialog class="themes badges-sure" aria-labelledby="account-sure-title" data-testid="account-sure">
+      <h2 id="account-sure-title">Delete your account?</h2>
+      <p>This deletes the account and everything in it, right away and for good. You are signed out on all devices. The badges in this browser stay, and so does everything in the app.</p>
+      <p class="actions"><button type="button" data-testid="account-sure-yes">Delete account</button><button type="button" data-testid="account-sure-no" autofocus>Keep it</button></p>
+    </dialog><!-- end:accounts --></main>
     <footer class="band dark" data-testid="site-footer">
       <div class="wrap split">
         <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>

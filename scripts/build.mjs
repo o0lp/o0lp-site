@@ -97,6 +97,8 @@ export async function build() {
   const sites = await loadSites();
   await rm(at('dist'), { recursive: true, force: true });
   await mkdir(at('dist/workers'), { recursive: true });
+  // Code that more than one server uses. A worker.js imports it from ./server/.
+  await cp(at('server'), at('dist/workers/server'), { recursive: true });
   const problems = [];
 
   for (const site of sites) {

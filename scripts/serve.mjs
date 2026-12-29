@@ -5,6 +5,7 @@ import { watch } from 'node:fs';
 import { basename, extname, join, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build, downloadRules, headers, loadSites, root } from './build.mjs';
+import { standIn } from './local-accounts.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 const port = Number(process.env.PORT ?? 4173);
@@ -22,6 +23,13 @@ if (process.argv.includes('--watch')) {
   }
 }
 
+// A site with accounts gets a database in memory, and a page that stands in for Google and Apple.
+const people = new Map();
+const peopleOf = (site) => { if (!people.has(site.folder)) people.set(site.folder, standIn(`http://${site.folder}.localhost:${port}`, site.worker.vars, `http://localhost:${port}`)); return people.get(site.folder); };
+
+const received = async (request) => { const body = Buffer.concat(await request.toArray()); return () => new Request(`http://${request.headers.host}${request.url}`, { method: request.method, headers: Object.entries(request.headers).filter(([name]) => ['origin', 'cookie', 'authorization', 'content-type'].includes(name)), ...(body.length && { body }) }); };
+const send = async (response, said) => response.writeHead(said.status, { ...Object.fromEntries(said.headers), 'set-cookie': said.headers.getSetCookie() }).end(Buffer.from(await said.arrayBuffer()));
+
 const isFile = (path) => stat(path).then((info) => info.isFile(), () => false);
 
 createServer(async (request, response) => {
@@ -34,9 +42,22 @@ createServer(async (request, response) => {
     response.end();
     return;
   }
+  if (!folder && request.url.startsWith('/stand-in/')) {
+    const asked = await received(request);
+    let said;
+    for (const { answer } of people.values()) if (!(said?.status < 400)) said = await answer(asked());
+    return void await send(response, said ?? new Response(null, { status: 404 }));
+  }
   if (!site) {
     response.writeHead(folder ? 404 : 200, { 'content-type': 'text/html; charset=utf-8' });
     response.end(sites.filter(({ redirect }) => !redirect).map((each) => `<p><a href="http://${each.folder}.localhost:${port}/">${each.host}</a></p>`).join(''));
+    return;
+  }
+  if ('accounts' in site && /^\/(api|stand-in)\//.test(request.url)) {
+    // Switched off, it answers as Cloudflare does: without a database and keys.
+    const on = process.env.ACCOUNTS ? process.env.ACCOUNTS === 'on' : site.accounts, { env, answer } = on ? peopleOf(site) : { env: site.worker.vars, answer: () => null }, asked = await received(request);
+    const worker = await import(pathToFileURL(join(root, 'dist/workers', `${folder}.js`)).href);
+    await send(response, await answer(asked()) ?? await worker.default.fetch(asked(), env));
     return;
   }
   if (request.url.startsWith('/api/') && await isFile(join(root, 'dist/workers', `${folder}.js`))) {
