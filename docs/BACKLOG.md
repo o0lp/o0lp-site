@@ -30,7 +30,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Upkeep
 
-- [x] **Themes for TDEE Fit (tdee-fit).** Asked for by the owner on 2026-12-28. Done that day: 48 themes, all free. Tests check the choice on every page, the contrast of each theme, the way back to the usual look and the print, and the owner has seen them.
+- [x] **Themes for TDEE Fit (tdee-fit).** Done on 2026-12-28: 48 themes, all free. Tests show that the choice stays on every page and in the browser, that every theme can be read, that the usual look comes back and that printing is black on white. The owner saw them.
 - [ ] **Badges on TDEE Fit (tdee-fit).** Asked for by the owner on 2026-12-29. Built: 37 badges for reading, trying themes and coming back, none for weight or eating, with a card to share and a switch to turn them off. Acceptance criteria: tests check that each can be earned, that nothing typed is saved, that turning off asks first and loses nothing, and that a damaged save is left alone; the owner has seen the page.
 - [ ] **Take badges along between a site and its app (tdee-fit).** The owner wants the badges to carry over, by an optional sign-in. Acceptance criteria: a person who signs in on both sees the same badges; nobody needs an account to earn them; no measurement leaves the device; the privacy policy says what is sent.
 - [ ] **Reports that are easy to fix (home).** Asked for by the owner on 2026-12-28. Built. The contact form asks for what went wrong, the steps, how often and the device, which it fills in, and shows an example. Acceptance criteria: a report arrives as one message with headings; the longest one fits; a site can hand over what it knows, and Analytics never gets that; the owner got one from the live site.
