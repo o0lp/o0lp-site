@@ -60,9 +60,9 @@ When you add a site, add it here and to `sites/home/projects.json`, which also p
 
 ## Selling licenses
 
-The `/license` pages of fetchly-app and bidcarver say that licenses are not on sale yet. The page `/pricing` says what Pro will have and that buying it is coming soon, without a price. The owner wanted it that way on 2026-12-29. Two values in each `site.json` switch the rest on. Set them only when the owner says so, because selling needs their legal steps first.
+The `/license` pages of fetchly-app and bidcarver say that licenses are not on sale yet. The page `/pricing` says what Pro will have and that buying it is coming soon. For Fetchly App it also has the prices, and `/terms` and `/refunds` are online, because the seller reviews the website before sales can start. The owner decided both on 2026-12-29. Another app gets prices only when the owner says so. Two values in each `site.json` switch the rest on. Set them only when the owner says so, because selling needs their legal steps first.
 
 - `licenseEmail`: an address at o0lp.com that works. It replaces the link to public GitHub issues.
 - `licenseSales`: `{ "price": "$300 a year", "checkout": "https://..." }` with the confirmed price and the seller's checkout address. It shows the price and the button, and needs `licenseEmail`.
 
-Before switching sales on, also publish the terms of sale and refund policy, link them from the page, and turn on the question in both apps (`LicenseSales.AreOpen`).
+Before switching sales on, bring `/terms` and `/refunds` to the text that the owner's lawyer approved, take out their note that nothing is on sale yet, and turn on the question in both apps (`LicenseSales.AreOpen`).
