@@ -109,11 +109,11 @@ test('ads load only on pages that allow them', async ({ page }) => {
 test('only guides and articles can show a full-screen ad, and never before a download', async ({ page }) => {
   // Google opens one from a link without this attribute.
   const open = page.locator('a[href]:not([data-google-vignette="false"])');
-  for (const [folder, path] of [['home', '/'], ['tdee-fit', '/'], ['softly', '/'], ['fetchly-studio', '/download'], ['construction-estimator', '/']]) {
+  for (const [folder, path] of [['home', '/'], ['tdee-fit', '/'], ['softly', '/'], ['fetchly-studio', '/download'], ['bidcarver', '/']]) {
     expect(await visit(page, { ads: true, folder, path }), `${folder}${path}`).toContain(ADS);
     await expect(open, `${folder}${path}`).toHaveCount(0);
   }
-  for (const [folder, path] of [['tdee-fit', '/help'], ['softly', '/docs/getting-started'], ['fetchly-studio', '/guide/import'], ['construction-estimator', '/guide'], ['construction-estimator', '/guide/bid']]) {
+  for (const [folder, path] of [['tdee-fit', '/help'], ['softly', '/docs/getting-started'], ['fetchly-studio', '/guide/import'], ['bidcarver', '/guide'], ['bidcarver', '/guide/bid']]) {
     expect(await visit(page, { ads: true, folder, path }), `${folder}${path}`).toContain(ADS);
     expect(await open.count(), `${folder}${path}`).toBeGreaterThan(0);
     await expect(page.locator('a[href*="/download"]:not([data-google-vignette="false"])'), `${folder}${path}`).toHaveCount(0);
@@ -135,7 +135,7 @@ test('Google can check that the ads are ours', async ({ page, request }) => {
   const { adsensePublisherId: id } = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
   expect(id).toMatch(/^ca-pub-\d{16}$/);
   // Google looks at the main domain, so a site at a domain of its own has the lists too.
-  for (const [site, name] of [['home', 'ads.txt'], ['home', 'app-ads.txt'], ['fetchly-studio', 'ads.txt'], ['fetchly-studio', 'app-ads.txt'], ['tdee-fit', 'ads.txt'], ['tdee-fit', 'app-ads.txt']]) {
+  for (const [site, name] of [['home', 'ads.txt'], ['home', 'app-ads.txt'], ['bidcarver', 'ads.txt'], ['bidcarver', 'app-ads.txt'], ['fetchly-studio', 'ads.txt'], ['fetchly-studio', 'app-ads.txt'], ['tdee-fit', 'ads.txt'], ['tdee-fit', 'app-ads.txt']]) {
     const list = await request.get(`http://localhost:4173/${name}`, { headers: { host: `${site}.localhost:4173` } });
     expect(await list.text(), `${name} of ${site}`).toBe(`google.com, ${id.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
   }

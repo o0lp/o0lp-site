@@ -1,0 +1,30 @@
+<!-- guide:page
+title: How to add tax, overhead and profit to an estimate
+description: Add sales tax, overhead, contingency, bond and profit to a construction estimate, choose which costs each applies to, and check how the total adds up.
+heading: How to add tax, overhead and profit
+-->
+<p class="lead">Each markup is a line of its own, and says what it is a percentage of. A new project starts with sales tax, overhead, contingency and profit at zero.</p>
+<h2 id="rates">Enter your rates</h2>
+<ol>
+<li>Open <strong>Markups</strong>.</li>
+<li>Type the percentage in <strong>Percent or amount</strong>. For a fixed sum, such as a permit, choose <strong>Fixed amount</strong> under <strong>Calculated as</strong> first.</li>
+<li>Tick the costs it applies to. Sales tax is often on material only.</li>
+<li>Write where the rate comes from, such as the county’s tax notice.</li>
+<li>Delete the lines you don’t need. A small repair may need only one.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/markups.webp" width="1380" height="1140" loading="lazy" alt="Sales tax of 7 percent on material, overhead of 10 percent and contingency of 5 percent, each with boxes for the costs it applies to"></figure>
+<h2 id="order">Put one markup on top of another</h2>
+<ol>
+<li>Markups run from top to bottom. Use <strong>↑</strong> and <strong>↓</strong> to change the order.</li>
+<li>Tick <strong>Markups above this one</strong> to include the earlier lines. Profit is often calculated this way.</li>
+</ol>
+<h2 id="more">Add another one</h2>
+<ol>
+<li>Choose <strong>Add markup</strong>.</li>
+<li>Give it a name and a kind, such as a bond, insurance or price increases.</li>
+</ol>
+<h2 id="item">Mark up one item</h2>
+<p>From version 0.2.1, an item that is <a href="/guide/inputs#markup" data-testid="to-inputs">built from crews and materials</a> can have its own markup on labor and on material. They are lines of their own in the total, above these markups.</p>
+<h2 id="total">Check the total</h2>
+<p><strong>How the total adds up</strong>, on the right, shows each step. The <a href="/construction-estimate-example" data-testid="to-example">example estimate</a> explains the same steps with a patio, and the difference between markup and margin.</p>
+<figure class="narrow"><img class="shot" src="/img/blueprint/total.webp" width="860" height="1020" loading="lazy" alt="How the total adds up, from direct cost of 15,216.32 dollars through four markups to a total of 19,407.79 dollars"></figure>

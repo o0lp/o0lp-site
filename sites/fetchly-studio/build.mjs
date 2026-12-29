@@ -1,4 +1,5 @@
 // Fills in the header, the footer and the menu of the guide, and shows the downloads once there is a release.
+// "runner" in site.json is the version of the command line for build servers. Newer ones need a Pro key, so it stays at 0.2.1 until keys are sold.
 // To announce a release, set "release" in site.json to its version. Until then the pages say that the download is on its way.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -73,10 +74,11 @@ const footer = `<footer class="band panel" data-testid="site-footer">
       </div>
     </footer>`;
 
-export function fill(html, release) {
+export function fill(html, release, runner = release) {
   return html
     .replace(/<!-- if:release -->([\s\S]*?)(?:<!-- else -->([\s\S]*?))?<!-- end -->/g, (_, released, waiting = '') => release ? released : waiting)
     .replaceAll('<!-- version -->', release ?? '')
+    .replaceAll('<!-- runner -->', runner ?? '')
     .replace(/<!-- app:header(?: ([\w-]+))? -->/, (_, current) => header(current, release))
     .replace(/<!-- guide:topics ([\w-]+) -->/, (_, current) => topicMenu(current))
     .replace('<!-- guide:list -->', () => topicList)
@@ -87,7 +89,7 @@ export function fill(html, release) {
 export default async function ({ out, site }) {
   if (site.release && !/^\d+\.\d+\.\d+$/.test(site.release)) throw new Error('"release" in sites/fetchly-studio/site.json must look like 0.2.0, or be null.');
   for (const file of (await readdir(out, { recursive: true })).filter((name) => name.endsWith('.html'))) {
-    const html = fill(await readFile(join(out, file), 'utf8'), site.release);
+    const html = fill(await readFile(join(out, file), 'utf8'), site.release, site.runner);
     await writeFile(join(out, file), await fillDemos(html.replace('<!-- app:license-sale -->', () => licenseSale(site, 'fetchly-studio')), out));
   }
 }

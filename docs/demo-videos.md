@@ -1,6 +1,6 @@
 # Demo videos of the desktop apps
 
-The start pages of Fetchly App and Construction Estimator show short demos of the real app. The owner asked for them on 2026-12-28: a site like that of a SaaS product, with video demos.
+The start pages of Fetchly App and Bidcarver show short demos of the real app. The owner asked for them on 2026-12-28: a site like that of a SaaS product, with video demos.
 
 ## Film them again
 

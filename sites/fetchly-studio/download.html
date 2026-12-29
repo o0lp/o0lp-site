@@ -15,9 +15,9 @@
     <main id="main" class="article" data-testid="main-content"><div class="wrap wide">
       <h1><!-- if:release -->Download Fetchly App<!-- else -->Get Fetchly App<!-- end --></h1>
       <!-- if:release -->
-      <p class="lead">Version <!-- version -->. Everything the app needs is in the file, so there is nothing else to install. Free for personal use and small companies.</p>
+      <p class="lead">Version <!-- version -->. Everything the app needs is in the file, so there is nothing else to install. Free for personal use and small companies, and you can try <a href="/pricing" data-testid="trial-link">Pro</a> for 14 days.</p>
       <div class="downloads" data-testid="downloads">
-        <section data-testid="card-windows"><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="/download/Fetchly-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p><a href="#windows" data-testid="windows-steps-link">How to install</a></p></section>
+        <section data-testid="card-windows"><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="/download/Fetchly-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p>Windows shows a blue warning the first time, because the app isn’t signed yet. <a href="#windows" data-testid="windows-steps-link">What to do</a></p></section>
         <section data-testid="card-macos"><h2>macOS</h2><p>macOS 15 or later. Choose <strong>Apple menu &gt; About This Mac</strong> to see which chip you have.</p><a class="button" href="/download/Fetchly-macos-apple-silicon.zip" data-testid="download-mac-arm">Download for Apple silicon</a><a class="button quiet" href="/download/Fetchly-macos-intel.zip" data-testid="download-mac-intel">Download for Intel</a><p><a href="#macos" data-testid="mac-steps-link">How to install</a></p></section>
         <section data-testid="card-linux"><h2>Linux</h2><p>64-bit desktop with X11 or XWayland</p><a class="button" href="/download/Fetchly-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a><p><a href="#linux" data-testid="linux-steps-link">How to install</a></p></section>
       </div>
@@ -28,7 +28,7 @@
         <li>Right-click <code>Fetchly-windows-x64.zip</code> and choose <strong>Extract All</strong>.</li>
         <li>Move the <code>Fetchly</code> folder to where you want to keep it.</li>
         <li>Open the folder and double-click <code>Fetchly.exe</code>.</li>
-        <li>If Windows says that it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>Windows says that it protected your PC, and names an unknown publisher. If the file came from fetchlystudio.com, choose <strong>More info</strong>, then <strong>Run anyway</strong>. To be sure, <a href="#verify" data-testid="to-verify">check the download</a> first.</li>
       </ol>
       <p>Windows shows that message because the app doesn’t have a publisher certificate yet. If <strong>Smart App Control</strong> is on, Windows 11 can block the app completely, and it has no way to allow a single app.</p>
 
@@ -63,7 +63,7 @@ sha256sum Fetchly-linux-x64.tar.gz</pre>
       <p class="lead">The first download is on its way.</p>
       <!-- end -->
       <h2 id="command-line">Only need the command line?</h2>
-      <p>Build servers don’t need the desktop app.<!-- if:release --> Get the <a href="/download/Fetchly.Cli.<!-- version -->.nupkg" data-testid="download-cli">command line runner</a>, which needs the .NET 10 SDK.<!-- end --> See <a href="/run-api-tests-in-ci" data-testid="ci-link">how to run your tests in CI</a>.</p>
+      <p>Build servers don’t need the desktop app.<!-- if:release --> For now, use the <a href="/download/Fetchly.Cli.<!-- runner -->.nupkg" data-testid="download-cli">command line runner of version <!-- runner --></a> there. It needs the .NET 10 SDK. The runner of version <!-- version --> needs a <a href="/pricing" data-testid="pro-link">Pro</a> key on a build server, and buying one is coming soon.<!-- end --> See <a href="/run-api-tests-in-ci" data-testid="ci-link">how to run your tests in CI</a>.</p>
       <div class="actions"><a class="button" href="/guide" data-testid="next-guide">Next: make your first test</a></div>
     </div></main>
     <!-- app:footer -->
