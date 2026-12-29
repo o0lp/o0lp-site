@@ -19,6 +19,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 - [x] **Product pages with video demos for the desktop apps (fetchly-app, construction-estimator).** Asked for by the owner on 2026-12-28. Done that day: the owner approved both pages, all eight demos play on the live sites in Chrome on a computer and in Safari on a simulated iPhone, and the owner played one on an iPhone.
 
+- [ ] **Fetchly App at fetchlystudio.com (fetchly-app).** Asked for by the owner on 2026-12-29: a dedicated website. Built, with a page of all features. Acceptance criteria: the owner approved the features page; fetchlystudio.com opens with every page; www.fetchlystudio.com and each page of fetchly-app.o0lp.com forward to it; the tests of the live sites pass; Search Console and AdSense have the domain.
 - [ ] **TDEE Fit at tdeefit.com (tdee-fit).** Asked for by the owner on 2026-12-29: the new name of the TDEE Calculator, on a domain of its own. Built. Waits for the owner to add tdeefit.com to the deploy token. Acceptance criteria: tdeefit.com opens with every page; www.tdeefit.com and each page of tdee-calculator.o0lp.com forward to it; the tests of the live sites pass; Search Console and AdSense have the domain.
 
 ## Ads and search
