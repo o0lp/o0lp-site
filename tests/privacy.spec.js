@@ -4,13 +4,13 @@ import { expect, test } from '@playwright/test';
 
 const PUBLISHER = 'ca-pub-0000000000000000';
 
-/** Opens the main site as a visitor. Returns the Google addresses that the page asked for. */
-async function visit(page, { ads = false, robot = false, signal = false, later = false, path = '/' } = {}) {
+/** Opens the main site as a visitor, or another site at its real address. Returns the Google addresses that the page asked for. */
+async function visit(page, { ads = false, robot = false, signal = false, later = false, path = '/', host = 'o0lp.com', folder = 'home' } = {}) {
   const google = [];
   await page.context().route(/^https:/, async (route) => {
     const url = new URL(route.request().url());
-    if (url.hostname !== 'o0lp.com') { google.push(url.hostname + url.pathname); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
-    const response = await route.fetch({ url: `http://localhost:4173${url.pathname}`, headers: { ...route.request().headers(), host: 'home.localhost:4173' } });
+    if (url.hostname !== host) { google.push(url.hostname + url.pathname); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
+    const response = await route.fetch({ url: `http://localhost:4173${url.pathname}`, headers: { ...route.request().headers(), host: `${folder}.localhost:4173` } });
     if (later && url.pathname === '/') return route.fulfill({ response, body: (await response.text()).replace(/data-ads="\w+"/, 'data-ads="false" data-ask="later"') });
     if (url.pathname !== '/shared/site.js') return route.fulfill({ response });
     const body = (await response.text()).replace(/PUBLISHER_ID = '[^']*'/, `PUBLISHER_ID = '${ads ? PUBLISHER : ''}'`);
@@ -20,7 +20,7 @@ async function visit(page, { ads = false, robot = false, signal = false, later =
     Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => robot });
     Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => signal, configurable: true });
   }, { robot, signal });
-  await page.goto(`https://o0lp.com${path}`);
+  await page.goto(`https://${host}${path}`);
   await page.waitForLoadState('networkidle');
   return google;
 }
@@ -78,6 +78,27 @@ test('a visitor can turn counting off, which also deletes the cookies', async ({
   expect(google).toEqual([]);
   const cookies = await context.cookies('https://softly.o0lp.com');
   expect(cookies.map(({ name, value }) => `${name}=${value}`)).toEqual(['o0lp_privacy=denied']);
+});
+
+// A cookie for o0lp.com is refused on another domain, so the choice would be forgotten there.
+for (const host of ['bidcarver.com', 'sportscardle.com']) {
+  test(`on ${host}, visitors are counted and can turn it off for that domain`, async ({ page, context }) => {
+    const google = await visit(page, { host });
+    expect(google).toEqual([ANALYTICS]);
+    expect(await page.evaluate(() => window.dataLayer.map((call) => [...call]).find(([name]) => name === 'config')[2].cookie_domain)).toBe(host);
+    await context.addCookies([{ name: '_ga', value: 'x', domain: `.${host}`, path: '/' }]);
+    google.length = 0;
+    await page.getByTestId('privacy-choices').click();
+    await page.getByTestId('privacy-denied').click();
+    await expect(message(page)).toHaveCount(0);
+    await page.waitForLoadState('networkidle');
+    expect(google).toEqual([]);
+    expect((await context.cookies(`https://www.${host}`)).map(({ name, value }) => `${name}=${value}`)).toEqual(['o0lp_privacy=denied']);
+  });
+}
+
+test('an address that isn’t ours is never counted', async ({ page }) => {
+  expect(await visit(page, { host: 'noto0lp.com' })).toEqual([]);
 });
 
 test('ads load only on pages that allow them', async ({ page }) => {
