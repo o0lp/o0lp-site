@@ -87,8 +87,9 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
 
   // The first demo starts by itself, without sound and once. On a phone it would cost data that nobody asked for.
   if ('autoplay' in demo.dataset && !calm && !phone.matches) {
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    const seen = new IntersectionObserver((entries) => {
+      // A busy browser reports several changes at once. The last one is how it is now.
+      if (!entries.at(-1).isIntersecting) return;
       seen.disconnect();
       if (!loading) play();
     }, { threshold: 0.4 });
