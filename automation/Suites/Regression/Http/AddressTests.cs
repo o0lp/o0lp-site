@@ -67,7 +67,7 @@ public sealed class AddressTests : SiteTest
 
     /// <summary>The files are too large for a static site. Our address stays the same when they move.</summary>
     [TestCase("fetchly-studio", 6)]
-    [TestCase("construction-estimator", 5)]
+    [TestCase("bidcarver", 5)]
     public async Task A_download_leads_to_the_file_of_that_name(string folder, int count)
     {
         var page = await RequestAsync(Site.Named(folder), "/download");
@@ -97,6 +97,19 @@ public sealed class AddressTests : SiteTest
     {
         var reply = await RequestAsync(Site.Named("sports-cardle"), path, HttpStatusCode.MovedPermanently);
         reply.Header("Location").IsEqualTo($"https://sportscardle.com{path}", "target of the redirect");
+    }
+
+    [TestCase("construction-estimator", "/")]
+    [TestCase("construction-estimator", "/guide/takeoff?from=app")]
+    [TestCase("bidcarver-o0lp-com", "/")]
+    [TestCase("bidcarver-o0lp-com", "/download?from=mail")]
+    [TestCase("www-bidcarver-com", "/")]
+    [TestCase("www-bidcarver-com", "/download?from=mail")]
+    public async Task The_other_addresses_lead_to_Bidcarver(string folder, string path)
+    {
+        var target = $"https://bidcarver.com{path}";
+        var reply = await RequestAsync(Site.Named(folder), path, HttpStatusCode.MovedPermanently);
+        reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
     [TestCase("fetchly-app", "/")]

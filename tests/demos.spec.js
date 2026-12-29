@@ -2,7 +2,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { fillDemos } from '../scripts/demo.mjs';
 
-const sites = ['fetchly-studio', 'construction-estimator'];
+const sites = ['fetchly-studio', 'bidcarver'];
 const at = (site) => `http://${site}.localhost:4173/`;
 const playing = (page, name) => page.getByTestId(`demo-${name}-video`).evaluate((video) => !video.paused && video.currentTime > 0);
 
@@ -53,13 +53,13 @@ test('the first demo starts when the browser reports two changes at once', async
       disconnect() {}
     };
   });
-  await page.goto(at('construction-estimator'));
+  await page.goto(at('bidcarver'));
   await expect.poll(() => playing(page, 'tour')).toBe(true);
 });
 
 test('a chapter jumps to its moment, although the server sends only whole files', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(at('construction-estimator'));
+  await page.goto(at('bidcarver'));
   const chapter = page.getByTestId('demo-takeoff-chapter-3');
   const start = Number(await chapter.getAttribute('data-at'));
   expect(start).toBeGreaterThan(5);
@@ -71,7 +71,7 @@ test('a chapter jumps to its moment, although the server sends only whole files'
 
 test('one demo stops when another starts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(at('construction-estimator'));
+  await page.goto(at('bidcarver'));
   await page.getByTestId('demo-takeoff-play').click();
   await expect.poll(() => playing(page, 'takeoff')).toBe(true);
   await page.getByTestId('demo-sources-play').click();
@@ -82,7 +82,7 @@ test('one demo stops when another starts', async ({ page }) => {
 test('a demo that can’t load offers to try again', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**/video/takeoff.*m*', (route) => (/\.webp$/.test(route.request().url()) ? route.continue() : route.abort()));
-  await page.goto(at('construction-estimator'));
+  await page.goto(at('bidcarver'));
   await page.getByTestId('demo-takeoff-play').click();
   await expect(page.getByTestId('demo-takeoff')).toHaveAttribute('data-state', 'failed');
   await page.unroute('**/video/takeoff.*m*');

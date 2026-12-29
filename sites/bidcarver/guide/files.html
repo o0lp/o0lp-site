@@ -1,0 +1,42 @@
+<!-- guide:page
+title: How to save, share and recover estimate projects
+description: Save construction estimates as files, share them in a folder, handle a file somebody else changed, recover unsaved work, and make a backup.
+heading: How to save, share and recover projects
+-->
+<p class="lead">A project is one file that ends in <code>.estimate.json</code>. You decide where it is, and the app never sends it anywhere.</p>
+<h2 id="save">Save a project</h2>
+<ol>
+<li>Choose <strong>Save</strong>, or press Ctrl+S. The first time, choose a folder.</li>
+<li>Put the drawings in the same folder.</li>
+<li>To keep a second version, choose <strong>File</strong>, then <strong>Save as</strong>.</li>
+</ol>
+<figure><img class="shot" src="/img/guide/menu-file.webp" width="1180" height="562" loading="lazy" alt="The File menu with New project, Open, Save as, Duplicate as a new project, Start a new job from this one, Combine with another copy, Theme and Close project"></figure>
+<h2 id="copy">Start from an old job</h2>
+<ol>
+<li>Open the old project and choose <strong>File</strong>, then <strong>Duplicate as a new project</strong>.</li>
+<li>Check the location, taxes, markups and the dates of its sources before you use them.</li>
+</ol>
+<p>From version 0.2.1, <strong>Use for a new job</strong> beside a recent project also clears what belongs to the old client: name, location, dates, plans, attachments, revisions and contract. Items, prices, sources, markups and your terms stay. Quantities that came from a drawing keep their number, so measure them again. <strong>Start a new job from this one</strong> in the <strong>File</strong> menu does the same.</p>
+<h2 id="share">Share a project</h2>
+<ol>
+<li>Put its folder in a shared drive, such as OneDrive, Dropbox or a file server.</li>
+<li>Agree on who edits it. From version 0.2.1, the app shows who has it open and can <a href="/guide/sharing" data-testid="to-sharing">combine what two people changed</a>. In older versions, only one person can work in it at a time.</li>
+<li>If the app says <strong>The file was changed</strong> when you save, somebody else saved it after you opened it. Choose <strong>Combine both versions</strong>, or in an older version <strong>Save a copy</strong> to keep both. <strong>Replace their version</strong> removes their changes.</li>
+</ol>
+<p>The file has your prices and clients in it, so share it only with people who may see them.</p>
+<h2 id="recover">Get back unsaved work</h2>
+<ol>
+<li>Start the app again after a crash or power cut.</li>
+<li>Under <strong>Work that was not saved</strong>, choose <strong>Open</strong>.</li>
+<li>Check it, and choose <strong>Save</strong>.</li>
+</ol>
+<h2 id="recent">Tidy the start page</h2>
+<p>Under <strong>Recent projects</strong>, choose <strong>Archive</strong> to hide a finished job. <strong>Show archived</strong> shows it again. <strong>Remove from list</strong> only forgets the link. Neither touches the file.</p>
+<h2 id="where">Where the app keeps its own files</h2>
+<p>Your settings, library and unsaved work are in a folder named ConstructionEstimator:</p>
+<ul>
+<li>Windows: <code>%APPDATA%</code></li>
+<li>Mac: <code>~/Library/Application Support</code></li>
+<li>Linux: <code>~/.config</code></li>
+</ul>
+<p>For a backup, copy that folder and the folders with your projects.</p>
