@@ -1,8 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { BADGES } from '../sites/tdee-fit/badge-list.js';
 import { THEMES } from '../sites/tdee-fit/themes.js';
 
 const address = 'http://tdee-fit.localhost:4173';
+
+const badges = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('tdee-badges')));
 
 async function fillIn(page) {
   await page.goto(address);
@@ -81,7 +84,11 @@ test('never sends or stores measurements', async ({ page }) => {
   await expect(page.getByTestId('result-tag')).toHaveText('Your estimate');
   // The browser may still fetch the tab icon. Nothing else, and nothing with data in it.
   expect(requests.filter((url) => url !== `${address}/icon-192.png`)).toEqual([]);
-  expect(await page.evaluate(() => [window.name, location.search, localStorage.length, sessionStorage.length])).toEqual(['same page', '', 0, 0]);
+  expect(await page.evaluate(() => [window.name, location.search, Object.keys(localStorage), sessionStorage.length])).toEqual(['same page', '', ['tdee-badges'], 0]);
+  // The badges say that something was calculated, and nothing about it.
+  const { had, earned } = await badges(page);
+  expect(had.filter((one) => !/^month:\d{4}-\d\d$|^date:\d\d-\d\d$/.test(one))).toEqual(['did:calculate']);
+  expect(Object.keys(earned)).toContain('web-first');
 });
 
 test('the chart agrees with the calculator', async ({ page }) => {
@@ -187,7 +194,7 @@ test('a theme stays on every page, and the usual look can come back', async ({ p
   await page.reload();
   await expect(root).not.toHaveAttribute('data-theme');
   expect(await color()).toBe(usual);
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  expect(await page.evaluate(() => localStorage.getItem('tdee-theme'))).toBeNull();
 });
 
 test('a theme that no longer exists gives the usual look', async ({ page }) => {
@@ -228,4 +235,92 @@ test('a dark theme prints black on white', async ({ page }) => {
   const look = await page.getByTestId('results').evaluate((element) => [element, document.body].map((one) => { const { color, backgroundColor, backgroundImage } = getComputedStyle(one); return { color, backgroundColor, backgroundImage }; }));
   for (const { color, backgroundImage } of look) expect([color, backgroundImage]).toEqual(['rgb(17, 17, 17)', 'none']);
   expect(look[1].backgroundColor).toBe('rgb(255, 255, 255)');
+});
+
+test('badges come for using the site, and say so in one line at the end', async ({ page }) => {
+  await fillIn(page);
+  await expect(page.getByTestId('badge-news')).toContainText('New badge: First Estimate');
+  await page.getByTestId('activity').selectOption('light');
+  await page.getByTestId('activity').selectOption('sedentary');
+  await page.getByTestId('activity').selectOption('active');
+  await page.getByTestId('units-imperial').check();
+  await expect(page.getByTestId('badge-news')).toContainText('Speaks Both and 2 more');
+  await page.getByTestId('badge-news-open').click();
+  await expect(page.getByTestId('badges-total')).toHaveText(`3 of ${BADGES.length}`);
+  for (const id of ['web-first', 'web-levels', 'web-units']) await expect(page.getByTestId(`badge-${id}`)).toHaveClass(/have/);
+  // What was seen isn't told again.
+  await page.goto(address);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  await expect(page.getByTestId('badge-news')).toHaveCount(0);
+});
+
+test('a page counts as read at its end, and a source when it is looked up', async ({ page }) => {
+  await page.goto(`${address}/nutrition`);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  expect((await badges(page)).had).not.toContain('read:nutrition');
+  await page.getByTestId('calculate-link').scrollIntoViewIfNeeded();
+  await expect(page.getByTestId('badge-news')).toContainText('First Course and Balanced Plate');
+  await page.getByTestId('cite-1').click();
+  await expect(page).toHaveURL(/references#/);
+  await expect(page.getByTestId('badge-news')).toContainText('Says Who and 2 more');
+});
+
+test('coming back counts months, and a special day counts on that day', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2027, 2, 13, 12));
+  await page.goto(address);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  expect(Object.keys((await badges(page)).earned)).toEqual([]);
+  await page.clock.setFixedTime(new Date(2027, 2, 14, 12));
+  await page.reload();
+  await expect(page.getByTestId('badge-news')).toContainText('Slice of Pi');
+  await page.clock.setFixedTime(new Date(2027, 3, 1, 12));
+  await page.reload();
+  await expect(page.getByTestId('badge-news')).toContainText('Slice of Pi and Second Helping');
+  expect((await badges(page)).earned).toEqual({ 'web-pi': '2027-03-14', 'web-months-2': '2027-04-01' });
+});
+
+test('every badge can be earned, and its picture is there', async ({ page }) => {
+  await page.goto(`${address}/badges`);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  const pages = ['about', 'activity-multipliers', 'app', 'app-help', 'help', 'how-tdee-is-calculated', 'nutrition', 'references', 'tdee-chart'];
+  const cites = await page.evaluate(() => fetch('/references').then((answer) => answer.text())).then((html) => [...html.matchAll(/<li id="([^"]+)" data-short/g)].map(([, id]) => id));
+  // Only what the site itself can note. The keys have to be the ones that the pages send.
+  await page.evaluate((had) => localStorage.setItem('tdee-badges', JSON.stringify({ earned: {}, had })), [
+    ...pages.map((one) => `read:${one}`), ...cites.map((one) => `cite:${one}`), ...THEMES.flatMap(({ id, group }) => [`theme:${id}`, `group:${group}`]),
+    ...['calculate', 'copy', 'print', 'clear', 'source', 'dark', 'shown', 'shared'].map((one) => `did:${one}`),
+    ...Array.from({ length: 12 }, (_, month) => `month:2026-${month + 1}`), ...BADGES.filter(({ counts }) => counts.startsWith('date:')).map(({ counts }) => counts),
+  ]);
+  await page.goto(address);
+  await fillIn(page);
+  for (const level of ['light', 'sedentary', 'active']) await page.getByTestId('activity').selectOption(level);
+  await page.getByTestId('units-imperial').check();
+  await page.goto(`${address}/badges`);
+  await expect(page.getByTestId('badges-total')).toHaveText(`${BADGES.length} of ${BADGES.length}`);
+  const missing = await page.evaluate((ids) => Promise.all(ids.map(async (id) => ((await fetch(`/badges/${id}.webp`)).ok ? '' : id))), BADGES.map(({ id }) => id));
+  expect(missing.filter(Boolean)).toEqual([]);
+});
+
+test('a save that cannot be read is left alone, and a newer one keeps what this page does not know', async ({ page }) => {
+  await page.goto(address);
+  await page.evaluate(() => localStorage.setItem('tdee-badges', '{"earned":'));
+  await fillIn(page);
+  expect(await page.evaluate(() => localStorage.getItem('tdee-badges'))).toBe('{"earned":');
+  await page.goto(`${address}/badges`);
+  await expect(page.getByTestId('badges-broken')).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('tdee-badges', JSON.stringify({ earned: { 'web-later': '2026-12-29' }, later: 1, had: [] })));
+  await fillIn(page);
+  const saved = await badges(page);
+  expect([saved.later, saved.earned['web-later'], Object.keys(saved.earned)]).toEqual([1, '2026-12-29', ['web-later', 'web-first']]);
+});
+
+test('badges read well with every kind of theme', async ({ page }) => {
+  await fillIn(page);
+  for (const theme of ['greens', 'midnight', 'blueprint', 'gingham']) {
+    await page.evaluate((id) => localStorage.setItem('tdee-theme', id), theme);
+    await page.goto(`${address}/badges`);
+    await expect(page.getByTestId('badges-best').getByRole('img')).toHaveCount(0); // The name is below each picture.
+    await expect(page.getByTestId('badge-show-web-first')).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(({ id, nodes }) => [id, nodes[0].html]), theme).toEqual([]);
+  }
 });

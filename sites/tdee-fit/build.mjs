@@ -3,6 +3,7 @@
 // calculator.js is a copy of public/calculator.js in o0lp/tdee-calculator. Change it there first, where its own tests are.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { BADGES, GROUPS } from './badge-list.js';
 import { ACTIVITY_LEVELS, calculateTdee } from './calculator.js';
 
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -18,6 +19,11 @@ export function chart(sex) {
   const heads = Object.keys(ACTIVITY_LEVELS).map((activity) => `<th scope="col">${columns[activity]}</th>`);
   return `<div class="scroll" role="region" aria-label="Calories by weight, ${sex}" tabindex="0"><table data-testid="chart-${sex}"><thead><tr><th scope="col">Weight</th>${heads.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
+
+/** The badges as text, so that the page also says something without its script. */
+const badgeList = () => GROUPS.map(({ id: group, name }) => `<h2 id="${group}">${name}</h2><ul class="badges-list" data-testid="badges-group-${group}">${BADGES.filter((badge) => badge.group === group).map(({ id, name: badge, how }) =>
+  `<li data-testid="badge-${id}"><img src="/badges/${id}.webp" alt="" width="88" height="88" loading="lazy"><b>${badge}</b><span>${how}</span><small class="state"></small></li>`).join('')}</ul>`).join('');
+const badgeGroups = () => `<dl>${GROUPS.map(({ id, name }) => `<div><dt>${name}</dt><dd data-testid="badges-count-${id}">0 of ${BADGES.filter(({ group }) => group === id).length}</dd></div>`).join('')}</dl>`;
 
 const trail = (host, file, html) => ({
   '@context': 'https://schema.org',
@@ -37,6 +43,7 @@ export default async function ({ out, site }) {
     let count = 0;
     html = html
       .replace(/<!-- chart:(female|male) -->/g, (_, sex) => chart(sex))
+      .replace('<!-- badge-count -->', BADGES.length).replace('<!-- badge-groups -->', badgeGroups).replace('<!-- badge-list -->', badgeList)
       .replace(/<!-- cite:([\w-]+) -->/g, (_, id) => {
         const index = sources.findIndex((source) => source.id === id);
         if (index < 0) throw new Error(`sites/tdee-fit/${file} cites ${id}, which is not in references.html.`);
@@ -44,11 +51,13 @@ export default async function ({ out, site }) {
         count += 1;
         return `&#8288;<span class="cite"><a href="/references#${id}" aria-label="Source ${index + 1}: ${sources[index].name}" data-testid="cite-${count}">${index + 1}</a></span>`;
       });
-    // The themes work the same on every page, so they are added here.
+    // The themes and the badges work the same on every page, so they are added here.
     const themed = html
-      .replace('<link rel="stylesheet" href="/styles.css">', (link) => `${link}\n    <link rel="stylesheet" href="/themes.css">\n    <script src="/theme.js"></script>\n    <script type="module" src="/theme-picker.js"></script>`)
+      .replace('<link rel="stylesheet" href="/styles.css">', (link) => `${link}\n    <link rel="stylesheet" href="/themes.css">\n    <script src="/theme.js"></script>\n    <script type="module" src="/theme-picker.js"></script>\n    <script type="module" src="/badges.js"></script>`)
+      .replace(/<a href="\/help" data-testid="nav-help".*<\/a>/, (help) => `<a href="/badges" data-testid="nav-badges"${file === 'badges.html' ? ' aria-current="page"' : ''}>Badges</a>\n      ${help}`)
+      .replace('<a href="/about" data-testid="about-link">', (about) => `<a href="/badges" data-testid="badges-link">Badges</a> · ${about}`)
       .replace(/<a class="brand".*<\/a>/, (brand) => `${brand}\n      <button type="button" aria-haspopup="dialog" data-testid="theme-button">Theme</button>`);
-    if (!themed.includes('/theme-picker.js') || !themed.includes('theme-button')) throw new Error(`sites/tdee-fit/${file} has no place for the themes.`);
+    if (!themed.includes('/theme-picker.js') || !themed.includes('theme-button') || !themed.includes('nav-badges') || !themed.includes('badges-link')) throw new Error(`sites/tdee-fit/${file} has no place for the themes or the badges.`);
     html = themed;
     if (file === 'references.html') {
       html = html.replace(/<ol class="refs">\s*<li id="([^"]+)"/g, (list, id) => list.replace('<ol', `<ol start="${sources.findIndex((source) => source.id === id) + 1}"`));
