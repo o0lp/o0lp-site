@@ -2,7 +2,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { fillDemos } from '../scripts/demo.mjs';
 
-const sites = ['fetchly-app', 'construction-estimator'];
+const sites = ['fetchly-studio', 'construction-estimator'];
 const at = (site) => `http://${site}.localhost:4173/`;
 const playing = (page, name) => page.getByTestId(`demo-${name}-video`).evaluate((video) => !video.paused && video.currentTime > 0);
 
@@ -92,7 +92,7 @@ test('a demo that can’t load offers to try again', async ({ page }) => {
 
 test('the demos of Fetchly App are tabs that also work with the arrow keys', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(at('fetchly-app'));
+  await page.goto(at('fetchly-studio'));
   await expect(page.getByTestId('demo-chain')).toBeVisible();
   await expect(page.getByTestId('demo-data-table')).toBeHidden();
   await page.getByTestId('job-chain').press('ArrowDown');
@@ -108,6 +108,6 @@ test('no demo is large', () => {
 });
 
 test('a page can’t ask for a demo that isn’t there', async () => {
-  await expect(fillDemos('<!-- demo:nothing label="Nothing" -->', 'sites/fetchly-app')).rejects.toThrow('needs video/nothing.json');
-  await expect(fillDemos('<!-- demo:tour -->', 'sites/fetchly-app')).rejects.toThrow('needs a label');
+  await expect(fillDemos('<!-- demo:nothing label="Nothing" -->', 'sites/fetchly-studio')).rejects.toThrow('needs video/nothing.json');
+  await expect(fillDemos('<!-- demo:tour -->', 'sites/fetchly-studio')).rejects.toThrow('needs a label');
 });

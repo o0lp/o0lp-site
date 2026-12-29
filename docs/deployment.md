@@ -6,7 +6,7 @@ Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/worke
 
 Without these two secrets, the Deploy job skips itself and shows a warning.
 
-1. In Cloudflare, open [**Account API tokens**](https://dash.cloudflare.com/?to=/:account/api-tokens) and make a token with **Edit Cloudflare Workers**, for this account and the zone o0lp.com. The token that practice-automation uses works too, if you still have it.
+1. In Cloudflare, open [**Account API tokens**](https://dash.cloudflare.com/?to=/:account/api-tokens) and make a token with **Edit Cloudflare Workers**, for this account and the zones o0lp.com, fetchlystudio.com and tdeefit.com. The token that practice-automation uses works too, if you still have it.
 2. Copy the account ID from [**Workers & Pages**](https://dash.cloudflare.com/?to=/:account/workers-and-pages).
 3. Add both in this repository under [**Settings > Secrets and variables > Actions**](https://github.com/o0lp/o0lp-site/settings/secrets/actions), as `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 4. Run the [**CI** workflow](https://github.com/o0lp/o0lp-site/actions/workflows/ci.yml) on `main`.
@@ -37,5 +37,7 @@ When the key runs out, o0lp.com sends one email a day that says so. Repeat these
 ## Domains
 
 `host` in `site.json` is the address. The deployment makes its DNS record and certificate, so don't add them by hand. If a record with that name already exists, for example from an earlier host, that one site fails to deploy and the others go ahead. Delete the old record under [**DNS > Records**](https://dash.cloudflare.com/?to=/:account/o0lp.com/dns/records) and run the **CI** workflow again. Other names are not affected.
+
+An address outside o0lp.com, such as fetchlystudio.com or tdeefit.com, has to be a domain in the same Cloudflare account, and the token has to include its zone. Do that before the merge: otherwise that address fails to deploy, and an old address that forwards to it leads nowhere.
 
 If you delete or rename a site's folder, its old Worker stays online. Delete it in the Cloudflare dashboard.

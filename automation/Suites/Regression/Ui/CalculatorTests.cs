@@ -1,10 +1,10 @@
 namespace O0lpSites.Suites.Regression.Ui;
 
-/// <summary>The TDEE Calculator. The expected numbers were worked out by hand from the published equation, not copied from the page.</summary>
+/// <summary>The calculator of TDEE Fit. The expected numbers were worked out by hand from the published equation, not copied from the page.</summary>
 [Category("Ui")]
 public sealed class CalculatorTests : BrowserTest
 {
-    private static readonly Site Calculator = Site.Named("tdee-calculator");
+    private static readonly Site Calculator = Site.Named("tdee-fit");
 
     [SetUp]
     public Task OpenCalculatorAsync() => OpenAsync(Calculator);

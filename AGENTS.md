@@ -1,6 +1,6 @@
 # Agent instructions
 
-This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.md` and `.github/copilot-instructions.md` point here.
+This public repository holds o0lp.com, the sites on its subdomains, fetchlystudio.com, and tdeefit.com. `CLAUDE.md` and `.github/copilot-instructions.md` point here.
 
 ## Rules
 
@@ -24,9 +24,9 @@ This public repository holds o0lp.com and the sites on its subdomains. `CLAUDE.m
 - The CI job names are required by the branch rules. Don't rename them.
 - Never run `npm run deploy` unless you were asked to. A merge to `main` deploys.
 
-## Help guide of the TDEE Calculator
+## Help guide of TDEE Fit
 
-Every feature has step-by-step instructions at https://tdee-calculator.o0lp.com/help (`sites/tdee-calculator/help.html`), and the calculator links to them. In every pull request that touches that site, review the guide for what you changed. Update the steps and pictures when a label, step, limit or feature changed, and add a section and a help link for a new feature. Never rename or remove a guide address or section id, because people link to it. Say in the pull request which parts of the guide you reviewed and what changed, or that nothing had to. Take its pictures again with `node scripts/tdee-help-pictures.mjs` after a build.
+Every feature has step-by-step instructions at https://tdeefit.com/help (`sites/tdee-fit/help.html`), and the calculator links to them. In every pull request that touches that site, review the guide for what you changed. Update the steps and pictures when a label, step, limit or feature changed, and add a section and a help link for a new feature. Never rename or remove a guide address or section id, because people link to it. Say in the pull request which parts of the guide you reviewed and what changed, or that nothing had to. Take its pictures again with `node scripts/tdee-help-pictures.mjs` after a build.
 
 ## Backlog
 
