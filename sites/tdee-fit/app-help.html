@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TDEE Fit app guide: every feature, step by step</title>
-    <meta name="description" content="Step-by-step help for the TDEE Fit app: log food, workouts, mood and sleep, plan meals, set a goal, use Apple Health, and save a copy.">
+    <meta name="description" content="Step-by-step help for the TDEE Fit app: log food, workouts, mood and sleep, plan meals, set a goal, use Apple Health, and save a copy of your diary.">
     <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <!-- shared:head -->
@@ -156,6 +156,7 @@
 <li>Log a planned meal: on <strong>Today</strong>, tap <strong>I ate this</strong>.</li>
 </ul>
 <p>If no plan fits, the app says which choice is in the way. It never puts a food on your plan that you said you can’t eat.</p>
+<p>If you change your choices, a plan that you already have stays as it is. A meal that doesn’t fit anymore, such as after a new allergy, gets a warning with a triangle. Swap it, or make a new plan.</p>
 <p><strong>Allergies</strong>: the app leaves out ingredients that are known for them. Packages differ and can have traces, so always read the label.</p>
 <h2 id="recipes">Use recipes</h2>
 <ol>
@@ -170,6 +171,7 @@
 <li>Open <strong>Meals</strong>, then <strong>Shopping</strong>. The list is sorted by aisle.</li>
 <li>Tap what you have. <strong>Share the list</strong> sends the rest to someone else.</li>
 </ol>
+<p>If a line at the top says that some meals don’t fit your choices anymore, swap them in the <a href="#meal-plan" data-testid="to-meal-plan">plan</a> before you shop.</p>
 <p>A new plan starts a new list.</p>
 <h2 id="workouts">Log a workout</h2>
 <ol>
@@ -177,7 +179,7 @@
 <li>In an empty workout, tap <strong>Add exercise</strong>. Search for a name, a muscle or equipment. There are 152 exercises. The button with the “i” shows <a href="#exercises" data-testid="to-exercises-2">how to do one</a>.</li>
 <li>Enter the weight and the reps of a set. Runs count distance and time, and holds such as a plank count seconds.</li>
 <li>Tap the box at the end of the row when the set is done. The rest timer starts at the top. <strong>+30 s</strong> gives you more time, and <strong>Skip</strong> ends it.</li>
-<li>Tap <strong>Finish workout</strong>. Only sets with a tick are saved.</li>
+<li>Tap <strong>Finish workout</strong>. Only sets with a tick and their numbers are saved. If a ticked set has no number, the app asks first.</li>
 </ol>
 <ul>
 <li><strong>Reps left</strong>: after a set, you can note how many more you could have done. It makes the estimates better.</li>
@@ -266,6 +268,7 @@
 <li>Enter the number, change the day if you need to, and tap <strong>Save</strong>.</li>
 </ol>
 <p>The dots are your readings, and the line is the trend. Follow the line. A single day says little. The same time of day works best.</p>
+<p>To delete a weight, tap the trash can beside it under <strong>Every reading</strong>. The app counts with your weight, so you can’t delete the only one. Log another one first.</p>
 <h2 id="goal">Set a goal</h2>
 <ol>
 <li>Open <strong>More</strong>, then <strong>Your goal</strong>.</li>
@@ -444,6 +447,20 @@
 <li><a href="#progress-pictures" data-testid="to-progress-pictures">pictures side by side</a></li>
 <li><a href="#coach-report" data-testid="to-coach-report">a report for your coach</a></li>
 </ul>
+<h3>To try Pro first</h3>
+<p>You can try Pro for 14 days, free.</p>
+<ol>
+<li>Open <strong>More</strong>, then <strong>Plus and Pro</strong>.</li>
+<li>Find <strong>Try Pro free for 14 days</strong> and tap <strong>Start the free trial</strong>.</li>
+<li>Confirm with Apple. It costs nothing.</li>
+</ol>
+<p>While it runs, that page says <strong>You are trying Pro</strong> and shows the time left. Each page of Pro shows it too, such as “Trial of Pro: 13 days, 4 hours left”.</p>
+<ul>
+<li>The trial ends by itself and never turns into a purchase, so there is nothing to cancel.</li>
+<li>Everything you made or logged stays. Only the features of Pro close.</li>
+<li>It works once for each Apple Account.</li>
+<li>Ads and themes stay as they are during the trial.</li>
+</ul>
 <h3>To buy one</h3>
 <ol>
 <li>Open <strong>More</strong>, then <strong>Plus and Pro</strong>.</li>
@@ -454,7 +471,7 @@
 <h3>Good to know</h3>
 <ul>
 <li>Each is paid once. There is no subscription.</li>
-<li>It counts on your iPhone, iPad and Mac with the same Apple Account, and for your family with Family Sharing.</li>
+<li>It counts on your iPhone, iPad and Mac with the same Apple Account. It isn’t shared through Family Sharing.</li>
 <li>On a new device, tap <strong>Restore purchases</strong> on the same page.</li>
 <li>To ask for your money back, use the refund button at the top of the page. Apple decides.</li>
 <li>You can also open every theme with <a href="#themes-and-points" data-testid="to-themes-and-points">points</a>, without paying.</li>
@@ -483,6 +500,7 @@
 <li>Tap <strong>Put it in your showcase</strong> to show it at the top. There is room for three, and you can share them together.</li>
 </ol>
 <ul>
+<li>When you get one, a message shows on the page. Tap it to see the badge, or tap the cross to close it.</li>
 <li>A shared picture has badges on it, and nothing from your diary.</li>
 <li>A badge stays yours, also when you delete what you earned it with.</li>
 <li>No badge asks you to eat less, to lose weight or to do something every single day.</li>
