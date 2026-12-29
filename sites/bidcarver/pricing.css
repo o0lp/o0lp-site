@@ -14,11 +14,11 @@
 .gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,76px);margin:34px 0 0}.gains dt{font:var(--weight) 23px/1.2 var(--display)}.gains dd{margin:8px 0 0;color:var(--soft);max-width:34em}
 .ask{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,76px);align-items:start}.ask>div>p{margin-top:16px;max-width:34em}
 .slip{border:2px solid var(--best);border-radius:var(--round);padding:clamp(20px,2.6vw,32px)}.slip p+p{margin-top:18px}.slip b{display:block}.slip .slip-head{margin:0;font:var(--weight) 24px/1.2 var(--display)}
-.compare{margin-top:28px}.compare td,.compare thead th:not(:first-child){width:150px;text-align:left}.compare tbody [scope=rowgroup]{font:var(--weight) 20px/1.2 var(--display);padding-top:30px;text-align:left}
+.compare{margin-top:28px}.compare td,.compare thead th:not(:first-child){width:150px;text-align:left;white-space:normal}.compare tbody [scope=rowgroup]{font:var(--weight) 20px/1.2 var(--display);padding-top:30px;text-align:left}
 .compare .no{color:var(--soft)}.compare .yes{font-weight:650}.compare thead th{border-bottom-color:var(--best)}
 .for-readers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .answers details{border-bottom:1px solid var(--edge)}.answers summary{padding:16px 0;font-weight:650;font-size:19px;cursor:pointer}.answers details p{margin:0 0 20px;max-width:36em}.answers .other{margin-top:28px}
 @media(max-width:900px){.offers,.ask{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.gains{grid-template-columns:minmax(0,1fr)}.compare td,.compare thead th:not(:first-child){width:84px}}
+@media(max-width:620px){.gains{grid-template-columns:minmax(0,1fr)}.compare td,.compare thead th:not(:first-child){width:76px}}
 .pricing .sale-terms{margin-top:24px}
 .pricing .neither{margin-top:20px}
