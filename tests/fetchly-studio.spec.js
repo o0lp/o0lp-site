@@ -102,13 +102,29 @@ test('the features page leads from its menu to each part, and to the guide for i
   }
 });
 
+test('the prices, terms and refund policy can be read before anything is on sale', async ({ page }) => {
+  await page.goto('http://fetchly-studio.localhost:4173');
+  await page.getByTestId('footer-pricing').click();
+  await page.getByTestId('terms-link').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Terms of sale');
+  await expect(page.getByTestId('not-on-sale')).toContainText('aren’t on sale yet');
+  await page.getByTestId('refunds-link').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Refund policy');
+  await expect(page.getByTestId('not-on-sale')).toContainText('aren’t on sale yet');
+  await page.getByTestId('footer-terms').click();
+  await expect(page).toHaveURL(/\/terms$/);
+  await page.getByTestId('footer-refunds').click();
+  await expect(page).toHaveURL(/\/refunds$/);
+});
+
 test('Pro can be read about but not bought, and the free version is a click away', async ({ page }) => {
   await page.goto('http://fetchly-studio.localhost:4173');
   await page.getByTestId('pricing-link').click();
-  await expect(page.getByTestId('plan-pro')).toContainText('Coming soon');
-  await expect(page.getByTestId('plan-company')).toContainText('Coming soon');
-  for (const plan of ['plan-pro', 'plan-company']) await expect(page.getByTestId(plan).getByRole('button')).toHaveCount(0);
-  await expect(page.locator('main')).not.toContainText(/\$[1-9]/);
+  await expect(page.getByTestId('plan-pro')).toContainText('$49 once');
+  await expect(page.getByTestId('plan-company')).toContainText('$299 a year');
+  await expect(page.getByTestId('buy-pro')).toHaveText('Buy Pro: coming soon');
+  await expect(page.getByTestId('buy-company')).toHaveText('Buy a license: coming soon');
+  for (const buy of ['buy-pro', 'buy-company']) expect(await page.getByTestId(buy).evaluate((label) => label.closest('a, button'))).toBeNull();
   await page.getByTestId('get-free').click();
   await expect(page).toHaveURL(/\/download$/);
 });
