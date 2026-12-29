@@ -1,0 +1,47 @@
+# Accounts
+
+TDEE Fit has an optional account that keeps badges, points and unlocked themes the same on the website and in the app. It is off until the owner switched it on. Nobody needs one, and no page asks for one: it is a part of `/badges`.
+
+## What is kept
+
+- A hash of the number that Google or Apple gives a person, which of the two it was, and when the account was made.
+- A hash of the key of each device, for 180 days.
+- What it takes to end the sign-in at Apple when the account is deleted.
+- One text for each account: badges with their day, the badges on the card, and the points and themes of the app.
+
+Never kept: a name, an email address, a picture, a purchase, or anything about food, body or training. Badges of the app that would say something about those stay on the phone.
+
+The server makes its tables itself, so nobody has to paste SQL.
+
+## How two devices become one
+
+- Badges: everything that either has, with the earlier day.
+- The card: the one that was changed last.
+- The website shows its own badges, and only says how many the app has. It gives back every field of the app as it was.
+- A second person in the same browser starts new. The badges from before wait under their owner and come back with them.
+- What this version can't read is never written over.
+
+## The parts
+
+| File | What it does |
+| --- | --- |
+| `server/sign-in.js` | Signing in, out and deleting, for a website and an app. It knows nothing about badges. |
+| `server/accounts.js` | The saved text, and a limit for each visitor |
+| `sites/tdee-fit/worker.js` | Starts both |
+| `sites/tdee-fit/account.js` | The buttons, and bringing badges together. It loads only on `/badges` and for somebody who is signed in. |
+| `scripts/local-accounts.mjs` | A database in memory, and a page that stands in for Google and Apple |
+
+`ACCOUNTS=on npm run dev` shows it at http://tdee-fit.localhost:4173/badges. Type any name to sign in. `tests/accounts.spec.js` always tests it, also while it is off. The regression suite tests the buttons when they are on the page.
+
+In the pages, `<!-- if:accounts -->` … `<!-- else:accounts -->` … `<!-- end:accounts -->` holds what they say with and without accounts.
+
+## Switch it on
+
+Only the owner can do the first four, because they need the accounts at Cloudflare, Google and Apple.
+
+1. Make a D1 database called `tdee-fit` and put its id under `worker` in `sites/tdee-fit/site.json`:
+   `"d1_databases": [{ "binding": "DB", "database_name": "tdee-fit", "database_id": "…" }]`. The id is not a secret.
+2. The deploy token of this repository needs the permission **D1: Edit** for that.
+3. Google: an OAuth client for the web that comes back to `https://tdeefit.com/api/signed-in`. Its number is `GOOGLE_CLIENT_ID` in `vars`.
+4. Apple: "Sign in with Apple" for the app, a Services ID that comes back to `https://tdeefit.com/api/signed-in/apple`, and a key. In `vars`: `APPLE_TEAM`, `APPLE_KEY_ID`, `APPLE_SERVICE` and `APPLE_APP`. In the Worker `o0lp-tdee-fit` at Cloudflare, as secrets: `GOOGLE_CLIENT_SECRET` and `APPLE_KEY`. A deployment keeps them. Never put them in a file or a chat.
+5. Set `"accounts": true`, and try both ways on the live site, deleting included.

@@ -19,6 +19,7 @@ The sites must stay free to run, also with many visitors, until they earn money.
 - Don't turn on [Workers Cache](https://developers.cloudflare.com/workers/cache/) for a site with static files. It makes them count as paid requests.
 - Don't put large files here. Short demos of a few MB are fine, because static files are free: see [demo-videos.md](demo-videos.md). Trailers go on YouTube.
 - Don't add a service that bills by use without asking the owner.
+- An optional [account](accounts.md) costs nothing until somebody signs in. A device with one asks when it opens, at most every ten minutes, and about a minute after a change. That is one or two of the 100,000 requests a day.
 
 ## If a limit gets close
 

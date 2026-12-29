@@ -34,12 +34,15 @@ const trail = (host, file, html) => ({
   ],
 });
 
+/** Keeps the parts for accounts only when site.json switches them on, or ACCOUNTS=on does on this computer. */
+const withAccounts = (html, on) => html.replace(/<!-- if:accounts -->([\s\S]*?)(?:<!-- else:accounts -->([\s\S]*?))?<!-- end:accounts -->/g, (_, yes, no = '') => (on ? yes : no));
+
 export default async function ({ out, site }) {
   const references = await readFile(join(out, 'references.html'), 'utf8');
   const sources = [...references.matchAll(/<li id="([^"]+)" data-short="([^"]+)">/g)].map(([, id, name]) => ({ id, name }));
   const used = new Set();
   for (const file of (await readdir(out)).filter((name) => name.endsWith('.html'))) {
-    let html = await readFile(join(out, file), 'utf8');
+    let html = withAccounts(await readFile(join(out, file), 'utf8'), process.env.ACCOUNTS ? process.env.ACCOUNTS === 'on' : site.accounts);
     let count = 0;
     html = html
       .replace(/<!-- chart:(female|male) -->/g, (_, sex) => chart(sex))

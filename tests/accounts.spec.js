@@ -1,0 +1,204 @@
+// Signing in at TDEE Fit, against the real code of the server and a page that stands in for Google and Apple (scripts/local-accounts.mjs).
+import { createHash } from 'node:crypto';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const address = 'http://tdee-fit.localhost:4173';
+const IN = 'You’re signed in. Your badges now follow you.';
+let people = 0;
+const somebody = () => `person ${Date.now()}-${process.pid}-${people += 1}`;
+const told = (page) => page.getByTestId('account-told');
+const badges = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('tdee-badges')));
+
+/** A browser of its own, as on another computer. */
+async function device(browser, saved) {
+  const context = await browser.newContext();
+  await context.clock.install({ time: '2026-12-29T12:00:00-05:00' });
+  await context.route(/^https:/, (route) => route.abort());
+  if (saved) await context.addInitScript((text) => { if (!localStorage.getItem('tdee-badges')) localStorage.setItem('tdee-badges', text); }, JSON.stringify(saved));
+  const page = await context.newPage();
+  await page.goto(`${address}/badges`);
+  return page;
+}
+async function signIn(page, way, who) {
+  await page.getByTestId(`sign-in-${way}`).click();
+  await page.getByLabel('Who is signing in?').fill(who);
+  await page.getByRole('button', { name: 'Continue' }).click();
+}
+
+test('nobody is asked to sign in, and nothing is sent about somebody who did not', async ({ browser }) => {
+  const page = await device(browser), asked = [];
+  page.on('request', (request) => { if (/\/api\//.test(request.url())) asked.push(request.url()); });
+  await page.reload();
+  await expect(page.getByTestId('account')).toContainText('You never need an account to use this site.');
+  await expect(page.getByTestId('sign-out')).toBeHidden();
+  // Apple's rule: its button is not smaller than the other.
+  const [apple, google] = await Promise.all(['apple', 'google'].map((way) => page.getByTestId(`sign-in-${way}`).boundingBox()));
+  expect(apple.width).toBeGreaterThanOrEqual(google.width);
+  expect(apple.height).toBeGreaterThanOrEqual(Math.max(44, google.height));
+  await page.clock.fastForward('11:00');
+  const scripts = [];
+  page.on('request', (request) => { if (request.url().endsWith('/account.js')) scripts.push(request.url()); });
+  await page.goto(address);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  expect([asked, scripts]).toEqual([[], []]);
+});
+
+test('badges of two browsers come together, and the card that was changed last wins', async ({ browser }) => {
+  const who = somebody();
+  const first = await device(browser, { earned: { 'web-first': '2026-12-20', 'web-pi': '2026-12-21' }, shown: ['web-pi'], had: ['did:calculate'] });
+  const second = await device(browser, { earned: { 'web-first': '2026-12-10', 'web-copy': '2026-12-22' }, shown: [] });
+  for (const page of [first, second]) { await signIn(page, 'google', who); await expect(told(page)).toHaveText(IN); }
+  expect(second.url(), 'nothing of the sign-in stays in the address').toBe(`${address}/badges`);
+  const saved = await badges(second);
+  expect(saved.earned).toMatchObject({ 'web-first': '2026-12-10', 'web-pi': '2026-12-21', 'web-copy': '2026-12-22' });
+  expect(saved.shown).toEqual(['web-pi']);
+  await expect(second.getByTestId('badge-web-pi')).toContainText('Earned');
+  // A change goes out about a minute later, and the other browser learns of it when somebody comes back.
+  await second.getByTestId('badge-show-web-copy').click();
+  const sent = second.waitForRequest((request) => request.method() === 'PUT');
+  await second.clock.fastForward('01:05');
+  // What was typed, read or tried isn't in it.
+  expect(Object.keys(JSON.parse((await sent).postData())).sort()).toEqual(['earned', 'shown', 'v']);
+  await first.clock.fastForward('11:00');
+  await first.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await first.clock.fastForward('00:05');
+  await expect.poll(async () => (await badges(first)).shown).toEqual(['web-pi', 'web-copy']);
+  expect((await badges(first)).had).toContain('did:calculate');
+});
+
+/** Node doesn't know the name tdee-fit.localhost, so it asks this computer for that site. */
+const here = { host: 'tdee-fit.localhost:4173' };
+const local = (url) => new URL(url, address).href.replace('//tdee-fit.localhost', '//localhost');
+/** What the app for iPhone does, without its window. */
+async function app(request, who) {
+  const proof = `proof-${who}`, hash = createHash('sha256').update(proof).digest('base64url');
+  const go = (url, cookie = '') => request.get(local(url), { maxRedirects: 0, headers: { ...here, cookie } });
+  const start = await go(`/api/sign-in/google?app=${hash}`), cookie = start.headers()['set-cookie'].split(';')[0];
+  const back = await go(`${start.headers().location}&who=${encodeURIComponent(who)}`);
+  const end = new URL((await go(back.headers().location, cookie)).headers().location);
+  expect(end.protocol).toBe('tdeefit:');
+  const { token } = await (await request.post(local('/api/app/ticket'), { headers: here, data: { ticket: end.searchParams.get('ticket'), proof } })).json();
+  expect(token).toMatch(/^[\w-]{43}$/);
+  return { ...here, authorization: `Bearer ${token}` };
+}
+
+test('the app and the website share an account, and each keeps what only the other knows', async ({ browser, playwright }) => {
+  const who = somebody(), request = await playwright.request.newContext(), headers = await app(request, who);
+  const ours = { v: 1, other: 420, unlocked: ['blueberry'], earned: { 'day-pi': '2026-03-14', 'themes-1': '2026-12-01' }, shown: [], later: { more: true } };
+  expect((await request.put(local('/api/save?version=0'), { headers, data: ours })).status()).toBe(200);
+  const page = await device(browser, { earned: { 'web-first': '2026-12-20' }, shown: [] });
+  await signIn(page, 'google', who);
+  await expect(told(page)).toHaveText(IN);
+  await expect(page.getByTestId('account-ways')).toContainText('You also have 2 badges from the app');
+  expect((await badges(page)).earned['day-pi'], 'badges of the app stay there').toBeUndefined();
+  const { version, text } = await (await request.get(local('/api/save'), { headers })).json();
+  expect(version).toBe(2);
+  expect(JSON.parse(text)).toMatchObject({ ...ours, earned: { ...ours.earned, 'web-first': '2026-12-20' } });
+  await request.dispose();
+});
+
+test('two people in one browser do not mix', async ({ browser }) => {
+  const [one, two] = [somebody(), somebody()], page = await device(browser, { earned: { 'web-pi': '2026-12-21' }, shown: [], quiet: true });
+  await signIn(page, 'google', one);
+  await expect(told(page)).toHaveText(IN);
+  await page.getByTestId('sign-out').click();
+  await expect(told(page)).toHaveText('You’re signed out. Your badges are still here.');
+  expect((await badges(page)).earned).toHaveProperty('web-pi');
+  expect((await page.context().cookies()).filter(({ name }) => name === '__Host-session')).toEqual([]);
+  await signIn(page, 'apple', two);
+  await expect(told(page)).toHaveText(IN);
+  expect((await badges(page)).earned ?? {}).not.toHaveProperty('web-pi');
+  expect((await badges(page)).quiet, 'a choice for this browser').toBe(true);
+  await page.getByTestId('sign-out').click();
+  await expect(told(page)).toContainText('You’re signed out.');
+  await signIn(page, 'google', one);
+  await expect(told(page)).toHaveText(IN);
+  expect((await badges(page)).earned).toHaveProperty('web-pi');
+});
+
+test('a second way in opens the same account, unless it has one already', async ({ browser }) => {
+  const [one, two] = [somebody(), somebody()], page = await device(browser), other = await device(browser);
+  await signIn(other, 'apple', two);
+  await expect(told(other)).toHaveText(IN);
+  await signIn(page, 'google', one);
+  await expect(told(page)).toHaveText(IN);
+  await expect(page.getByTestId('sign-in-google')).toBeHidden();
+  await signIn(page, 'apple', two);
+  await expect(told(page)).toContainText('already has an account of its own');
+  await signIn(page, 'apple', one);
+  await expect(told(page)).toHaveText('You can now also sign in with Apple.');
+  await expect(page.getByTestId('account-ways')).toContainText('Apple and Google');
+  await expect(page.getByTestId('account-second')).toBeHidden();
+});
+
+test('deleting asks first, takes everything away, and signs out the other browsers', async ({ browser }) => {
+  const who = somebody(), page = await device(browser, { earned: { 'web-pi': '2026-12-21' }, shown: [] }), other = await device(browser);
+  for (const one of [page, other]) { await signIn(one, 'google', who); await expect(told(one)).toHaveText(IN); }
+  await page.getByTestId('delete-account').click();
+  await page.getByTestId('account-sure-no').click();
+  await expect(page.getByTestId('sign-out')).toBeVisible();
+  await page.getByTestId('delete-account').click();
+  await page.getByTestId('account-sure-yes').click();
+  await expect(told(page)).toContainText('are deleted');
+  expect((await badges(page)).earned).toHaveProperty('web-pi');
+  await other.clock.fastForward('11:00');
+  await other.reload();
+  await other.clock.fastForward('00:05');
+  await expect(told(other)).toContainText('You were signed out.');
+  // Signed out on any page, not only on this one.
+  await signIn(other, 'google', who);
+  await expect(told(other)).toHaveText(IN);
+  expect(await other.evaluate(async () => (await (await fetch('/api/save')).json()).version)).toBe(1);
+});
+
+test('a canceled, failed or silent sign-in changes nothing', async ({ browser }) => {
+  const page = await device(browser, { earned: { 'web-pi': '2026-12-21' }, shown: [] });
+  await page.getByTestId('sign-in-apple').click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByTestId('sign-in-apple')).toBeVisible();
+  await expect(told(page)).toHaveText('');
+  await page.goto(`${address}/api/signed-in?code=made-up&state=wrong`);
+  await expect(told(page)).toHaveText('Google didn’t finish the sign-in. Try again in a minute.');
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await page.route('**/api/**', (route) => route.fulfill({ status: 503, json: {} }));
+  await page.getByTestId('sign-out').click();
+  await expect(told(page)).toContainText('That didn’t work.');
+  await expect(page.getByTestId('sign-out'), 'the cookie is still there, so this is the truth').toBeVisible();
+  await page.unroute('**/api/**');
+  // Something from a newer version is never written over.
+  let written = 0;
+  await page.route('**/api/save*', (route) => { if (route.request().method() === 'PUT') written += 1; return route.fulfill({ json: { version: 5, text: '{"v":2}' } }); });
+  await page.clock.fastForward('11:00');
+  await page.reload();
+  await page.clock.fastForward('00:05');
+  await page.waitForTimeout(300);
+  expect(written).toBe(0);
+  expect((await badges(page)).earned).toHaveProperty('web-pi');
+});
+
+test('badges earned on another page follow too', async ({ browser }) => {
+  const page = await device(browser);
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await page.goto(`${address}/about`);
+  await page.getByTestId('calculate-link').scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await badges(page)).had).toContain('read:about');
+  const sent = page.waitForRequest((request) => request.method() === 'PUT');
+  await page.clock.fastForward('01:05');
+  expect(Object.keys(JSON.parse((await sent).postData()).earned)).toContain('web-read-1');
+});
+
+for (const theme of ['pear', 'ocean', 'midnight']) test(`the account is readable in ${theme}`, async ({ browser }) => {
+  const page = await device(browser);
+  await page.evaluate((id) => { document.documentElement.dataset.theme = id; }, theme);
+  await page.setViewportSize({ width: 360, height: 740 });
+  const look = async () => expect((await new AxeBuilder({ page }).include('[data-testid="account"]').analyze()).violations).toEqual([]);
+  await look();
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await page.evaluate((id) => { document.documentElement.dataset.theme = id; }, theme);
+  await look();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});

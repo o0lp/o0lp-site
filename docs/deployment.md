@@ -6,7 +6,7 @@ Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/worke
 
 Without these two secrets, the Deploy job skips itself and shows a warning.
 
-1. In Cloudflare, open [**Account API tokens**](https://dash.cloudflare.com/?to=/:account/api-tokens) and make a token with **Edit Cloudflare Workers**, for this account and the zones o0lp.com and tdeefit.com. The token that practice-automation uses works too, if you still have it.
+1. In Cloudflare, open [**Account API tokens**](https://dash.cloudflare.com/?to=/:account/api-tokens) and make a token with **Edit Cloudflare Workers**, for this account and the zones o0lp.com and tdeefit.com. The token that practice-automation uses works too, if you still have it. With [accounts](accounts.md) switched on, it also needs **D1: Edit**.
 2. Copy the account ID from [**Workers & Pages**](https://dash.cloudflare.com/?to=/:account/workers-and-pages).
 3. Add both in this repository under [**Settings > Secrets and variables > Actions**](https://github.com/o0lp/o0lp-site/settings/secrets/actions), as `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 4. Run the [**CI** workflow](https://github.com/o0lp/o0lp-site/actions/workflows/ci.yml) on `main`.
