@@ -6,11 +6,13 @@
   "themeColor": "#0b2429",
   "legal": "fetchly-app",
   "disclaimer": "Test only APIs that you have permission to test. A run sends real requests, and a pass doesn’t prove that an API is correct or secure.",
-  "release": "0.2.1",
+  "release": "0.3.0",
+  "runner": "0.2.1",
   "downloads": {
     "repository": "o0lp/o0lp-site",
-    "tag": "fetchly-app-0.2.1",
-    "files": ["Fetchly-windows-x64.zip", "Fetchly-macos-apple-silicon.zip", "Fetchly-macos-intel.zip", "Fetchly-linux-x64.tar.gz", "Fetchly.Cli.0.2.1.nupkg", "SHA256SUMS.txt"]
+    "tag": "fetchly-app-0.3.0",
+    "files": ["Fetchly-windows-x64.zip", "Fetchly-macos-apple-silicon.zip", "Fetchly-macos-intel.zip", "Fetchly-linux-x64.tar.gz", "Fetchly.Cli.0.3.0.nupkg", "SHA256SUMS.txt"],
+    "older": { "fetchly-app-0.2.1": ["Fetchly.Cli.0.2.1.nupkg"] }
   },
   "licenseSales": null,
   "licenseEmail": null
