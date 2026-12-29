@@ -53,7 +53,7 @@ test('the first demo starts when the browser reports two changes at once', async
       disconnect() {}
     };
   });
-  await page.goto(at('bidcarver'));
+  await page.goto(at('construction-estimator'));
   await expect.poll(() => playing(page, 'tour')).toBe(true);
 });
 
