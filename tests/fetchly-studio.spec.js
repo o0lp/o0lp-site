@@ -70,7 +70,8 @@ test('the header marks the current page', async ({ page }) => {
 test('every guide that the app opens exists and is in the menu', async ({ page }) => {
   // HelpTopics.cs in o0lp/fetchly-app has the same list. Installed copies keep using these addresses, so never remove one.
   const addresses = ['/guide', '/guide/import', '/guide/requests', '/guide/requests#headers', '/guide/sign-in', '/guide/checks', '/guide/captures',
-    '/guide/options', '/guide/environments', '/guide/results', '/guide/projects', '/guide/reports', '/run-api-tests-in-ci', '/guide/shortcuts', '/guide/updates', '/guide/problems'];
+    '/guide/options', '/guide/environments', '/guide/results', '/guide/projects', '/guide/reports', '/run-api-tests-in-ci', '/guide/shortcuts', '/guide/updates', '/guide/problems',
+    '/guide/write-tests', '/guide/coverage', '/guide/history', '/guide/ci-setup'];
   for (const address of addresses) {
     const response = await page.goto(`http://fetchly-studio.localhost:4173${address}`);
     expect(response?.status() ?? 200, address).toBe(200);
@@ -82,7 +83,7 @@ test('every guide that the app opens exists and is in the menu', async ({ page }
 test('the guides lead from one to the next', async ({ page }) => {
   await page.goto('http://fetchly-studio.localhost:4173/guide/import');
   await page.getByTestId('next-guide').click();
-  await expect(page).toHaveURL(/\/guide\/requests$/);
+  await expect(page).toHaveURL(/\/guide\/write-tests$/);
   await page.getByTestId('all-guides').click();
   await page.getByTestId('open-problems').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Solve a problem');
