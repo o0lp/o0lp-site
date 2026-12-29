@@ -158,6 +158,19 @@ test('every section that the app opens exists', async ({ page }) => {
   expect(links).toEqual([...sections, 'problems']);
 });
 
+test('the glossary explains its words, each with an address and a source for advice', async ({ page }) => {
+  // Released apps and other pages link to these addresses, so never remove one.
+  await page.goto(`${address}/glossary#rir`);
+  await expect(page.locator('#rir')).toBeInViewport();
+  for (const id of ['tdee', 'bmr', 'deficit', 'macros', 'superset', 'one-rep-max', 'hiit', 'plateau', 'body-fat', 'points']) await expect(page.locator(`dt#${id} + dd`), id).not.toBeEmpty();
+  for (const term of await page.locator('dd', { hasText: 'advises' }).all()) await expect(term.getByRole('link')).toHaveAttribute('href', /^https:/);
+  await page.getByTestId('topic-cardio').click();
+  await expect(page.locator('#topic-cardio')).toBeInViewport();
+  await page.goto(`${address}/app`);
+  await page.getByTestId('app-glossary').click();
+  await expect(page).toHaveURL(/\/glossary$/);
+});
+
 test('the app’s page doesn’t promise a download before there is one', async ({ page }) => {
   await page.goto(`${address}/app`);
   await expect(page.getByTestId('app-status')).toContainText('not in the App Store yet');
