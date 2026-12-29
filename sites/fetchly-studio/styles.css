@@ -124,7 +124,7 @@ thead th{font-weight:650;border-bottom:3px solid var(--accent)}
 .job-tabs button:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .job-tabs [aria-selected=true]{border-color:var(--accent);background:var(--panel)}
 .local{border-block:1px solid var(--line)}
-.plans{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.plans{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
 .plan{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,38px);border:1px solid var(--line);border-radius:12px}
 .plan.free{background:var(--panel);border:2px solid var(--accent)}.plan h3{font-size:28px}.plan>p{margin-top:8px;color:var(--muted)}
 .plan ul{margin:22px 0 28px;padding:0;list-style:none;flex:1}.plan li{padding:10px 0 10px 28px;position:relative}
