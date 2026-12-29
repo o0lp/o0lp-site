@@ -36,6 +36,7 @@ Some apps link to a step-by-step guide on their site. The rule for these is the 
 | App | Guide | Addresses the app opens | Pictures |
 |---|---|---|---|
 | fetchly-app | `sites/fetchly-studio/guide.html` and `guide/` | `HelpTopics.cs` there, and `tests/fetchly-studio.spec.js` here | Made by `GuidePictures` in its desktop tests. Its `CONTRIBUTING.md` says how. |
+| bidcarver | `sites/bidcarver/guide/` | `HelpTopics.cs` there, and `tests/bidcarver.spec.js` here | The larger ones are made by `SitePictures` in its desktop tests. Its `CONTRIBUTING.md` says how. |
 
 ## Where each project is described
 
