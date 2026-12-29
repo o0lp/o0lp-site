@@ -81,7 +81,7 @@ test('a visitor can turn counting off, which also deletes the cookies', async ({
 });
 
 // A cookie for o0lp.com is refused on another domain, so the choice would be forgotten there.
-for (const host of ['bidcarver.com', 'sportscardle.com']) {
+for (const host of ['bidcarver.com', 'manyskiesweather.com', 'sportscardle.com']) {
   test(`on ${host}, visitors are counted and can turn it off for that domain`, async ({ page, context }) => {
     const google = await visit(page, { host });
     expect(google).toEqual([ANALYTICS]);
