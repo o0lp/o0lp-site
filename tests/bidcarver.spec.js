@@ -27,7 +27,7 @@ test('the address and downloads of the old name still lead somewhere', async ({ 
   for (const path of ['/', '/guide/takeoff', '/license', '/download/ConstructionEstimator-windows-x64.zip']) {
     const old = await request.get(`http://localhost:4173${path}`, { headers: { host: 'construction-estimator.localhost:4173' }, maxRedirects: 0 });
     expect(old.status(), path).toBe(301);
-    expect(old.headers().location).toBe(`https://bidcarver.o0lp.com${path}`);
+    expect(old.headers().location).toBe(`https://bidcarver.com${path}`);
     const now = await request.get(`http://localhost:4173${path}`, { headers: { host: 'bidcarver.localhost:4173' }, maxRedirects: 0 });
     expect(now.status(), path).toBe(path.startsWith('/download/') ? 302 : 200);
   }
@@ -54,7 +54,7 @@ test('every guide page that the app opens is there', async ({ page }) => {
   for (const path of opened) {
     const response = await page.goto(`http://bidcarver.localhost:4173/guide${path}`);
     expect(response.status(), path).toBe(200);
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://bidcarver.o0lp.com/guide${path}`);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://bidcarver.com/guide${path}`);
   }
 });
 

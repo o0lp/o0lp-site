@@ -101,13 +101,13 @@ public sealed class AddressTests : SiteTest
 
     [TestCase("construction-estimator", "/")]
     [TestCase("construction-estimator", "/guide/takeoff?from=app")]
-    [TestCase("bidcarver-com", "/")]
-    [TestCase("bidcarver-com", "/download?from=mail")]
+    [TestCase("bidcarver-o0lp-com", "/")]
+    [TestCase("bidcarver-o0lp-com", "/download?from=mail")]
     [TestCase("www-bidcarver-com", "/")]
     [TestCase("www-bidcarver-com", "/download?from=mail")]
     public async Task The_other_addresses_lead_to_Bidcarver(string folder, string path)
     {
-        var target = $"https://bidcarver.o0lp.com{path}";
+        var target = $"https://bidcarver.com{path}";
         var reply = await RequestAsync(Site.Named(folder), path, HttpStatusCode.MovedPermanently);
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }

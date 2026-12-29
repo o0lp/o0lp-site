@@ -109,9 +109,10 @@ test('ads load only on pages that allow them', async ({ page }) => {
 test('Google can check that the ads are ours', async ({ page, request }) => {
   const { adsensePublisherId: id } = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8'));
   expect(id).toMatch(/^ca-pub-\d{16}$/);
-  for (const name of ['ads.txt', 'app-ads.txt']) {
-    const list = await request.get(`http://localhost:4173/${name}`, { headers: { host: 'home.localhost:4173' } });
-    expect(await list.text(), name).toBe(`google.com, ${id.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
+  // Google looks at the main domain, so a site at a domain of its own has a list too.
+  for (const [site, name] of [['home', 'ads.txt'], ['home', 'app-ads.txt'], ['bidcarver', 'ads.txt']]) {
+    const list = await request.get(`http://localhost:4173/${name}`, { headers: { host: `${site}.localhost:4173` } });
+    expect(await list.text(), `${name} of ${site}`).toBe(`google.com, ${id.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
   }
   await page.goto('http://home.localhost:4173/');
   await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', id);
