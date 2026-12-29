@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--pear:#c5eaa6;--ink:#10301f;--leaf:#1b7446;--paper:#fff;--rule:var(--ink);--shade:#86bf69;--soft:#2b4a37;--tint:#e6f1df;--font:Archivo,Helvetica,Arial,sans-serif;--mark:color-mix(in srgb,var(--leaf) 9%,transparent);}
+:root{color-scheme:light;--pear:#c5eaa6;--ink:#10301f;--leaf:#1b7446;--paper:#fff;--rule:var(--ink);--shade:#86bf69;--soft:#2b4a37;--tint:#e6f1df;--font:Archivo,Helvetica,Arial,sans-serif;--logo:var(--pear);--mark:color-mix(in srgb,var(--leaf) 9%,transparent);}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--pear);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip}
@@ -130,7 +130,7 @@ tbody th{font-weight:750}
 .article figure{margin:22px 0 0}
 .article figure img{display:block;max-width:100%;height:auto;border:3px solid}
 /* Themes. themes.css has the colors of each. */
-html[data-theme]{--shade:color-mix(in srgb,var(--leaf) 45%,var(--pear));--soft:color-mix(in srgb,var(--ink) 86%,var(--pear));--tint:color-mix(in srgb,var(--ink) 9%,var(--paper));
+html[data-theme]{--logo:var(--leaf);--shade:color-mix(in srgb,var(--leaf) 45%,var(--pear));--soft:color-mix(in srgb,var(--ink) 86%,var(--pear));--tint:color-mix(in srgb,var(--ink) 9%,var(--paper));
 --dots:radial-gradient(circle at 25% 25%,var(--mark) 0 4px,transparent 5px),radial-gradient(circle at 75% 75%,var(--mark) 0 4px,transparent 5px);
 --stripes:repeating-linear-gradient(90deg,var(--mark) 0 13px,transparent 13px 31px);
 --checks:repeating-linear-gradient(90deg,var(--mark) 0 18px,transparent 18px 36px),repeating-linear-gradient(0deg,var(--mark) 0 18px,transparent 18px 36px);
@@ -155,11 +155,32 @@ html[data-themes] .top button{display:inline-flex}
 .swatch input:checked+span::after{content:"\2713";font-weight:900}
 .swatch:has(:checked){outline:4px solid var(--ink);outline-offset:1px}
 .swatch:has(:focus-visible){outline:4px dashed var(--ink);outline-offset:3px}
+/* Badges. */
+.badge-news{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding:10px max(5vw,18px);background:var(--paper);border-top:3px solid var(--ink);font-weight:650}
+.badge-news a,.badge-news button{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.badges-mine{max-width:470px;margin-top:34px}.badges-mine .facts h2{margin:0;border-top:0;padding-top:0;font-size:clamp(40px,11vw,66px)}
+.badges-mine .cal strong{font-size:clamp(34px,5vw,52px)}
+.badges-best{display:flex;justify-content:space-around;gap:10px;padding:14px 0;border-bottom:8px solid}
+.article .badges-best figure{flex:1;margin:0;text-align:center;font-weight:750;font-size:15px;line-height:1.25}
+.article .badges-best img{display:block;margin:0 auto 6px;border:0}
+.badges-mine .actions{margin-top:26px}
+.article .badges-list,.article .badges-settings{max-width:none;padding:0;list-style:none}
+.badges-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 28px}
+.badges-list li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;align-content:start;font-size:15.5px;line-height:1.4}
+.article .badges-list li{margin:0}
+.badges-list img{grid-row:1/6;width:64px;height:64px;filter:grayscale(1);opacity:.55}
+.badges-list .have img{filter:none;opacity:1}
+.badges-list b{font-weight:850;font-size:17px}.badges-list small{font-size:14.5px;color:var(--soft)}
+.badges-list button{justify-self:start;min-height:44px;margin-top:4px;padding:0 14px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font:750 15px var(--font);cursor:pointer}
+.badges-list button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.badges-settings li{margin-top:14px}
+.badges-sure{max-width:480px;padding:22px}.badges-sure p{margin-top:12px}
+.badges-sure h2{margin:0;padding:0;border:0}
 @media print{
 /* Paper is white, also for a dark theme. */
 :root[data-theme]{color-scheme:light;--pear:#fff;--paper:#fff;--ink:#111;--leaf:#111}
 :root body,:root[data-theme] body{background:#fff}
-.themes,.skip,.top,.cta,.helper,.actions,.dark,#calculator,.adsbygoogle{display:none!important}
+.themes,.badge-news,.skip,.top,.cta,.helper,.actions,.dark,#calculator,.adsbygoogle{display:none!important}
 .hero{display:block;padding:24px 0 0}.facts{box-shadow:none;break-inside:avoid}.tag{position:static;display:block;background:none!important;color:inherit;transform:none;padding:0}
 main:has(.hero) .band{display:none}
 }

@@ -1,18 +1,21 @@
 import { THEMES } from "/themes.js";
 
 const root = document.documentElement;
-const usual = THEMES[0].id;
+const usual = "storm"; // Also in build.mjs, so that it shows without a script.
+const bare = THEMES[0].id; // Its colors are in styles.css.
 const color = document.querySelector('meta[name="theme-color"]');
 let dialog;
 
 function use(id, keep) {
-  const theme = THEMES.find((one) => one.id === id) ?? THEMES[0];
-  if (theme.id === usual) delete root.dataset.theme; else root.dataset.theme = theme.id;
+  const theme = THEMES.find((one) => one.id === id) ?? THEMES.find((one) => one.id === usual);
+  if (theme.id === bare) delete root.dataset.theme; else root.dataset.theme = theme.id;
   if (color) color.content = theme.colors[0];
   if (!keep) return;
   try {
     if (theme.id === usual) localStorage.removeItem("tdee-theme"); else localStorage.setItem("tdee-theme", theme.id);
   } catch { /* Then the theme lasts until the page closes. */ }
+  const dark = getComputedStyle(root).colorScheme === "dark";
+  dispatchEvent(new CustomEvent("tdee-did", { detail: [`theme:${theme.id}`, `group:${theme.group}`, ...(dark ? ["did:dark"] : [])] }));
 }
 
 function element(tag, properties = {}, ...children) {
@@ -49,11 +52,11 @@ function make() {
   document.body.append(dialog);
 }
 
-use(root.dataset.theme, false);
+use(root.dataset.theme ?? bare, false);
 // Another tab may have picked one.
-addEventListener("storage", ({ key, newValue }) => { if (key === "tdee-theme" || key === null) use(newValue, false); });
+addEventListener("storage", ({ key, newValue }) => { if (key === "tdee-theme" || key === null) use(newValue ?? usual, false); });
 document.querySelector('[data-testid="theme-button"]').addEventListener("click", () => {
   if (!dialog) make();
-  dialog.querySelector(`[value="${root.dataset.theme ?? usual}"]`).checked = true;
+  dialog.querySelector(`[value="${root.dataset.theme ?? bare}"]`).checked = true;
   dialog.showModal();
 });

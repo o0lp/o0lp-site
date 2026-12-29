@@ -91,12 +91,12 @@ public sealed class AddressTests : SiteTest
         reply.Header("Location").IsEqualTo(target, "target of the redirect");
     }
 
-    [TestCase("/", "https://sportscardle.o0lp.com/")]
-    [TestCase("/?from=mail", "https://sportscardle.o0lp.com/?from=mail")]
-    public async Task The_address_with_a_hyphen_leads_to_SportsCardle(string path, string target)
+    [TestCase("/")]
+    [TestCase("/?from=mail")]
+    public async Task The_address_with_a_hyphen_leads_to_SportsCardle(string path)
     {
         var reply = await RequestAsync(Site.Named("sports-cardle"), path, HttpStatusCode.MovedPermanently);
-        reply.Header("Location").IsEqualTo(target, "target of the redirect");
+        reply.Header("Location").IsEqualTo($"https://sportscardle.com{path}", "target of the redirect");
     }
 
     [TestCase("fetchly-app", "/")]

@@ -57,6 +57,13 @@ try {
   await at('theme-midnight').check();
   await at('themes').evaluate((dialog) => dialog.scrollTo(0, 230));
   await page.screenshot({ path: `${folder}help-theme.png` });
+  await at('theme-storm').check();
+  await at('themes-done').click();
+  await page.setViewportSize({ width: 1180, height: 900 });
+  await page.goto(`${address}badges`);
+  await at('badges-best').locator('img').first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await save('badges', ['badges-card', 'badges-share']);
 } finally {
   await browser.close();
   server.kill();
