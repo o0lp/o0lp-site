@@ -31,6 +31,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Upkeep
 
+- [ ] **SportsCardle at sportscardle.com (sportscardle).** Asked for by the owner on 2026-12-28, who bought the domain. Built: the tile, the forwarding from sports-cardle.o0lp.com, and counting visits there. The game answers there since 2026-12-29. Acceptance criteria: the tile opens sportscardle.com; sports-cardle.o0lp.com answers 301 to it; Privacy choices works there; the live checks pass.
 - [x] **Themes for TDEE Fit (tdee-fit).** Done on 2026-12-28: 48 themes, all free. Tests show that the choice stays on every page and in the browser, that every theme can be read, that the usual look comes back and that printing is black on white. The owner saw them.
 - [ ] **Badges on TDEE Fit (tdee-fit).** Asked for by the owner on 2026-12-29. Built: 37 badges for reading, trying themes and coming back, none for weight or eating, with a card to share and a switch to turn them off. Acceptance criteria: tests check that each can be earned, that nothing typed is saved, that turning off asks first and loses nothing, and that a damaged save is left alone; the owner has seen the page.
 - [ ] **Take badges along between a site and its app (tdee-fit).** The owner wants the badges to carry over, by an optional sign-in. Acceptance criteria: a person who signs in on both sees the same badges; nobody needs an account to earn them; no measurement leaves the device; the privacy policy says what is sent.
