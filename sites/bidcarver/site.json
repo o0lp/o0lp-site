@@ -6,10 +6,10 @@
   "themeColor": "#123f97",
   "legal": "construction-estimator",
   "disclaimer": "The app does arithmetic with your numbers. An estimate is not a guarantee of what work will cost, and the app doesn’t check codes, wages or taxes. Have a qualified person check it before you bid, sign or order.",
-  "release": "0.2.0",
+  "release": "0.2.1",
   "downloads": {
     "repository": "o0lp/o0lp-site",
-    "tag": "bidcarver-0.2.0",
+    "tag": "bidcarver-0.2.1",
     "files": ["Bidcarver-windows-x64.zip", "Bidcarver-macos-apple-silicon.zip", "Bidcarver-macos-intel.zip", "Bidcarver-linux-x64.tar.gz", "SHA256SUMS.txt"],
     "older": { "construction-estimator-0.1.1": ["ConstructionEstimator-windows-x64.zip", "ConstructionEstimator-macos-apple-silicon.zip", "ConstructionEstimator-macos-intel.zip", "ConstructionEstimator-linux-x64.tar.gz"] }
   },

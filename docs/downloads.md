@@ -13,7 +13,7 @@ The build turns it into a `_redirects` file, so no code runs. If the files move 
 ## Publish a new version
 
 1. The app's own repository has a release with the files and `SHA256SUMS.txt`. The owner publishes it there, and GitHub builds the files.
-2. On a computer where [gh](https://cli.github.com) is signed in as the owner, run `node scripts/publish-downloads.mjs bidcarver 0.2.0`, with the app and the version. It checks every file against `SHA256SUMS.txt` and makes a release here, named after the app and the version. It never replaces one. A workflow can't do this, because it can't read the private repository of an app.
+2. On a computer where [gh](https://cli.github.com) is signed in as the owner, run `node scripts/publish-downloads.mjs bidcarver 0.2.1`, with the app and the version. It checks every file against `SHA256SUMS.txt` and makes a release here, named after the app and the version. It never replaces one. A workflow can't do this, because it can't read the private repository of an app.
 3. Set `release` and `downloads` in `sites/<app>/site.json` (for Fetchly App, `sites/fetchly-studio`), and add the version to `whats-new.html`. For Fetchly App, move the old `Fetchly.Cli` package to `older`, because builds of other people ask for it by its version: `"older": { "fetchly-app-0.2.1": ["Fetchly.Cli.0.2.1.nupkg"] }`.
 4. The build writes `release` to `/version.json` on that site. Copies of the app that people already have read it and show a bar with the new version, so set it only when the downloads are there.
 5. After the merge, the live suite checks that every download is there.

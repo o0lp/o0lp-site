@@ -1,5 +1,5 @@
 // Copies the finished files of an app's release to a release of this repository. The addresses /download/... of the app's site lead there.
-// Usage: node scripts/publish-downloads.mjs bidcarver 0.2.0
+// Usage: node scripts/publish-downloads.mjs bidcarver 0.2.1
 // It runs on a computer where gh is signed in as the owner, because a workflow here can't read the private repository of an app.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
