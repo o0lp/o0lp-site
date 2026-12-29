@@ -1,4 +1,4 @@
-// Takes the pictures in the TDEE Calculator's help guide again: npm run build && node scripts/tdee-help-pictures.mjs
+// Takes the pictures in the TDEE Fit's help guide again: npm run build && node scripts/tdee-help-pictures.mjs
 // Run it when the form, the label or the activity bars look different, then look at the pictures and their alt texts.
 import { mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import config from '../playwright.config.js';
 
-const folder = fileURLToPath(new URL('../sites/tdee-calculator/img/', import.meta.url));
+const folder = fileURLToPath(new URL('../sites/tdee-fit/img/', import.meta.url));
 await mkdir(folder, { recursive: true });
 const browser = await chromium.launch(config.use.launchOptions);
 const server = spawn(process.execPath, [fileURLToPath(new URL('serve.mjs', import.meta.url))], { stdio: 'ignore' });
@@ -14,7 +14,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1180, height: 900 }, deviceScaleFactor: 2, timezoneId: 'America/New_York', permissions: ['clipboard-write'] });
   const page = await context.newPage();
   const at = (id) => page.getByTestId(id);
-  const address = 'http://tdee-calculator.localhost:4173/';
+  const address = 'http://tdee-fit.localhost:4173/';
   for (let attempt = 0; ; attempt += 1) {
     try { await page.goto(address); break; } catch (error) { if (attempt > 20) throw error; await page.waitForTimeout(250); }
   }

@@ -35,8 +35,8 @@
     "action": "See Fetchly App"
   },
   {
-    "id": "tdee-calculator", "group": "apps", "name": "TDEE Calculator", "kind": "Web app",
-    "text": "Estimates how much energy an adult uses in a day, from height, weight, age and activity. An app with a food diary and meal plans is being made.",
+    "id": "tdee-fit", "group": "apps", "name": "TDEE Fit", "kind": "Web app",
+    "text": "A TDEE calculator. It estimates how much energy an adult uses in a day, from height, weight, age and activity. An app with a food diary and meal plans is being made.",
     "action": "See the calculator"
   },
   {
