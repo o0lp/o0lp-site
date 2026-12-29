@@ -49,7 +49,7 @@ public sealed class OtherSiteTests : BrowserTest
     [Test]
     public async Task The_estimator_and_its_pictures_follow_the_theme()
     {
-        await OpenAsync(Site.Named("construction-estimator"));
+        await OpenAsync(Site.Named("bidcarver"));
         var colors = new HashSet<string>();
         foreach (var theme in new[] { "graphite", "daylight", "spruce", "blueprint" })
         {
@@ -77,13 +77,17 @@ public sealed class OtherSiteTests : BrowserTest
         await Expect(answer).ToBeHiddenAsync();
     }
 
-    [TestCase("ask-when")]
-    [TestCase("ask-now")]
-    [TestCase("ask-later")]
-    [TestCase("ask-company")]
-    public async Task A_question_about_pro_opens_and_closes(string question)
+    [TestCase("bidcarver", "ask-when")]
+    [TestCase("bidcarver", "ask-now")]
+    [TestCase("bidcarver", "ask-later")]
+    [TestCase("bidcarver", "ask-company")]
+    [TestCase("fetchly-studio", "ask-when")]
+    [TestCase("fetchly-studio", "ask-now")]
+    [TestCase("fetchly-studio", "ask-later")]
+    [TestCase("fetchly-studio", "ask-company")]
+    public async Task A_question_about_pro_opens_and_closes(string site, string question)
     {
-        await OpenAsync(Site.Named("fetchly-studio"), "/pricing");
+        await OpenAsync(Site.Named(site), "/pricing");
         var answer = Get(question).Locator("p");
         await Expect(answer).ToBeHiddenAsync();
         await Get($"{question}-question").ClickAsync();

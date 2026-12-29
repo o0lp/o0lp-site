@@ -1,6 +1,6 @@
 # Agent instructions
 
-This public repository holds o0lp.com, the sites on its subdomains, fetchlystudio.com, and tdeefit.com. `CLAUDE.md` and `.github/copilot-instructions.md` point here.
+This public repository holds o0lp.com, the sites on its subdomains, bidcarver.com, fetchlystudio.com and tdeefit.com. `CLAUDE.md` and `.github/copilot-instructions.md` point here.
 
 ## Rules
 
