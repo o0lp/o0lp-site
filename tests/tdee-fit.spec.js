@@ -152,10 +152,23 @@ test('the help guide names everything on the calculator, and the help links open
 test('every section that the app opens exists', async ({ page }) => {
   await page.goto(`${address}/app-help`);
   // Made from app/guide in tdee-calculator. Released apps and people use these addresses, so never remove one.
-  const sections = ['start', 'what-you-track', 'help', 'log-food', 'barcode', 'vitamins-and-minerals', 'meal-plan', 'recipes', 'shopping-list', 'workouts', 'training-plans', 'training-stats', 'profile-card', 'weight', 'goal', 'talk-to-a-professional', 'learn-from-your-log', 'measurements', 'mood', 'sleep', 'heart-rate', '5-km-time', 'insights', 'trends-and-forecasts', 'progress-pictures', 'coach-report', 'apple-health', 'apple-watch', 'widgets', 'reminders', 'plus-and-pro', 'themes-and-points', 'achievements', 'rating', 'another-device', 'your-data', 'problems'];
+  const sections = ['start', 'what-you-track', 'help', 'glossary', 'log-food', 'barcode', 'vitamins-and-minerals', 'meal-plan', 'recipes', 'shopping-list', 'workouts', 'exercises', 'kinds-of-cardio', 'training-plans', 'training-stats', 'profile-card', 'weight', 'goal', 'talk-to-a-professional', 'learn-from-your-log', 'measurements', 'mood', 'sleep', 'heart-rate', '5-km-time', 'insights', 'trends-and-forecasts', 'progress-pictures', 'coach-report', 'apple-health', 'apple-watch', 'widgets', 'reminders', 'plus-and-pro', 'themes-and-points', 'achievements', 'rating', 'another-device', 'your-data', 'problems'];
   for (const id of sections) await expect(page.locator(`h2[id="${id}"]`), id).toBeVisible();
   const links = await page.getByTestId('contents').getByRole('link').evaluateAll((items) => items.map((item) => item.hash.slice(1)));
   expect(links).toEqual(sections);
+});
+
+test('the glossary explains its words, each with an address and a source for advice', async ({ page }) => {
+  // Released apps and other pages link to these addresses, so never remove one.
+  await page.goto(`${address}/glossary#rir`);
+  await expect(page.locator('#rir')).toBeInViewport();
+  for (const id of ['tdee', 'bmr', 'deficit', 'macros', 'superset', 'one-rep-max', 'hiit', 'plateau', 'body-fat', 'points']) await expect(page.locator(`dt#${id} + dd`), id).not.toBeEmpty();
+  for (const term of await page.locator('dd', { hasText: 'advises' }).all()) await expect(term.getByRole('link')).toHaveAttribute('href', /^https:/);
+  await page.getByTestId('topic-cardio').click();
+  await expect(page.locator('#topic-cardio')).toBeInViewport();
+  await page.goto(`${address}/app`);
+  await page.getByTestId('app-glossary').click();
+  await expect(page).toHaveURL(/\/glossary$/);
 });
 
 test('the app’s page doesn’t promise a download before there is one', async ({ page }) => {
