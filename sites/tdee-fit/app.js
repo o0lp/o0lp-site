@@ -9,6 +9,9 @@ const example = { age: 30, height: 175, weight: 75, sex: "male", units: "metric"
 let units = "metric";
 let followsForm = false;
 
+// badges.js listens. It gets what somebody did, never a measurement or a result.
+const did = (...what) => dispatchEvent(new CustomEvent("tdee-did", { detail: what }));
+
 // Measurements are only read here, to calculate. Nothing on this page stores or sends them.
 function read() {
   const value = (id) => $(id).valueAsNumber;
@@ -66,7 +69,9 @@ function describe({ age, height, weight, sex, units: system }) {
 function calculate() {
   error.hidden = true;
   try {
-    show(read(), true);
+    const input = read();
+    show(input, true);
+    did("did:calculate", `unit:${input.units}`, `level:${input.activity}`);
     return true;
   } catch (cause) {
     if (!(cause instanceof CalculationInputError)) throw cause;
@@ -115,11 +120,12 @@ $("copy-result").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(summary());
     $("copy-status").textContent = "Copied";
+    did("did:copy");
   } catch {
     $("copy-status").textContent = "Your browser didn’t allow copying. You can print it instead.";
   }
 });
-$("print-result").addEventListener("click", () => print());
+$("print-result").addEventListener("click", () => { did("did:print"); print(); });
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -135,6 +141,7 @@ form.addEventListener("input", (event) => {
   else show(example, false);
 });
 form.addEventListener("reset", () => queueMicrotask(() => {
+  if (followsForm) did("did:clear");
   followsForm = false;
   units = "metric";
   setUnits("metric");

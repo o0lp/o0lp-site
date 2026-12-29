@@ -119,7 +119,9 @@ public sealed class CalculatorTests : BrowserTest
         await FillInAsync();
         await ShowsAsync("result-tag", "Your estimate");
         requests.Where(address => !address.EndsWith("/icon-192.png", StringComparison.Ordinal)).IsEmpty("requests while using the calculator");
-        (await Page.EvaluateAsync<int>("localStorage.length + sessionStorage.length")).IsEqualTo(0, "stored values");
+        // Only the badges are saved. They say that something was calculated, and nothing about it.
+        (await Page.EvaluateAsync<string>("[...Object.keys(localStorage), ...Object.keys(sessionStorage)].join()")).IsEqualTo("tdee-badges", "stored values");
+        (await Page.EvaluateAsync<string>("JSON.parse(localStorage.getItem('tdee-badges')).had.filter((one) => !/^(month|date):/.test(one)).join()")).IsEqualTo("did:calculate", "what the badges keep");
         Page.Url.IsEqualTo($"{Calculator.Address}/", "address");
         await Page.ReloadAsync();
         await ReadyAsync();
@@ -144,7 +146,7 @@ public sealed class CalculatorTests : BrowserTest
         await Expect(Get("themes")).ToBeHiddenAsync();
         await OpenAsync(Calculator);
         await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("data-theme", "ocean");
-        (await Page.EvaluateAsync<int>("localStorage.length")).IsEqualTo(0, "stored values");
+        (await Page.EvaluateAsync<string?>("localStorage.getItem('tdee-theme')")).IsNull("the stored theme");
     }
 
     [Test]
