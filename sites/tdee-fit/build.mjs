@@ -23,7 +23,7 @@ const trail = (host, file, html) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'TDEE Calculator', item: `https://${host}/` },
+    { '@type': 'ListItem', position: 1, name: 'TDEE Fit', item: `https://${host}/` },
     { '@type': 'ListItem', position: 2, name: html.match(/<h1>(.*?)<\/h1>/)[1], item: `https://${host}/${file.replace('.html', '')}` },
   ],
 });
@@ -39,7 +39,7 @@ export default async function ({ out, site }) {
       .replace(/<!-- chart:(female|male) -->/g, (_, sex) => chart(sex))
       .replace(/<!-- cite:([\w-]+) -->/g, (_, id) => {
         const index = sources.findIndex((source) => source.id === id);
-        if (index < 0) throw new Error(`sites/tdee-calculator/${file} cites ${id}, which is not in references.html.`);
+        if (index < 0) throw new Error(`sites/tdee-fit/${file} cites ${id}, which is not in references.html.`);
         used.add(id);
         count += 1;
         return `&#8288;<span class="cite"><a href="/references#${id}" aria-label="Source ${index + 1}: ${sources[index].name}" data-testid="cite-${count}">${index + 1}</a></span>`;
@@ -48,7 +48,7 @@ export default async function ({ out, site }) {
     const themed = html
       .replace('<link rel="stylesheet" href="/styles.css">', (link) => `${link}\n    <link rel="stylesheet" href="/themes.css">\n    <script src="/theme.js"></script>\n    <script type="module" src="/theme-picker.js"></script>`)
       .replace(/<a class="brand".*<\/a>/, (brand) => `${brand}\n      <button type="button" aria-haspopup="dialog" data-testid="theme-button">Theme</button>`);
-    if (!themed.includes('/theme-picker.js') || !themed.includes('theme-button')) throw new Error(`sites/tdee-calculator/${file} has no place for the themes.`);
+    if (!themed.includes('/theme-picker.js') || !themed.includes('theme-button')) throw new Error(`sites/tdee-fit/${file} has no place for the themes.`);
     html = themed;
     if (file === 'references.html') {
       html = html.replace(/<ol class="refs">\s*<li id="([^"]+)"/g, (list, id) => list.replace('<ol', `<ol start="${sources.findIndex((source) => source.id === id) + 1}"`));

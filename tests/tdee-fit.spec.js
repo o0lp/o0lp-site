@@ -1,8 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { THEMES } from '../sites/tdee-calculator/themes.js';
+import { THEMES } from '../sites/tdee-fit/themes.js';
 
-const address = 'http://tdee-calculator.localhost:4173';
+const address = 'http://tdee-fit.localhost:4173';
 
 async function fillIn(page) {
   await page.goto(address);

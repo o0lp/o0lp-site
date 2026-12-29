@@ -10,7 +10,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 - [ ] **Publish the next version of a desktop app (fetchly-app, construction-estimator).** `publish-downloads.yml` can't read a private repository, and GitHub doesn't build private apps for free. Acceptance criteria: the owner can publish a version with a few taps or one command; every file is checked against `SHA256SUMS.txt` before it is public; a published file is never replaced; it costs nothing; `docs/downloads.md` has the steps, and the old workflow is changed or removed.
 - [ ] **Trailers on soon.o0lp.com (soon).** They go up when the owner says that they are ready to be public. Acceptance criteria: the owner approved each trailer; it is listed in `sites/soon/trailers.js`; it plays on a phone and a computer.
 
-- [ ] **Show the download of the TDEE Calculator app (tdee-calculator).** Waits until the app is in the App Store. Acceptance criteria: `app.html` links to it and shows pictures of the released version; the guide has pictures for the steps that need one; no page still says “not in the App Store yet”; the link was tried on an iPhone and a Mac.
+- [ ] **Show the download of the TDEE Fit app (tdee-fit).** Waits until the app is in the App Store. Acceptance criteria: `app.html` links to it and shows pictures of the released version; the guide has pictures for the steps that need one; no page still says “not in the App Store yet”; the link was tried on an iPhone and a Mac.
 - [ ] **Sell licenses for the two desktop apps (fetchly-app, construction-estimator).** Larger companies pay, and everyone else uses every feature for free. Waits for the owner, who confirms the price and opens the shop. Acceptance criteria: each app's license page shows the confirmed price, the terms of sale, the refund policy and a way to buy that works. Steps: [Selling licenses](keeping-in-step.md#selling-licenses).
 
 - [x] **Turn on the contact form (home).** Done on 2026-12-27: the owner got a message sent on the live site, a test checks that an answer goes to the visitor's address, and the tests of the live site passed.
@@ -18,6 +18,8 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 - [x] **A choice for people who want to buy an app (home).** Asked for by the owner on 2026-12-27. Checked that day with the tests: the form has “I’d like to buy an app”, asks who the buyer is, keeps the offer off GitHub, and the mail's subject says what it is.
 
 - [x] **Product pages with video demos for the desktop apps (fetchly-app, construction-estimator).** Asked for by the owner on 2026-12-28. Done that day: the owner approved both pages, all eight demos play on the live sites in Chrome on a computer and in Safari on a simulated iPhone, and the owner played one on an iPhone.
+
+- [ ] **TDEE Fit at tdeefit.com (tdee-fit).** Asked for by the owner on 2026-12-29: the new name of the TDEE Calculator, on a domain of its own. Built. Waits for the owner to add tdeefit.com to the deploy token. Acceptance criteria: tdeefit.com opens with every page; www.tdeefit.com and each page of tdee-calculator.o0lp.com forward to it; the tests of the live sites pass; Search Console and AdSense have the domain.
 
 ## Ads and search
 
@@ -28,7 +30,7 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 
 ## Upkeep
 
-- [x] **Themes for the TDEE Calculator (tdee-calculator).** Done on 2026-12-28: 48 themes, all free. Tests show that the choice stays on every page and in the browser, that every theme can be read, that the usual look comes back and that printing is black on white. The owner saw them.
+- [x] **Themes for TDEE Fit (tdee-fit).** Done on 2026-12-28: 48 themes, all free. Tests show that the choice stays on every page and in the browser, that every theme can be read, that the usual look comes back and that printing is black on white. The owner saw them.
 - [ ] **Reports that are easy to fix (home).** Asked for by the owner on 2026-12-28. Built. The contact form asks for what went wrong, the steps, how often and the device, which it fills in, and shows an example. Acceptance criteria: a report arrives as one message with headings; the longest one fits; a site can hand over what it knows, and Analytics never gets that; the owner got one from the live site.
 - [ ] **Watch every live site through the day (Automation).** Asked for by the owner on 2026-12-27, first for the forecast of Many Skies after a slow weather service, and a day later for all sites. Built: `live-sites.yml` and a timer that starts it, because GitHub's schedule started none of the runs of the first seven hours. A run that failed on purpose on 2026-12-28 sent the owner an email. Waits for the owner to add `LIVE_CHECKS_TOKEN`. Acceptance criteria: the timer starts a run at least every hour for a day, and they pass.
 - [x] **Copyright notice on every site (Shared).** Asked for by the owner on 2026-12-27. Done that day: every page of every site here shows “© 2026 o0lp” at the bottom, a test checks each site, and the legal page says what the notice covers.
