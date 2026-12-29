@@ -44,6 +44,19 @@ test('nobody is asked to sign in, and nothing is sent about somebody who did not
   expect([asked, scripts]).toEqual([[], []]);
 });
 
+// Found on 2026-12-29: a press before the script was there did nothing, and nothing said so.
+test('the buttons to sign in wait for their script', async ({ browser }) => {
+  const page = await device(browser);
+  let go;
+  const held = new Promise((resolve) => { go = resolve; });
+  await page.route('**/account.js', async (route) => { await held; await route.continue(); });
+  await page.reload();
+  for (const way of ['apple', 'google']) await expect(page.getByTestId(`sign-in-${way}`)).toBeDisabled();
+  go();
+  await signIn(page, 'apple', somebody());
+  await expect(told(page)).toHaveText(IN);
+});
+
 test('badges of two browsers come together, and the card that was changed last wins', async ({ browser }) => {
   const who = somebody();
   const first = await device(browser, { earned: { 'web-first': '2026-12-20', 'web-pi': '2026-12-21' }, shown: ['web-pi'], had: ['did:calculate'] });
