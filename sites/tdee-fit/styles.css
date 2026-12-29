@@ -184,3 +184,4 @@ html[data-themes] .top button{display:inline-flex}
 .hero{display:block;padding:24px 0 0}.facts{box-shadow:none;break-inside:avoid}.tag{position:static;display:block;background:none!important;color:inherit;transform:none;padding:0}
 main:has(.hero) .band{display:none}
 }
+.words{max-width:44em}.words dt{font-weight:850;margin-top:18px;scroll-margin-top:16px}.words dd{margin:2px 0 0}.words .fine{margin:0;display:block}
