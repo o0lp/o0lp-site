@@ -44,6 +44,19 @@ for (const site of sites) {
   });
 }
 
+test('the first demo starts when the browser reports two changes at once', async ({ page }) => {
+  // A busy computer reports "not in view" and "in view" together. The page once read only the first and never started.
+  await page.addInitScript(() => {
+    window.IntersectionObserver = class {
+      constructor(callback) { this.callback = callback; }
+      observe() { setTimeout(() => this.callback([{ isIntersecting: false }, { isIntersecting: true }], this)); }
+      disconnect() {}
+    };
+  });
+  await page.goto(at('construction-estimator'));
+  await expect.poll(() => playing(page, 'tour')).toBe(true);
+});
+
 test('a chapter jumps to its moment, although the server sends only whole files', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(at('construction-estimator'));
