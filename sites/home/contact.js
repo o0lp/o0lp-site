@@ -37,8 +37,8 @@ function update() {
   if (code) find('github-link').href = `${code}/issues/new/choose`;
 }
 
-// Released apps keep opening the form with the name that they had then.
-const renamed = { 'construction-estimator': 'bidcarver' };
+// Released apps and old links keep opening the form with the name that a project had before.
+const renamed = { 'construction-estimator': 'bidcarver', 'tdee-calculator': 'tdee-fit' };
 const wanted = new URLSearchParams(location.search);
 for (const [field, value] of [[about, renamed[wanted.get('about')] ?? wanted.get('about')], [kind, wanted.get('kind')]]) {
   if ([...field.options].some((option) => option.value === value)) field.value = value;

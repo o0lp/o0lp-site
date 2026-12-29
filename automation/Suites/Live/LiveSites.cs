@@ -44,7 +44,7 @@ public sealed class LiveSites : BrowserTest
     [Test]
     public async Task The_calorie_calculator_gives_an_estimate()
     {
-        await OpenAsync(Site.Named("tdee-calculator"));
+        await OpenAsync(Site.Named("tdee-fit"));
         await Get("age").FillAsync("30");
         await Get("weight").FillAsync("75");
         await Get("height-cm").FillAsync("175");

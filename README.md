@@ -1,6 +1,6 @@
 # o0lp-site
 
-[o0lp.com](https://o0lp.com), the sites on its subdomains, and [bidcarver.com](https://bidcarver.com). Each folder in `sites/` is one site: plain HTML, CSS and JavaScript with its own design. A small build adds what they share, which is search and sharing tags, a sitemap, analytics, ads, privacy choices, a link to the contact form, and the links to [sponsor](https://github.com/sponsors/o0lp) or [buy a coffee](https://buymeacoffee.com/greggismonb).
+[o0lp.com](https://o0lp.com), the sites on its subdomains, [bidcarver.com](https://bidcarver.com) and [tdeefit.com](https://tdeefit.com). Each folder in `sites/` is one site: plain HTML, CSS and JavaScript with its own design. A small build adds what they share, which is search and sharing tags, a sitemap, analytics, ads, privacy choices, a link to the contact form, and the links to [sponsor](https://github.com/sponsors/o0lp) or [buy a coffee](https://buymeacoffee.com/greggismonb).
 
 [Practice Automation](https://github.com/o0lp/practice-automation) has its own repository, because it also runs an API. The only code that runs on a server here is behind the [contact form](docs/deployment.md#the-contact-form), and a timer that starts the [checks of the live sites](docs/deployment.md#checks-of-the-live-sites).
 
