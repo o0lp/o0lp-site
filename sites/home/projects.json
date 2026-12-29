@@ -50,7 +50,7 @@
     "action": "Look in the box"
   },
   {
-    "id": "sportscardle", "group": "games", "name": "SportsCardle", "kind": "Daily game", "address": "https://sportscardle.o0lp.com/",
+    "id": "sportscardle", "group": "games", "name": "SportsCardle", "kind": "Daily game", "address": "https://sportscardle.com/",
     "text": "Five real games from NFL, NBA, NHL, MLB and sometimes World Cup history. Name one player from each, and collect their card. The more forgotten the player, the rarer the card.",
     "action": "Play today’s five"
   },
