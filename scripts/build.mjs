@@ -28,6 +28,13 @@ const policy = (ads) => ads ? FRAMES
 
 export const headers = (site) => ({ ...SECURITY, 'Content-Security-Policy': policy(site.ads) });
 
+/** Puts logo.svg into the page in place of the picture beside the name. Its colors are the custom properties of the page, so it follows the theme. */
+export function withLogo(html, logo) {
+  const picture = /(<a class="brand"[^>]*>)<img src="\/icon\.svg" alt="" (width="\d+" height="\d+")>/;
+  if (!picture.test(html)) throw new Error('A site with a logo.svg needs <img src="/icon.svg" alt="" width="…" height="…"> beside its name on every page.');
+  return html.replace(picture, (_, link, size) => `${link}${logo.trim().replace('<svg', `<svg aria-hidden="true" data-testid="logo" ${size}`)}`);
+}
+
 /** The contact page, with this site already chosen. */
 export const contactLink = ({ folder, host }) => `https://o0lp.com/contact${host === 'o0lp.com' ? '' : `?about=${folder}`}`;
 
@@ -111,7 +118,7 @@ export async function build() {
       continue;
     }
 
-    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs', 'worker.js'].includes(relative(source, path)) });
+    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs', 'worker.js', 'logo.svg'].includes(relative(source, path)) });
     // A site can make some of its own files, such as guides from Markdown.
     if (existsSync(join(source, 'build.mjs'))) await (await import(pathToFileURL(join(source, 'build.mjs')).href)).default({ source, out, root, site, sites, config });
 
@@ -128,9 +135,11 @@ export async function build() {
     if (rules.length) await writeFile(join(out, '_redirects'), rules.map(({ from, to }) => `${from} ${to} 302\n`).join(''));
 
     const files = (await readdir(out, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => relative(out, join(entry.parentPath, entry.name)));
+    const logo = existsSync(join(source, 'logo.svg')) ? await readFile(join(source, 'logo.svg'), 'utf8') : '';
     const pages = [];
     for (const file of files.filter((name) => name.endsWith('.html')).sort()) {
-      const before = await readFile(join(out, file), 'utf8');
+      const written = await readFile(join(out, file), 'utf8');
+      const before = logo ? withLogo(written, logo) : written;
       const html = fill(before, { site, config, file });
       await writeFile(join(out, file), html);
       const page = { file, path: pagePath(file), html };

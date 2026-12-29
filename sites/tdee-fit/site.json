@@ -3,6 +3,6 @@
   "name": "TDEE Fit",
   "ads": true,
   "fullScreenAds": ["/help", "/app-help", "/how-tdee-is-calculated", "/activity-multipliers", "/tdee-chart", "/nutrition", "/references"],
-  "themeColor": "#c5eaa6",
+  "themeColor": "#181a2a",
   "legal": "tdee-calculator"
 }
