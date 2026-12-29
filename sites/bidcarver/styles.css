@@ -132,7 +132,7 @@ kbd{font:.9em/1.6 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;backgrou
 .show.flip{grid-template-columns:minmax(0,1.42fr) minmax(0,.58fr)}.show.flip .show-text{order:2}
 .show-text p{margin-top:16px}.show-text h2{font-size:clamp(34px,3.6vw,48px)}
 .intro fieldset{margin-top:22px}
-.plans{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.plans{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
 .plan-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,40px);border:2px solid var(--ink)}.plan-card h3{font-size:36px}
 .plan-card ul{list-style:none;margin:18px 0 0;padding:0;flex:1}.plan-card li{padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 .plan-card.strong{background:var(--strong);border-color:var(--strong);color:var(--on-strong)}

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { licenseSale } from '../../scripts/license-sale.mjs';
 import { fillDemos } from '../../scripts/demo.mjs';
 
-const links = [['guide', 'Guide'], ['construction-estimate-example', 'Example estimate']];
+const links = [['guide', 'Guide'], ['construction-estimate-example', 'Example estimate'], ['pricing', 'Pricing']];
 
 // Every page of the guide, in reading order. The app links to these addresses, so never rename or remove one.
 // "index" is /guide, and "project" is /guide/project. The texts are the same as the links in the app.

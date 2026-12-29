@@ -97,3 +97,14 @@ test('a guide page is the same with the line endings of Windows', () => {
   const source = readFileSync('sites/bidcarver/guide/files.html', 'utf8').replaceAll('\r\n', '\n');
   expect(guidePage(source.replaceAll('\n', '\r\n'), 'files')).toBe(guidePage(source, 'files'));
 });
+
+test('Pro can be read about but not bought, and the free version is a click away', async ({ page }) => {
+  await page.goto('http://bidcarver.localhost:4173');
+  await page.getByTestId('pricing-link').click();
+  await expect(page.getByTestId('plan-pro')).toContainText('Coming soon');
+  await expect(page.getByTestId('plan-company')).toContainText('Coming soon');
+  for (const plan of ['plan-pro', 'plan-company']) await expect(page.getByTestId(plan).getByRole('button')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/\$[1-9]/);
+  await page.getByTestId('get-free').click();
+  await expect(page).toHaveURL(/\/download$/);
+});
