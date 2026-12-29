@@ -25,7 +25,7 @@
     "action": "See Waitr"
   },
   {
-    "id": "many-skies", "group": "apps", "name": "Many Skies", "kind": "Weather site", "address": "https://many-skies.o0lp.com/",
+    "id": "many-skies", "group": "apps", "name": "Many Skies", "kind": "Weather site", "address": "https://manyskiesweather.com/",
     "text": "The forecast by the hour and for the week, storm alerts and US radar. Nothing ever covers the weather, and you choose how it looks.",
     "action": "See the weather"
   },
