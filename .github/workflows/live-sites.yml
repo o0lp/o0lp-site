@@ -5,15 +5,12 @@ name: Live sites
 on:
   schedule:
     - cron: '28 */3 * * *'
+  # Not on pull requests: one that moves a site would always fail here, because the new address isn't online before the merge.
   workflow_dispatch:
-  # Tries a change to the checks before it is merged.
-  pull_request:
-    paths:
-      - .github/workflows/live-sites.yml
-      - automation/Suites/Live/**
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: live-sites-${{ github.ref }}
@@ -23,11 +20,19 @@ jobs:
   watch:
     name: Every live site works
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     env:
       LIVE: true
     steps:
       - uses: actions/checkout@v7
+      - name: Wait while a merge is being published
+        run: node scripts/wait-for-publishing.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # What was merged in the meantime is online now, so the tests have to be as new.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
