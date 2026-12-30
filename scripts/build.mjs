@@ -3,7 +3,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
-import { checkPage, checkSite } from './check.mjs';
+import { checkPage, checkSite, checkTour } from './check.mjs';
 import { fingerprint, sitemap } from './changes.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
@@ -51,7 +51,8 @@ export function downloadRules({ folder, downloads }) {
 /** Only the pages in "fullScreenAds", and those below them, may ever show an ad that fills the screen. See docs/google.md. */
 export const fullScreenAds = (site, path) => (site.fullScreenAds ?? []).some((start) => path === start || path.startsWith(`${start}/`));
 
-function fill(html, { site, config, file }) {
+function fill(html, { site, config, file, tour }) {
+  const start = tour && file === 'index.html';
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim();
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   const missing = file === '404.html';
@@ -75,6 +76,7 @@ function fill(html, { site, config, file }) {
       file === 'index.html' && !/"@type":\s*"WebSite"/.test(html) ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url }).replaceAll('<', '\\u003c')}</script>` : '',
       config.adsensePublisherId && site.ads ? `<meta name="google-adsense-account" content="${config.adsensePublisherId}">` : '',
       `<script src="/shared/site.js" data-ads="${ads}"${ads && fullScreenAds(site, pagePath(file)) ? ' data-full-screen-ads="true"' : ''} defer></script>`,
+      start ? '<script src="/tour.js" type="module"></script>' : '',
       '<script src="/shared/ready.js" type="module"></script>',
     ].filter(Boolean).join('\n    ');
   };
@@ -84,7 +86,7 @@ function fill(html, { site, config, file }) {
     .replace(/<nav(?=\s)(?![^>]*\sdata-testid=)([^>]*\saria-label="([^"]+)")/g, (_, rest, label) => `<nav data-testid="${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-nav"${rest}`)
     .replace(/<!-- shared:head( [^>]*)? -->/, (_, options = '') => head(options))
     .replace('<!-- shared:support -->', () => `<div class="shared-support" data-testid="support-links"><a class="shared-support-sponsor" href="${config.sponsor}" data-testid="github-sponsors">Sponsor on GitHub</a> <a class="shared-support-coffee" href="${config.coffee}" data-testid="buy-me-a-coffee">Buy me a coffee</a></div>`)
-    .replace('<!-- shared:footer -->', () => `<nav class="shared-footer" aria-label="Site" data-testid="site-links">${site.disclaimer ? `<p class="shared-disclaimer" data-testid="disclaimer">${escape(site.disclaimer)}</p>` : ''}<a href="https://o0lp.com/" data-testid="all-projects-link">${site.host === 'o0lp.com' ? 'o0lp.com' : 'More from o0lp'}</a> <a href="${contactLink(site)}" data-testid="contact-link">Contact and feedback</a> <a href="https://o0lp.com/legal${site.legal ? `#${site.legal}` : ''}" data-testid="legal-link">Legal and disclaimers</a> <a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> <button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button><p class="shared-copyright" data-testid="copyright">© 2026 o0lp</p></nav>`);
+    .replace('<!-- shared:footer -->', () => `<nav class="shared-footer" aria-label="Site" data-testid="site-links">${site.disclaimer ? `<p class="shared-disclaimer" data-testid="disclaimer">${escape(site.disclaimer)}</p>` : ''}<a href="https://o0lp.com/" data-testid="all-projects-link">${site.host === 'o0lp.com' ? 'o0lp.com' : 'More from o0lp'}</a> <a href="${contactLink(site)}" data-testid="contact-link">Contact and feedback</a> <a href="https://o0lp.com/legal${site.legal ? `#${site.legal}` : ''}" data-testid="legal-link">Legal and disclaimers</a> <a href="https://o0lp.com/privacy" data-testid="privacy-link">Privacy policy</a> <button type="button" data-privacy-choices data-testid="privacy-choices">Privacy choices</button>${start ? ' <button type="button" id="tour" data-tour data-testid="tour-start">Take the tour</button>' : ''}<p class="shared-copyright" data-testid="copyright">© 2026 o0lp</p></nav>`);
 }
 
 export async function loadSites() {
@@ -121,7 +123,7 @@ export async function build() {
       continue;
     }
 
-    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs', 'worker.js', 'logo.svg'].includes(relative(source, path)) });
+    await cp(source, out, { recursive: true, filter: (path) => !['site.json', 'build.mjs', 'worker.js', 'logo.svg', 'tour.json'].includes(relative(source, path)) });
     // A site can make some of its own files, such as guides from Markdown.
     if (existsSync(join(source, 'build.mjs'))) await (await import(pathToFileURL(join(source, 'build.mjs')).href)).default({ source, out, root, site, sites, config });
 
@@ -137,14 +139,22 @@ export async function build() {
     const rules = downloadRules(site);
     if (rules.length) await writeFile(join(out, '_redirects'), rules.map(({ from, to }) => `${from} ${to} 302\n`).join(''));
 
+    // The tour of the start page. See docs/tour.md.
+    const tour = existsSync(join(source, 'tour.json')) ? await json(join(source, 'tour.json')) : null;
+    if (tour) {
+      for (const file of ['tour.js', 'tour.css']) await cp(at('shared', file), join(out, 'shared', file));
+      await writeFile(join(out, 'tour.js'), `import { siteTour } from '/shared/tour.js';\nsiteTour(${JSON.stringify(tour)});\n`);
+    }
+
     const files = (await readdir(out, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => relative(out, join(entry.parentPath, entry.name)));
     const logo = existsSync(join(source, 'logo.svg')) ? await readFile(join(source, 'logo.svg'), 'utf8') : '';
     const pages = [];
     for (const file of files.filter((name) => name.endsWith('.html')).sort()) {
       const written = await readFile(join(out, file), 'utf8');
       const before = logo ? withLogo(written, logo) : written;
-      const html = fill(before, { site, config, file });
+      const html = fill(before, { site, config, file, tour });
       await writeFile(join(out, file), html);
+      if (tour && file === 'index.html') problems.push(...checkTour(tour, html).map((problem) => `sites/${site.folder}/tour.json: ${problem}`));
       const page = { file, path: pagePath(file), html };
       problems.push(...checkPage(before, page).map((problem) => `sites/${site.folder}/${file}: ${problem}`));
       pages.push(page);

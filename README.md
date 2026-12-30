@@ -24,6 +24,7 @@ npm run deploy:check    # checks the Cloudflare configuration without deploying
 - [Add or change a site](docs/sites.md)
 - [Smoke and regression suites](automation/README.md)
 - [Guides of the package sites](packages/README.md)
+- [The tour for first-time visitors](docs/tour.md)
 - [Deployment and domains](docs/deployment.md)
 - [Downloads of the desktop apps](docs/downloads.md)
 - [Demo videos of the apps and packages](docs/demo-videos.md)
