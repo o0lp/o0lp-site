@@ -130,6 +130,11 @@
       "gets": "The IP address, cookies and the page",
       "policy": "Google and other ad companies use cookies to choose ads based on your visits to this and other websites"
     },
+    "www.clarity.ms": {
+      "why": "Microsoft Clarity, only on SportsCardle’s website: recordings of visits, to see where people leave. Never in Europe, after a no or with Global Privacy Control",
+      "gets": "Taps, scrolling and what the page shows, with typed text and names hidden, the IP address, a rough location, the type of browser and device, and the page before. No cookies.",
+      "policy": "I use Microsoft Clarity to see how visitors use it and where they leave, to improve it."
+    },
     "www.youtube-nocookie.com": {
       "why": "Trailers, after somebody presses play",
       "gets": "The IP address and what is played",
