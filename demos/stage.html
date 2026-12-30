@@ -97,6 +97,7 @@ window.draw = (now) => {
     place('#browser', width * 0.52 + (1 - now.browser) * (width * 0.6), 0, width * 0.48, height, now.browser);
   }
   if (now.picture && now.picture !== shown.picture) $('#browser img').src = now.picture;
+  $('#browser img').style.transform = `translateY(${-now.pictureTop * Math.max(0, $('#browser img').offsetHeight - $('#browser .see').clientHeight)}px)`;
   if (now.address) $('#browser header').textContent = now.address;
   const moves = [follow('code', now.codeMarks[0]?.[0] ?? now.codeLine, now.codeMarks.length > 0), follow('output', now.outputMarks[0]?.[0] ?? now.outputLine, now.outputMarks.length > 0)];
   shown = now;

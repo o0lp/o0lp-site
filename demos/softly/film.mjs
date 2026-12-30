@@ -35,17 +35,21 @@ export default {
     await film.command('dotnet test');
     await film.hold(0.6);
     await film.print(soft.lines, 1);
-    await film.say('Now one run finds all three');
+    await film.say('One run finds all three');
     await film.hold(1);
-    film.mark({ code: ['bag.Price'], output: ['Assertion #2', 'Message: bag.Price'] });
+    film.mark({ code: ['bag.Price'], output: ['Failure 1 of 3', 'Checked at'] });
     await film.hold(1.6);
-    film.mark({ code: ['bag.Stock'], output: ['Assertion #3', 'Message: bag.Stock'] });
+    film.mark({ code: ['bag.Stock'], output: ['Failure 2 of 3', 'Checked at'] });
     await film.poster();
     await film.hold(1.6);
-    film.mark({ code: ['bag.Category'], output: ['Assertion #4', 'Message: bag.Category'] });
+    film.mark({ code: ['bag.Category'], output: ['Failure 3 of 3', 'Checked at'] });
     await film.hold(1.8);
     film.mark({});
-    await film.say('See them together, not one run at a time');
-    await film.hold(2.6);
+
+    film.chapter('Paste it as a bug');
+    await film.say('And the failure is a finished bug report');
+    await film.paste(soft.lines);
+    await film.say('Paste it. There is nothing to edit.');
+    await film.hold(2.4);
   },
 };
