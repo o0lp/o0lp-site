@@ -32,6 +32,8 @@ Here, `build.mjs` writes the link, `theme.js` sets `data-signed-in` before the p
 
 Never kept: a name, an email address, a picture, a purchase, or anything about food, body or training. Badges of the app that would say something about those stay on the phone.
 
+[privacy/privacy.json](../privacy/privacy.json) has every table and column, and a test makes sure that deleting an account empties them.
+
 The server makes its tables itself, so nobody has to paste SQL.
 
 ## How two devices become one

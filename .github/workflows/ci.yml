@@ -53,6 +53,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Known holes in the packages that the sites are built with.
+      - run: npm run holes
       # Checks the Cloudflare configuration of every site without deploying.
       - run: npm run deploy:check
 
