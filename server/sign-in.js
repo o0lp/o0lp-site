@@ -51,6 +51,11 @@ async function appleSecret(env, client) {
 const form = (body) => ({ method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) });
 const read = (token) => JSON.parse(new TextDecoder().decode(unb64(token.split('.')[1])));
 
+/** Deletes what `trade` noted about a sign-in that made no account, because nobody could delete it later. */
+const unfinished = (table) => `DELETE FROM ${table} WHERE login=?1 AND NOT EXISTS(SELECT 1 FROM login WHERE id=?1) AND NOT EXISTS(SELECT 1 FROM ticket WHERE login=?1)`;
+/** The same for every ticket that ran out before the app used it. */
+const expired = (table) => `DELETE FROM ${table} WHERE login IN(SELECT login FROM ticket WHERE until<?1) AND NOT EXISTS(SELECT 1 FROM login WHERE id=${table}.login) AND NOT EXISTS(SELECT 1 FROM ticket WHERE login=${table}.login AND until>=?1)`;
+
 /** Trades the code that somebody came back with for who they are. The answer comes straight from Google or Apple over HTTPS, so its signature needs no check. Who it is for and when it ends do. */
 async function trade(env, way, { code, client, back, proof, nonce }) {
   const google = way === 'google';
@@ -158,15 +163,16 @@ export async function signIn(request, env, url, { make, home }) {
     const code = url.searchParams.get('code');
     if (!proof || url.searchParams.get('state') !== state || !code || !ways(env).includes(way)) return end('failed');
     try {
+      // Before anything is noted, so that a sign-in that can't be added leaves nothing.
+      const own = add && !challenge ? await visitor(request, env) : null;
+      if (add && !challenge && !own) return end('failed');
       const login = await trade(env, way, { code, client: way === 'google' ? env.GOOGLE_CLIENT_ID : env.APPLE_SERVICE, back: `${url.origin}${url.pathname}`, proof, nonce });
       if (challenge) {
         // The app gets a ticket for two minutes, which is worth nothing without the proof that only the app has.
-        const ticket = secret();
-        await env.DB.batch([env.DB.prepare('DELETE FROM ticket WHERE until<?').bind(Date.now()), env.DB.prepare('INSERT INTO ticket VALUES(?,?,?,?)').bind(await hash(ticket), login, challenge, Date.now() + TICKET)]);
+        const ticket = secret(), now = Date.now();
+        await env.DB.batch([env.DB.prepare('INSERT INTO ticket VALUES(?,?,?,?)').bind(await hash(ticket), login, challenge, now + TICKET), ...[expired('apple'), expired('way'), 'DELETE FROM ticket WHERE until<?1'].map((text) => env.DB.prepare(text).bind(now))]);
         return go(`${env.APP_SCHEME}://signed-in?ticket=${ticket}`, cookie(TRIP, '', 0));
       }
-      const own = add ? await visitor(request, env) : null;
-      if (add && !own) return end('failed');
       const player = await open(env, login, own?.player, make);
       if (!player) return end('taken');
       return own ? end('added') : end('signed-in', cookie(SESSION, await startSession(env, player), STAY / 1000));
@@ -174,20 +180,23 @@ export async function signIn(request, env, url, { make, home }) {
   }
   if (at === 'POST app/ticket' || at === 'POST app/apple') {
     const text = await request.text(), body = text.length < 5000 ? await Promise.resolve(text).then(JSON.parse).catch(() => null) : null;
+    const own = bearer(request) ? await visitor(request, env) : null;
+    if (bearer(request) && !own) return no(401, 'Sign in first');
     let login;
     if (at.endsWith('ticket')) {
       if (typeof body?.ticket !== 'string' || typeof body.proof !== 'string') return no(400, 'Send the ticket and its proof');
       // Taken away before it is looked at, so that it can't be used twice.
       const row = await env.DB.prepare('DELETE FROM ticket WHERE id=? RETURNING login,challenge,until').bind(await hash(body.ticket)).first();
-      if (!row || row.until < Date.now() || row.challenge !== await hash(body.proof)) return no(401, 'This sign-in is over. Try again.');
+      if (!row || row.until < Date.now() || row.challenge !== await hash(body.proof)) {
+        if (row) await env.DB.batch(['apple', 'way'].map((table) => env.DB.prepare(unfinished(table)).bind(row.login)));
+        return no(401, 'This sign-in is over. Try again.');
+      }
       login = row.login;
     } else {
       if (!ways(env).includes('apple') || !env.APPLE_APP) return no(404, 'This way to sign in is switched off');
       if (typeof body?.code !== 'string' || typeof body.nonce !== 'string') return no(400, 'Send the code and the nonce');
       try { login = await trade(env, 'apple', { code: body.code, client: env.APPLE_APP, nonce: body.nonce }); } catch (error) { console.error('The sign-in failed:', error.message); return no(401, 'Apple didn’t confirm this sign-in. Try again.'); }
     }
-    const own = bearer(request) ? await visitor(request, env) : null;
-    if (bearer(request) && !own) return no(401, 'Sign in first');
     const player = await open(env, login, own?.player, make);
     if (!player) return no(409, 'That sign-in already has an account of its own.');
     return json(own ? { added: true } : { token: await startSession(env, player) });
