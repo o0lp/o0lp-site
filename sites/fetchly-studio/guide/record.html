@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Record API tests while you click | Fetchly App guide</title>
+    <meta name="description" content="Click through your application and let Fetchly App write an API test for each request. Ids and tokens are passed on, so the tests run as one flow.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics record -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to record tests</h1>
+      <p class="lead">Click through your application as you always do. Fetchly App writes a test for each request that it sends, and links them into one flow.</p>
+      <p>Recording comes with the next version after 0.3.0. It is part of <a href="/pricing" data-testid="pro-link">Pro</a>, which you can try free for 14 days. Buying it is coming soon.</p>
+
+      <h2 id="record">Record a browser window</h2>
+      <p>This is the easiest way, and it changes nothing else on your computer. You need Chrome, Edge or Brave.</p>
+      <ol class="steps">
+        <li>Choose <strong>Record tests…</strong> below the list of tests, or <strong>Tools</strong> and then <strong>Record tests</strong>.</li>
+        <li>Keep <strong>A browser window</strong>, and enter the address of your application.</li>
+        <li>Choose <strong>Start recording</strong>. An empty browser window opens with your application.</li>
+        <li>Sign in there and use the application. Each request appears as a step in Fetchly App.</li>
+        <li>Choose <strong>Add tests</strong> when you are done. The button says how many there are. The browser window closes.</li>
+        <li>Choose <strong>Run collection</strong> to play them back.</li>
+      </ol>
+      <img class="window" src="/img/guide/record-start.webp" width="2160" height="1200" loading="lazy" alt="Record tests, with a browser window, another program or everything on this PC to choose from.">
+      <p>Use a test environment. Playing the tests back creates, changes and deletes data again.</p>
+
+      <h2 id="change">Change steps while you record</h2>
+      <ul>
+        <li>Select a step to change its name, address, status, headers, body and checks.</li>
+        <li>Take away its check mark to leave it out, or choose <strong>Remove step</strong>.</li>
+        <li><strong>Move step up</strong> and <strong>Move step down</strong> change the order. <strong>+ Add a step</strong> adds one that you write yourself.</li>
+        <li><strong>Pause</strong> lets you do something that should not become a test. <strong>Record again</strong> goes on.</li>
+        <li><strong>Show what was left out</strong> lists pages, pictures, repeated requests and errors of the server, each with the reason. <strong>Make a test of it</strong> adds one.</li>
+        <li>If your application also talks to other servers, their names appear below the steps. Choose one to record it too.</li>
+      </ul>
+      <img class="window" src="/img/guide/recording.webp" width="2160" height="1200" loading="lazy" alt="Four recorded steps on the left. The selected one creates an order, keeps its id for later steps and has two checks.">
+
+      <h2 id="program">Record another program</h2>
+      <ol class="steps">
+        <li>Choose <strong>Another program</strong>. If it talks to one server, enter that server.</li>
+        <li>Choose <strong>Start recording</strong>. The page shows the address of the recorder.</li>
+        <li>With a server entered, give the program that address instead of the server’s own. It needs nothing else.</li>
+        <li>Without one, set the address as the proxy of the program. For encrypted addresses (HTTPS), save the certificate from the page and let that program trust it.</li>
+        <li>Use the program, and add the tests.</li>
+      </ol>
+
+      <h2 id="pc">Record everything on a Windows PC</h2>
+      <ol class="steps">
+        <li>Choose <strong>Everything on this PC</strong>.</li>
+        <li>List the servers that you want to record. Traffic with all others passes through unread. Without a list, the recorder takes all of them.</li>
+        <li>Choose <strong>Start recording</strong>. Windows asks whether to trust a certificate that the app just made. Without it, encrypted traffic can’t be read.</li>
+        <li>Use your own browser or another program.</li>
+        <li>Choose <strong>Stop</strong>. The app puts the proxy setting back, and Windows asks whether to remove the certificate. Choose <strong>Yes</strong>.</li>
+      </ol>
+      <p>On a computer from work, ask first whether this is allowed. If the PC already uses a proxy, the app says so and changes nothing. Record a browser window then, and also for an application at <code>localhost</code>, because programs often skip a proxy there.</p>
+
+      <h2 id="secrets">Passwords and tokens</h2>
+      <ul>
+        <li>Passwords, keys, tokens and session cookies become variables. Their values are in the private overrides, in memory only. Enter them again after you open the project.</li>
+        <li>If you sign in while you record, the tests sign in too and get a new token each time.</li>
+        <li>A secret in an unusual place can be missed. Look through the tests before you share them.</li>
+        <li>The recording stays on your computer.</li>
+      </ul>
+
+      <h2 id="rules">What the app writes</h2>
+      <ul>
+        <li>An id or token from one answer is <a href="/guide/captures" data-testid="to-guide-captures">kept and used</a> in the steps after it.</li>
+        <li>Each test checks the status, and the names and types of the fields in the answer. If a value came back as it was sent, the test checks that too.</li>
+        <li>These checks describe what your application did while you recorded, also if that was wrong. Read them once.</li>
+      </ul>
+
+      <h2 id="missing">If something is missing</h2>
+      <ul>
+        <li>The page names each server that couldn’t be recorded, and why.</li>
+        <li>Some programs accept only the certificate of their own server. They keep working, but can’t be recorded.</li>
+        <li>Messages of live connections (WebSocket) and gRPC can’t become tests.</li>
+        <li>If a test fails when you play it back, <a href="/guide/results" data-testid="to-guide-results">read the result</a>. Often a value has to be new each time, such as an email address. Write <code>{{$guid}}</code> in it.</li>
+      </ul>
+      <!-- guide:next record -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

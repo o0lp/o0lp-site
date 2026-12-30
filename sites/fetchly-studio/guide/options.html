@@ -50,6 +50,13 @@
       </ol>
       <p>A timeout stops the request. To fail a test that is slower than you want, use the <a href="/guide/checks#built-in" data-testid="to-guide-checks-built-in">maximum duration</a>. To see how fast it is with many users, <a href="/guide/performance" data-testid="to-guide-performance">test its performance</a>.</p>
       
+      <h2 id="redirects">Follow redirects</h2>
+      <p>A redirect is the response of a test, so you can check its status and its <code>Location</code> header. From version 0.4.0, a test can follow it instead.</p>
+      <ol class="steps">
+        <li>Tick <strong>Follow redirects</strong>. The checks look at the last response, and the results list every address.</li>
+        <li>To stop before an address is opened, enter it under <strong>Stop when a redirect leads to</strong>. <a href="/guide/shared-steps#redirects" data-testid="to-guide-shared-steps-redirects">See an example</a>.</li>
+      </ol>
+
       <h2 id="tags">Group tests with tags</h2>
       <ol class="steps">
         <li>Enter one or more <strong>Tags</strong>, with commas between them, such as <code>smoke, orders</code>.</li>

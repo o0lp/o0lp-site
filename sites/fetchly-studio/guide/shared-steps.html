@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in with several requests | Fetchly App guide</title>
+    <meta name="description" content="Test an API behind Azure AD B2C, a session or a login form: requests that run once, pass on cookies and tokens, and stop at the redirect URL.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics shared-steps -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to sign in with several requests</h1>
+      <p class="lead">Some APIs need a token from one server and a session from another. From version 0.4.0, put those requests in shared steps. They run once, and every test gets their cookies and tokens.</p>
+      <p>If one token or password is enough, use the simpler <a href="/guide/sign-in" data-testid="to-guide-sign-in">sign-in settings</a>.</p>
+
+      <h2 id="make">Make shared steps</h2>
+      <ol class="steps">
+        <li>Choose <strong>Tools</strong>, then <strong>Shared steps</strong>.</li>
+        <li>Choose what to start with. The table says when to use each one.</li>
+        <li>Look at the line below <strong>Try these steps</strong>. It names the variables that still need a value.</li>
+        <li>Give them values in a <a href="/guide/settings-files" data-testid="to-guide-settings-files">settings file</a> or as <a href="/guide/environments#private" data-testid="to-guide-environments-private">private overrides</a>.</li>
+        <li>Choose <strong>Try these steps</strong>. <strong>Last try</strong> shows what each request got.</li>
+        <li>Tick <strong>Use before every test of this workspace</strong>.</li>
+      </ol>
+      <div class="scroll"><table data-testid="templates">
+        <thead><tr><th scope="col">Start with</th><th scope="col">Use it for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Azure AD B2C, sign-in page</th><td>A user flow with a user name and a password. Four requests, with PKCE</td></tr>
+          <tr><th scope="row">Azure AD B2C, user name and password</th><td>A policy for the password flow (ROPC). One request</td></tr>
+          <tr><th scope="row">Session of an API</th><td>Your own API, which trades the token for a session cookie</td></tr>
+          <tr><th scope="row">Sign-in form of a website</th><td>A login page with a hidden field</td></tr>
+          <tr><th scope="row">Copy from another project</th><td>Steps that you already made</td></tr>
+          <tr><th scope="row">Empty</th><td>Everything else</td></tr>
+        </tbody>
+      </table></div>
+      <img class="window" src="/img/guide/shared-steps.webp" width="2160" height="1290" loading="lazy" alt="The Shared steps page with the four requests of an Azure AD B2C sign-in. The second one sends the user name and the password as variables.">
+
+      <h2 id="b2c">Example: Azure AD B2C, then a session</h2>
+      <ol class="steps">
+        <li>Start with <strong>Azure AD B2C, sign-in page</strong>, and give its variables a value:
+          <pre tabindex="0" data-testid="b2c-values">b2cHost=contoso.b2clogin.com
+b2cTenant=contoso.onmicrosoft.com
+b2cPolicy=B2C_1_signin
+b2cClientId=the id of your application
+b2cRedirectUri=https://app.example.com/callback
+b2cScope=openid the-scope-of-your-api
+b2cUser=a test user
+b2cPassword=its password</pre></li>
+        <li>Choose <strong>+ New</strong>, then <strong>Session of an API</strong>. Set <code>sessionUrl</code> to the address that starts a session. It gets the token from the steps before it.</li>
+        <li>Tick <strong>Use before every test of this workspace</strong> for both.</li>
+        <li>If your API also wants the token, set the <a href="/guide/sign-in#workspace" data-testid="to-guide-sign-in-workspace">workspace sign-in</a> to <strong>Bearer token</strong> with <code>{{accessToken}}</code>. The cookies go along by themselves.</li>
+      </ol>
+      <p>The template follows a <a href="https://github.com/azure-ad-b2c/load-tests" data-testid="b2c-source">load test by Microsoft</a>. We tested it with a stand-in, not with a real tenant, so yours may need a change:</p>
+      <ul>
+        <li>With your own sign-in page, the user field in the second step can have another name, such as <code>email</code> or <code>logonIdentifier</code>.</li>
+        <li>An application registered as a single-page app needs the header <code>Origin</code> in the last step, with the address of that app.</li>
+        <li>A second factor, a captcha or a page that needs JavaScript doesn’t work. Use a test user without one.</li>
+      </ul>
+
+      <h2 id="redirects">Get a code from a redirect</h2>
+      <ol class="steps">
+        <li>Select the step, and tick <strong>Follow redirects</strong>.</li>
+        <li>Under <strong>Stop when a redirect leads to</strong>, enter the redirect URL of your application. The app doesn’t open that address, so nothing has to run there.</li>
+        <li>Expect status <code>302</code>, and capture <code>code = redirect code</code>. That reads <code>code</code> from the address, after <code>?</code> or <code>#</code>.</li>
+      </ol>
+      <p>If no redirect leads there, the step fails and shows where the last one went. A test can do the same in its <strong>Options</strong> tab.</p>
+      <img class="window" src="/img/guide/redirects.webp" width="1077" height="1035" loading="lazy" alt="The Options tab with Follow redirects ticked, and an address where it stops.">
+
+      <h2 id="edit">Change the steps</h2>
+      <ul>
+        <li><strong>+ Add step</strong> adds a request. A later step can use what an earlier one <a href="/guide/captures" data-testid="to-guide-captures">captured</a>.</li>
+        <li><strong>From tests…</strong> makes steps from tests that you have or <a href="/guide/record" data-testid="to-guide-record">recorded</a>. <strong>Take them out of the tests</strong> moves them.</li>
+        <li><strong>More</strong> copies, moves or deletes the whole group. Groups run in the order of the list.</li>
+        <li>Each step has to pass before the next one is sent. Set what it should answer under <strong>What the answer has to be</strong>.</li>
+      </ul>
+
+      <h2 id="choose">Choose the steps of one test</h2>
+      <ol class="steps">
+        <li>Select the test and open its <strong>Auth</strong> tab.</li>
+        <li>Under <strong>Shared steps before this test</strong>, choose <strong>None</strong> or <strong>Choose for this test</strong>.</li>
+      </ol>
+      <p>A test with <strong>No auth</strong> gets no steps from the workspace, so you can check what happens without a sign-in.</p>
+      <img class="window" src="/img/guide/shared-steps-auth.webp" width="1077" height="1035" loading="lazy" alt="The Auth tab of a test. Before it run the B2C sign-in and then the API session.">
+
+      <h2 id="how-often">When they run</h2>
+      <ul>
+        <li><strong>Run collection</strong> sends them once, and all tests share the result.</li>
+        <li>They run again when the token ends, after the minutes that you set, or for a row of a data table with another user.</li>
+        <li><strong>Run them again for every test</strong> gives each test a new session.</li>
+        <li>When a step fails, the tests that need it aren’t sent. The steps aren’t tried again in that run, because wrong passwords can lock an account.</li>
+      </ul>
+
+      <h2 id="result">See what happened</h2>
+      <p>The result of a test lists its shared steps. <strong>Reused</strong> means that an earlier test already sent them. Tokens, cookies and captured values are masked.</p>
+      <img class="window" src="/img/guide/shared-steps-result.webp" width="660" height="1050" loading="lazy" alt="The result of a test. Four requests of the B2C sign-in and one of the API session passed before it.">
+
+      <h2 id="good-to-know">Good to know</h2>
+      <ul>
+        <li>Cookies go only to the server that set them. After a redirect to another server, your sign-in and your own headers stay behind.</li>
+        <li>Put <code>:url</code> behind a name to use a value inside an address: <code>{{b2cScope:url}}</code>.</li>
+        <li>For PKCE, steps can use <code>{{$codeVerifier}}</code>, <code>{{$codeChallenge}}</code>, <code>{{$state}}</code> and <code>{{$nonce}}</code>.</li>
+        <li>Version 0.3.0 and older can’t open a project with shared steps.</li>
+      </ul>
+      <!-- guide:next shared-steps -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

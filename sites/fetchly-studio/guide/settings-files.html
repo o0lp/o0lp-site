@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings files for each environment | Fetchly App guide</title>
+    <meta name="description" content="Keep passwords and other values of each environment in .env, JSON, YAML, INI or XML files, and out of the project, step by step in Fetchly App.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics settings-files -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to use settings files</h1>
+      <p class="lead">From version 0.4.0, a file beside the project can hold the values of an environment. The project saves where the file is, and never what is in it.</p>
+
+      <h2 id="add">Add a file</h2>
+      <ol class="steps">
+        <li>Save the project. Settings files have to be in its folder, or in a folder inside it.</li>
+        <li>Open the <strong>Environment</strong> tab, and choose the environment in the list above your tests.</li>
+        <li>Under <strong>Settings files</strong>, choose <strong>+ Add file</strong>. To use a file that you have, choose <strong>Choose a file…</strong> instead.</li>
+        <li>Change the path if you like. <code>{{environment}}</code> is the name of the environment, so <code>settings/{{environment}}.env</code> means another file for each.</li>
+        <li>Choose <strong>Create it</strong>. The new file has the names that your tests need.</li>
+        <li>Open the file in a text editor and fill in the values. Back in the app, the line under the path shows which names have one.</li>
+      </ol>
+      <img class="window" src="/img/guide/settings-files.webp" width="1077" height="1035" loading="lazy" alt="The Environment tab with the settings file for Staging. It shows the names of nine values, but not the values.">
+      <p>Keep files with passwords out of Git. Add their folder to <code>.gitignore</code>, and give your team the empty file.</p>
+
+      <h2 id="formats">Choose a format</h2>
+      <p>The end of the name says which format it is: <code>.env</code>, <code>.json</code>, <code>.yaml</code>, <code>.yml</code>, <code>.ini</code>, <code>.properties</code>, <code>.xml</code>, <code>.config</code> or <code>.runsettings</code>. These two files give the same variables:</p>
+      <pre tabindex="0" data-testid="format-env"># settings/Staging.env
+baseUrl=https://staging.example.com
+b2c_tenant=contoso
+b2c_password=a password</pre>
+      <pre tabindex="0" data-testid="format-yaml"># settings/Staging.yaml
+baseUrl: https://staging.example.com
+b2c:
+  tenant: contoso
+  password: a password</pre>
+      <p>A value in a group gets the name of the group in front. Use it as <code>{{b2c_tenant}}</code>. Other characters in a name become an underscore.</p>
+
+      <h2 id="one-file">Put all environments in one file</h2>
+      <p>Use the group <code>environments</code>. What is outside of it counts for all of them.</p>
+      <pre tabindex="0" data-testid="one-file">{
+  "timeZone": "UTC",
+  "environments": {
+    "Staging": { "baseUrl": "https://staging.example.com" },
+    "Production": { "baseUrl": "https://api.example.com" }
+  }
+}</pre>
+      <p>If the file doesn’t have the environment that you chose, the run stops and says so.</p>
+
+      <h2 id="settings">Set how a file is used</h2>
+      <ul>
+        <li><strong>Hide its values in results</strong> masks every value. For a file without secrets, clear it, so that results are easier to read. Values with a name like <code>password</code> or <code>token</code> stay masked.</li>
+        <li><strong>Go on without it when it is missing</strong> is for a build server that gets the values another way. Otherwise, a missing file stops the run.</li>
+        <li><strong>For every environment</strong> can be changed to the active one only.</li>
+      </ul>
+
+      <h2 id="combine">Build a value from others</h2>
+      <p>A value can use another variable, also one from another file:</p>
+      <pre tabindex="0" data-testid="combined">tokenUrl=https://{{b2cHost}}/token</pre>
+
+      <h2 id="build">Use one in a build</h2>
+      <p>Write the file from the secrets of your build server, and name it on the command line. It can be anywhere, and wins over the files in the project:</p>
+      <pre tabindex="0" data-testid="settings-command">fetchly shop.fetchly.json --env Staging --settings /tmp/staging.env</pre>
+      <p>You can also leave the file out and set <code>FETCHLY_VAR_</code> variables, as described in <a href="/run-api-tests-in-ci" data-testid="to-run-api-tests-in-ci">Run tests in CI</a>. <a href="/guide/environments#order" data-testid="to-guide-environments-order">See which value wins</a>.</p>
+      <!-- guide:next settings-files -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
