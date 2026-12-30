@@ -39,7 +39,17 @@ If a side rail ever covers something, put `google-side-rail-overlap="false"` on 
 
 A site in another repository gets no full-screen ads unless its own rules allow them and it sets `data-full-screen-ads="true"`.
 
-No page has a place for an ad yet, so with Auto ads off, no ads show.
+### A place for an ad
+
+`<aside data-ad-slot="1234567890" data-ad-size="300x250" hidden></aside>` is a place for one. The number is that of a display ad unit in AdSense, and isn't a secret. The page's own styles decide where it is. `shared/site.js` does the rest, on our sites and on those of other repositories:
+
+- With `data-ads="true"`, each place is filled when the page loads. `o0lpAd(place)` does it for one that a script adds later, and says whether an ad was asked for.
+- With `data-ads="later"`, nothing of Google's ads loads until the first `o0lpAd(place)`, and Google's message in Europe doesn't come before that either. This is for a page that nothing may cover at first, such as a game. With `data-ads-europe="false"` as well, visitors in Europe get no ads and no message, and Analytics keeps our own choice there.
+- `data-ad-ask="false"` on a place keeps it from bringing up Google's message. In Europe, it stays empty until another place has started the ads.
+- The label “Advertisements” is added. A place stays hidden without a number, in an automated browser, and where the styles leave it out. It hides again when Google has no ad or an ad blocker stops it.
+- Google's ads need an open [Content-Security-Policy](https://support.google.com/adsense/answer/16283098), because their addresses change. A site with a strict one has to change it together with the number.
+
+No page of this repository has a place yet, so with Auto ads off, no ads show here.
 
 ## Consent
 
