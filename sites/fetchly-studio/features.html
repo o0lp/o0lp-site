@@ -59,7 +59,7 @@
       </section>
       <section class="band panel" id="ci" aria-labelledby="ci-title" data-testid="feature-ci">
         <div class="wrap feature">
-          <div><h2 id="ci-title">The same tests in every build</h2><p>The command line runs the project that you made in the app, and fails the build when a test fails. From version 0.3.0 it is part of <a href="/pricing" data-testid="ci-pro-link">Pro</a>. Build servers can keep using 0.2.1, which needs no key.</p><ul class="points"><li><b>Any build server</b> that can run .NET 10. There are steps for GitHub Actions.</li><li><b>Choose what runs</b> by environment, tag or name.</li><li><b>Reports</b> in both formats.</li></ul><p><a href="/run-api-tests-in-ci" data-testid="ci-guide">Run your tests in CI</a></p></div>
+          <div><h2 id="ci-title">The same tests in every build</h2><p>The command line runs the project that you made in the app, and fails the build when a test fails. From version 0.3.0 it is part of <a href="/pricing" data-testid="ci-pro-link">Pro</a>. Build servers can keep using 0.2.1, which needs no key.</p><ul class="points"><li><b>Any build server</b> that can run .NET 10. The app writes the file for <a href="/guide/ci-setup" data-testid="ci-setup-guide">ten build systems</a>.</li><li><b>One request in the YAML,</b> with its checks, for Azure and GitHub.</li><li><b>A bug report for each failed test,</b> which you can paste as it is.</li><li><b>Choose what runs</b> by environment, tag or name.</li><li><b>Reports</b> in both formats.</li></ul><p><a href="/run-api-tests-in-ci" data-testid="ci-guide">Run your tests in CI</a></p></div>
           <pre tabindex="0" data-testid="ci-command"><s># Only the smoke tests, on staging</s>
 fetchly shop.fetchly.json \
   --env Staging \
