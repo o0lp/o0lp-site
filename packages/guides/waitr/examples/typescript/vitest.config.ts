@@ -6,5 +6,7 @@ export default defineConfig({
         include: [process.env.FAILING ? "tests/*.test.ts" : "*.test.ts"],
         setupFiles: ["@o0lp/softly/vitest"],
         testTimeout: 60_000,
+        // A browser can take a while to start.
+        hookTimeout: 60_000,
     },
 });
