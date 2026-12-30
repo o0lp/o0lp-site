@@ -1,5 +1,7 @@
 // Analytics, ads and privacy choices for every o0lp site. The build fills in the two ids from config.json.
 // Pages load it with <script src="/shared/site.js" data-ads="true|false" defer></script>.
+// data-ads="later" loads nothing of Google's ads, nor its question in Europe, until the page calls o0lpAd().
+// <aside data-ad-slot="1234567890" data-ad-size="300x250" hidden></aside> is a place for an ad. See docs/google.md.
 // data-full-screen-ads="true" lets a page show Google's full-screen ads. Without it, none of its links can open one.
 // data-ignore="one two" leaves those query parameters out of the address that Analytics gets.
 (() => {
@@ -19,6 +21,9 @@
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
   const askFirst = !zone || /^(Etc\/|UTC|GMT|Europe\/|Arctic\/|Atlantic\/(Azores|Canary|Faroe|Faeroe|Madeira|Reykjavik)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy)|Indian\/(Mayotte|Reunion))/.test(zone);
 
+  // data-ads-europe="false" is for a site where not even Google's question may cover the page. Whoever would get it sees no ads.
+  const adsLater = script.dataset.ads === 'later' && PUBLISHER_ID !== '' && !(askFirst && script.dataset.adsEurope === 'false');
+
   // One answer covers every subdomain of a domain.
   const readChoice = () => document.cookie.match(/(?:^|; )o0lp_privacy=(granted|denied)/)?.[1];
   const saveChoice = (choice) => {
@@ -27,10 +32,11 @@
   const choice = readChoice();
   const refused = choice === 'denied' || (!choice && navigator.globalPrivacyControl === true);
   // With ads on, Google's own message asks visitors in Europe, because ads there need a consent tool that Google certified.
-  const googleAsks = ads && askFirst;
+  let googleAsks = ads && askFirst;
 
-  const load = (src) => {
+  const load = (src, failed) => {
     const element = document.createElement('script');
+    if (failed) element.addEventListener('error', failed);
     element.async = true;
     element.src = src;
     if (src.includes('adsbygoogle')) element.crossOrigin = 'anonymous';
@@ -66,29 +72,75 @@
     }, true);
   }
 
+  let adsStarted = false;
+  let adsFailed = false;
+  const places = new Set();
+  function startAds() {
+    if (adsStarted) return;
+    adsStarted = true;
+    googleAsks = askFirst;
+    keepLinksFree();
+    window.adsbygoogle = window.adsbygoogle || [];
+    if (refused) window.adsbygoogle.requestNonPersonalizedAds = 1;
+    // An ad blocker stops this script. Then no place for an ad may stay empty.
+    load(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`, () => {
+      adsFailed = true;
+      places.forEach((place) => { place.hidden = true; });
+    });
+    if (!googleAsks) return;
+    const fc = window.googlefc = window.googlefc || {};
+    fc.callbackQueue = fc.callbackQueue || [];
+    fc.callbackQueue.push({
+      CONSENT_MODE_DATA_READY: () => {
+        const { analyticsStoragePurposeConsentStatus: status } = fc.getGoogleConsentModeValues();
+        const { GRANTED, NOT_APPLICABLE } = fc.ConsentModePurposeStatusEnum;
+        if (status === GRANTED || (status === NOT_APPLICABLE && !refused)) loadAnalytics();
+      },
+    });
+  }
+
+  // Fills one place, once. Says whether an ad was asked for.
+  function showAd(place) {
+    const slot = place.dataset.adSlot ?? '';
+    if (!live || navigator.webdriver || !(ads || adsLater) || !/^\d+$/.test(slot) || adsFailed) return false;
+    if (places.has(place)) return true;
+    // data-ad-ask="false" is for a moment when Google's question must not come up. Then the first ad there has to wait for another place.
+    if (askFirst && !adsStarted && place.dataset.adAsk === 'false') return false;
+    place.hidden = false;
+    // The page's own styles can leave a place out, for example in a small window.
+    if (!place.getClientRects().length) { place.hidden = true; return false; }
+    places.add(place);
+    startAds();
+    const [width, height] = (place.dataset.adSize || '300x250').split('x').map(Number);
+    const ad = document.createElement('ins');
+    ad.className = 'adsbygoogle';
+    ad.style.cssText = `display:inline-block;width:${width}px;height:${height}px;text-decoration:none`;
+    ad.dataset.adClient = PUBLISHER_ID;
+    ad.dataset.adSlot = slot;
+    const label = document.createElement('div');
+    label.textContent = 'Advertisements';
+    place.replaceChildren(label, ad);
+    new MutationObserver(() => { place.hidden = ad.dataset.adStatus === 'unfilled'; }).observe(ad, { attributes: true, attributeFilter: ['data-ad-status'] });
+    // Some ad blockers answer with an empty script. In Europe, Google's question may take as long as it needs.
+    if (!googleAsks) setTimeout(() => { if (!ad.dataset.adsbygoogleStatus) place.hidden = true; }, 8000);
+    try { window.adsbygoogle.push({}); } catch { place.hidden = true; }
+    return true;
+  }
+  window.o0lpAd = showAd;
+
   function start() {
     const all = (state) => ({ analytics_storage: state, ad_storage: state, ad_user_data: state, ad_personalization: state });
     gtag('consent', 'default', all(refused ? 'denied' : 'granted'));
     gtag('consent', 'default', { ...all('denied'), region: CONSENT_REGIONS, wait_for_update: 500 });
 
     if (ads) {
-      keepLinksFree();
-      window.adsbygoogle = window.adsbygoogle || [];
-      if (refused) window.adsbygoogle.requestNonPersonalizedAds = 1;
-      load(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`);
+      startAds();
+      const fill = () => document.querySelectorAll('[data-ad-slot]:not(ins)').forEach(showAd);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+      else fill();
     }
 
-    if (googleAsks) {
-      const fc = window.googlefc = window.googlefc || {};
-      fc.callbackQueue = fc.callbackQueue || [];
-      fc.callbackQueue.push({
-        CONSENT_MODE_DATA_READY: () => {
-          const { analyticsStoragePurposeConsentStatus: status } = fc.getGoogleConsentModeValues();
-          const { GRANTED, NOT_APPLICABLE } = fc.ConsentModePurposeStatusEnum;
-          if (status === GRANTED || (status === NOT_APPLICABLE && !refused)) loadAnalytics();
-        },
-      });
-    } else if (!refused && (choice === 'granted' || !askFirst)) {
+    if (!googleAsks && !refused && (choice === 'granted' || !askFirst)) {
       if (choice === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
       loadAnalytics();
     }
