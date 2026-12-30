@@ -72,6 +72,8 @@ const footer = `<footer class="deep band" data-testid="site-footer">
         <nav class="more" aria-label="More" data-testid="footer-links">
           <a href="/download" data-testid="footer-download">Get the app</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
+          <a href="/markup-vs-margin" data-testid="footer-margin">Markup and margin</a>
+          <a href="/labor-cost-per-hour" data-testid="footer-labor">Cost of an hour of labor</a>
           <a href="/whats-new" data-testid="footer-whats-new">What’s new</a>
           <a href="https://o0lp.com/contact?about=bidcarver&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>

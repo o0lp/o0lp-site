@@ -30,7 +30,7 @@ A page is a complete HTML document with its own `<title>`, description and one `
 | `<!-- shared:support -->` | Links to GitHub Sponsors and Buy Me a Coffee. Style `.shared-support`. |
 | `<!-- shared:footer -->` | The disclaimer of the site, the copyright notice, links to o0lp.com, the contact form with this site chosen, the legal page and the privacy policy, and the button for privacy choices. Style `.shared-footer`, `.shared-disclaimer` and `.shared-copyright`. The year in the notice is the one of first publication, so it doesn’t change every January. |
 
-`guides/index.html` is served at `/guides`, and `guides/first.html` at `/guides/first`. The build writes `robots.txt`, `sitemap.xml`, the response headers and the Cloudflare configuration.
+`guides/index.html` is served at `/guides`, and `guides/first.html` at `/guides/first`. The build writes `robots.txt`, `sitemap.xml`, `pages.json` and the key for [Bing](google.md#being-found-by-google-bing-and-ai-assistants), the response headers and the Cloudflare configuration.
 
 The build stops when a page lacks one of these, when a title or description is missing, repeated or too long, when a link inside the site is broken, or when a page has inline scripts. The rules are in `scripts/check.mjs`. The build also stops when a link, button, field, form, section, menu, header or footer has no `data-testid`, or when two elements on a page share one. It names each `h1` `page-title`, and each `nav` after its `aria-label`, unless the page chose a name.
 

@@ -31,6 +31,8 @@ Items follow the [backlog standard](backlog-standard.md). Work on a project itse
 - [ ] **One ad below the content (Shared).** Asked for by the owner on 2026-12-27. Phones have no side rails, so this is the ad at the edge there. It waits for Google's approval and an ad unit from AdSense. Acceptance criteria: it follows [Where ads may be](google.md#where-ads-may-be); nothing moves when it loads, on a phone and a computer; a page looks right when no ad comes.
 - [ ] **Articles or guides for o0lp.com (home).** AdSense and search both need more than a list of projects. Acceptance criteria: the owner picks the subjects; each article has its own title, description and place in the sitemap; the home page links to them.
 - [ ] **An icon and a readable name in Google's results (Shared).** Asked for by the owner on 2026-12-28, after Google showed a blank globe and the address twice. Built: each start page links a PNG icon and names its site. Acceptance criteria: the tests of the live sites pass; Google's results show the icon and the name of each site that it lists.
+- [ ] **Found by Google, Bing and AI assistants (Shared).** Asked for by the owner on 2026-12-30. Built: dates in the sitemaps, a message to Bing about changed pages, and two articles for Bidcarver. Acceptance criteria: the deployment says that IndexNow took the pages of each site; a later one dates only what changed; Bing and Google list the start page and both articles of bidcarver.com.
+- [ ] **Dates and IndexNow for the sites in other repositories (practice-automation, many-skies, sportscardle, automation-framework).** `scripts/changes.mjs` can be used there. Acceptance criteria: each sitemap has true dates, and Bing hears about a changed page without anybody doing something.
 
 ## Upkeep
 

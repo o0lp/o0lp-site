@@ -1,6 +1,6 @@
 # Deployment and domains
 
-Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static files, named `o0lp-<folder>`. When something lands on `main`, CI tests it, deploys every site, checks that each address answers and runs the [smoke and regression suites](../automation/README.md) on the live sites. To test the live sites without a deployment, run the CI workflow by hand on a branch that has no changes to the sites. Static files and the forwarding addresses are free to serve. Only the contact form and a timer run code, which counts toward the free 100,000 requests a day. See [Costs and limits](costs.md).
+Each site is its own [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static files, named `o0lp-<folder>`. When something lands on `main`, CI tests it, deploys every site, tells Bing which pages changed, checks that each address answers and runs the [smoke and regression suites](../automation/README.md) on the live sites. To test the live sites without a deployment, run the CI workflow by hand on a branch that has no changes to the sites. Static files and the forwarding addresses are free to serve. Only the contact form and a timer run code, which counts toward the free 100,000 requests a day. See [Costs and limits](costs.md).
 
 ## Set it up once
 
