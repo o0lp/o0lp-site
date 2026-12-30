@@ -5,13 +5,16 @@ import { expect, test } from '@playwright/test';
 const PUBLISHER = 'ca-pub-0000000000000000';
 
 /** Opens the main site as a visitor, or another site at its real address. Returns the Google addresses that the page asked for. */
-async function visit(page, { ads = false, robot = false, signal = false, later = false, path = '/', host = 'o0lp.com', folder = 'home' } = {}) {
+async function visit(page, { ads = false, robot = false, signal = false, later = false, place = '', blocked = false, path = '/', host = 'o0lp.com', folder = 'home' } = {}) {
   const google = [];
   await page.context().route(/^https:/, async (route) => {
     const url = new URL(route.request().url());
-    if (url.hostname !== host) { google.push(url.hostname + url.pathname); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
+    if (url.hostname !== host) { google.push(url.hostname + url.pathname); if (blocked) return route.abort(); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
     const response = await route.fetch({ url: `http://localhost:4173${url.pathname}`, headers: { ...route.request().headers(), host: `${folder}.localhost:4173` } });
-    if (later && url.pathname === '/') return route.fulfill({ response, body: (await response.text()).replace(/data-ads="\w+"/, 'data-ads="false" data-ask="later"') });
+    if ((later || place) && url.pathname === '/') {
+      const html = (await response.text()).replace('</body>', `${place}</body>`);
+      return route.fulfill({ response, body: later ? html.replace(/data-ads="\w+"/, `data-ads="${later}" data-ask="later"`) : html });
+    }
     if (url.pathname !== '/shared/site.js') return route.fulfill({ response });
     const body = (await response.text()).replace(/PUBLISHER_ID = '[^']*'/, `PUBLISHER_ID = '${ads ? PUBLISHER : ''}'`);
     return route.fulfill({ response, body });
@@ -48,7 +51,7 @@ test('a site can keep parts of its addresses from Analytics', async ({ page }) =
 test.describe('in Europe, on a site where nothing may cover the page', () => {
   test.use({ timezoneId: 'Europe/Berlin' });
   test('nobody is asked or counted until they choose it', async ({ page }) => {
-    const google = await visit(page, { later: true });
+    const google = await visit(page, { later: 'false' });
     expect(google).toEqual([]);
     await expect(message(page)).toHaveCount(0);
     await page.getByTestId('privacy-choices').click();
@@ -129,6 +132,96 @@ test('a link that a script adds later can’t open a full-screen ad either', asy
     return link.dataset.googleVignette;
   });
   expect(mark).toBe('false');
+});
+
+test.describe('a place for an ad', () => {
+  const PLACE = '<aside data-testid="place" data-ad-slot="1234567890" data-ad-size="300x600" hidden></aside>';
+  const place = (page) => page.getByTestId('place');
+  const status = (page, value) => page.evaluate((value) => { document.querySelector('ins').dataset.adStatus = value; }, value);
+  const call = (page) => page.evaluate(() => window.o0lpAd(document.querySelector('[data-testid="place"]')));
+
+  test('is filled once, with a label, and goes away when no ad comes', async ({ page }) => {
+    await visit(page, { ads: true, place: PLACE });
+    await expect(place(page)).toBeVisible();
+    await expect(place(page)).toHaveText('Advertisements');
+    await expect(page.locator('ins')).toHaveAttribute('data-ad-client', PUBLISHER);
+    await expect(page.locator('ins')).toHaveAttribute('data-ad-slot', '1234567890');
+    await expect(page.locator('ins')).toHaveCSS('height', '600px');
+    expect(await call(page)).toBe(true);
+    expect(await page.evaluate(() => window.adsbygoogle.length)).toBe(1);
+    await status(page, 'filled');
+    await expect(place(page)).toBeVisible();
+    await status(page, 'unfilled');
+    await expect(place(page)).toBeHidden();
+  });
+
+  test('stays hidden without a number, with ads off, for an automated browser and where the styles leave it out', async ({ page }) => {
+    for (const options of [{ ads: true, place: PLACE.replace('1234567890', '') }, { place: PLACE }, { ads: true, robot: true, place: PLACE }, { ads: true, place: `<div style="display:none">${PLACE}</div>` }]) {
+      await visit(page, options);
+      expect(await call(page), JSON.stringify(options)).toBe(false);
+      await expect(place(page)).toBeHidden();
+      await expect(page.locator('ins')).toHaveCount(0);
+      await page.context().unrouteAll();
+    }
+  });
+
+  test('leaves no gap behind an ad blocker', async ({ page }) => {
+    await visit(page, { ads: true, blocked: true, place: PLACE });
+    await expect(place(page)).toBeHidden();
+  });
+
+  test('leaves no gap when Google’s script does nothing', async ({ page }) => {
+    await visit(page, { ads: true, place: PLACE });
+    await expect(place(page)).toBeVisible();
+    await expect(place(page)).toBeHidden({ timeout: 12_000 });
+  });
+
+  test('loads nothing before the page asks, on a site with ads later', async ({ page }) => {
+    const google = await visit(page, { ads: true, later: 'later', place: PLACE });
+    expect(google).toEqual([ANALYTICS]);
+    await expect(place(page)).toBeHidden();
+    expect(await call(page)).toBe(true);
+    await expect.poll(() => google).toEqual([ANALYTICS, ADS]);
+    await expect(place(page)).toBeVisible();
+    await expect(page.locator('a[href]:not([data-google-vignette="false"])')).toHaveCount(0);
+  });
+
+  test.describe('in Europe', () => {
+    test.use({ timezoneId: 'Europe/Berlin' });
+    test('Google asks only once the first ad comes, on a site with ads later', async ({ page }) => {
+      const google = await visit(page, { ads: true, later: 'later', place: PLACE });
+      expect(google).toEqual([]);
+      await page.getByTestId('privacy-choices').click();
+      await expect(message(page)).toHaveCount(1);
+      await page.reload();
+      expect(await call(page)).toBe(true);
+      await expect.poll(() => google).toEqual([ADS]);
+      const waiting = () => page.evaluate(() => window.googlefc.callbackQueue.length);
+      expect(await waiting()).toBe(1);
+      await page.getByTestId('privacy-choices').click();
+      expect(await waiting()).toBe(2);
+      await expect(message(page)).toHaveCount(0);
+    });
+
+    test('a place can wait, so that Google’s question doesn’t come up there', async ({ page }) => {
+      const google = await visit(page, { ads: true, later: 'later', place: PLACE.replace('hidden', 'data-ad-ask="false" hidden') });
+      expect(await call(page)).toBe(false);
+      await expect(place(page)).toBeHidden();
+      expect(google).toEqual([]);
+      await page.evaluate(() => { delete document.querySelector('[data-testid="place"]').dataset.adAsk; });
+      expect(await call(page)).toBe(true);
+      await expect.poll(() => google).toEqual([ADS]);
+    });
+
+    test('a site can leave out ads there, and then Google asks nothing', async ({ page }) => {
+      const google = await visit(page, { ads: true, later: 'later" data-ads-europe="false', place: PLACE });
+      expect(await call(page)).toBe(false);
+      await expect(place(page)).toBeHidden();
+      await page.getByTestId('privacy-choices').click();
+      await expect(message(page)).toBeVisible();
+      expect(google).toEqual([]);
+    });
+  });
 });
 
 test('Google can check that the ads are ours', async ({ page, request }) => {

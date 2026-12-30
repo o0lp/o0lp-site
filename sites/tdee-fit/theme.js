@@ -7,7 +7,7 @@
     if (theme === "greens") delete root.dataset.theme;
     else if (/^[a-z0-9]{2,30}$/.test(theme ?? "")) root.dataset.theme = theme;
   } catch { /* A browser can forbid storage. The usual look needs none. */ }
-  // The link at the top says "Sign in", or "Account" for somebody who has. account.js writes the key.
+  // The link at the top right says "Sign in" or "Signed in". account.js writes the key.
   try { if ((localStorage.getItem("tdee-account") ?? "null") !== "null") root.dataset.signedIn = ""; } catch { /* Then nobody is signed in. */ }
   root.dataset.themes = "";
 })();

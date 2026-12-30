@@ -237,7 +237,7 @@ async function draw(state) {
 
 // The account is optional. Its code only loads where somebody can sign in, or has.
 let signedIn = false;
-try { signedIn = localStorage.getItem("tdee-account") !== null; } catch { /* Nothing is saved here. */ }
+try { signedIn = ["tdee-account", "tdee-ended"].some((key) => localStorage.getItem(key) !== null); } catch { /* Nothing is saved here. */ }
 if (signedIn || document.querySelector('[data-testid="account"]')) import("/account.js").catch(console.warn);
 
 // What counts.
