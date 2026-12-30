@@ -1,6 +1,6 @@
 # Accounts
 
-TDEE Fit has an optional account that keeps badges, points and unlocked themes the same on the website and in the app. `"accounts": true` in its `site.json` switches it on. Nobody needs one, and no page asks for one: it is a part of `/badges`.
+TDEE Fit has an optional account that keeps badges, points and unlocked themes the same on the website and in the app. `"accounts": true` in its `site.json` switches it on. Nobody needs one, and no page asks for one: **Sign in** is a link at the top of every page, to `/account`. The owner wanted it there from the start, not far down on `/badges` (2026-12-30).
 
 ## What is kept
 
@@ -29,10 +29,10 @@ The server makes its tables itself, so nobody has to paste SQL.
 | `server/sign-in.js` | Signing in, out and deleting, for a website and an app. It knows nothing about badges. |
 | `server/accounts.js` | The saved text, and a limit for each visitor |
 | `sites/tdee-fit/worker.js` | Starts both |
-| `sites/tdee-fit/account.js` | The buttons, and bringing badges together. It loads only on `/badges` and for somebody who is signed in. |
+| `sites/tdee-fit/account.js` | The buttons, and bringing badges together. It loads only on `/account` and for somebody who is signed in. |
 | `scripts/local-accounts.mjs` | A database in memory, and a page that stands in for Google and Apple |
 
-`ACCOUNTS=on npm run dev` shows it at http://tdee-fit.localhost:4173/badges. Type any name to sign in. `tests/accounts.spec.js` always tests it, also while it is off. The regression suite tests the buttons when they are on the page.
+`ACCOUNTS=on npm run dev` shows it at http://tdee-fit.localhost:4173/account. Type any name to sign in. `tests/accounts.spec.js` always tests it, also while it is off. The regression suite tests the buttons when they are on the page.
 
 In the pages, `<!-- if:accounts -->` … `<!-- else:accounts -->` … `<!-- end:accounts -->` holds what they say with and without accounts.
 

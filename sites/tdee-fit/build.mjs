@@ -1,7 +1,7 @@
 // Fills in what would otherwise have to be kept in step by hand: the chart, the citation numbers and the breadcrumbs.
 // <!-- cite:some-id --> becomes a numbered link to the entry with that id in references.html, numbered in page order.
 // calculator.js is a copy of public/calculator.js in o0lp/tdee-calculator. Change it there first, where its own tests are.
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { BADGES, GROUPS } from './badge-list.js';
 import { ACTIVITY_LEVELS, calculateTdee } from './calculator.js';
@@ -38,11 +38,13 @@ const trail = (host, file, html) => ({
 const withAccounts = (html, on) => html.replace(/<!-- if:accounts -->([\s\S]*?)(?:<!-- else:accounts -->([\s\S]*?))?<!-- end:accounts -->/g, (_, yes, no = '') => (on ? yes : no));
 
 export default async function ({ out, site }) {
+  const accounts = process.env.ACCOUNTS ? process.env.ACCOUNTS === 'on' : site.accounts;
+  if (!accounts) await rm(join(out, 'account.html'));
   const references = await readFile(join(out, 'references.html'), 'utf8');
   const sources = [...references.matchAll(/<li id="([^"]+)" data-short="([^"]+)">/g)].map(([, id, name]) => ({ id, name }));
   const used = new Set();
   for (const file of (await readdir(out)).filter((name) => name.endsWith('.html'))) {
-    let html = withAccounts(await readFile(join(out, file), 'utf8'), process.env.ACCOUNTS ? process.env.ACCOUNTS === 'on' : site.accounts);
+    let html = withAccounts(await readFile(join(out, file), 'utf8'), accounts);
     let count = 0;
     html = html
       .replace(/<!-- chart:(female|male) -->/g, (_, sex) => chart(sex))
@@ -54,13 +56,14 @@ export default async function ({ out, site }) {
         count += 1;
         return `&#8288;<span class="cite"><a href="/references#${id}" aria-label="Source ${index + 1}: ${sources[index].name}" data-testid="cite-${count}">${index + 1}</a></span>`;
       });
+    const signIn = accounts ? `\n      <a class="sign-in" href="/account" data-testid="nav-account"${file === 'account.html' ? ' aria-current="page"' : ''}><span class="signed-out">Sign in</span><span class="signed-in">Account</span></a>` : '';
     // The themes and the badges work the same on every page, so they are added here.
     const themed = html
       .replace('<html lang="en">', '<html lang="en" data-theme="storm">')
       .replace('<link rel="stylesheet" href="/styles.css">', (link) => `${link}\n    <link rel="stylesheet" href="/themes.css">\n    <script src="/theme.js"></script>\n    <script type="module" src="/theme-picker.js"></script>\n    <script type="module" src="/badges.js"></script>`)
       .replace(/<a href="\/help" data-testid="nav-help".*<\/a>/, (help) => `<a href="/badges" data-testid="nav-badges"${file === 'badges.html' ? ' aria-current="page"' : ''}>Badges</a>\n      ${help}`)
       .replace('<a href="/about" data-testid="about-link">', (about) => `<a href="/badges" data-testid="badges-link">Badges</a> · ${about}`)
-      .replace(/<a class="brand".*<\/a>/, (brand) => `${brand}\n      <button type="button" aria-haspopup="dialog" data-testid="theme-button">Theme</button>`);
+      .replace(/<a class="brand".*<\/a>/, (brand) => `${brand}${signIn}\n      <button type="button" aria-haspopup="dialog" data-testid="theme-button">Theme</button>`);
     if (!themed.includes('data-theme="storm"') || !themed.includes('/theme-picker.js') || !themed.includes('theme-button') || !themed.includes('nav-badges') || !themed.includes('badges-link')) throw new Error(`sites/tdee-fit/${file} has no place for the themes or the badges.`);
     html = themed;
     if (file === 'references.html') {

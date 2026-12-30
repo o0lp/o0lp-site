@@ -20,7 +20,7 @@ async function device(browser, saved) {
   await context.route(/^https:/, (route) => route.abort());
   if (saved) await context.addInitScript((text) => { if (!localStorage.getItem('tdee-badges')) localStorage.setItem('tdee-badges', text); }, JSON.stringify(saved));
   const page = await context.newPage();
-  await page.goto(`${address}/badges`);
+  await page.goto(`${address}/account`);
   return page;
 }
 async function signIn(page, way, who) {
@@ -65,10 +65,11 @@ test('badges of two browsers come together, and the card that was changed last w
   const first = await device(browser, { earned: { 'web-first': '2026-12-20', 'web-pi': '2026-12-21' }, shown: ['web-pi'], had: ['did:calculate'] });
   const second = await device(browser, { earned: { 'web-first': '2026-12-10', 'web-copy': '2026-12-22' }, shown: [] });
   for (const page of [first, second]) { await signIn(page, 'google', who); await expect(told(page)).toHaveText(IN); }
-  expect(second.url(), 'nothing of the sign-in stays in the address').toBe(`${address}/badges`);
+  expect(second.url(), 'nothing of the sign-in stays in the address').toBe(`${address}/account`);
   const saved = await badges(second);
   expect(saved.earned).toMatchObject({ 'web-first': '2026-12-10', 'web-pi': '2026-12-21', 'web-copy': '2026-12-22' });
   expect(saved.shown).toEqual(['web-pi']);
+  await second.goto(`${address}/badges`);
   await expect(second.getByTestId('badge-web-pi')).toContainText('Earned');
   // A change goes out about a minute later, and the other browser learns of it when somebody comes back.
   await second.getByTestId('badge-show-web-copy').click();
@@ -208,6 +209,31 @@ test('a canceled, failed or silent sign-in changes nothing', async ({ browser })
   await page.waitForTimeout(300);
   expect(written).toBe(0);
   expect((await badges(page)).earned).toHaveProperty('web-pi');
+});
+
+// The owner looked for it on 2026-12-30 and found it only far down on the page with the badges.
+test('signing in is in sight at the top of the start page, on a phone too', async ({ browser }) => {
+  const page = await device(browser);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(address);
+  const link = page.getByTestId('nav-account');
+  await expect(link).toHaveText(/^Sign in/);
+  await expect(link.locator('.signed-in')).toBeHidden();
+  const { y, height } = await link.boundingBox();
+  expect(y + height).toBeLessThan(100);
+  await page.setViewportSize({ width: 390, height: 664 });
+  await link.click();
+  await expect(page).toHaveURL(`${address}/account`);
+  await expect(page.getByTestId('sign-in-google')).toBeInViewport({ ratio: 1 });
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await expect(link.locator('.signed-in')).toBeVisible();
+  await page.goto(`${address}/badges`);
+  await expect(link.locator('.signed-out')).toBeHidden();
+  await expect(page.getByTestId('badges-sign-in')).toBeHidden();
+  await page.getByTestId('badges-to-account').click();
+  await page.getByTestId('sign-out').click();
+  await expect(link.locator('.signed-out')).toBeVisible();
 });
 
 test('badges earned on another page follow too', async ({ browser }) => {
