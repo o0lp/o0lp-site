@@ -10,16 +10,18 @@ Choose the check that says what you mean. The report then says what was wrong, n
 
 | To check that | Use |
 |---|---|
-| both lists are the same, in this order | `SequenceEquals` |
-| both have the same items, in any order | `HasSameItemsAs` |
-| these items are in it, and maybe more | `ContainsAll` |
-| no item is there twice | `HasNoDuplicates` |
+| both lists are the same, in this order | [[`SequenceEquals` // `is_equal_to` // `isEqualTo` // `isEqualTo`]] |
+| both have the same items, in any order | [[`HasSameItemsAs` // `has_same_items_as` // `hasSameItemsAs` // `hasSameItemsAs`]] |
+| these items are in it, and maybe more | [[`ContainsAll` // `contains_all` // `containsAll` // `containsAll`]] |
+| no item is there twice | [[`HasNoDuplicates` // `has_no_duplicates` // `hasNoDuplicates` // `hasNoDuplicates`]] |
 
-A failed check names the positions that differ:
+A failed check says what was wrong:
 
 <!-- output:check-lists -->
 
+<!-- only:csharp -->
 The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
 
 ## Check something about every item
 

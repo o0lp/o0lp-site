@@ -1,0 +1,24 @@
+# ReportTest.finishesTheReport: the report is finished (expected true, but was false)
+
+- **Test:** `shop.ReportTest.finishesTheReport`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `mvn test -Dtest=shop.ReportTest#finishesTheReport`
+
+## Expected result
+
+the report is finished: `true`
+
+## Actual result
+
+the report is finished: `false`
+
+Checked at `src/test/java/shop/ReportTest.java:13`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, amd64
+- **Runtime:** Java 21.0.13
+- **Culture:** en-US, time zone UTC

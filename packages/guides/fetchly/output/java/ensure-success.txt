@@ -1,0 +1,38 @@
+GET https://testersplayground.com/api/products/999 returned 404 Not Found in 12 ms
+
+# GET https://testersplayground.com/api/products/999: 404 Not Found
+
+## Steps to reproduce
+
+Send this request:
+
+```shell
+curl 'https://testersplayground.com/api/products/999' \
+  -H 'X-Sandbox-Id: test-1f0c' \
+  -H 'Authorization: [REDACTED]'
+```
+
+## Expected result
+
+A successful status (2xx).
+
+## Actual result
+
+404 Not Found
+
+```text
+> GET https://testersplayground.com/api/products/999
+> X-Sandbox-Id: test-1f0c
+> Authorization: [REDACTED]
+
+< 404 Not Found, after 12 ms
+< cache-control: no-store
+< content-length: 124
+< content-type: application/problem+json
+< date: Wed, 30 Dec 2026 09:00:00 GMT
+< x-sandbox-id: test-1f0c
+
+{"type":"about:blank","title":"Not found","status":404,"detail":"Product 999 was not found.","instance":"/api/products/999"}
+```
+
+- **Sent:** 2026-12-30 09:00:00 UTC

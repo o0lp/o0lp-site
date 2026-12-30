@@ -99,3 +99,5 @@ summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; }
 @media (max-width: 40rem) { .steps > li { padding: 5.6rem 0 1.4rem; } }
 .dark .pair pre[data-output] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .dark .pair + p { margin-top: 1.5rem; }
+#languages h3 { margin: 2rem 0 .8rem; }
+.hero .note a { color: inherit; }

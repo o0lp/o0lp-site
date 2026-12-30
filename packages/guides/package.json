@@ -1,0 +1,17 @@
+{
+    "name": "guide-examples",
+    "description": "What the TypeScript examples of the guides need.",
+    "private": true,
+    "type": "module",
+    "devDependencies": {
+        "@o0lp/fetchly": "^0.1.0",
+        "@o0lp/softly": "^0.1.0",
+        "@o0lp/waitr": "^0.1.0",
+        "@types/node": "^22.19.0",
+        "@types/selenium-webdriver": "^4.35.0",
+        "playwright": "^1.66.1",
+        "selenium-webdriver": "^4.55.0",
+        "typescript": "^6.0.0",
+        "vitest": "^5.1.2"
+    }
+}

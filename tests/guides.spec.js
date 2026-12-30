@@ -1,10 +1,10 @@
-// The guides of the package sites, and the choice of a programming language. No package has a second language yet, so a made-up one is built here.
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+// The guides of the package sites, and the choice of a programming language. No package shows a second language yet, so a made-up one is built here.
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import buildGuides from '../packages/guides.mjs';
+import buildGuides, { LANGUAGES } from '../packages/guides.mjs';
 
 const GUIDE = `---
 title: How to try it
@@ -115,6 +115,53 @@ test('a package with one language has no dropdown and no text for others', async
   expect(html).toContain('says one');
   for (const word of ['language-select', 'data-language', 'pytest', 'language.js']) expect(html).not.toContain(word);
 });
+
+test('a part and a few words can be for some languages only', async ({ page }) => {
+  const guide = `${GUIDE}
+Call [[\`Verify\` // \`verify\` // \`verify\` // \`verify\`]] in [[every // every // every // every]] test.
+
+<!-- only:csharp,java -->
+A type of your own:
+
+<!-- example:own-type -->
+<!-- end -->
+`;
+  await show(page, await build(folder, { 'guides/sample/try-it.md': guide, 'guides/sample/examples/csharp/Own.cs': '// guide:own-type\nrecord Own;\n// guide:end\n' }));
+  await page.goto('http://sample.test/docs/try-it');
+  const main = page.getByTestId('main-content');
+  expect(await main.innerText()).toContain('Call Verify in every test.');
+  await expect(main.getByText('record Own;')).toBeVisible();
+  // The text around it says already who it is for.
+  await expect(main.locator('[data-only]')).toHaveCount(0);
+
+  await page.getByTestId('language-select').selectOption('python');
+  expect(await main.innerText()).toContain('Call verify in every test.');
+  await expect(main.getByText('A type of your own')).toBeHidden();
+  await expect(main.getByText('record Own;')).toBeHidden();
+});
+
+test('words that a language lacks stop the build', async () => {
+  await expect(build(folder, { 'guides/sample/try-it.md': `${GUIDE}\nCall [[a // b]].\n` })).rejects.toThrow('needs its words');
+  await expect(build(folder, { 'guides/sample/try-it.md': `${GUIDE}\n<!-- only:cobol -->\nText.\n<!-- end -->\n` })).rejects.toThrow('only:cobol');
+});
+
+test('an output with a block of code in it stays one block', async () => {
+  const out = await build(folder, { 'guides/sample/output/python/try-it.txt': 'Before\n\n```text\nInside\n```\n\n## After\n' });
+  const html = await readFile(path.join(out, 'docs/try-it.html'), 'utf8');
+  expect(html).toContain('```\n\n## After</code></pre>');
+});
+
+for (const name of ['softly', 'fetchly', 'waitr']) {
+  test(`the guides of ${name} are complete in every language, also before it can be chosen`, async () => {
+    const settings = JSON.parse(await readFile(new URL('../packages/packages.json', import.meta.url), 'utf8'))[name];
+    await writeFile(path.join(folder, 'index.html'), '<!doctype html><title>Home</title>');
+    await buildGuides(name, folder, { settings: { ...settings, languages: Object.keys(LANGUAGES) } });
+    for (const file of await readdir(path.join(folder, 'docs'))) {
+      const text = (await readFile(path.join(folder, 'docs', file), 'utf8')).replace(/<pre[\s\S]*?<\/pre>/g, '');
+      expect(text, file).not.toMatch(/\[\[|\]\]|<!-- (only|end|example|output)/);
+    }
+  });
+}
 
 test('a guide shows shared code, and a package that does not need it still builds', async () => {
   const shared = { 'guides/shared/csharp/Site.cs': '// guide:site\nShared();\n// guide:end\n', 'guides/shared/python/site.py': '# guide:site\nshared()\n# guide:end\n' };
