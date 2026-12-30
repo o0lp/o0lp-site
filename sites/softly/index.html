@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Softly | Soft assertions for .NET: MSTest, NUnit and xUnit</title>
-<meta name="description" content="Free soft assertions for C#, Python and TypeScript. A test runs every check, then fails once with a bug report that is ready to paste.">
+<meta name="description" content="Free soft assertions for C#, Python, TypeScript and Java. A test runs every check, then fails once with a bug report that is ready to paste.">
 <link rel="preload" href="/fonts/nunito-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/docs.css">
 <link rel="stylesheet" href="/style.css">
 <!-- shared:head -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Softly","description":"Soft assertions for .NET tests, with failures that are ready-to-paste bug reports.","url":"https://softly.o0lp.com/","codeRepository":"https://github.com/o0lp/softly","programmingLanguage":["C#","Python","TypeScript"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Softly","description":"Soft assertions for .NET tests, with failures that are ready-to-paste bug reports.","url":"https://softly.o0lp.com/","codeRepository":"https://github.com/o0lp/softly","programmingLanguage":["C#","Python","TypeScript","Java"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
@@ -32,7 +32,7 @@
 <a class="button" href="#install" data-testid="get-started-link">Install and use</a>
 </div>
 <p class="note">Also for <code>Softly.MSTest</code>, <code>Softly.XUnit</code> and <code>Softly.XUnit.V3</code>.</p>
-<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python and TypeScript</a>.</p>
+<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python, TypeScript and Java</a>.</p>
 <div class="runs" data-testid="comparison-picture">
 <section class="run" data-testid="usual-run">
 <h2>Usual assertions</h2>
@@ -235,7 +235,7 @@ Checked at `CartTests.cs:12`.
 
 <section class="band white" id="languages" data-testid="languages-section">
 <div class="in">
-<h2>Softly for Python and TypeScript</h2>
+<h2>Softly for Python, TypeScript and Java</h2>
 <p class="lead">The same checks, the same masking of secrets and the same bug report as in C#.</p>
 <div>
 <h3>Python</h3>
@@ -271,9 +271,39 @@ test("the first product is a lamp", async () =&gt; {
     verify(product.price, "price").isLessThan(50);
 });</code></pre>
 </div>
-<p class="lead together">The first product there is a backpack, so two of the three checks fail, and the test says both. The step-by-step guides show every example in <a href="/docs/check-api-response?lang=python" data-testid="python-guides-link">Python</a> or <a href="/docs/check-api-response?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> too.</p>
+<div>
+<h3>Java</h3>
+<pre tabindex="0"><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;com.o0lp&lt;/groupId&gt;
+  &lt;artifactId&gt;softly&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+<p>For JUnit and TestNG, with Java 17 or later. One line in the settings of JUnit <a href="https://github.com/o0lp/softly/tree/main/java#set-it-up" data-testid="java-setup-link">sets it up</a>, and TestNG needs nothing. This example reads JSON with Jackson. <a href="https://central.sonatype.com/artifact/com.o0lp/softly" data-testid="java-package-link">Softly on Maven Central</a></p>
+<pre tabindex="0"><code class="language-java">import static com.o0lp.softly.Softly.step;
+import static com.o0lp.softly.Softly.verify;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.net.URI;
+import org.junit.jupiter.api.Test;
+
+class LampTest {
+    @Test
+    void firstProductIsALamp() throws Exception {
+        step("Read product 1");
+        var address = URI.create("https://testersplayground.com/api/products/1");
+        var product = new ObjectMapper().readTree(address.toURL());
+
+        verify(product.has("id"), "it has an id").isTrue();
+        verify(product.get("name").asText()).isEqualTo("Desk lamp");
+        verify(product.get("price").asDouble(), "price").isLessThan(50);
+    }
+}</code></pre>
+</div>
+<p class="lead together">The first product there is a backpack, so two of the three checks fail, and the test says both. The step-by-step guides show every example in <a href="/docs/check-api-response?lang=python" data-testid="python-guides-link">Python</a>, <a href="/docs/check-api-response?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> or <a href="/docs/check-api-response?lang=java" data-testid="java-guides-link">Java</a> too.</p>
 </div>
 </section>
+
 
 
 

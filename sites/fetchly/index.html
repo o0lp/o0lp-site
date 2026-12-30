@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fetchly | HTTP requests for C# API tests</title>
-<meta name="description" content="Free API testing in C#, Python and TypeScript. Build an HTTP request, send it, and check the status, body, timing and headers. Error responses never throw.">
+<meta name="description" content="Free API testing in C#, Python, TypeScript and Java. Build an HTTP request, send it, and check the status, body, timing and headers. Error responses never throw.">
 <link rel="preload" href="/fonts/gabarito-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/docs.css">
 <link rel="stylesheet" href="/style.css">
 <!-- shared:head -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fetchly","description":"HTTP request and response helpers for .NET API tests.","url":"https://fetchly.o0lp.com/","codeRepository":"https://github.com/o0lp/fetchly","programmingLanguage":["C#","Python","TypeScript"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fetchly","description":"HTTP request and response helpers for .NET API tests.","url":"https://fetchly.o0lp.com/","codeRepository":"https://github.com/o0lp/fetchly","programmingLanguage":["C#","Python","TypeScript","Java"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
@@ -32,7 +32,7 @@
 <pre tabindex="0"><code class="language-shell">dotnet add package Fetchly</code></pre>
 <a class="button" href="#install" data-testid="get-started-link">Install and use</a>
 </div>
-<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python and TypeScript</a>.</p>
+<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python, TypeScript and Java</a>.</p>
 </div>
 <form class="throw" id="throw" data-testid="request-form">
 <h2>Try it</h2>
@@ -231,7 +231,7 @@ public sealed class ProductTests
 
 <section class="band" id="languages" data-testid="languages-section">
 <div class="in">
-<h2>Fetchly for Python and TypeScript</h2>
+<h2>Fetchly for Python, TypeScript and Java</h2>
 <p class="lead">The same rules and the same bug report as in C#.</p>
 <div>
 <h3>Python</h3>
@@ -264,9 +264,37 @@ test("a to-do is created", async () =&gt; {
     expect(response.json().status).toBe("todo");
 });</code></pre>
 </div>
-<p class="lead together">It runs as it is, against our practice site. The step-by-step guides show every example in <a href="/docs/create-and-delete?lang=python" data-testid="python-guides-link">Python</a> or <a href="/docs/create-and-delete?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> too.</p>
+<div>
+<h3>Java</h3>
+<pre tabindex="0"><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;com.o0lp&lt;/groupId&gt;
+  &lt;artifactId&gt;fetchly&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+<p>Needs Java 17 or later, and works with every test framework. It reads JSON with the library that your project has: Jackson or Gson. <a href="https://central.sonatype.com/artifact/com.o0lp/fetchly" data-testid="java-package-link">Fetchly on Maven Central</a></p>
+<pre tabindex="0"><code class="language-java">import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import com.o0lp.fetchly.Client;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+
+class TodoTest {
+    final Client api = new Client("https://testersplayground.com/api");
+
+    @Test
+    void aTodoIsCreated() {
+        var response = api.post("todos", it -&gt; it.json(Map.of("title", "Buy milk")));
+
+        assertEquals(201, response.status(), () -&gt; response.toBugReport("201 Created"));
+        assertEquals("todo", response.json(Map.class).get("status"));
+    }
+}</code></pre>
+</div>
+<p class="lead together">It runs as it is, against our practice site. The step-by-step guides show every example in <a href="/docs/create-and-delete?lang=python" data-testid="python-guides-link">Python</a>, <a href="/docs/create-and-delete?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> or <a href="/docs/create-and-delete?lang=java" data-testid="java-guides-link">Java</a> too.</p>
 </div>
 </section>
+
 
 
 
