@@ -64,11 +64,25 @@ async function readExamples(folder) {
 }
 
 /** Keeps the text for the languages that the package has. Without a choice, nothing needs a mark. */
-const forLanguages = (site, markdown) => markdown.replace(/^<!-- only:(\w+) -->\n([\s\S]*?)^<!-- end -->$/gm, (_, language, text) => {
-  if (!LANGUAGES[language]) throw new Error(`"only:${language}" is not one of ${Object.keys(LANGUAGES).join(', ')}.`);
-  if (!site.languages.includes(language)) return '';
-  return site.languages.length === 1 ? text : `<div data-language="${language}">\n\n${text}\n</div>\n`;
-});
+function forLanguages(site, markdown) {
+  const known = ids => ids.forEach(id => { if (!LANGUAGES[id]) throw new Error(`"only:${id}" is not one of ${Object.keys(LANGUAGES).join(', ')}.`); });
+  return markdown
+    // A part of the page: <!-- only:python,java --> … <!-- end -->
+    .replace(/^<!-- only:([\w,]+) -->\n([\s\S]*?)^<!-- end -->$/gm, (_, list, text) => {
+      known(list.split(','));
+      const ids = list.split(',').filter(id => site.languages.includes(id));
+      if (!ids.length) return '';
+      return site.languages.length === 1 ? text : `<div data-language="${ids.join(' ')}">\n\n${text}\n</div>\n`;
+    })
+    // A few words in a sentence, in the order of LANGUAGES: [[`WithQuery` // `query` // `query` // `query`]]
+    .replace(/\[\[(.*? \/\/ .*?)\]\](?!\])/g, (_, list) => {
+      const words = list.split(' // ');
+      const all = Object.keys(LANGUAGES);
+      if (words.length !== all.length) throw new Error(`"[[${list}]]" needs its words for ${all.join(', ')}.`);
+      const groups = Map.groupBy(site.languages, id => words[all.indexOf(id)]);
+      return groups.size === 1 ? [...groups.keys()][0] : [...groups].map(([text, ids]) => `<span data-language="${ids.join(' ')}">${text}</span>`).join('');
+    });
+}
 
 /** Reads a step-by-step guide and fills in its examples and outputs in each language of the package. */
 async function readGuide(site, folder, slug, examples, used) {
@@ -78,19 +92,23 @@ async function readGuide(site, folder, slug, examples, used) {
   if (site.languages.some(language => new RegExp(`^\`\`\`${language}\\b`, 'm').test(body.replace(/^<!-- only:[\s\S]*?^<!-- end -->$/gm, '')))) {
     throw new Error(`${folder}/${slug}.md has code in its text. Move it to the examples, where it is run, and where each language needs it.`);
   }
-  let markdown = forLanguages(site, body);
-  for (const [mark, kind, name] of markdown.matchAll(/^<!-- (example|output):([\w-]+) -->$/gm)) {
+  // An example in a part for some languages is needed in those only.
+  const marked = body.replace(/^<!-- only:([\w,]+) -->\n[\s\S]*?^<!-- end -->$/gm, (part, list) => part.replace(/^<!-- (example|output):([\w-]+) -->$/gm, `<!-- $1:$2 ${list} -->`));
+  let markdown = forLanguages(site, marked);
+  for (const [mark, kind, name, list] of markdown.matchAll(/^<!-- (example|output):([\w-]+)(?: ([\w,]+))? -->$/gm)) {
     const blocks = [];
-    for (const language of site.languages) {
+    for (const language of site.languages.filter(id => !list || list.split(',').includes(id))) {
       if (kind === 'example') {
         used.add(name);
         const code = examples.get(language).get(name);
         if (!code) throw new Error(`The guide "${slug}" of ${site.name} needs the example "${name}" in ${LANGUAGES[language]}.`);
-        blocks.push(`\`\`\`${language}\n${code}\n\`\`\``);
+        blocks.push(`\`\`\`${language}${list ? ' part' : ''}\n${code}\n\`\`\``);
       } else {
         const file = path.join(folder, 'output', language, `${name}.txt`);
         const output = await readFile(file, 'utf8').catch(() => { throw new Error(`The guide "${slug}" of ${site.name} needs ${file}. "npm run examples -- --update" writes it.`); });
-        blocks.push(`\`\`\`output-${language}\n${output.replaceAll('\r\n', '\n').trimEnd()}\n\`\`\``);
+        // A report is Markdown and can have blocks of code itself, so the fence around it has to be longer.
+        const fence = '`'.repeat(Math.max(3, ...[...output.matchAll(/`+/g)].map(([ticks]) => ticks.length + 1)));
+        blocks.push(`${fence}output-${language}${list ? ' part' : ''}\n${output.replaceAll('\r\n', '\n').trimEnd()}\n${fence}`);
       }
     }
     markdown = markdown.replace(mark, () => blocks.join('\n\n'));
@@ -103,13 +121,15 @@ async function readGuide(site, folder, slug, examples, used) {
 function groupLanguages(site, tokens) {
   const grouped = [];
   for (const token of tokens) {
-    const language = token.type === 'code' && token.lang?.replace('output-', '');
+    // "part" says that it stands in a part for some languages, so it needs no label.
+    const [tag, part] = token.type === 'code' ? (token.lang ?? '').split(' ') : [];
+    const language = tag?.replace('output-', '');
     if (!LANGUAGES[language]) { grouped.push(token); continue; }
     if (!site.languages.includes(language)) continue;
     const before = grouped.findLast(one => one.type !== 'space');
     const kind = token.lang.startsWith('output-') ? 'output' : 'code';
     if (before?.group && before.kind === kind && !before.group.some(one => one.language === language)) before.group.push({ language, text: token.text });
-    else grouped.push({ ...token, kind, group: [{ language, text: token.text }] });
+    else grouped.push({ ...token, kind, part, group: [{ language, text: token.text }] });
   }
   return grouped;
 }
@@ -140,8 +160,8 @@ function render(site, from, markdown) {
         if (depth === 2) headings.push({ id, html: html.replace(/<\/?a[^>]*>/g, '') });
         return `<h${depth} id="${id}">${html}</h${depth}>\n`;
       },
-      code({ text, lang, group, kind }) {
-        const choice = site.languages.length > 1;
+      code({ text, lang, group, kind, part }) {
+        const choice = site.languages.length > 1 && !part;
         // Code that exists in one language only says which one that is, because the reader may have chosen another.
         if (group) return group.map(one => `<pre tabindex="0"${kind === 'output' ? ' data-output' : ''}${group.length > 1 ? ` data-language="${one.language}"` : choice ? ` data-only="${LANGUAGES[one.language]}"` : ''}><code>${kind === 'output' ? escape(one.text) : highlight(one.text, one.language)}</code></pre>\n`).join('');
         return `<pre tabindex="0"><code>${highlight(text, lang)}</code></pre>\n`;
@@ -266,7 +286,7 @@ export default async function buildGuides(name, out, { root = here, settings = p
   await writeFile(path.join(out, 'docs/index.html'), page(site, {
     slug: 'index',
     title: `${site.name} guides`,
-    description: `All guides for ${site.name}, a free NuGet package for .NET tests: ${site.docs.slice(0, 3).map(d => d.nav).join(', ')} and more.`,
+    description: `All guides for ${site.name}, a free ${site.languages.length > 1 ? 'package for automated tests' : 'NuGet package for .NET tests'}: ${site.docs.slice(0, 3).map(d => d.nav).join(', ')} and more.`,
     body: site.menu.map(({ group, pages }) => `<h2>${escape(group)}</h2>\n<ul class="guide-list">\n${pages.map(d => `<li><a href="/docs/${d.slug}" data-testid="guide-${d.slug}">${escape(d.title)}</a><p>${escape(d.description)}</p></li>`).join('\n')}\n</ul>`).join('\n'),
     source: 'docs/index.md',
   }));

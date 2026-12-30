@@ -39,6 +39,6 @@ Comparing by content says nothing about identity. To check that two variables po
 
 ## Good to know
 
-- Objects are compared as JSON. A private field isn’t compared, and a name that you changed with a JSON attribute counts under its new name.
-- A field that is `null` counts as missing.
+- [[Objects are compared as JSON. A private field isn’t compared, and a name that you changed with a JSON attribute counts under its new name. // Dictionaries, dataclasses and other objects are compared by their fields. // Only the properties of the object itself count, and not its methods. // Records and other objects are compared by their fields, so they need no `equals`.]]
+- [[A field that is `null` counts as missing. // A field that is `None` isn’t the same as one that is missing. // A property that is `undefined` counts as missing. One that is `null` doesn’t. // A field that is `null` isn’t the same as one that is missing.]]
 - The order of a list matters. To ignore it, [check the list by itself](check-lists.md).

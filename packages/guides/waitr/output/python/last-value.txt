@@ -1,0 +1,19 @@
+# Timed out waiting for at least 5 cups in stock
+
+## Steps to reproduce
+
+Wait for at least 5 cups in stock, for at most 500 ms. Check every 200 ms.
+
+## Expected result
+
+The wait for at least 5 cups in stock succeeds within 500 ms.
+
+## Actual result
+
+The wait timed out after 500 ms, 3 attempts.
+
+**Last value:**
+
+```text
+3
+```

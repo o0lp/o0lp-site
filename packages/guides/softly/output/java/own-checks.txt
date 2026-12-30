@@ -1,0 +1,30 @@
+# PaymentTest.paysTheOrder: status of order 42 (expected "paid", but was "open") and 1 more
+
+- **Test:** `shop.PaymentTest.paysTheOrder`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `mvn test -Dtest=shop.PaymentTest#paysTheOrder`
+
+## Failure 1 of 2: status of order 42
+
+**Expected:** `"paid"`
+
+**Actual:** `"open"`
+
+Checked at `src/test/java/guides/OrderChecks.java:12`.
+
+## Failure 2 of 2: total of order 42
+
+**Expected:** `> 0`
+
+**Actual:** `0.0`
+
+Checked at `src/test/java/guides/OrderChecks.java:13`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, amd64
+- **Runtime:** Java 21.0.13
+- **Culture:** en-US, time zone UTC

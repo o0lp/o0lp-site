@@ -1,0 +1,24 @@
+# wait-for-change > finishes the report: the report is finished (expected true, but was false)
+
+- **Test:** `tests/wait-for-change.test.ts > finishes the report`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `npx vitest run tests/wait-for-change.test.ts -t "finishes the report"`
+
+## Expected result
+
+the report is finished: `true`
+
+## Actual result
+
+the report is finished: `false`
+
+Checked at `tests/wait-for-change.test.ts:7`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Node.js 22.24.0
+- **Culture:** en-US, time zone UTC

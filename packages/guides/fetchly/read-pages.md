@@ -13,12 +13,12 @@ Lists with pages often lose or repeat an item where one page ends and the next b
 
 <!-- example:read-pages -->
 
-The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. [[`Practice` // `practice.py` // `practice.ts` // `Practice`]] holds its address. Put the address of your own API there later:
 
 <!-- example:practice -->
 
 ## Good to know
 
-- `WithQuery` escapes the value. Pass it as you mean it, such as `a&b`.
-- The count only holds when nobody else adds data. Here, the header `X-Sandbox-Id` gives the test data of its own. With other APIs: Filter the list to the data of this test, or check that your own records are in it.
+- [[`WithQuery` // `query` // `query` // `query`]] escapes the value. Pass it as you mean it, such as `a&b`.
+- The count only holds when nobody else adds data. Here, the header `X-Sandbox-Id` gives the test data of its own. With other APIs, filter the list to the data of this test, or check that your own records are in it.
 - Try page 0, a page after the last one, and a page size of zero as well.

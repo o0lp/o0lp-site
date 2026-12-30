@@ -1,0 +1,24 @@
+# test_check_exceptions.test_refuses_a_count_of_zero: adding no tea (expected ValueError, but was no exception)
+
+- **Test:** `tests/test_check_exceptions.py::test_refuses_a_count_of_zero`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `pytest "tests/test_check_exceptions.py::test_refuses_a_count_of_zero"`
+
+## Expected result
+
+adding no tea: `ValueError`
+
+## Actual result
+
+adding no tea: `no exception`
+
+Checked at `tests/test_check_exceptions.py:7`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Python 3.13.18
+- **Culture:** en_US, time zone UTC

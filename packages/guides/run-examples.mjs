@@ -10,6 +10,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 // How to run the examples of a language, in their own folder. A new language adds its line here.
 const COMMANDS = {
   csharp: ['dotnet', ['test', '--nologo']],
+  python: ['python', ['-m', 'pytest', '-q']],
+  typescript: ['npm', ['test']],
+  java: ['mvn', ['-B', '-ntp', 'test']],
 };
 
 const wanted = process.argv.slice(2).filter(argument => !argument.startsWith('--'));
@@ -37,6 +40,7 @@ async function run({ name, language }) {
   const code = await new Promise((done, fail) => {
     const child = spawn(command, args, {
       cwd: path.join(here, name, 'examples', language),
+      shell: process.platform === 'win32', // npm and mvn are scripts there.
       env: { ...process.env, OUTPUT_DIRECTORY: output, UPDATE_OUTPUT: update ? '1' : '' },
     });
     child.stdout.on('data', part => { text += part; });

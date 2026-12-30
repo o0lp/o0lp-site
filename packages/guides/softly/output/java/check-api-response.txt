@@ -1,0 +1,30 @@
+# MissingProductTest.returnsTheProduct: product status (expected 200 to 299, but was 404 Not Found) and 1 more
+
+- **Test:** `shop.MissingProductTest.returnsTheProduct`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `mvn test -Dtest=shop.MissingProductTest#returnsTheProduct`
+
+## Failure 1 of 2: product status
+
+**Expected:** `200 to 299`
+
+**Actual:** `404 Not Found`
+
+Checked at `src/test/java/shop/MissingProductTest.java:18`.
+
+## Failure 2 of 2: product format
+
+**Expected:** `"application/json" at the start`
+
+**Actual:** `"application/problem+json"`
+
+Checked at `src/test/java/shop/MissingProductTest.java:20`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, amd64
+- **Runtime:** Java 21.0.13
+- **Culture:** en-US, time zone UTC

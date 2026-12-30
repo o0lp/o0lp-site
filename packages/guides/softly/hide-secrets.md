@@ -10,16 +10,16 @@ The values of names such as `password`, `token`, `api_key` and `client_secret` a
 
 ## Hide something of your own
 
-1. Make a base class for your tests.
-2. Set `Redact` in its options to a method that takes a text and returns it without the secret.
+1. [[Make a base class for your tests. // Open `conftest.py`, which pytest reads before the tests. // Make a setup file, and name it in the configuration of your test runner. // Make a base class for your tests.]]
+2. Set [[`Redact` in its options // `redact` // `redact` // `redact`]] to a function that takes a text and returns it without the secret.
 
 <!-- example:hide-secrets -->
 
-3. Inherit that class. The tests stay as they were.
+[[Inherit that class. The tests stay as they were. // The tests stay as they were. // The tests stay as they were. // Inherit that class. The tests stay as they were.]]
 
 <!-- example:use-hidden-secrets -->
 
-Here, two checks failed. The customer number is hidden by the method above, and the password by Softly:
+Here, two checks failed. The customer number is hidden by the function above, and the password by Softly:
 
 <!-- output:hide-secrets -->
 
@@ -29,6 +29,6 @@ Write one test that fails on purpose with a made-up secret, look at the report, 
 
 ## What is not hidden
 
-- Text that you write yourself with `Logging.Info` or the test framework.
-- Files that you attach, such as screenshots.
+- Text that you write yourself with [[`Logging.Info` // `print` // `console.log` // `System.out`]] or the test framework.
+- Files that you save, such as screenshots.
 - The names of tests, which are in every report.
