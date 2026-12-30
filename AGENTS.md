@@ -10,7 +10,7 @@ This public repository holds o0lp.com, the sites on its subdomains, bidcarver.co
 - Never link to a private repository.
 - Say only what is true of a project today. Check its repository before you describe it.
 - When a project changes, its site changes too. Follow [docs/keeping-in-step.md](docs/keeping-in-step.md), and keep its table complete.
-- Keep analytics and ads in `shared/site.js`. Europe must be asked first, and automated browsers must never be counted or see ads. `tests/privacy.spec.js` checks both.
+- Keep analytics, recordings and ads in `shared/site.js`. Europe must be asked first, and automated browsers must never be counted or see ads. `tests/privacy.spec.js` checks both.
 - Ads must never annoy visitors or block what a page says. They go at the edges, never in the middle of a page, and only guides and articles may show a full-screen one now and then. Follow [Where ads may be](docs/google.md#where-ads-may-be).
 - An account is always optional, no page asks for one, the top right [says who is signed in](docs/accounts.md#the-top-right-says-who-is-signed-in), and it never holds anything about food, body or training. Read [docs/accounts.md](docs/accounts.md) before you change `server/` or `account.js` of TDEE Fit.
 - Set `"ads": false` for a site without real content. AdSense doesn't allow ads on it.

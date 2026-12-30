@@ -3,6 +3,7 @@
 // data-ads="later" loads nothing of Google's ads, nor its question in Europe, until the page calls o0lpAd().
 // <aside data-ad-slot="1234567890" data-ad-size="300x250" hidden></aside> is a place for an ad. See docs/google.md.
 // data-full-screen-ads="true" lets a page show Google's full-screen ads. Without it, none of its links can open one.
+// data-clarity="the project's id" also records how visitors use the page, with Microsoft Clarity and never in Europe. See docs/google.md.
 // data-ignore="one two" leaves those query parameters out of the address that Analytics gets.
 (() => {
   const ANALYTICS_ID = '__ANALYTICS_ID__';
@@ -57,6 +58,20 @@
     address.hash = '';
     gtag('config', ANALYTICS_ID, { page_location: address.href, cookie_domain: domain, allow_google_signals: false });
     load(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`);
+  }
+
+  // Microsoft Clarity records where visitors tap, scroll and leave. Europe is left out, so nobody has to be asked there.
+  const clarity = /^[a-z0-9]{6,20}$/.test(script.dataset.clarity ?? '') && !askFirst;
+
+  function loadClarity() {
+    // Clarity keeps the whole address, so it waits until the page has taken out what is private.
+    const names = (script.dataset.ignore ?? '').split(' ').filter(Boolean);
+    const parameters = new URLSearchParams(location.search);
+    if (document.readyState !== 'complete' || location.hash || names.some((name) => parameters.has(name))) { setTimeout(loadClarity, 500); return; }
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    // Without cookies, and nothing for Microsoft's ads: learn.microsoft.com/clarity/setup-and-installation/clarity-consent-api-v2 (2026-12-30).
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    load(`https://www.clarity.ms/tag/${script.dataset.clarity}`);
   }
 
   // Google shows a full-screen ad when somebody follows a link, unless the link has this attribute: support.google.com/adsense/answer/17016693 (2026-12-29).
@@ -141,13 +156,15 @@
     }
 
     if (!googleAsks && !refused && (choice === 'granted' || !askFirst)) {
-      if (choice === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+      // Clarity follows this call too, and would then set cookies. Outside Europe it changes nothing for Google.
+      if (choice === 'granted' && !clarity) gtag('consent', 'update', { analytics_storage: 'granted' });
       loadAnalytics();
+      if (clarity) loadClarity();
     }
   }
 
   function forgetAnalytics() {
-    for (const name of document.cookie.split('; ').map((cookie) => cookie.split('=')[0]).filter((name) => /^_ga/.test(name))) {
+    for (const name of document.cookie.split('; ').map((cookie) => cookie.split('=')[0]).filter((name) => /^(_ga|_clck$|_clsk$)/.test(name))) {
       document.cookie = `${name}=; path=/; max-age=0`;
       document.cookie = `${name}=; path=/; max-age=0; domain=${domain}`;
     }
@@ -166,7 +183,7 @@
     box.dataset.testid = 'privacy-message';
     box.setAttribute('aria-label', 'Privacy choices');
     const text = document.createElement('p');
-    text.textContent = 'May this site use Google Analytics cookies to count visits? It works the same either way. ';
+    text.textContent = `May this site use Google Analytics cookies to count visits${clarity ? ', and Microsoft Clarity to record how pages are used' : ''}? It works the same either way. `;
     const more = document.createElement('a');
     more.href = 'https://o0lp.com/privacy';
     more.textContent = 'Privacy policy';
