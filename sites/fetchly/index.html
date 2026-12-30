@@ -27,7 +27,7 @@
 <div class="in hero-in">
 <div>
 <h1>Throw a request. Get everything back.</h1>
-<p>Fetchly sends HTTP requests from your C# API tests and brings back the status, body, headers and timing. A 404 or a 500 is a result to check, not an exception.</p>
+<p>Fetchly sends HTTP requests from your C# API tests and brings back the status, body, headers and timing. A 404 or a 500 is a result to check, not an exception, and a failed call becomes a bug report that you can paste.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Fetchly</code></pre>
 <a class="button" href="#install" data-testid="get-started-link">Install and use</a>
@@ -96,6 +96,62 @@ using var response = await request.ExecuteAsync();</code></pre></div>
 <dt>IsSuccessStatusCode</dt><dd id="success">true</dd>
 <dt>Then EnsureSuccess()</dt><dd id="ensure">returns the response</dd>
 </dl></div>
+</div>
+</section>
+
+<section class="band navy" id="bug-reports" data-testid="bug-report-section">
+<div class="in split">
+<div>
+<h2>A failed call is a finished bug report</h2>
+<p class="lead">One line writes what was sent, what was expected, what came back, and a curl command that repeats it. Paste it into Jira, Azure Boards or a GitHub issue. There is nothing to edit.</p>
+<pre tabindex="0"><code class="language-csharp">using var response = await request.ExecuteAsync();
+if (response.HttpStatusCode != HttpStatusCode.Created)
+{
+    Assert.Fail(response.ToBugReport("201 Created"));
+}</code></pre>
+<ul class="ticks">
+<li><b>Anybody can repeat it.</b> The curl command needs no test project. Only put your own token back in.</li>
+<li><b>Secrets stay out.</b> Tokens, cookies, API keys and passwords are blanked out by name, in headers, addresses and bodies.</li>
+<li><b>Nothing by itself.</b> A report is written only when your test asks for it.</li>
+</ul>
+<p><a href="/docs/bug-reports" data-testid="bug-reports-link">How bug reports work, and what is not blanked out</a></p>
+</div>
+<pre data-output data-copy tabindex="0"><code># POST https://shop.test/orders: 500 Internal Server Error
+
+## Steps to reproduce
+
+Send this request:
+
+```shell
+curl 'https://shop.test/orders' \
+  -H 'Authorization: [REDACTED]' \
+  -H 'Content-Type: application/json; charset=utf-8' \
+  --data-raw '{"item":"chair","quantity":2}'
+```
+
+## Expected result
+
+201 Created
+
+## Actual result
+
+500 Internal Server Error
+
+```text
+&gt; POST https://shop.test/orders
+&gt; Authorization: [REDACTED]
+&gt; Content-Type: application/json; charset=utf-8
+
+{"item":"chair","quantity":2}
+
+&lt; 500 Internal Server Error, after 84 ms
+&lt; Content-Type: application/json; charset=utf-8
+&lt; Content-Length: 20
+
+{"error":"no stock"}
+```
+
+- **Sent:** 2026-12-30 14:03:11 UTC</code></pre>
 </div>
 </section>
 
@@ -199,20 +255,6 @@ string? sent = result.Response.SentBody;</code></pre>
 </div>
 </section>
 
-<section class="band navy" data-testid="diagnostics-section">
-<div class="in split">
-<div>
-<h2>A failure report without the tokens</h2>
-<p class="lead"><code>ToDiagnosticString()</code> sums up the exchange for your test log. Sensitive headers and query values are blanked out by name, and bodies stay out unless you ask for them.</p>
-<p><a href="/docs/responses" data-testid="responses-link">What is and is not blanked out</a></p>
-</div>
-<pre data-output tabindex="0"><code>POST https://example.test/login?code=[REDACTED] returned 401 Unauthorized in 12 ms
-&gt; Authorization: [REDACTED]
-&gt; Content-Type: application/json; charset=utf-8
-&lt; WWW-Authenticate: [REDACTED]</code></pre>
-</div>
-</section>
-
 <section class="band" data-testid="guides-section">
 <div class="in split">
 <div>
@@ -221,6 +263,7 @@ string? sent = result.Response.SentBody;</code></pre>
 <li><a href="/docs/getting-started" data-testid="guide-getting-started">Getting started</a></li>
 <li><a href="/docs/requests" data-testid="guide-requests">Building requests</a></li>
 <li><a href="/docs/responses" data-testid="guide-responses">Responses and errors</a></li>
+<li><a href="/docs/bug-reports" data-testid="guide-bug-reports">Bug reports</a></li>
 <li><a href="/docs/clients" data-testid="guide-clients">HttpClient and parallel tests</a></li>
 <li><a href="/docs/recipes" data-testid="guide-recipes">Recipes: logins, uploads, polling</a></li>
 </ul>

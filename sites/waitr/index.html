@@ -27,7 +27,7 @@
 <div class="hero-in">
 <div class="hero-text">
 <h1>Your test waits exactly as long as it has to</h1>
-<p>Waitr polls until a condition is true, then carries on at once. If the time runs out, it tells you what it was waiting for. No Thread.Sleep.</p>
+<p>Waitr polls until a condition is true, then carries on at once. If the time runs out, you get a bug report that says what it was waiting for and what it saw last. No Thread.Sleep.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Waitr</code></pre>
 <a href="#install" data-testid="get-started-link">Install and use</a>
@@ -46,6 +46,56 @@
 </svg>
 </div>
 <div class="floor"></div>
+</section>
+
+<section class="band dark" id="bug-reports" data-testid="bug-report-section">
+<div class="in">
+<h2>A timeout is a finished bug report</h2>
+<p class="lead">It says what the test waited for, how long, how often it checked, and what it saw last. Paste it into Jira, Azure Boards or a GitHub issue. There is nothing to edit.</p>
+<div class="pair">
+<pre tabindex="0"><code class="language-csharp">using Waitr;
+using Waitr.Diagnostics;
+
+var waiter = new Waiter(
+    TimeSpan.FromSeconds(30),
+    TimeSpan.FromMilliseconds(200))
+{
+    Description = "order 42 to ship",
+};
+try
+{
+    await waiter.UntilValueAsync(
+        token =&gt; orders.GetAsync(42, token),
+        order =&gt; order.Status == "Shipped");
+}
+catch (TimeoutException exception)
+{
+    var report = WaitReport.From(exception);
+    Console.WriteLine(report?.ToBugReport());
+    throw;
+}</code></pre>
+<pre data-output data-copy tabindex="0"><code># Timed out waiting for order 42 to ship
+
+## Steps to reproduce
+
+Wait for order 42 to ship, for at most 30 s. Check every 200 ms.
+
+## Expected result
+
+The wait for order 42 to ship succeeds within 30 s.
+
+## Actual result
+
+The wait timed out after 30 s, 148 attempts.
+
+**Last value:**
+
+```text
+Order { Status = Packed, Number = 42 }
+```</code></pre>
+</div>
+<p>The exception itself stays one line, “Timed out after 00:00:30 waiting for order 42 to ship (attempts: 148).” The last value is shown as it is, so don’t wait for one that holds a secret. <a href="/docs/bug-reports" data-testid="bug-reports-link">How bug reports work</a></p>
+</div>
 </section>
 
 <section class="band" id="install" data-testid="install-section">
@@ -126,23 +176,6 @@ public sealed class ExportTests
 </div>
 </section>
 
-<section class="band dark" data-testid="waiter-section">
-<div class="in">
-<h2>A timeout that says what went wrong</h2>
-<p class="lead">Describe what you are waiting for, and choose which errors are normal while it starts. Everything else fails the test straight away.</p>
-<pre tabindex="0"><code class="language-csharp">using Waitr;
-
-var waiter = new Waiter(TimeSpan.FromSeconds(30), TimeSpan.FromMilliseconds(200))
-{
-    Description = &quot;order 42 to ship&quot;,
-    IgnoreException = error =&gt; error is HttpRequestException,
-};
-await waiter.UntilAsync(token =&gt; orders.IsShippedAsync(42, token), cancellationToken);</code></pre>
-<p>When the order never ships, the test log shows:</p>
-<pre data-output tabindex="0"><code>TimeoutException: Timed out after 00:00:30 waiting for order 42 to ship (attempts: 148).</code></pre>
-</div>
-</section>
-
 <section class="band" data-testid="browser-section">
 <div class="in">
 <h2>For Selenium and Playwright too</h2>
@@ -182,6 +215,7 @@ await PlaywrightWait.ForPageReadyAsync(
 <ul class="menu">
 <li><a href="/docs/getting-started" data-testid="guide-getting-started">Getting started</a><p>Install a package and replace your first Thread.Sleep.</p></li>
 <li><a href="/docs/polling" data-testid="guide-polling">Polling</a><p>Conditions, async values, timeouts and cancellation, and what happens at the edges.</p></li>
+<li><a href="/docs/bug-reports" data-testid="guide-bug-reports">Bug reports</a><p>Turn a timeout into text for your bug tracker, with the last value it saw.</p></li>
 <li><a href="/docs/browser-waits" data-testid="guide-browser-waits">Browser waits</a><p>Selenium and Playwright, with the limits of each helper.</p></li>
 <li><a href="/docs/compatibility" data-testid="guide-compatibility">Compatibility</a><p>Supported .NET versions, and what Waitr promises not to break.</p></li>
 </ul>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Softly | Soft assertions for .NET: MSTest, NUnit and xUnit</title>
-<meta name="description" content="Free soft assertion library for C#. A test runs every check, then fails once with the full list of what went wrong. For MSTest, NUnit and xUnit.">
+<meta name="description" content="Free soft assertion library for C#. A test runs every check, then fails once with a bug report that is ready to paste. For MSTest, NUnit and xUnit.">
 <link rel="preload" href="/fonts/nunito-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/docs.css">
 <link rel="stylesheet" href="/style.css">
 <!-- shared:head -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Softly","description":"Soft assertions for .NET test automation.","url":"https://softly.o0lp.com/","codeRepository":"https://github.com/o0lp/softly","programmingLanguage":"C#","runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Softly","description":"Soft assertions for .NET tests, with failures that are ready-to-paste bug reports.","url":"https://softly.o0lp.com/","codeRepository":"https://github.com/o0lp/softly","programmingLanguage":"C#","runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
@@ -26,7 +26,7 @@
 <section class="hero" data-testid="hero">
 <div class="in">
 <h1>See everything that broke, not just the first thing</h1>
-<p>Softly gives your .NET tests soft assertions. A failed check is written down and the test carries on, then it fails once at the end with the whole list.</p>
+<p>Softly gives your .NET tests soft assertions. A failed check is written down and the test carries on, then it fails once at the end with the whole list, as a bug report that you can paste.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Softly.NUnit</code></pre>
 <a class="button" href="#install" data-testid="get-started-link">Install and use</a>
@@ -59,19 +59,23 @@
 </div>
 </section>
 
-<section class="band white" data-testid="example-section">
-<div class="in split">
+<section class="band white" id="bug-reports" data-testid="bug-report-section">
+<div class="in">
+<h2>A failed test is a finished bug report</h2>
+<p class="lead">Copy it from the output of your pipeline and paste it into Jira, Azure Boards or a GitHub issue. There is nothing to edit.</p>
+<div class="split report">
 <div>
-<h2>Write checks the way you say them</h2>
-<p>Each check is a method on the value itself. Leave out the message and Softly uses your own code as the label.</p>
 <pre tabindex="0"><code class="language-csharp">using Softly.Extensions;
 using Softly.NUnit;
+
+namespace Shop.Tests;
 
 public sealed class OrderTests : SoftlyNUnitTest
 {
     [Test]
     public async Task OrderIsComplete()
     {
+        Logging.Step("Order two chairs and a table");
         var response = await api.GetOrder(42);
 
         response.StatusCode.IsOk();
@@ -79,24 +83,49 @@ public sealed class OrderTests : SoftlyNUnitTest
         response.Order.Items.HasCount(3, "line items");
     }
 }</code></pre>
+<ul class="points">
+<li><b>Somebody else can repeat it.</b> Your steps, and the command that runs this one test.</li>
+<li><b>It says where and when.</b> The build, branch, commit and system are added for you on GitHub Actions, Azure Pipelines, GitLab and Jenkins.</li>
+<li><b>Secrets stay out.</b> Passwords, tokens, cookies and API keys are masked by name.</li>
+<li><b>One click on GitHub.</b> Put the reports in the job summary, and each one gets a copy button.</li>
+</ul>
+<p><a href="/docs/bug-reports" data-testid="bug-reports-link">How bug reports work</a></p>
 </div>
-<div>
-<h2>Read one clear report</h2>
-<p>You get what was expected, what came back, and the line that asked. Paste it straight into a bug report.</p>
-<pre data-output tabindex="0"><code>2 soft assertion(s) failed.
+<pre data-output data-copy tabindex="0"><code># OrderTests.OrderIsComplete: order total (expected 10, but was 12) and 1 more
 
-[FAIL]
-Assertion #1: Equals
-Expected: OK
-Actual: InternalServerError
-Location: /src/OrderTests.cs:line 11
-Message: response.StatusCode
-[FAIL]
-Assertion #3: HasCount
-Expected: 3
-Actual: 2
-Location: /src/OrderTests.cs:line 13
-Message: line items</code></pre>
+- **Test:** `Shop.Tests.OrderTests.OrderIsComplete`
+- **Failed:** 2026-12-30 14:03:11 UTC
+
+## Steps to reproduce
+
+1. Order two chairs and a table
+2. To do all of this automatically, run the test: `dotnet test --filter "FullyQualifiedName=Shop.Tests.OrderTests.OrderIsComplete"`
+
+## Failure 1 of 2: order total
+
+**Expected:** `10`
+
+**Actual:** `12`
+
+Checked at [`tests/OrderTests.cs:15`](https://github.com/acme/shop/blob/0123456/tests/OrderTests.cs#L15).
+
+## Failure 2 of 2: line items
+
+**Expected:** `3`
+
+**Actual:** `2`
+
+Checked at [`tests/OrderTests.cs:16`](https://github.com/acme/shop/blob/0123456/tests/OrderTests.cs#L16).
+
+## Environment
+
+- **Repository:** acme/shop
+- **Branch:** main
+- **Commit:** 0123456
+- **Build:** https://github.com/acme/shop/actions/runs/42 (GitHub Actions)
+- **System:** Ubuntu 24.04.5 LTS, X64
+- **Runtime:** .NET 10.0.16
+- **Culture:** en-US, time zone Etc/UTC</code></pre>
 </div>
 </div>
 </section>
@@ -145,18 +174,41 @@ public sealed class CartTests : SoftlyNUnitTest
 <pre tabindex="0"><code class="language-shell">dotnet test</code></pre>
 <p>The test fails once, and names both problems:</p>
 <pre data-output tabindex="0"><code>2 soft assertion(s) failed.
-[FAIL]
-Assertion #1: Equals
-Expected: 10
-Actual: 12
-Location: CartTests.cs:line 11
-Message: cart total
-[FAIL]
-Assertion #2: HasCount
-Expected: 3
-Actual: 2
-Location: CartTests.cs:line 12
-Message: items in the cart</code></pre>
+
+===== BUG REPORT: copy everything below this line =====
+
+# CartTests.CartIsRight: cart total (expected 10, but was 12) and 1 more
+
+- **Test:** `CartTests.CartIsRight`
+- **Failed:** 2026-12-30 14:03:11 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `dotnet test --filter "FullyQualifiedName=CartTests.CartIsRight"`
+
+## Failure 1 of 2: cart total
+
+**Expected:** `10`
+
+**Actual:** `12`
+
+Checked at `CartTests.cs:11`.
+
+## Failure 2 of 2: items in the cart
+
+**Expected:** `3`
+
+**Actual:** `2`
+
+Checked at `CartTests.cs:12`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, X64
+- **Runtime:** .NET 10.0.16
+- **Culture:** en-US, time zone Etc/UTC
+
+===== END OF BUG REPORT =====</code></pre>
 </li>
 </ol>
 <h3>With another test framework</h3>
@@ -177,7 +229,7 @@ Message: items in the cart</code></pre>
 <h2>Soft on the test, strict on the result</h2>
 <ul class="pillows">
 <li><h3>Nothing slips through</h3><p>With the base class for your test framework, a failed check always fails the test. You never have to remember to call “assert all”.</p></li>
-<li><h3>Secrets stay secret</h3><p>Values named password, token, api_key and the like are masked in logs, and so are Authorization headers.</p></li>
+<li><h3>Secrets stay secret</h3><p>Values named password, token, api_key and the like are masked in logs and reports, and so are Authorization headers and cookies.</p></li>
 <li><h3>Evidence attached</h3><p>Take a screenshot when a check fails. The MSTest and NUnit packages attach it to the test result.</p></li>
 <li><h3>Checks for real tests</h3><p>JSON that ignores volatile fields, HTTP status codes, collections, exceptions, and waiting until something becomes true.</p></li>
 </ul>
@@ -208,6 +260,7 @@ Message: items in the cart</code></pre>
 <li><a href="/docs/getting-started" data-testid="guide-getting-started">Getting started</a></li>
 <li><a href="/docs/assertions" data-testid="guide-assertions">All assertions</a></li>
 <li><a href="/docs/framework-adapters" data-testid="guide-framework-adapters">MSTest, NUnit and xUnit</a></li>
+<li><a href="/docs/bug-reports" data-testid="guide-bug-reports">Bug reports</a></li>
 <li><a href="/docs/logging" data-testid="guide-logging">Logs and reports</a></li>
 <li><a href="/docs/migration" data-testid="guide-migration">Moving from other libraries</a></li>
 <li><a href="/docs/troubleshooting" data-testid="guide-troubleshooting">Troubleshooting</a></li>

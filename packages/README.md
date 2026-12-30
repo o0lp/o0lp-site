@@ -9,4 +9,6 @@ After a release:
 3. Check that the home page in `sites/<name>/index.html` is still true. Run the example in its "Install and use" section with the new version. The build fills in `{{version}}` there from `ref`.
 4. Run `npm run build`, which fails on a broken link.
 
+Every code block gets a Copy button, except an output (`<pre data-output>`). Add `data-copy` to an output that visitors should be able to copy.
+
 `guides.mjs` writes the pages. `docs.css` has their layout, and each site's `style.css` sets the colors and type.

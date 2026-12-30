@@ -91,3 +91,5 @@ p.together { margin-top: 2.5rem; }
 .steps h3 { font-size: 1.6rem; margin-bottom: .5rem; }
 .steps details { margin-bottom: 1.2rem; }
 @media (max-width: 40rem) { .steps > li { padding: 3.6rem 0 2rem; } .steps > li:not(:last-child)::after { display: none; } }
+.navy pre { --code-key: #0b5fa5; --code-text: #a03d00; --code-note: #4d6076; --code-name: #142f55; }
+.navy .ticks + p { margin-top: .6rem; }
