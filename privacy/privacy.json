@@ -1,0 +1,157 @@
+{
+  "policy": "https://o0lp.com/privacy",
+  "read": {
+    "database": [
+      "../server/*.js"
+    ],
+    "stores": [
+      "../sites/*/site.json"
+    ],
+    "code": [
+      "../server/*.js",
+      "../shared/**/*.{js,html,css}",
+      "../sites/*/**/*.{js,html,css}"
+    ],
+    "libraries": [
+      "../package.json"
+    ]
+  },
+  "stores": {
+    "DB": "The optional accounts of TDEE Fit: all tables",
+    "MESSAGES": "The contact form, to stop spam: the IP address and a fingerprint of the message, for about a day",
+    "EMAIL": "Brings the contact form to the owner’s mailbox. Nothing is kept here."
+  },
+  "tables": {
+    "player": {
+      "why": "The account",
+      "gone": "with the account",
+      "policy": "I store a code made from the number of your Google or Apple account, which of the two you used, and when you made the account.",
+      "columns": {
+        "id": "A random number of our own",
+        "made": "When the account was made"
+      }
+    },
+    "save": {
+      "why": "Points, themes and badges that come along to another device",
+      "gone": "with the account",
+      "policy": "I also store your points, unlocked themes and activities, badges with the day you earned each, and the badges that you chose to show.",
+      "columns": {
+        "player": "The number of our own for the account",
+        "version": "Counts up, so that two devices don’t write over each other",
+        "text": "Points, themes and badges. Never a place, a purchase, or anything about food, body or training. The page and the app decide what goes in, and their tests check it."
+      }
+    },
+    "login": {
+      "why": "Which sign-in opens which account",
+      "gone": "with the account",
+      "policy": "I store a code made from the number of your Google or Apple account, which of the two you used, and when you made the account.",
+      "columns": {
+        "id": "A hash of the number that Google or Apple gives the person. Not the number itself.",
+        "player": "The number of our own for the account"
+      }
+    },
+    "session": {
+      "why": "Who is signed in on which device",
+      "gone": "with the account, when somebody signs out, or 180 days after the last use",
+      "policy": "keeps you signed in for 180 days",
+      "columns": {
+        "id": "A hash of the key on the device, so a copy of the table signs nobody in",
+        "player": "The number of our own for the account",
+        "until": "When it ends"
+      }
+    },
+    "ticket": {
+      "why": "Takes a sign-in from the browser to the app",
+      "gone": "with the account, or when it is used. It works for 2 minutes.",
+      "policy": "I store a code made from the number of your Google or Apple account, which of the two you used, and when you made the account.",
+      "columns": {
+        "id": "A hash of a random number",
+        "login": "The hash from login",
+        "challenge": "Proof that the same app asks",
+        "until": "When it ends"
+      }
+    },
+    "apple": {
+      "why": "Apple wants a sign-in to end there when the account is deleted (5.1.1(v))",
+      "gone": "with the account",
+      "policy": "For Apple, I also keep a key that only serves to end the sign-in there when you delete the account.",
+      "columns": {
+        "login": "The hash from login",
+        "token": "The key of Apple that ends the sign-in. It opens nothing else that we use.",
+        "client": "Whether it was the website or the app"
+      }
+    },
+    "way": {
+      "why": "Shows people which ways they added",
+      "gone": "with the account",
+      "policy": "I store a code made from the number of your Google or Apple account, which of the two you used, and when you made the account.",
+      "columns": {
+        "login": "The hash from login",
+        "name": {
+          "what": "“google” or “apple”",
+          "allowed": "It is the name of the company, not of the person"
+        }
+      }
+    }
+  },
+  "hosts": {
+    "accounts.google.com": {
+      "why": "The page of Google for signing in",
+      "gets": "That somebody signs in here. Only after a tap.",
+      "policy": "If you sign in with Google or Apple"
+    },
+    "oauth2.googleapis.com": {
+      "why": "Trades the code of a sign-in for the number of the account",
+      "gets": "The code that Google made",
+      "policy": "If you sign in with Google or Apple"
+    },
+    "appleid.apple.com": {
+      "why": "Signing in with Apple, and ending it",
+      "gets": "That somebody signs in here, and that they end it. Only after a tap.",
+      "policy": "If you sign in with Google or Apple"
+    },
+    "tdeefit.com": {
+      "why": "The server of TDEE Fit, for the optional account",
+      "gets": "What the tables hold",
+      "policy": "I don’t receive them, unless you sign in to an account."
+    },
+    "o0lp.com": {
+      "why": "The contact form",
+      "gets": "What somebody writes, with their email address if they enter one",
+      "policy": "The contact form sends me your message, the project it is about, and your email address if you enter one."
+    },
+    "www.googletagmanager.com": {
+      "why": "Google Analytics, after the rules for each country",
+      "gets": "The page, the page before, a rough location, and the type of browser and device",
+      "policy": "Google receives the address of the page, the page you came from, your rough location, and your type of browser and device."
+    },
+    "pagead2.googlesyndication.com": {
+      "why": "Google AdSense, after the rules for each country",
+      "gets": "The IP address, cookies and the page",
+      "policy": "Google and other ad companies use cookies to choose ads based on your visits to this and other websites"
+    },
+    "www.youtube-nocookie.com": {
+      "why": "Trailers, after somebody presses play",
+      "gets": "The IP address and what is played",
+      "policy": "it comes from YouTube in its privacy-enhanced mode, and only after you press play"
+    },
+    "api.github.com": {
+      "why": "A timer starts the checks of the live sites",
+      "gets": "nothing"
+    }
+  },
+  "named": [
+    "example.test",
+    "github.com"
+  ],
+  "libraries": {
+    "highlight.js": {
+      "why": "Colors code while the sites are built",
+      "gets": "nothing"
+    },
+    "marked": {
+      "why": "Makes pages from Markdown while the sites are built",
+      "gets": "nothing"
+    }
+  }
+}
