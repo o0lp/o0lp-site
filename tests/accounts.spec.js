@@ -2,6 +2,9 @@
 import { createHash } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { standIn } from '../scripts/local-accounts.mjs';
+import { accounts } from '../server/accounts.js';
+import { hash } from '../server/sign-in.js';
 
 const address = 'http://tdee-fit.localhost:4173';
 const IN = 'You’re signed in. Your badges now follow you.';
@@ -217,6 +220,32 @@ test('badges earned on another page follow too', async ({ browser }) => {
   const sent = page.waitForRequest((request) => request.method() === 'PUT');
   await page.clock.fastForward('01:05');
   expect(Object.keys(JSON.parse((await sent).postData()).earned)).toContain('web-read-1');
+});
+
+test('a clock that was ahead once does not stop the saving', async ({ browser }) => {
+  const page = await device(browser, { earned: { 'web-pi': '2026-12-21' }, shown: [] });
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await page.evaluate(() => {
+    const mine = JSON.parse(localStorage.getItem('tdee-account'));
+    localStorage.setItem('tdee-account', JSON.stringify({ ...mine, at: Date.now() + 10 * 864e5, mark: 'something older' }));
+  });
+  const asked = page.waitForRequest((request) => request.url().endsWith('/api/save'), { timeout: 5000 });
+  await page.reload();
+  await expect(page.getByTestId('sign-out')).toBeVisible();
+  await page.clock.fastForward('01:05');
+  await asked;
+});
+
+// A device asks for what is saved all the time, and only once who it is. Without this, everybody had to sign in again after half a year.
+test('a session goes on for whoever keeps coming back', async () => {
+  const { env } = standIn('https://tdeefit.com'), token = 'a'.repeat(43);
+  const ask = (path) => accounts(new Request(`https://tdeefit.com/api/${path}`, { headers: { authorization: `Bearer ${token}` } }), env);
+  expect((await ask('save')).status).toBe(401);
+  await env.DB.prepare('INSERT INTO player VALUES(?,?)').bind('me', 1).run();
+  await env.DB.prepare('INSERT INTO session VALUES(?,?,?)').bind(await hash(token), 'me', Date.now() + 5 * 864e5).run();
+  expect((await ask('save')).status).toBe(200);
+  expect(await env.DB.prepare('SELECT until FROM session').first('until')).toBeGreaterThan(Date.now() + 170 * 864e5);
 });
 
 for (const theme of ['pear', 'ocean', 'midnight']) test(`the account is readable in ${theme}`, async ({ browser }) => {
