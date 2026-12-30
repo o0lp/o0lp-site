@@ -9,6 +9,9 @@ test.use({ ...iphone, browserName: 'webkit', launchOptions: {} });
 const demos = {
   'fetchly-studio': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
   'bidcarver': [['tour'], ['takeoff'], ['sources'], ['revisions']],
+  'softly': [['tour']],
+  'fetchly': [['tour']],
+  'waitr': [['tour']],
 };
 
 for (const [site, films] of Object.entries(demos)) {

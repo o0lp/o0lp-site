@@ -48,4 +48,5 @@ A change to an example, a guide or a package is a change in every language that 
 2. Run `npm run guides`, which copies the reference again. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 3. Run `npm run examples -- --update`. The examples use the new version by themselves. Read the outputs that changed, and the guides about what is new.
 4. Check that the home page in `sites/<name>/index.html` is still true. Run the example in its "Install and use" section with the new version. The build fills in `{{version}}` there from `ref`.
-5. Run `npm run build`, which fails on a broken link.
+5. If the release changes what a test prints, [film the demo again](../docs/demo-videos.md#film-the-packages).
+6. Run `npm run build`, which fails on a broken link.

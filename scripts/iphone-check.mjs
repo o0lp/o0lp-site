@@ -6,6 +6,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const demos = {
   'fetchly-studio': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
   'bidcarver': [['tour'], ['takeoff'], ['sources'], ['revisions']],
+  'softly': [['tour']],
+  'fetchly': [['tour']],
+  'waitr': [['tour']],
 };
 const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
 const driver = spawn('safaridriver', ['-p', '4755'], { stdio: 'inherit' });

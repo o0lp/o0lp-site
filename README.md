@@ -26,7 +26,7 @@ npm run deploy:check    # checks the Cloudflare configuration without deploying
 - [Guides of the package sites](packages/README.md)
 - [Deployment and domains](docs/deployment.md)
 - [Downloads of the desktop apps](docs/downloads.md)
-- [Demo videos of the desktop apps](docs/demo-videos.md)
+- [Demo videos of the apps and packages](docs/demo-videos.md)
 - [The optional accounts of TDEE Fit](docs/accounts.md)
 - [Costs and limits](docs/costs.md)
 - [Google Analytics, AdSense and Search Console](docs/google.md)

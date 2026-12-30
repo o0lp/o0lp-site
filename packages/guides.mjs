@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Marked } from 'marked';
 import hljs from 'highlight.js/lib/common';
+import { fillDemos } from '../scripts/demo.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const packages = JSON.parse(await readFile(path.join(here, 'packages.json'), 'utf8'));
@@ -270,6 +271,6 @@ export default async function buildGuides(name, out, { root = here, settings = p
 
   for (const asset of ['docs.css', 'copy.js', 'language.js']) await cp(path.join(here, asset), path.join(out, asset));
   const home = path.join(out, 'index.html');
-  await writeFile(home, (await readFile(home, 'utf8')).replaceAll('{{version}}', site.ref.slice(1)).replace(/(<code class="language-(\w+)">)([\s\S]*?)<\/code>/g,
+  await writeFile(home, (await fillDemos(await readFile(home, 'utf8'), out)).replaceAll('{{version}}', site.ref.slice(1)).replace(/(<code class="language-(\w+)">)([\s\S]*?)<\/code>/g,
     (_, open, language, code) => `${open}${highlight(unescape(code), language)}</code>`));
 }
