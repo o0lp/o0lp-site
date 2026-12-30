@@ -5,7 +5,7 @@
   "fullScreenAds": ["/help", "/app-help", "/how-tdee-is-calculated", "/activity-multipliers", "/tdee-chart", "/nutrition", "/references"],
   "themeColor": "#181a2a",
   "legal": "tdee-calculator",
-  "accounts": false,
+  "accounts": true,
   "worker": {
     "vars": { "APP_SCHEME": "tdeefit", "ACCOUNT_PAGE": "/badges", "GOOGLE_CLIENT_ID": "1031071189170-p2rib3uchshl9aqj6bunhtrifjtpjnfa.apps.googleusercontent.com", "APPLE_TEAM": "BZ3JB7LX2Q", "APPLE_KEY_ID": "NBWLLLAJ77", "APPLE_SERVICE": "com.o0lp.tdee.web", "APPLE_APP": "com.o0lp.tdee" },
     "d1_databases": [{ "binding": "DB", "database_name": "tdee-fit", "database_id": "1a7175bc-fb02-4c5f-a27e-7a24996272ba" }],
