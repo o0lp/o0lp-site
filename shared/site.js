@@ -40,7 +40,8 @@
     if (failed) element.addEventListener('error', failed);
     element.async = true;
     element.src = src;
-    if (src.includes('adsbygoogle')) element.crossOrigin = 'anonymous';
+    // Asked for this way, Microsoft's answer can't leave its CLID cookie behind (seen 2026-12-30).
+    if (/adsbygoogle|clarity\.ms/.test(src)) element.crossOrigin = 'anonymous';
     document.head.append(element);
   };
 

@@ -9,7 +9,7 @@ async function visit(page, { ads = false, robot = false, signal = false, later =
   const google = [];
   await page.context().route(/^https:/, async (route) => {
     const url = new URL(route.request().url());
-    if (url.hostname !== host) { google.push(url.hostname + url.pathname); if (blocked) return route.abort(); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
+    if (url.hostname !== host) { google.push(url.hostname + url.pathname); if (blocked) return route.abort(); return route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: '' }); }
     const response = await route.fetch({ url: `http://localhost:4173${url.pathname}`, headers: { ...route.request().headers(), host: `${folder}.localhost:4173` } });
     if ((later || clarity || place) && url.pathname === '/') {
       const html = (await response.text()).replace('</body>', `${place}</body>`).replace(/data-ads="\w+"/, (ads) => `${ads}${clarity ? ` data-clarity="${clarity}" data-ignore="friend"` : ''}`);
@@ -108,6 +108,8 @@ test.describe('Microsoft Clarity', () => {
     const asked = await visit(page, { clarity: 'abcde12345' });
     await expect.poll(() => [...asked].sort()).toEqual([CLARITY, ANALYTICS].sort());
     expect(await calls(page)).toEqual([['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }]]);
+    // Without this, the answer sets a cookie for clarity.ms.
+    await expect(page.locator('script[src*="clarity.ms"]')).toHaveAttribute('crossorigin', 'anonymous');
     await page.context().unrouteAll();
     expect(await visit(page, { clarity: 'not an id' })).toEqual([ANALYTICS]);
   });

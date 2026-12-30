@@ -67,7 +67,7 @@ No page of this repository has a place yet, so with Auto ads off, no ads show he
 `data-clarity="the project's id"` on `shared/site.js` switches it on for a page. The id is in the project's address and isn't a secret. `shared/site.js` then takes care of this:
 
 - It never loads in Europe, so nobody is asked about it there, and not for automated browsers, after a no, or with Global Privacy Control. Elsewhere, the question behind **Privacy choices** names it.
-- It is told to use [no cookies and to share nothing with Microsoft's ads](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2). Clarity also follows what Google's script is told, so on these pages the answer isn't passed on to Google a second time.
+- It is told to use [no cookies and to share nothing with Microsoft's ads](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2). Clarity also follows what Google's script is told, so on these pages the answer isn't passed on to Google a second time. Its script is loaded without credentials, because the answer to it tries to set a cookie of its own.
 - It waits until the address has no `#` part and none of the parameters in `data-ignore`, because it keeps the whole address.
 
 A page that gets it needs more:
