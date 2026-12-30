@@ -36,6 +36,6 @@ public sealed class SecretTests : CustomerTests
         using var scope = TestLogs.BeginScope(assertionOptions: AssertionLogOptions);
         "Welcome back, C-123456".StartsWithText("Hello", "greeting");
         """{ "user": "ann", "password": "hunter2" }""".ContainsText("\"user\": \"bob\"", "login that was sent");
-        Output.Is("hide-secrets", Assert.Throws<SoftlyException>(scope.Log.ThrowIfFailed)!.Message);
+        Output.Is("hide-secrets", Output.Failures(scope.Log));
     }
 }

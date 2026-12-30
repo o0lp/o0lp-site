@@ -19,6 +19,8 @@ A failed check names the positions that differ:
 
 <!-- output:check-lists -->
 
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+
 ## Check something about every item
 
 1. Check that the list isn’t empty. “Every item” is also true of an empty list, so a broken search would pass.

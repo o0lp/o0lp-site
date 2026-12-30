@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using Softly.Exceptions;
 using Softly.Logging;
 
 /// <summary>Compares what a test prints with the text that the guide shows. UPDATE_OUTPUT=1 writes that text instead.</summary>
@@ -8,22 +9,35 @@ public static class Output
     /// <summary>Runs an example whose checks fail on purpose, as SoftlyNUnitTest would, and compares the report.</summary>
     public static async Task OfFailingTestAsync(string name, Func<Task> test)
     {
-        Exception? failure = null;
+        string? report = null;
         using (var scope = TestLogs.BeginScope())
         {
             try
             {
                 await test();
-                scope.Log.ThrowIfFailed();
             }
-            catch (Exception exception)
+            catch (SoftlyException)
             {
-                failure = exception;
+                // A check that stops the test. Its failure is in the log, as the others are.
+            }
+
+            if (scope.Log.FailCount > 0)
+            {
+                report = Failures(scope.Log);
             }
         }
 
-        Assert.That(failure, NUnit.Framework.Is.Not.Null, $"The example for {name} should fail.");
-        Is(name, failure!.Message);
+        Assert.That(report, NUnit.Framework.Is.Not.Null, $"The example for {name} should fail.");
+        Is(name, report!);
+    }
+
+    /// <summary>The title and the failures of the bug report. The guides leave out its steps and environment, which are the same in each.</summary>
+    public static string Failures(BaseLog log)
+    {
+        var report = BugReport.Create(log, new BugReportInfo { TestName = $"Shop.Tests.{TestContext.CurrentContext.Test.ClassName}.Example" }).ReplaceLineEndings("\n");
+        report = Regex.Replace(report, @"\n- \*\*Test:\*\*.*?(?=\n## )", "\n", RegexOptions.Singleline);
+        report = Regex.Replace(report, @"\n## (Steps to reproduce|Environment)\n.*?(?=\n## |\z)", "", RegexOptions.Singleline);
+        return Regex.Replace(report, @"\n{3,}", "\n\n");
     }
 
     public static Task OfFailingTestAsync(string name, Action test) => OfFailingTestAsync(name, () =>
@@ -53,6 +67,7 @@ public static class Output
         // Of the headers in an answer, only those of the site itself. The network in front of it adds more, and the guide says that they are left out.
         text = Regex.Replace(text, @"^< (?!(?:Date|Cache-Control|X-Sandbox-Id|Content-Type|Content-Length):)[\w-]+: .*\n", "", RegexOptions.Multiline | RegexOptions.IgnoreCase);
         text = Regex.Replace(text, @"Location: \S*?([\w.]+\.cs)", "Location: /tests/$1");
+        text = Regex.Replace(text, @"Checked at \S*?([\w.]+\.cs):(\d+)\S*\.", "Checked at `tests/$1:$2`.");
         text = Regex.Replace(text, @"in \d+ ms", "in 12 ms");
         text = Regex.Replace(text, "(< Date: ).+", "$1Wed, 30 Dec 2026 09:00:00 GMT");
         text = Regex.Replace(text, @"after \d+ attempt\(s\) in [\d:.]+", "after 3 attempt(s) in 00:00:00.2012313");

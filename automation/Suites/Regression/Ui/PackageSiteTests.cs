@@ -89,6 +89,18 @@ public sealed class PackageSiteTests : BrowserTest
         }
     }
 
+    [TestCase("softly", "# OrderTests.OrderIsComplete: order total (expected 10, but was 12) and 1 more")]
+    [TestCase("fetchly", "# POST https://shop.test/orders: 500 Internal Server Error")]
+    [TestCase("waitr", "# Timed out waiting for order 42 to ship")]
+    public async Task The_home_page_shows_a_bug_report_and_leads_to_its_guide(string name, string title)
+    {
+        var site = Site.Named(name);
+        await OpenAsync(site);
+        await Expect(Get("bug-report-section").Locator("pre[data-output]")).ToContainTextAsync(title);
+        await Get("bug-reports-link").ClickAsync();
+        await Expect(Page).ToHaveURLAsync($"{site.Address}/docs/bug-reports");
+    }
+
     [TestCase("a/b", "200", "https://example.test/users/a%2Fb/orders", "OK", "true", "returns the response")]
     [TestCase("42", "201", "https://example.test/users/42/orders", "Created", "true", "returns the response")]
     [TestCase("Ada & Bo", "404", "https://example.test/users/Ada%20%26%20Bo/orders", "NotFound", "false", "throws HttpRequestException")]

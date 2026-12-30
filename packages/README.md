@@ -9,6 +9,8 @@ The sites of Softly, Fetchly and Waitr have a home page of their own in `sites/<
 
 `packages.json` has the version, the languages and the menu of each package. `guides.mjs` writes the pages. `docs.css` has their layout, and each site's `style.css` sets the colors and type.
 
+Every code block gets a Copy button, except an output (`<pre data-output>`). Add `data-copy` to an output that visitors should be able to copy.
+
 ## Write a step-by-step guide
 
 1. Write `packages/guides/<name>/<guide>.md`, with a title and a description at the top as in the others. Use short steps, and end with what often goes wrong. The file name becomes its address, `/docs/<guide>`, so never rename or remove one.

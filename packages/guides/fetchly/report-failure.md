@@ -18,6 +18,8 @@ For a product that doesn’t exist, you get this text. The token is hidden. Some
 
 <!-- output:report-failure -->
 
+To get a whole bug report with a curl command that repeats the request, use `ToBugReport`. See [Bug reports](/docs/bug-reports).
+
 ## Stop with a short message
 
 `EnsureSuccess` is for steps that only prepare the test. When one fails, the test ends with one line:

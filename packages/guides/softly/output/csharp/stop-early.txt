@@ -1,8 +1,11 @@
-1 soft assertion(s) failed.
+# StopEarlyTests.Example: order 7 (expected non-null value, but was <null>)
 
-[FAIL]
-Assertion #1: IsNotNull
-Expected: non-null value
-Actual: <null>
-Location: /tests/StopEarlyTests.cs:line 44
-Message: order 7
+## Expected result
+
+order 7: `non-null value`
+
+## Actual result
+
+order 7: `<null>`
+
+Checked at `tests/StopEarlyTests.cs:44`.
