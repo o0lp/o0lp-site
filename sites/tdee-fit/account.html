@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in or see your account | TDEE Fit</title>
+    <meta name="description" content="Sign in to TDEE Fit with Apple or Google, so that your badges follow you between your devices and the app. It is optional: the calculator works without it.">
+    <meta name="robots" content="noindex">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head ads=off -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Fit</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+      <a href="/app" data-testid="nav-app">App</a>
+      <a href="/help" data-testid="nav-help">Help</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>Your account</h1>
+      <section class="account" id="account" tabindex="-1" aria-label="Your account" data-testid="account">
+        <div data-testid="account-out"><p class="lead">Sign in if you want your badges to follow you to your other devices and the app. You never need an account to use this site.</p></div>
+        <div data-testid="account-in" hidden><p data-testid="account-ways"></p><p data-testid="account-second">A second way in, in case you lose the first:</p></div>
+        <p class="actions sign-ins"><button type="button" disabled data-testid="sign-in-apple">Continue with Apple</button><button type="button" disabled data-testid="sign-in-google">Continue with Google</button></p>
+        <p class="actions" data-testid="account-end" hidden><button type="button" data-testid="sign-out">Sign out</button><button type="button" data-testid="delete-account">Delete account</button></p>
+        <p role="status" class="hint" data-testid="account-told"></p>
+        <p class="fine">I keep a number that stands for you, never your name or email address. What you type in the calculator is never sent. <a href="/help#account" data-testid="account-help">How the account works</a></p>
+      </section>
+    </div>
+    <dialog class="themes badges-sure" aria-labelledby="account-sure-title" data-testid="account-sure">
+      <h2 id="account-sure-title">Delete your account?</h2>
+      <p>This deletes the account and everything in it, right away and for good. You are signed out on all devices. The badges in this browser stay, and so does everything in the app.</p>
+      <p class="actions"><button type="button" data-testid="account-sure-yes">Delete account</button><button type="button" data-testid="account-sure-no" autofocus>Keep it</button></p>
+    </dialog></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/help" data-testid="help-link">Step-by-step help</a> · <a href="/about" data-testid="about-link">How this site is made and checked</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

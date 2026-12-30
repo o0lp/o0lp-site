@@ -186,7 +186,9 @@ main:has(.hero) .band{display:none}
 }
 .words{max-width:44em}.words dt{font-weight:850;margin-top:18px;scroll-margin-top:16px}.words dd{margin:2px 0 0}.words .fine{margin:0;display:block}
 /* The account. Apple and Google say how their buttons have to look, so these two don't follow the theme. */
-.account h2:focus{outline:none}
+.account:focus{outline:none}
+.top a.sign-in{padding:0 16px;border:2.5px solid;font-weight:800}
+.signed-in,[data-signed-in] .signed-out{display:none}[data-signed-in] .signed-in{display:inline}
 .article .sign-ins{display:grid;gap:10px;max-width:340px}
 .sign-ins button,.article .sign-ins button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:4px 16px;border:1px solid #747775;border-radius:10px;background:#fff;color:#1f1f1f;font:600 19px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
 .sign-ins [data-testid=sign-in-apple]{background:#000;color:#fff;border-color:#8a8a8a}

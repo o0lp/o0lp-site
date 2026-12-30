@@ -55,7 +55,8 @@ async function answer(request, env, url, app) {
     await db.batch([db.prepare('DELETE FROM save WHERE player=?').bind(me.player), ...rest, db.prepare('DELETE FROM player WHERE id=?').bind(me.player)]);
     return json({ ok: true }, 200, app ? {} : signedOut);
   }
-  if (at === 'GET save') return json(await db.prepare('SELECT version,text FROM save WHERE player=?').bind(me.player).first() ?? { version: 0, text: null });
+  // Every device asks this again and again, so here is where a session goes on.
+  if (at === 'GET save') return json(await db.prepare('SELECT version,text FROM save WHERE player=?').bind(me.player).first() ?? { version: 0, text: null }, 200, await me.renew());
   if (at === 'PUT save') {
     const version = Number(url.searchParams.get('version') ?? NaN), text = await request.text();
     if (!Number.isSafeInteger(version) || version < 0 || !text) return no(400, 'Send a version and the saved text');
