@@ -9,6 +9,14 @@ const PER_HOUR = 3;
 const PER_DAY = 5;
 const EVERYONE_PER_DAY = 100;
 
+// What mass mailings for services have in common. Each message still arrives: this only decides whether its subject says "Possible ad".
+const SELLS = /\bSEO\b|search engine (?:optimi[sz]ation|ranking)|(?:answer|generative) engine optimi[sz]ation|\bback-?links?\b|\bguest post|\blink building\b|domain authority|(?:first|top|1st) page (?:of|on) google|\brank(?:ing)?s? (?:\w+ ){0,4}(?:on|in) google|(?:more|increase|boost|drive|generate) (?:\w+ ){0,3}(?:traffic|leads|sales)\b|digital marketing|social media marketing|web(?:site)? (?:re)?(?:design|development) (?:services?|company|agency|team)|(?:re)?design(?:ing)? your (?:web)?site/i;
+const OFFERS = /\bwe (?:can )?(?:help|offer|provide|specialis?e|specialize|build|deliver)\b|\bI (?:can )?(?:offer|provide|help (?:businesses|companies|brands|website owners))\b|\b(?:we|I) (?:can|could|will|would (?:like|love) to) (?:\w+ ){0,2}(?:help|improve|boost|increase|redesign|rank|get) (?:\w+ )?you|\bour (?:agency|services|packages|experts|team of)\b|\bat (?:an? )?(?:affordable|low|reasonable) (?:price|cost|rate)/i;
+const APPROACHES = /\b(?:going through|came across|visit(?:ed|ing)|looking at|found|review(?:ed|ing)|check(?:ed|ing) out) your (?:web)?site\b|\b(?:provide|share|send|give)(?: \w+)? your (?:\w+,? ){0,3}(?:name|phone|contact|number|email|whats ?app)|\b(?:schedule|book|hop on|quick|free) (?:\w+ ){0,2}(?:call|audit|consultation|quote|proposal|analysis)\b|https?:\/\/|\bwww\./i;
+// Whoever may want to buy a project is never marked, also under another kind of message.
+const BUYS = /\b(?:buy|buying|purchas(?:e|ing)|acquir(?:e|ing)|sell|selling)\b[^.!?\n]{0,60}\b(?:apps?|softwares?|projects?|products?|packages?|games?|sites?|websites?|domains?|business|company|licen[sc]es?|it|bidcarver|fetchly|softly|waitr|tdee|many skies|sportscardle|playground)\b|\bacquisition\b|\bfor sale\b|\b(?:make|made|submit|send) (?:you )?an offer\b|\boffer (?:to buy|for)\b/i;
+const possibleAd = (kind, message) => kind !== KINDS.buy && !BUYS.test(message) && [SELLS, OFFERS, APPROACHES].every((sign) => sign.test(message));
+
 const reply = (status, body, headers = {}) => Response.json(body, { status, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers } });
 const refuse = (status, error, headers) => reply(status, { error }, headers);
 const line = (value, length) => typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, length) : '';
@@ -87,12 +95,13 @@ async function contact(request, env) {
   const { refused } = await ask({ visitor, id, text: await fingerprint(message) });
   if (refused) return refuse(429, refused);
 
+  const ad = possibleAd(kind, message);
   try {
     await env.EMAIL.send({
       from: 'contact@o0lp.com',
       to: env.CONTACT_EMAIL,
       ...(email && { replyTo: email }),
-      subject: `[${about}] ${kind}: ${line(message, 60)}`,
+      subject: `${ad ? '[Possible ad] ' : ''}[${about}] ${kind}: ${line(message, 60)}`,
       text: `${message}\n\n--\nAbout: ${about}\nKind: ${kind}\nReply to: ${email || 'no address given'}\nSent with the form at https://o0lp.com/contact`,
     });
   } catch (error) {

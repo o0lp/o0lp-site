@@ -1,8 +1,11 @@
-1 soft assertion(s) failed.
+# WaitTests.Example: the report is finished
 
-[FAIL]
-Assertion #1: Eventually
-Expected: condition true within 00:00:00.2000000
-Actual: not satisfied after 3 attempt(s) in 00:00:00.2012313
-Location: /tests/WaitTests.cs:line 34
-Message: the report is finished
+## Expected result
+
+the report is finished: `condition true within 00:00:00.2000000`
+
+## Actual result
+
+the report is finished: `not satisfied after 3 attempt(s) in 00:00:00.2012313`
+
+Checked at `tests/WaitTests.cs:34`.

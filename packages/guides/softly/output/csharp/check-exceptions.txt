@@ -1,8 +1,11 @@
-1 soft assertion(s) failed.
+# ExceptionTests.Example: adding no tea (expected ArgumentException, but was <no exception>)
 
-[FAIL]
-Assertion #1: Throws
-Expected: ArgumentException
-Actual: <no exception>
-Location: /tests/ExceptionTests.cs:line 49
-Message: adding no tea
+## Expected result
+
+adding no tea: `ArgumentException`
+
+## Actual result
+
+adding no tea: `<no exception>`
+
+Checked at `tests/ExceptionTests.cs:49`.

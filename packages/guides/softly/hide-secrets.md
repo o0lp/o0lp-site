@@ -23,6 +23,8 @@ Here, two checks failed. The customer number is hidden by the method above, and 
 
 <!-- output:hide-secrets -->
 
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+
 ## Check that it works
 
 Write one test that fails on purpose with a made-up secret, look at the report, and delete the test.

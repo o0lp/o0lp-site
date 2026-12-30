@@ -1,9 +1,10 @@
-1 soft assertion(s) failed.
+# CompareTests.Example: saved order
 
-[FAIL]
-Assertion #1: Structural equality
-Ignored members: none
-Expected:
+## Expected result
+
+saved order:
+
+```text
 {
   "Id": 108,
   "Status": "paid",
@@ -14,7 +15,13 @@ Expected:
     "cup"
   ]
 }
-Actual:
+```
+
+## Actual result
+
+saved order:
+
+```text
 {
   "Id": 108,
   "Status": "open",
@@ -27,5 +34,6 @@ Actual:
 }
 Differences:
 $.Status: expected "paid", actual "open"
-Location: /tests/CompareTests.cs:line 58
-Message: saved order
+```
+
+Checked at `tests/CompareTests.cs:58`.

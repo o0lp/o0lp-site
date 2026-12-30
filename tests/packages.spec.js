@@ -36,3 +36,24 @@ for (const [site, name] of [['softly', 'Softly.NUnit'], ['fetchly', 'Fetchly'], 
     await expect(section.getByText(new RegExp(`<PackageReference Include="${name}" Version="\\d+\\.\\d+\\.\\d+" />`))).toBeVisible();
   });
 }
+
+for (const [site, title] of [
+  ['softly', '# OrderTests.OrderIsComplete: order total (expected 10, but was 12) and 1 more'],
+  ['fetchly', '# POST https://shop.test/orders: 500 Internal Server Error'],
+  ['waitr', '# Timed out waiting for order 42 to ship'],
+]) {
+  test(`${site} shows a bug report high on the page, and links to its guide`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(`http://${site}.localhost:4173/`);
+    const section = page.getByTestId('bug-report-section');
+    await expect(section.locator('pre[data-output]')).toContainText(title);
+    await section.getByTestId('copy-code').last().click();
+    // The clipboard of Windows ends each line with \r\n.
+    expect((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r\n', '\n')).toBe((await section.locator('pre[data-output]').textContent()).trim());
+    const top = async id => (await page.getByTestId(id).boundingBox()).y;
+    expect(await top('bug-report-section')).toBeLessThan(await top('install-section'));
+    await section.getByTestId('bug-reports-link').click();
+    await expect(page).toHaveURL(`http://${site}.localhost:4173/docs/bug-reports`);
+    await expect(page.locator('h1')).toBeVisible();
+  });
+}
