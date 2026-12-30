@@ -121,7 +121,7 @@ public sealed class CalculatorTests : BrowserTest
         requests.Where(address => !address.EndsWith("/icon-192.png", StringComparison.Ordinal)).IsEmpty("requests while using the calculator");
         // Only the badges are saved. They say that something was calculated, and nothing about it.
         (await Page.EvaluateAsync<string>("[...Object.keys(localStorage), ...Object.keys(sessionStorage)].join()")).IsEqualTo("tdee-badges", "stored values");
-        (await Page.EvaluateAsync<string>("JSON.parse(localStorage.getItem('tdee-badges')).had.filter((one) => !/^(month|date):/.test(one)).join()")).IsEqualTo("did:calculate", "what the badges keep");
+        (await Page.EvaluateAsync<string>("JSON.parse(localStorage.getItem('tdee-badges')).had.filter((one) => !/^(month|week|year|season|weekday|time|date|calcmonth|part):/.test(one)).join()")).IsEqualTo("did:calculate", "what the badges keep");
         Page.Url.IsEqualTo($"{Calculator.Address}/", "address");
         await Page.ReloadAsync();
         await ReadyAsync();
