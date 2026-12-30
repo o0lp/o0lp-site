@@ -1,0 +1,8 @@
+1 soft assertion(s) failed.
+
+[FAIL]
+Assertion #1: IsNotNull
+Expected: non-null value
+Actual: <null>
+Location: /tests/StopEarlyTests.cs:line 44
+Message: order 7
