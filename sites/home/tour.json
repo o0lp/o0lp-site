@@ -1,0 +1,35 @@
+{
+  "title": "New here?",
+  "line": "See what o0lp.com has in {steps} short steps.",
+  "look": {
+    "paper": "#fff",
+    "ink": "var(--ink)",
+    "line": "#8a8a94",
+    "accent": "var(--ink)",
+    "on": "#fff",
+    "radius": "8px",
+    "font": "'Familjen Grotesk',system-ui,sans-serif"
+  },
+  "steps": [
+    {
+      "at": "[data-testid=testing]",
+      "title": "Tools for testers",
+      "text": "A practice site, and packages that make tests easier to write."
+    },
+    {
+      "at": "[data-testid=apps]",
+      "title": "Apps",
+      "text": "Weather, calories, API testing and building estimates."
+    },
+    {
+      "at": "[data-testid=games]",
+      "title": "Games",
+      "text": "A daily sports trivia game, and one that is still a secret."
+    },
+    {
+      "at": "[data-testid=nav-contact]",
+      "title": "Say hello",
+      "text": "Ideas, questions and problems all go through one form."
+    }
+  ]
+}
