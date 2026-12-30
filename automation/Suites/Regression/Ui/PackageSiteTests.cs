@@ -30,6 +30,28 @@ public sealed class PackageSiteTests : BrowserTest
         await UnfoldAsync("other-ways", $"<PackageReference Include=\"{package}\" Version=\"{version}\" />");
     }
 
+    [TestCase("softly")]
+    [TestCase("fetchly")]
+    [TestCase("waitr")]
+    public async Task The_dropdown_has_the_languages_of_the_package(string package)
+    {
+        using var packages = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(Site.Repository, "packages", "packages.json")));
+        var settings = packages.RootElement.GetProperty(package);
+        var languages = settings.GetProperty("languages").EnumerateArray().Select(language => language.GetString()!).ToList();
+        await OpenAsync(Site.Named(package), "/docs/getting-started");
+        if (languages.Count == 1)
+        {
+            await Expect(Get("language-select")).ToHaveCountAsync(0);
+            return;
+        }
+
+        foreach (var language in languages)
+        {
+            await Get("language-select").SelectOptionAsync(language);
+            await Expect(Page.Locator($"main pre[data-language=\"{language}\"]").First).ToBeVisibleAsync();
+        }
+    }
+
     [TestCase("softly", "question-what", "A check that records its failure")]
     [TestCase("softly", "question-stop", "hard assertion")]
     [TestCase("softly", "question-versions", ".NET 8, 9, 10 and 11")]

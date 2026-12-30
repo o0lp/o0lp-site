@@ -16,6 +16,8 @@ for (const pre of document.querySelectorAll('pre:not([data-output]), pre[data-co
     }
     setTimeout(() => { button.textContent = 'Copy'; }, 2000);
   });
+  // The box is what a language shows or hides, so that no button stays behind.
+  if (pre.dataset.language) box.dataset.language = pre.dataset.language;
   pre.replaceWith(box);
   box.append(pre, button);
 }

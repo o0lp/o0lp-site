@@ -52,6 +52,29 @@
         "title": "API map",
         "description": "The public types of the Softly NuGet package, grouped by task, with links to their source code."
       }
+    ],
+    "languages": ["csharp"],
+    "menu": [
+      {
+        "group": "Start",
+        "pages": ["getting-started", "framework-adapters"]
+      },
+      {
+        "group": "Write checks",
+        "pages": ["check-api-response", "compare-objects", "check-lists", "check-exceptions", "wait-for-change", "stop-early"]
+      },
+      {
+        "group": "Read the results",
+        "pages": ["bug-reports", "keep-evidence", "hide-secrets", "logging", "troubleshooting"]
+      },
+      {
+        "group": "For a whole project",
+        "pages": ["share-defaults", "own-checks", "migration"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["assertions", "api-reference"]
+      }
     ]
   },
   "fetchly": {
@@ -101,6 +124,25 @@
         "title": "API map",
         "description": "The public types of the Fetchly NuGet package, grouped by task, with links to their source code."
       }
+    ],
+    "languages": ["csharp"],
+    "menu": [
+      {
+        "group": "Start",
+        "pages": ["getting-started"]
+      },
+      {
+        "group": "Test an API",
+        "pages": ["create-and-delete", "sign-in", "check-errors", "send-files", "read-pages", "limit-time"]
+      },
+      {
+        "group": "For a whole project",
+        "pages": ["run-in-parallel", "stub-server", "report-failure", "bug-reports"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["requests", "responses", "clients", "recipes", "api-reference"]
+      }
     ]
   },
   "waitr": {
@@ -143,6 +185,25 @@
         "nav": "API map",
         "title": "API map",
         "description": "The public methods of the Waitr, Waitr.Selenium and Waitr.Playwright NuGet packages, with links to their source code."
+      }
+    ],
+    "languages": ["csharp"],
+    "menu": [
+      {
+        "group": "Start",
+        "pages": ["getting-started", "replace-sleep"]
+      },
+      {
+        "group": "Wait for something",
+        "pages": ["wait-for-api", "ignore-errors", "selenium", "playwright"]
+      },
+      {
+        "group": "When it takes too long",
+        "pages": ["clear-message", "bug-reports", "cancel", "share-settings"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["polling", "browser-waits", "compatibility", "api-reference"]
       }
     ]
   }
