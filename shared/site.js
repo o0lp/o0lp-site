@@ -172,7 +172,9 @@
     box.dataset.testid = 'privacy-message';
     box.setAttribute('aria-label', 'Privacy choices');
     const text = document.createElement('p');
-    text.textContent = 'May this site use Google Analytics cookies to count visits? It works the same either way. ';
+    // Outside Europe this answer is also about ads. In Europe, Google asks about those itself.
+    const both = (ads || adsLater) && !askFirst;
+    text.textContent = `May this site use Google Analytics cookies to count visits${both ? ', and may Google choose ads by what you visited before' : ''}? It works the same either way. `;
     const more = document.createElement('a');
     more.href = 'https://o0lp.com/privacy';
     more.textContent = 'Privacy policy';

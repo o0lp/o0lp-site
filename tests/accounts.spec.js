@@ -386,6 +386,27 @@ test('deleting an account empties every table of it', async () => {
   expect(db.prepare('SELECT count(*) n FROM login').get().n).toBe(1);
 });
 
+// Nobody could delete what such a sign-in leaves, because it has no account. The policy says that it goes.
+test('a sign-in to the app that nobody finishes leaves nothing', async () => {
+  const { env } = standIn('https://tdeefit.com'), db = env.DB.db, day = 864e5;
+  const post = (body) => accounts(new Request('https://tdeefit.com/api/app/ticket', { method: 'POST', body: JSON.stringify(body) }), env);
+  await accounts(new Request('https://tdeefit.com/api/me'), env);
+  const left = () => ['way', 'apple', 'ticket'].flatMap((table) => db.prepare(`SELECT * FROM ${table}`).all().map((row) => `${table} ${row.login}`)).sort();
+  const add = async (login, until) => {
+    db.prepare('INSERT INTO way VALUES(?,?)').run(login, 'apple');
+    db.prepare("INSERT INTO apple VALUES(?,'key','app')").run(login);
+    db.prepare('INSERT INTO ticket VALUES(?,?,?,?)').run(await hash(login), login, 'proof', until);
+  };
+  await add('late', 1);
+  expect((await post({ ticket: 'late', proof: 'x' })).status).toBe(401);
+  expect(left()).toEqual([]);
+  // Somebody who has an account keeps what belongs to it.
+  await add('mine', Date.now() + day);
+  db.prepare("INSERT INTO login VALUES('mine','me')").run();
+  expect((await post({ ticket: 'mine', proof: 'wrong' })).status).toBe(401);
+  expect(left()).toEqual(['apple mine', 'way mine']);
+});
+
 for (const theme of ['pear', 'ocean', 'midnight']) test(`the account is readable in ${theme}`, async ({ browser }) => {
   const page = await device(browser);
   await page.evaluate((id) => { document.documentElement.dataset.theme = id; }, theme);

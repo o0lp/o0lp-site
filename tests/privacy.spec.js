@@ -100,6 +100,17 @@ for (const host of ['bidcarver.com', 'fetchlystudio.com', 'manyskiesweather.com'
   });
 }
 
+// The same answer turns off personalized ads, so the question has to say so.
+test('the question names ads where the answer is about them', async ({ page }) => {
+  await visit(page, { ads: true });
+  await page.getByTestId('privacy-choices').click();
+  await expect(message(page)).toContainText('may Google choose ads by what you visited before');
+  await page.context().unrouteAll();
+  await visit(page);
+  await page.getByTestId('privacy-choices').click();
+  await expect(message(page)).toContainText('to count visits? It works');
+});
+
 test('an address that isn’t ours is never counted', async ({ page }) => {
   expect(await visit(page, { host: 'noto0lp.com' })).toEqual([]);
 });
