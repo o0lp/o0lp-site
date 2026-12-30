@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 // Starts a slow job on the practice site and asks whether it is done.
 public static class Reports
 {
-    private static readonly HttpClient Client = new() { BaseAddress = new("https://practice-automation.o0lp.com/api/") };
+    private static readonly HttpClient Client = new() { BaseAddress = new("https://testersplayground.com/api/") };
 
     static Reports() => Client.DefaultRequestHeaders.Add("X-Sandbox-Id", "waitr-demo");
 

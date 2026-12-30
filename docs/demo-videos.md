@@ -22,7 +22,7 @@ Add `DEMO_DRAFT=1` for small copies in less than a minute. Then copy the files t
 
 ## Film the packages
 
-A package has no window to film. `demos/film.mjs` here runs real tests with the packages from nuget.org, and films them in a drawn editor and terminal with the colors and type of the site. You need the .NET 10 SDK, ffmpeg as above, and the network, because the tests call Practice Automation. Each takes about two minutes, or half a minute with `--draft`:
+A package has no window to film. `demos/film.mjs` here runs real tests with the packages from nuget.org, and films them in a drawn editor and terminal with the colors and type of the site. You need the .NET 10 SDK, ffmpeg as above, and the network, because the tests call Testers Playground. Each takes about two minutes, or half a minute with `--draft`:
 
 ```shell
 node demos/film.mjs softly     # also fetchly and waitr
@@ -32,7 +32,7 @@ node demos/film.mjs automation-framework --out ../automation-framework/website/v
 In `demos/<name>/`:
 
 - `1.cs`, `2.cs` and so on are the versions of the test. The film types from one to the next, and stops when it would show something else than what ran.
-- Other `.cs` files are what the test uses, such as a client for the practice site. Test [Practice Automation](https://practice-automation.o0lp.com/) and not a made-up program: the owner asked for this on 2026-12-29.
+- Other `.cs` files are what the test uses, such as a client for the practice site. Test [Testers Playground](https://testersplayground.com/) and not a made-up program: the owner asked for this on 2026-12-29.
 - `film.mjs` has the story: captions, chapters, what is marked, and the theme.
 
 Film them again after each release that changes what a test prints. To film a version before its release, give a folder with its packages: `--packages ../softly/artifacts --version 1.2.0`. Put that film online together with the release, because the sites describe the released version.

@@ -5,7 +5,7 @@ public sealed record Product(string Name, decimal Price, int Stock, string Categ
 
 public static class Shop
 {
-    private static readonly HttpClient Client = new() { BaseAddress = new("https://practice-automation.o0lp.com/api/") };
+    private static readonly HttpClient Client = new() { BaseAddress = new("https://testersplayground.com/api/") };
 
     static Shop() => Client.DefaultRequestHeaders.Add("X-Sandbox-Id", "softly-demo");
 

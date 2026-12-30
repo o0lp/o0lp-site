@@ -4,7 +4,7 @@ using Fetchly.Extensions;
 /// <summary>Signs in to the shop of the practice site. Its password is public and protects nothing.</summary>
 public static class Shop
 {
-    public const string Api = "https://practice-automation.o0lp.com/api/";
+    public const string Api = "https://testersplayground.com/api/";
 
     public static async Task<string> SignInAsync()
     {

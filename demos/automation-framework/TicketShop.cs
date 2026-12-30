@@ -22,7 +22,7 @@ public sealed class TicketShop : IAsyncDisposable
         });
         var context = await browser.NewContextAsync(new() { ViewportSize = new() { Width = 620, Height = 620 }, DeviceScaleFactor = 2 });
         var page = await context.NewPageAsync();
-        await page.GotoAsync("https://practice-automation.o0lp.com/practice/bug-hunt");
+        await page.GotoAsync("https://testersplayground.com/practice/bug-hunt");
         await page.Locator("html[data-ready=true]").WaitForAsync();
         await page.GetByTestId("ticket-calculator-section").EvaluateAsync("section => scrollTo(0, section.getBoundingClientRect().top + scrollY - 12)");
         if (fixedVersion) await page.GetByTestId("fixed").CheckAsync();

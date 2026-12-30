@@ -12,7 +12,7 @@ export default {
   },
   async play(film) {
     const { 1: bugs, 2: fixed } = film.results;
-    const address = 'practice-automation.o0lp.com/practice/bug-hunt';
+    const address = 'testersplayground.com/practice/bug-hunt';
     // The page object makes a picture at the start and after each of the four actions of a price.
     const watch = async (pictures, marks, pause) => {
       film.show(pictures[0], address);
