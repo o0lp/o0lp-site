@@ -52,7 +52,7 @@ No page has a place for an ad yet, so with Auto ads off, no ads show.
 
 ## Search Console
 
-Add a **Domain** property for `o0lp.com`, which covers the subdomains. Then submit `https://o0lp.com/sitemap.xml` and the `/sitemap.xml` of each subdomain. Every other domain, such as bidcarver.com, gets a property of its own.
+Add a **Domain** property for `o0lp.com`, which covers the subdomains. Then submit `https://o0lp.com/sitemap.xml` and the `/sitemap.xml` of each subdomain. Every other domain, such as bidcarver.com, gets a property of its own. Then the owner imports that property into [Bing Webmaster Tools](https://www.bing.com/webmasters), under **My Sites**. Do both for every new domain.
 
 ### Being found by Google, Bing and AI assistants
 
