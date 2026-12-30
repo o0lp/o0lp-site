@@ -1,11 +1,11 @@
-# WaitTests.Example: the order is shipped
+# WaitTests.Example: the report is finished
 
 ## Expected result
 
-the order is shipped: `condition true within 00:00:00.2000000`
+the report is finished: `condition true within 00:00:00.2000000`
 
 ## Actual result
 
-the order is shipped: `not satisfied after 3 attempt(s) in 00:00:00.2012313`
+the report is finished: `not satisfied after 3 attempt(s) in 00:00:00.2012313`
 
-Checked at `tests/WaitTests.cs:29`.
+Checked at `tests/WaitTests.cs:34`.

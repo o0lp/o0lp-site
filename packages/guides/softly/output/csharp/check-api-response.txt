@@ -1,17 +1,17 @@
-# FieldTests.Example: order status (expected 2xx success status, but was 404 (NotFound)) and 1 more
+# FieldTests.Example: product status (expected 2xx success status, but was 404 (NotFound)) and 1 more
 
-## Failure 1 of 2: order status
+## Failure 1 of 2: product status
 
 **Expected:** `2xx success status`
 
 **Actual:** `404 (NotFound)`
 
-Checked at `tests/ApiResponseTests.cs:37`.
+Checked at `tests/ApiResponseTests.cs:56`.
 
-## Failure 2 of 2: order version
+## Failure 2 of 2: product format
 
-**Expected:** `header 'ETag'`
+**Expected:** `application/json`
 
-**Actual:** `Date, Connection, Keep-Alive, Transfer-Encoding, Content-Type`
+**Actual:** `application/problem+json`
 
-Checked at `tests/ApiResponseTests.cs:39`.
+Checked at `tests/ApiResponseTests.cs:57`.

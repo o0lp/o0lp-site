@@ -184,13 +184,13 @@ cd Api.Tests</code></pre>
 </li>
 <li>
 <h3>Write a test</h3>
-<p>Put this in <code>ProductTests.cs</code>. It calls the free API of <a href="https://practice-automation.o0lp.com/" data-testid="practice-link">Practice Automation</a>, which is made for trying out tests.</p>
+<p>Put this in <code>ProductTests.cs</code>. It calls the free API of <a href="https://testersplayground.com/" data-testid="practice-link">Testers Playground</a>, which is made for trying out tests.</p>
 <pre tabindex="0"><code class="language-csharp">using System.Net;
 using Fetchly;
 
 public sealed class ProductTests
 {
-    private const string Shop = "https://practice-automation.o0lp.com/api/";
+    private const string Shop = "https://testersplayground.com/api/";
 
     [Test]
     public async Task ReadsAProduct()
@@ -260,6 +260,22 @@ User? user = result.Data;
 string? sent = result.Response.SentBody;</code></pre>
 </div>
 </div>
+</div>
+</section>
+
+<section class="band" id="practice" data-testid="practice-section">
+<div class="in split">
+<div>
+<h2>An API to practice on</h2>
+<p class="lead">Testers Playground is our free site for trying out tests. It needs no account and no key, and the examples in the guides call it, so you can run them as they are.</p>
+<p><a class="button" href="https://testersplayground.com/api-docs" data-testid="practice-api-link">See every call</a></p>
+</div>
+<ul class="ticks">
+<li><b>Records to create, change and delete.</b> Each test can have data of its own.</li>
+<li><b>Ways to sign in.</b> Tokens, basic authentication, API keys and OAuth.</li>
+<li><b>Trouble on demand.</b> Slow answers, rate limits, and calls that fail a few times.</li>
+<li><b>Files both ways.</b> Uploads and downloads in several formats.</li>
+</ul>
 </div>
 </section>
 

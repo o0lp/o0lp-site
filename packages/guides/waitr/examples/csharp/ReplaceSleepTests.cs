@@ -35,35 +35,35 @@ public sealed class ReplaceSleepTests : SoftlyNUnitTest
     // guide:end
 
     // guide:wait-for-api
-    [Test]
-    public async Task ShipsTheOrder()
-    {
-        using var created = await new ServiceRequest { BaseUrl = Shop.Url, Route = "orders", Method = HttpMethod.Post }
-            .WithJsonBody(new { items = new[] { "tea" } })
-            .ExecuteAsync<Order>();
-        created.Response.EnsureSuccess();
-        var id = created.Data!.Id.ToString();
-        using var shipping = await new ServiceRequest { BaseUrl = Shop.Url, Route = "orders/{id}/ship", Method = HttpMethod.Post }
-            .WithPathParam("id", id)
-            .ExecuteAsync();
-        shipping.EnsureSuccess();
+    public sealed record Job(string Id, string Status, string? Result);
 
-        var waiter = new Waiter(TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(100))
+    [Test]
+    public async Task FinishesTheReport()
+    {
+        using var started = await new ServiceRequest { BaseUrl = Practice.Api, Route = "jobs", Method = HttpMethod.Post }
+            .WithHeader("X-Sandbox-Id", Practice.Sandbox)
+            .WithJsonBody(new { durationMs = 1000 })
+            .ExecuteAsync<Job>();
+        started.Response.EnsureSuccess();
+        var id = started.Data!.Id;
+
+        var waiter = new Waiter(TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(200))
         {
-            Description = $"order {id} to ship",
+            Description = $"report {id} to finish",
         };
-        var order = await waiter.UntilValueAsync(
+        var job = await waiter.UntilValueAsync(
             async token =>
             {
-                using var read = await new ServiceRequest { BaseUrl = Shop.Url, Route = "orders/{id}" }
+                using var read = await new ServiceRequest { BaseUrl = Practice.Api, Route = "jobs/{id}" }
+                    .WithHeader("X-Sandbox-Id", Practice.Sandbox)
                     .WithPathParam("id", id)
-                    .ExecuteAsync<Order>(token);
+                    .ExecuteAsync<Job>(token);
                 read.Response.EnsureSuccess();
                 return read.Data!;
             },
-            order => order.Status == "shipped");
+            job => job.Status == "succeeded");
 
-        order.Items.HasCount(1, "items that were sent");
+        job.Result.IsEqualTo("Report ready");
     }
     // guide:end
 }

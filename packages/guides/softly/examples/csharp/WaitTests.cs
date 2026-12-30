@@ -6,25 +6,30 @@ using Softly.NUnit;
 
 public sealed class WaitTests : SoftlyNUnitTest
 {
-    private static readonly HttpClient Client = new() { BaseAddress = new Uri(Shop.Url) };
+    private static readonly HttpClient Client = new()
+    {
+        BaseAddress = new Uri(Practice.Api),
+        DefaultRequestHeaders = { { "X-Sandbox-Id", Practice.Sandbox } },
+    };
 
     // guide:wait-for-change
+    public sealed record Job(string Id, string Status);
+
     [Test]
-    public async Task ShipsTheOrder()
+    public async Task FinishesTheReport()
     {
-        using var created = await Client.PostAsJsonAsync("orders", new { items = new[] { "tea" } });
-        var order = await created.Content.ReadFromJsonAsync<Order>();
-        using var shipping = await Client.PostAsync($"orders/{order!.Id}/ship", null);
+        using var started = await Client.PostAsJsonAsync("jobs", new { durationMs = 1000 });
+        var job = await started.Content.ReadFromJsonAsync<Job>();
 
         await Assertions.EventuallyAsync(
-            async () => (await Client.GetFromJsonAsync<Order>($"orders/{order.Id}"))?.Status == "shipped",
+            async () => (await Client.GetFromJsonAsync<Job>($"jobs/{job!.Id}"))?.Status == "succeeded",
             timeout: TimeSpan.FromSeconds(10),
-            message: "the order is shipped",
-            pollInterval: TimeSpan.FromMilliseconds(100));
+            message: "the report is finished",
+            pollInterval: TimeSpan.FromMilliseconds(200));
     }
     // guide:end
 
     [Test]
     public Task ShowsTheReport() => Output.OfFailingTestAsync("wait-for-change", () =>
-        Assertions.EventuallyAsync(() => false, TimeSpan.FromMilliseconds(200), "the order is shipped", TimeSpan.FromMilliseconds(100)));
+        Assertions.EventuallyAsync(() => false, TimeSpan.FromMilliseconds(200), "the report is finished", TimeSpan.FromMilliseconds(100)));
 }
