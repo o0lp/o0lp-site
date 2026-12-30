@@ -228,12 +228,72 @@ test('signing in is in sight at the top of the start page, on a phone too', asyn
   await signIn(page, 'google', somebody());
   await expect(told(page)).toHaveText(IN);
   await expect(link.locator('.signed-in')).toBeVisible();
+  await expect(link).toHaveText('Signed in', { useInnerText: true });
   await page.goto(`${address}/badges`);
   await expect(link.locator('.signed-out')).toBeHidden();
   await expect(page.getByTestId('badges-sign-in')).toBeHidden();
   await page.getByTestId('badges-to-account').click();
   await page.getByTestId('sign-out').click();
   await expect(link.locator('.signed-out')).toBeVisible();
+});
+
+// In every app of the owner: the top right says who is signed in, and an end isn't silent (2026-12-30).
+test('the way to the account is at the top right on every screen', async ({ browser }) => {
+  const page = await device(browser), link = page.getByTestId('nav-account');
+  for (const signedIn of [false, true]) {
+    await page.evaluate((on) => document.documentElement.toggleAttribute('data-signed-in', on), signedIn);
+    for (const width of [320, 390, 430, 760, 1000, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 700 });
+      const [mine, header, name] = await Promise.all([link, page.getByTestId('site-header'), page.getByTestId('home-link')].map((one) => one.boundingBox()));
+      const edge = await page.getByTestId('site-header').evaluate((one) => parseFloat(getComputedStyle(one).paddingRight));
+      expect(Math.abs(header.x + header.width - edge - mine.x - mine.width), `${width} pixels`).toBeLessThan(2);
+      expect(Math.abs(mine.y + mine.height / 2 - name.y - name.height / 2), `${width} pixels, beside the name`).toBeLessThan(4);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test('a sign-in that ended by itself says so on every page until somebody answers', async ({ browser }) => {
+  const page = await device(browser), line = page.getByTestId('signed-out');
+  const end = async () => { await page.context().clearCookies(); await page.clock.fastForward('11:00'); await page.goto(address); await page.clock.fastForward('00:05'); };
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await end();
+  await expect(line).toContainText('You were signed out. Your badges are still here.');
+  await expect(page.getByTestId('nav-account')).toHaveText('Sign in', { useInnerText: true });
+  await page.goto(`${address}/tdee-chart`);
+  await expect(line).toBeVisible();
+  expect((await new AxeBuilder({ page }).include('[data-testid="signed-out"]').analyze()).violations).toEqual([]);
+  await page.getByTestId('signed-out-in').click();
+  await expect(told(page)).toContainText('You were signed out.');
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await page.goto(address);
+  await expect(page.getByTestId('nav-account')).toHaveText('Signed in', { useInnerText: true });
+  await expect(line).toHaveCount(0);
+  await end();
+  await page.getByTestId('signed-out-close').click();
+  await expect(page.getByTestId('nav-account')).toBeFocused();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  await expect(line).toHaveCount(0);
+});
+
+test('signing out yourself brings no line about it, and a strange answer signs nobody out', async ({ browser }) => {
+  const page = await device(browser);
+  await signIn(page, 'google', somebody());
+  await expect(told(page)).toHaveText(IN);
+  await page.route('**/api/{me,save}*', (route) => route.fulfill({ status: 403, json: {} }));
+  await page.goto(`${address}/account#added-google`);
+  await page.reload();
+  await expect(told(page)).toContainText('That didn’t work.');
+  await expect(page.getByTestId('sign-out')).toBeVisible();
+  await page.unroute('**/api/{me,save}*');
+  await page.getByTestId('sign-out').click();
+  await expect(told(page)).toContainText('You’re signed out.');
+  await page.goto(address);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  await expect(page.getByTestId('signed-out')).toHaveCount(0);
 });
 
 test('badges earned on another page follow too', async ({ browser }) => {

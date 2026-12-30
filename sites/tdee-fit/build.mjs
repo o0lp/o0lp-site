@@ -56,7 +56,7 @@ export default async function ({ out, site }) {
         count += 1;
         return `&#8288;<span class="cite"><a href="/references#${id}" aria-label="Source ${index + 1}: ${sources[index].name}" data-testid="cite-${count}">${index + 1}</a></span>`;
       });
-    const signIn = accounts ? `\n      <a class="sign-in" href="/account" data-testid="nav-account"${file === 'account.html' ? ' aria-current="page"' : ''}><span class="signed-out">Sign in</span><span class="signed-in">Account</span></a>` : '';
+    const signIn = accounts ? `\n      <a class="sign-in" href="/account" data-testid="nav-account"${file === 'account.html' ? ' aria-current="page"' : ''}><span class="signed-out">Sign in</span><span class="signed-in">Signed in</span></a>` : '';
     // The themes and the badges work the same on every page, so they are added here.
     const themed = html
       .replace('<html lang="en">', '<html lang="en" data-theme="storm">')

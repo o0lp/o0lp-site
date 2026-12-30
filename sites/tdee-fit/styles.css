@@ -18,7 +18,8 @@ p{margin:0}
 .top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:18px;font-weight:650;font-size:16px}
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .top a:hover,.top a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.brand{font-weight:900;font-size:20px;margin-right:auto;gap:10px;letter-spacing:-.01em}
+/* The first row has only the name and, at its right end, who is signed in. */
+.brand{flex:1 0 calc(100% - 170px);font-weight:900;font-size:20px;margin-right:auto;gap:10px;letter-spacing:-.01em}
 .brand img{display:block}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,76px);padding-block:clamp(20px,3vw,44px) clamp(44px,6vw,84px);align-items:start}
@@ -103,7 +104,7 @@ tbody th{font-weight:750}
 .cta{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:var(--leaf);color:var(--paper);font-weight:800;font-size:19px;text-decoration:none;margin-top:28px}
 .cta:hover{background:var(--ink)}
 @media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}.result{justify-self:start;max-width:none}.tag{right:12px}.three,.faq{grid-template-columns:minmax(0,1fr)}.guides a{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.brand{flex:1 0 calc(100% - 120px)}form{gap:16px 12px}.facts{box-shadow:6px 8px 0 var(--shade)}th,td{padding-inline:6px;font-size:15px}}
+@media(max-width:520px){.top{gap:6px 16px}form{gap:16px 12px}.facts{box-shadow:6px 8px 0 var(--shade)}th,td{padding-inline:6px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .fine{font-size:15.5px;margin-top:18px;max-width:44em}
 .shared-support{display:flex;flex-wrap:wrap;gap:12px}
@@ -189,6 +190,7 @@ main:has(.hero) .band{display:none}
 .account:focus{outline:none}
 .top a.sign-in{padding:0 16px;border:2.5px solid;font-weight:800}
 .signed-in,[data-signed-in] .signed-out{display:none}[data-signed-in] .signed-in{display:inline}
+.ended{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:4px 12px;font-weight:650}.ended a,.ended button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
 .article .sign-ins{display:grid;gap:10px;max-width:340px}
 .sign-ins button,.article .sign-ins button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:4px 16px;border:1px solid #747775;border-radius:10px;background:#fff;color:#1f1f1f;font:600 19px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
 .sign-ins [data-testid=sign-in-apple]{background:#000;color:#fff;border-color:#8a8a8a}
