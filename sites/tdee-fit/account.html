@@ -26,7 +26,7 @@
       <h1>Your account</h1>
       <section class="account" id="account" tabindex="-1" aria-label="Your account" data-testid="account">
         <div data-testid="account-out"><p class="lead">Sign in if you want your badges to follow you to your other devices and the app. You never need an account to use this site.</p></div>
-        <div data-testid="account-in" hidden><p data-testid="account-ways"></p><p data-testid="account-second">A second way in, in case you lose the first:</p></div>
+        <div data-testid="account-in" hidden><p data-testid="account-ways"></p><div data-testid="account-second"><h2 data-testid="account-also">Also use the other one (optional)</h2><p data-testid="account-why"></p></div></div>
         <p class="actions sign-ins"><button type="button" disabled data-testid="sign-in-apple">Continue with Apple</button><button type="button" disabled data-testid="sign-in-google">Continue with Google</button></p>
         <p class="actions" data-testid="account-end" hidden><button type="button" data-testid="sign-out">Sign out</button><button type="button" data-testid="delete-account">Delete account</button></p>
         <p role="status" class="hint" data-testid="account-told"></p>
@@ -37,6 +37,12 @@
       <h2 id="account-sure-title">Delete your account?</h2>
       <p>This deletes the account and everything in it, right away and for good. You are signed out on all devices. The badges in this browser stay, and so does everything in the app.</p>
       <p class="actions"><button type="button" data-testid="account-sure-yes">Delete account</button><button type="button" data-testid="account-sure-no" autofocus>Keep it</button></p>
+    </dialog>
+    <dialog class="themes badges-sure" aria-labelledby="sign-out-sure-title" data-testid="sign-out-sure">
+      <h2 id="sign-out-sure-title">Sign out on this device?</h2>
+      <p>Your badges stay in this browser and in your account. Your other devices stay signed in.</p>
+      <p data-testid="sign-out-ways"></p>
+      <p class="actions"><button type="button" data-testid="sign-out-sure-yes">Sign out</button><button type="button" data-testid="sign-out-sure-no" autofocus>Stay signed in</button></p>
     </dialog></main>
     <footer class="band dark" data-testid="site-footer">
       <div class="wrap split">

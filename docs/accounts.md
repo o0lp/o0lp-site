@@ -2,6 +2,27 @@
 
 TDEE Fit has an optional account that keeps badges, points and unlocked themes the same on the website and in the app. `"accounts": true` in its `site.json` switches it on. Nobody needs one, and no page asks for one: **Sign in** is a link at the top of every page, to `/account`. The owner wanted it there from the start, not far down on `/badges` (2026-12-30).
 
+## The top right says who is signed in
+
+The owner asked for this on 2026-12-30, for every app and site with accounts, after playing a day signed out without seeing it:
+
+- The top right of every page says **Sign in**, or the person's name when the app knows one, or else **Signed in**. It leads to the account.
+- It's right from the first moment, without a word that changes while the page loads.
+- When a sign-in ends by itself, a line on the page says **You were signed out** and that nothing is lost, with **Sign in** and **Not now**. It stays until somebody answers. Whoever signs out or deletes the account doesn't see it.
+- Only the answer 401 of the server ends a sign-in. Any other answer is a server in trouble.
+- Each of these has a test.
+
+## One account, two ways in
+
+Also asked for by the owner on 2026-12-30, for every app and site with accounts:
+
+- The page says why somebody can add both Google and Apple: they open one account, and nobody is signed in twice. It's marked as optional.
+- **Sign out** asks first. It says that only this device is signed out, that everything stays here and in the account, and that each way in stays connected.
+
+## How the sign is made
+
+Here, `build.mjs` writes the link, `theme.js` sets `data-signed-in` before the page shows, and `account.js` keeps `tdee-ended` and shows the line.
+
 ## What is kept
 
 - A hash of the number that Google or Apple gives a person, which of the two it was, and when the account was made.
