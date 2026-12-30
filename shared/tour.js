@@ -47,14 +47,14 @@ export function tour({ title, line, steps, again = '', look = {}, after, icon, a
   function offer() {
     if (question || dialog || (navigator.webdriver && !robots) || !allowed()) return false;
     // Without a place to remember the answer, it would ask on every visit.
-    try { if (asked()) return false; save(); } catch { return false; }
     const place = after && seen(after);
     if (after && !place) return false;
+    try { if (asked()) return false; save(); } catch { return false; }
     const count = steps.filter((step) => seen(step.at)).length;
-    const words = [make('h2', { id: 'tour-question' }, title), make('p', {}, line.replace('{steps}', count))];
-    const answers = make('div', { class: 'tour-buttons' }, button('yes', 'Show me around', () => { close(); start(); }, true), button('no', 'No, thanks', () => { close(); changed(); }));
+    const words = [make('h2', { id: 'tour-question', 'data-testid': 'tour-question-title' }, title), make('p', { 'data-testid': 'tour-question-text' }, line.replace('{steps}', count))];
+    const answers = make('div', { class: 'tour-buttons', 'data-testid': 'tour-question-buttons' }, button('yes', 'Show me around', () => { close(); start(); }, true), button('no', 'No, thanks', () => { close(); changed(); }));
     if (icon) {
-      question = paint(make('dialog', { class: 'tour tour-screen', 'aria-labelledby': 'tour-question', 'data-testid': 'tour-question' }, make('div', {}, make('img', { src: icon, alt: '' }), ...words, answers)));
+      question = paint(make('dialog', { class: 'tour tour-screen', 'aria-labelledby': 'tour-question', 'data-testid': 'tour-question' }, make('div', { 'data-testid': 'tour-question-inside' }, make('img', { src: icon, alt: '', 'data-testid': 'tour-icon' }), ...words, answers)));
       question.addEventListener('close', () => { if (question) { close(); changed(); } });
       document.body.append(question);
       question.showModal();
@@ -99,7 +99,7 @@ export function tour({ title, line, steps, again = '', look = {}, after, icon, a
     const end = button('close', '', () => dialog.close());
     end.setAttribute('aria-label', 'Close the tour');
     dialog.replaceChildren(heading, make('p', { 'data-testid': 'tour-text' }, step.text, ...(last && again ? [` ${again}`] : [])),
-      make('div', { class: 'tour-buttons' }, make('span', { 'data-testid': 'tour-count' }, `${at + 1} of ${parts.length}`),
+      make('div', { class: 'tour-buttons', 'data-testid': 'tour-buttons' }, make('span', { 'data-testid': 'tour-count' }, `${at + 1} of ${parts.length}`),
         ...(at ? [button('back', 'Back', () => show(at - 1))] : []),
         last ? button('done', 'Done', () => dialog.close(), true) : button('next', 'Next', () => show(at + 1), true)), end);
     if (target) {
@@ -117,7 +117,7 @@ export function tour({ title, line, steps, again = '', look = {}, after, icon, a
     if (dialog || !parts.length) return;
     try { save(); } catch { /* Then it can ask again on the next visit. */ }
     const from = { x: scrollX, y: scrollY };
-    spot = paint(make('div', { class: 'tour-spot', 'aria-hidden': 'true' }));
+    spot = paint(make('div', { class: 'tour-spot', 'aria-hidden': 'true', 'data-testid': 'tour-spot' }));
     dialog = paint(make('dialog', { class: 'tour tour-step', 'aria-labelledby': 'tour-title', 'data-testid': 'tour' }));
     dialog.addEventListener('close', () => {
       removeEventListener('scroll', place, true);
@@ -139,13 +139,13 @@ export function tour({ title, line, steps, again = '', look = {}, after, icon, a
   return { offer, start, close };
 }
 
-/** For a site: adds the styles, waits for a question about privacy, and then offers the tour. `#tour` in the address starts it. */
-export async function siteTour(config) {
+/** For a site: adds the styles, waits until `answered`, which says that no question about privacy is open, and then offers the tour. `#tour` in the address starts it. */
+export async function siteTour({ answered = window.o0lpAnswered, ...config }) {
   const styles = make('link', { rel: 'stylesheet', href: new URL('tour.css', import.meta.url).href });
   await new Promise((done) => { styles.addEventListener('load', done); styles.addEventListener('error', done); document.head.append(styles); });
   const { offer, start } = tour({ again: 'You can start this tour again at the bottom of the page.', ...config });
   const asked = () => { if (location.hash === '#tour') start(); };
   addEventListener('hashchange', asked);
   if (location.hash === '#tour') asked();
-  else window.o0lpAnswered?.then(() => setTimeout(offer, 600));
+  else answered?.then(() => setTimeout(offer, 600));
 }
