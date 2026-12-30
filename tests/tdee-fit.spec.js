@@ -34,7 +34,7 @@ test('calculating leads to the dashboard, and the result is still there after an
   await expect(page.getByTestId('maintenance-value')).toHaveText('2,376');
   await expect(page.getByTestId('dash-when')).toContainText('You use about 2,376 calories a day.');
   await expect(page.getByTestId('tile-weight')).toHaveText('75 kg');
-  await expect(page.getByTestId('tile-badges')).toHaveText(`1 of ${BADGES.length}`);
+  await expect(page.getByTestId('tile-badges')).toHaveText(new RegExp(`^[2-9] of ${BADGES.length}$`)); // one for the calculation, the others for the day and the month
   await expect(page.getByTestId('dash-none')).toBeHidden();
   await page.goto(`${address}/nutrition`);
   await page.getByTestId('nav-dashboard').click();
