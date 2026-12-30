@@ -106,7 +106,8 @@ function later() {
   if (!mine) return;
   let changed;
   try { changed = mark(badges()) !== mine.mark; } catch (error) { console.warn(error); return; }
-  const age = Date.now() - mine.at;
+  // Both ways, because a clock that was ahead and is right again would make it wait until that time.
+  const age = Math.abs(Date.now() - mine.at);
   if (!changed && age < OFTEN) return;
   timer = setTimeout(() => bring().catch((error) => { console.warn(error); if (mine) mine.at = Date.now(); }), changed ? Math.max(4000, REST - age) : 1000);
 }
