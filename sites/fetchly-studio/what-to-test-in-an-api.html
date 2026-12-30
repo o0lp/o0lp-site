@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What to test in an API: test cases for one endpoint</title>
+    <meta name="description" content="A checklist of API test cases, worked out for one endpoint: what works, wrong input, limits, sign-in and access, with the status code to expect for each.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header what-to-test-in-an-api -->
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>What to test in an API</h1>
+      <p class="lead">Test that each operation does its job, refuses bad input, and keeps people out of what isn’t theirs. The cases below work with any tool.</p>
+      <h2>The example</h2>
+      <p>A shop has an operation that places an order. You have to be signed in, and an order holds 1 to 10 of a product:</p>
+      <pre tabindex="0" data-testid="example-request">POST /orders
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+{ "productId": "bag-1", "quantity": 2 }</pre>
+      <p>It answers with the new order:</p>
+      <pre tabindex="0" data-testid="example-response">201 Created
+Location: /orders/1042
+
+{ "id": 1042, "productId": "bag-1", "quantity": 2, "total": 37.00, "status": "placed" }</pre>
+      <h2 id="cases">The test cases</h2>
+      <div class="scroll" role="region" aria-label="Test cases" tabindex="0"><table data-testid="test-cases">
+        <thead><tr><th scope="col">Send</th><th scope="col">Expect</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The request above</th><td>201, the right product, quantity and total, and an id</td></tr>
+          <tr><th scope="row"><code>GET /orders/1042</code> afterwards</th><td>200 and the same order. This shows that it was saved</td></tr>
+          <tr><th scope="row">A quantity of 1, then 10</th><td>201 for both. These are the smallest and largest allowed</td></tr>
+          <tr><th scope="row">A quantity of 0, then 11</th><td>400 or 422, and no new order</td></tr>
+          <tr><th scope="row">No <code>quantity</code></th><td>400 or 422, and a message that names the field</td></tr>
+          <tr><th scope="row">The text <code>"two"</code> as the quantity</th><td>400 or 422</td></tr>
+          <tr><th scope="row">JSON with a missing bracket</th><td>400, never 500</td></tr>
+          <tr><th scope="row">A product that doesn’t exist</th><td>The refusal that the documentation names, often 404 or 422</td></tr>
+          <tr><th scope="row">A product that is sold out</th><td>Often 409, and no new order</td></tr>
+          <tr><th scope="row">No token, then an expired one</th><td>401</td></tr>
+          <tr><th scope="row">Somebody else’s order: <code>GET /orders/1042</code> with another customer’s token</th><td>403 or 404, and nothing about the order</td></tr>
+          <tr><th scope="row"><code>GET /orders/999999</code>, which nobody has</th><td>404</td></tr>
+          <tr><th scope="row">The same order twice, as after a double click</th><td>What the team decided: two orders, or one</td></tr>
+        </tbody>
+      </table></div>
+      <p>Where two codes are possible, the documentation of your API decides. Test for that one, not for either, or the API can change without anybody noticing.</p>
+      <h2>What to check in each answer</h2>
+      <ul>
+        <li><strong>The status.</strong> An API that answers 200 with <code>"error"</code> in the text confuses every program that calls it.</li>
+        <li><strong>The values,</strong> not only that something came back. A wrong total is a bug, even with a 201.</li>
+        <li><strong>The shape.</strong> Fields have the documented names and types. A schema checks all of them at once.</li>
+        <li><strong>What must not be there,</strong> such as a password, an internal note or the data of another customer.</li>
+        <li><strong>The content type,</strong> also for errors. A page of HTML in place of JSON often comes from a server in between.</li>
+        <li><strong>The time,</strong> with a generous limit. It finds an operation that suddenly takes ten times as long.</li>
+        <li><strong>What changed.</strong> After a refusal, read the data again and make sure that nothing was saved.</li>
+      </ul>
+      <h2>What each status means</h2>
+      <div class="scroll" role="region" aria-label="Status codes" tabindex="0"><table data-testid="status-codes">
+        <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">200, 201, 204</th><td>It worked. 201 made something new, and 204 has no content to show</td></tr>
+          <tr><th scope="row">400</th><td>The request is wrong, for example broken JSON</td></tr>
+          <tr><th scope="row">401</th><td>You aren’t signed in, or the sign-in isn’t valid any more</td></tr>
+          <tr><th scope="row">403</th><td>The server knows who you are, and you may not do this</td></tr>
+          <tr><th scope="row">404</th><td>It isn’t there, or the server doesn’t want to say that it is</td></tr>
+          <tr><th scope="row">409</th><td>It clashes with how things are now</td></tr>
+          <tr><th scope="row">422</th><td>The JSON can be read, but what it says makes no sense</td></tr>
+          <tr><th scope="row">500</th><td>The server failed. No input should cause this, so it is always worth a bug report</td></tr>
+        </tbody>
+      </table></div>
+      <p>The full meaning of each is in <a href="https://www.rfc-editor.org/rfc/rfc9110#name-status-codes" data-testid="rfc-link">RFC 9110</a>, the standard for HTTP.</p>
+      <h2>Where to start</h2>
+      <ol>
+        <li><strong>One working request for each operation.</strong> It finds the most for the least work.</li>
+        <li><strong>Sign-in and access.</strong> A customer who can read another customer’s order is worse than a broken button. <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/" data-testid="owasp-link">OWASP lists it first</a> among the risks of APIs.</li>
+        <li><strong>The rules that cost money</strong> when they are wrong, such as prices, limits and stock.</li>
+        <li><strong>The other refusals,</strong> one mistake in each request. With two, you don’t know which one was refused.</li>
+      </ol>
+      <p>Give each test its own data. A test that needs the order of the test before it fails for two reasons, and one of them isn’t a bug. Use a test environment, because these tests create real orders.</p>
+      <h2>Do it in Fetchly App</h2>
+      <ul>
+        <li><a href="/guide/import" data-testid="to-import">Import the definition of your API</a>, and make a test from each operation.</li>
+        <li><a href="/guide/checks" data-testid="to-checks">Add checks</a> for the values, the shape and the headers.</li>
+        <li><a href="/guide/captures" data-testid="to-captures">Keep the id of the new order</a> and use it in the test that reads it.</li>
+        <li><a href="/guide/write-tests" data-testid="to-write-tests">Let the app write</a> the cases for missing and wrong values, limits, unknown ids and a missing sign-in. This is part of Pro, which you can try free for 14 days.</li>
+      </ul>
+      <p>The app can’t know who may see what, or what a total should be. Write those tests yourself.</p>
+      <div class="actions"><a class="button" href="/download" data-testid="get-started">Get the app</a></div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

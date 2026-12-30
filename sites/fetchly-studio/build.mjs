@@ -63,6 +63,7 @@ const footer = `<footer class="band panel" data-testid="site-footer">
           <a href="/features" data-testid="footer-features">Features</a>
           <a href="/import-openapi-and-postman" data-testid="footer-import">Import an API</a>
           <a href="/guide" data-testid="footer-guide">Guide</a>
+          <a href="/what-to-test-in-an-api" data-testid="footer-what-to-test">What to test in an API</a>
           <a href="/whats-new" data-testid="footer-changelog">What’s new</a>
           <a href="https://o0lp.com/contact?about=fetchly-studio&amp;kind=bug" data-testid="footer-issues">Report a problem</a>
           <a href="/license" data-testid="footer-license">License</a>

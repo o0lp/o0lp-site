@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find your maintenance calories from your weight</title>
+    <meta name="description" content="Work out your real maintenance calories from what you eat and how your weight moves over four weeks, with the formula, a worked example and common mistakes.">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Fit</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+      <a href="/app" data-testid="nav-app">App</a>
+      <a href="/help" data-testid="nav-help">Help</a>
+    </header>
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>Find your maintenance calories from your own weight</h1>
+      <p class="lead">A calculator guesses from people like you. Four weeks of your own food and weight can tell you what is true for you.</p>
+      <h2>The short answer</h2>
+      <p>Write down what you eat and weigh yourself each morning for four weeks. If your average weight stays the same, your average intake is your maintenance. If it moved, correct for that:</p>
+      <p class="formula" data-testid="maintenance-formula"><strong>Maintenance = average calories a day − (weight change × 3,500 ÷ days)</strong></p>
+      <p>The weight change is in pounds, and it is negative when you lost weight. In kilograms, use 7,700 instead of 3,500.</p>
+      <h2>An example</h2>
+      <p>Somebody eats 2,250 kcal a day on average for four weeks. These are made-up numbers.</p>
+      <div class="scroll" role="region" aria-label="A worked example" tabindex="0"><table data-testid="example-table">
+        <thead><tr><th scope="col">Step</th><th scope="col">Pounds</th><th scope="col">Kilograms</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Average weight in week 1</th><td>176.4</td><td>80.0</td></tr>
+          <tr><th scope="row">Average weight in week 4</th><td>174.4</td><td>79.1</td></tr>
+          <tr><th scope="row">Change</th><td>−2.0</td><td>−0.9</td></tr>
+          <tr><th scope="row">Days from the middle of week 1 to the middle of week 4</th><td>21</td><td>21</td></tr>
+          <tr><th scope="row">Energy that came from the body, a day</th><td>2.0 × 3,500 ÷ 21 = 333</td><td>0.9 × 7,700 ÷ 21 = 330</td></tr>
+          <tr><th scope="row">Maintenance, rounded</th><td>2,580 kcal</td><td>2,580 kcal</td></tr>
+        </tbody>
+      </table></div>
+      <p>So this person keeps their weight at about 2,580 kcal a day. Had they gained two pounds instead, it would be 2,250 − 333, or about 1,920.</p>
+      <h2>Do it step by step</h2>
+      <ol>
+        <li><strong>Eat as you usually do.</strong> A new diet changes how much water you carry, so the first week or two would mislead you.</li>
+        <li><strong>Write down everything you eat and drink</strong> on the day itself, weekends included. Add up the days and divide by how many there were.</li>
+        <li><strong>Weigh yourself each morning,</strong> after the toilet and before breakfast, on the same scale.</li>
+        <li><strong>Take the average of each week.</strong> Compare week 1 with week 4, never one morning with another.</li>
+        <li><strong>Fill in the formula,</strong> and round to the nearest 50. It isn’t more exact than that.</li>
+      </ol>
+      <h2>Why one weigh-in says nothing</h2>
+      <p>Weight goes up and down with salt, meals and water. It also has a weekly rhythm. In a study of 1,421 adults who had lost weight, it rose over the weekend and fell again during the week.<!-- cite:turicchi-2020 --> A Monday compared with a Friday can look like a loss that isn’t there. A weekly average holds every day of the week once, so the rhythm cancels out.</p>
+      <p>More weeks help too. If your weight change is wrong by half a pound, the answer moves by 250 kcal after one week, but only by about 80 kcal after three.</p>
+      <h2>What can make it wrong</h2>
+      <ul>
+        <li><strong>Food that isn’t written down.</strong> In a small study of 10 people who struggled to lose weight, they ate about twice what they reported.<!-- cite:lichtman-1992 --> If you miss some food each day, the formula gives a number that is too low. It still works for you as long as you keep counting the same way.</li>
+        <li><strong>The 3,500 is an average.</strong> It fits people with a lot of body fat quite well. For leaner people, a lost pound holds less energy, so the correction is too large.<!-- cite:hall-2008 --> The less your weight changes, the less this matters.</li>
+        <li><strong>Your maintenance moves.</strong> It falls as you get lighter,<!-- cite:hall-2011 --> and it changes with your job, your training and the season. Measure again after a big change.</li>
+        <li><strong>Water that comes and goes.</strong> A menstrual cycle, a new medicine or a new training plan can hide what happens for weeks. Compare the same week of two cycles.</li>
+      </ul>
+      <h2>If it doesn’t match the calculator</h2>
+      <p>That is normal. Two people of the same size can need different amounts, and the <a href="/activity-multipliers" data-testid="to-activity">activity level</a> is a guess. When you kept good notes, trust your own number. If it is hundreds of calories lower than the estimate, look for food that is missing from your notes first.</p>
+      <p>Don’t count calories or weigh yourself daily if that makes you anxious, or if you ever had an eating disorder. Talk to a doctor or dietitian before you eat much less than you do now, or if your weight changes and you don’t know why.</p>
+      <a class="cta" href="/#calculator" data-testid="calculate-link">Start with an estimate</a>
+    </div></main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/help" data-testid="help-link">Step-by-step help</a> · <a href="/about" data-testid="about-link">How this site is made and checked</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

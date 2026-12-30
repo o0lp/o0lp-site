@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { announceOthers } from '../scripts/announce-others.mjs';
 import { announce, compare, dateChanges, fingerprint } from '../scripts/changes.mjs';
 
 const page = (main, rest = '') => `<title>A</title><meta name="description" content="B">${rest}<main id="main">${main}</main>`;
@@ -55,6 +56,36 @@ test('IndexNow gets the changed addresses, and its refusal is only a warning', a
   expect(sent).toEqual(['https://api.indexnow.org/indexnow', { host: 'a.test', key: 'k', keyLocation: 'https://a.test/k.txt', urlList: ['https://a.test/', 'https://a.test/b'] }]);
   expect(said).toBe('Told IndexNow about 2 changed pages of a.test.');
   expect(await announce({ host: 'a.test', paths: ['/'], key: 'k', post: async () => new Response('', { status: 403 }) })).toContain('::warning::');
+});
+
+test('a site of another repository is told about once, and again only when something changed', async () => {
+  const online = { 'https://a.test/pages.json': '{"/":{"print":"1"},"/b":{"print":"2"}}', 'https://a.test/k.txt': 'k\n', 'https://down.test/pages.json': 'null' };
+  const sent = [], said = [];
+  let status = 200;
+  const run = (told) => announceOthers({
+    hosts: ['down.test', 'a.test'], key: 'k', told, say: (text) => said.push(text),
+    get: async (address) => new Response(online[address] ?? '', { status: address in online ? 200 : 404 }),
+    post: async (_, { body }) => { sent.push(JSON.parse(body).urlList); return new Response('', { status }); },
+  });
+  const first = await run({});
+  expect(sent.splice(0)).toEqual([['https://a.test/', 'https://a.test/b']]);
+  expect(Object.keys(first.told)).toEqual(['a.test']);
+  expect(said[0]).toContain('Nothing told about down.test');
+  expect(await run(first.told)).toEqual({ told: first.told, news: false });
+  expect(sent).toEqual([]);
+
+  // A refused message is sent again the next time.
+  online['https://a.test/pages.json'] = '{"/":{"print":"1"},"/b":{"print":"changed"}}';
+  status = 429;
+  expect(await run(first.told)).toEqual({ told: first.told, news: false });
+  status = 200;
+  expect((await run(first.told)).news).toBe(true);
+  expect(sent).toEqual([['https://a.test/b'], ['https://a.test/b']]);
+
+  // Without the key online, IndexNow would refuse, so it isn't even asked.
+  delete online['https://a.test/k.txt'];
+  expect((await run({})).news).toBe(false);
+  expect(sent).toHaveLength(2);
 });
 
 test('every site shows the key of IndexNow', async ({ request }) => {
