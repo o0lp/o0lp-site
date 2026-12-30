@@ -30,15 +30,15 @@ public sealed class PackageSiteTests : BrowserTest
         await UnfoldAsync("other-ways", $"<PackageReference Include=\"{package}\" Version=\"{version}\" />");
     }
 
-    [TestCase("softly")]
-    [TestCase("fetchly")]
-    [TestCase("waitr")]
-    public async Task The_dropdown_has_the_languages_of_the_package(string package)
+    [TestCase("softly", "check-api-response")]
+    [TestCase("fetchly", "create-and-delete")]
+    [TestCase("waitr", "replace-sleep")]
+    public async Task The_dropdown_has_the_languages_of_the_package(string package, string guide)
     {
         using var packages = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(Site.Repository, "packages", "packages.json")));
         var settings = packages.RootElement.GetProperty(package);
         var languages = settings.GetProperty("languages").EnumerateArray().Select(language => language.GetString()!).ToList();
-        await OpenAsync(Site.Named(package), "/docs/getting-started");
+        await OpenAsync(Site.Named(package), $"/docs/{guide}");
         if (languages.Count == 1)
         {
             await Expect(Get("language-select")).ToHaveCountAsync(0);
