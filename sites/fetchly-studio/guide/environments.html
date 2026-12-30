@@ -40,6 +40,7 @@
         <li>Use <code>{{password}}</code> in your tests.</li>
       </ol>
       <p>Private overrides are never saved. They are gone when you close the app or open another project. To keep a value on your computer or build server, set an environment variable named <code>FETCHLY_VAR_password</code> and start the app again. Both kinds are masked in results.</p>
+      <p>To keep the values of each environment for longer, use <a href="/guide/settings-files" data-testid="to-guide-settings-files">settings files</a>, from version 0.4.0.</p>
       
       <h2 id="add">Add another environment</h2>
       <ol class="steps">
@@ -69,10 +70,13 @@
       <p>When a name has more than one value, the first of these is used:</p>
       <ol>
         <li>A column of the test’s <a href="/guide/options#data" data-testid="to-guide-options-data">data table</a></li>
+        <li>A value from <a href="/guide/shared-steps" data-testid="to-guide-shared-steps">shared steps</a></li>
         <li>A <a href="/guide/captures" data-testid="to-guide-captures">captured value</a></li>
         <li>A private override</li>
         <li>A <code>FETCHLY_VAR_</code> environment variable</li>
+        <li>A <a href="/guide/settings-files" data-testid="to-guide-settings-files-order">settings file</a> of the active environment</li>
         <li>A shared variable of the active environment</li>
+        <li>A settings file for every environment</li>
         <li>A shared variable of <strong>Default</strong></li>
       </ol>
       <!-- guide:next environments -->

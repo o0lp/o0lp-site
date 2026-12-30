@@ -60,6 +60,7 @@ dotnet tool install Fetchly.Cli --version <!-- runner --> --tool-path fetchly-cl
         <tbody>
           <tr><th scope="row"><code>--env Staging</code></th><td>Uses the address and variables of that environment</td></tr>
           <tr><th scope="row"><code>--var name=value</code></th><td>Sets a variable. Can be repeated</td></tr>
+          <tr><th scope="row"><code>--settings staging.env</code></th><td>From version 0.4.0, reads variables from a <a href="/guide/settings-files#build" data-testid="to-guide-settings-files">settings file</a>, which can be anywhere. Can be repeated</td></tr>
           <tr><th scope="row"><code>--tag smoke</code></th><td>Runs only the tests with that tag</td></tr>
           <tr><th scope="row"><code>--test "List pets"</code></th><td>Runs one test by its name</td></tr>
           <tr><th scope="row"><code>--performance "Busy evening"</code></th><td>From version 0.4.0, runs a <a href="/guide/performance" data-testid="to-guide-performance">performance test</a> of the project instead of the collection</td></tr>

@@ -28,6 +28,13 @@
       <pre tabindex="0" data-testid="capture-lines">token = $.accessToken
 nextPage = header Link</pre>
       <p>The first line takes a value from JSON, with the same <a href="/guide/checks#paths" data-testid="to-guide-checks-paths">paths as checks</a>. The second takes a response header.</p>
+      <p>From version 0.4.0, you can also write one of these after the <code>=</code>:</p>
+      <div class="scroll"><table data-testid="capture-sources"><thead><tr><th scope="col">Write</th><th scope="col">Get</th></tr></thead><tbody>
+        <tr><th scope="row"><code>cookie session</code></th><td>The value of a cookie</td></tr>
+        <tr><th scope="row"><code>redirect code</code></th><td>A value in the address that a redirect leads to</td></tr>
+        <tr><th scope="row"><code>field csrf</code></th><td>The value of a field in a web form, also a hidden one</td></tr>
+        <tr><th scope="row"><code>text Order (\d+)</code></th><td>What the first group of a regular expression finds</td></tr>
+      </tbody></table></div>
       <img class="window" src="/img/guide/captures.webp" width="1077" height="1074" loading="lazy" alt="The Captures tab of the login test, with token = $.accessToken.">
       
       <h2 id="use">Use it</h2>

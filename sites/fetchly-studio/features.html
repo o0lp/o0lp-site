@@ -41,7 +41,7 @@
       </section>
       <section class="band" id="sign-in" aria-labelledby="sign-in-title" data-testid="feature-sign-in">
         <div class="wrap feature">
-          <div><h2 id="sign-in-title">Sign in once for the whole project</h2><p>Set the sign-in for all tests, or for a single one that needs another user.</p><ul class="points"><li><b>Bearer, Basic, API key</b> and OAuth 2.0 client credentials. Sign-in that needs a browser isn’t supported.</li><li><b>Secrets stay out of the file.</b> Enter them for this session only, or give them to your build as variables.</li><li><b>Environments</b> switch the same tests between local, staging and production.</li></ul><p><a href="/guide/sign-in" data-testid="sign-in-guide">Set up a sign-in</a></p></div>
+          <div><h2 id="sign-in-title">Sign in once for the whole project</h2><p>Set the sign-in for all tests, or for a single one that needs another user.</p><ul class="points"><li><b>Bearer, Basic, API key</b> and OAuth 2.0 client credentials.</li><li><b>Several requests,</b> such as Azure AD B2C and then a session. They run once, follow redirects and pass on cookies and tokens. <a href="/guide/shared-steps" data-testid="shared-steps-link">See how</a>.</li><li><b>Secrets stay out of the file.</b> Keep them in a .env, JSON or YAML file for each environment, enter them for this session only, or give them to your build as variables.</li><li><b>Environments</b> switch the same tests between local, staging and production.</li></ul><p><a href="/guide/sign-in" data-testid="sign-in-guide">Set up a sign-in</a></p></div>
           <img class="window" src="/img/guide/oauth.webp" width="1077" height="1074" loading="lazy" alt="The sign-in of a test with OAuth 2.0 client credentials. The client secret is the variable clientSecret.">
         </div>
       </section>
@@ -69,7 +69,7 @@ fetchly shop.fetchly.json \
       </section>
       <section class="band" aria-labelledby="not-title" data-testid="limits">
         <div class="wrap split top-aligned"><h2 id="not-title">What it doesn’t do</h2>
-          <ul class="points"><li>Load from more than one computer.</li><li>Scripts before or after a request.</li><li>Sign-in flows that need a browser.</li><li>Editing one project with several people at the same time. Share it through Git instead.</li></ul></div>
+          <ul class="points"><li>Load from more than one computer.</li><li>Scripts before or after a request.</li><li>Sign-in with a second factor, or on a page that needs JavaScript.</li><li>Editing one project with several people at the same time. Share it through Git instead.</li></ul></div>
       </section>
       <section class="band accent closing" aria-labelledby="end-title" data-testid="closing">
         <div class="wrap"><h2 id="end-title">Try it on your own API</h2>
