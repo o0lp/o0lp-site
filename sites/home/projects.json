@@ -6,22 +6,22 @@
   },
   {
     "id": "automation-framework", "group": "testing", "name": "Softly.Automation", "kind": "NuGet packages", "address": "https://automation-framework.o0lp.com/", "code": "https://github.com/o0lp/automation-framework",
-    "text": "A test framework for .NET. One base class brings API, browser, mobile and end-to-end tests together in MSTest, NUnit or xUnit.",
+    "text": "A test framework for .NET. One base class brings API, browser, mobile and end-to-end tests together in MSTest, NUnit or xUnit, and each failure is a finished bug report.",
     "action": "Read the docs"
   },
   {
     "id": "softly", "group": "testing", "name": "Softly", "kind": "NuGet package", "code": "https://github.com/o0lp/softly",
-    "text": "Soft assertions for .NET. A test keeps going after a failed check and reports every failure at the end.",
+    "text": "Soft assertions for .NET. A test keeps going after a failed check and reports every failure at the end, as a bug report that is ready to paste.",
     "action": "See Softly"
   },
   {
     "id": "fetchly", "group": "testing", "name": "Fetchly", "kind": "NuGet package", "code": "https://github.com/o0lp/fetchly",
-    "text": "HTTP requests for .NET API tests. Send one, then check its status, body, timing and headers.",
+    "text": "HTTP requests for .NET API tests. Send one, then check its status, body, timing and headers. A failed call becomes a bug report that is ready to paste.",
     "action": "See Fetchly"
   },
   {
     "id": "waitr", "group": "testing", "name": "Waitr", "kind": "NuGet package", "code": "https://github.com/o0lp/waitr",
-    "text": "Waits for a condition in .NET tests, without Thread.Sleep. When time runs out, it says what it was waiting for.",
+    "text": "Waits for a condition in .NET tests, without Thread.Sleep. When time runs out, it writes a bug report that is ready to paste.",
     "action": "See Waitr"
   },
   {

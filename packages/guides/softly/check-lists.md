@@ -19,6 +19,10 @@ A failed check says what was wrong:
 
 <!-- output:check-lists -->
 
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
 ## Check something about every item
 
 1. Check that the list isn’t empty. “Every item” is also true of an empty list, so a broken search would pass.

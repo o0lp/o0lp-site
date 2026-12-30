@@ -23,6 +23,10 @@ Here, two checks failed. The customer number is hidden by the function above, an
 
 <!-- output:hide-secrets -->
 
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
 ## Check that it works
 
 Write one test that fails on purpose with a made-up secret, look at the report, and delete the test.

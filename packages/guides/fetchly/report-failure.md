@@ -18,6 +18,8 @@ For a product that doesn’t exist, you get this text. The token is hidden. Some
 
 <!-- output:report-failure -->
 
+To get a whole bug report with a curl command that repeats the request, use [[`ToBugReport` // `to_bug_report` // `toBugReport` // `toBugReport`]]. See [Bug reports](/docs/bug-reports).
+
 ## Stop when a step before the test fails
 
 [[`EnsureSuccess` // `ensure_success` // `ensureSuccess` // `ensureSuccess`]] is for steps that only prepare the test. When one fails, the test ends with [[one line // the report // the report // the report]]:

@@ -14,6 +14,10 @@ The report then has the real reason, and nothing after it:
 
 <!-- output:stop-early -->
 
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
 Failures from before that check are still reported.
 
 ## Stop after a step

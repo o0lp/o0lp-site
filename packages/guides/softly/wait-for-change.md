@@ -22,6 +22,10 @@ It goes on as soon as the condition is true. If the time runs out, the test goes
 
 <!-- output:wait-for-change -->
 
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
 ## Good to know
 
 - [[An error in the condition counts as “not yet”. A wrong address therefore looks like a slow server. Try the condition once by itself when you write it. // An error in the condition ends the test at once. To go on after one that is normal, name it in `ignore`. // An error in the condition ends the test at once. To go on after one that is normal, accept it in `ignore`. // An error in the condition ends the test at once. To go on after one that is normal, name it in `ignoring`.]]

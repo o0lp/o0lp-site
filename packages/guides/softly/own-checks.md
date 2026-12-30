@@ -21,6 +21,10 @@ Each of these checks is still soft, so one call can report several problems. [[B
 
 <!-- output:own-checks -->
 
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
 ## Good to know
 
 - Don’t catch errors in your own check, and don’t return true or false. The test needs neither.

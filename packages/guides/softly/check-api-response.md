@@ -22,7 +22,11 @@ This is what a similar test says about a product that doesn’t exist. It checks
 
 <!-- output:check-api-response -->
 
-The third check, the header, passed, so the report leaves it out. The report names the line in your test for each check that failed.
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
+The third check, the header, passed, so the report leaves it out. Each failure ends with the line in your test.
 
 ## Check only the fields that matter
 

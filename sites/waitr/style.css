@@ -97,3 +97,5 @@ summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; }
 .steps > li::before { content: counter(step); position: absolute; left: 0; top: 1rem; font: 4.2rem/1 var(--display); color: var(--red); }
 .steps details { max-width: none; margin-bottom: 1.2rem; }
 @media (max-width: 40rem) { .steps > li { padding: 5.6rem 0 1.4rem; } }
+.dark .pair pre[data-output] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dark .pair + p { margin-top: 1.5rem; }

@@ -19,6 +19,10 @@ When something differs, the report shows both objects, and then only what is dif
 
 <!-- output:compare-objects -->
 
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
 ## Leave out fields
 
 Name the fields that change in every run, such as an id or the time of creation. Case doesn’t matter, and nested fields with that name are skipped too.

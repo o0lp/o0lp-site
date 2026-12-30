@@ -20,6 +20,10 @@ If nothing is thrown, the test goes on, and the report says so:
 
 <!-- output:check-exceptions -->
 
+<!-- only:csharp -->
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+<!-- end -->
+
 ## Check the message, and asynchronous code
 
 [[Await the check. Without `await`, the test ends before the error comes. // Put `await` inside the block. Without it, the call never runs. // Await `verifyRejects`. Without `await`, the test ends before the error comes. // Wait for the end inside the check, here with `join`. Without that, the test ends before the error comes.]]

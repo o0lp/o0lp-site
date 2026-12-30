@@ -22,6 +22,10 @@ The failure then reads:
 
 <!-- output:last-value -->
 
+<!-- only:csharp -->
+`UntilValueAsync` remembers the last value for you, and turns the timeout into a whole bug report. See [Bug reports](/docs/bug-reports).
+<!-- end -->
+
 ## Good to know
 
 - [[`TryUntilAsync` // `try_wait_until` // `tryWaitUntil` // `tryUntil`]] returns false when the time is up. [[`UntilAsync` // `wait_until` // `waitUntil` // `until`]] throws an error with the description in it.
