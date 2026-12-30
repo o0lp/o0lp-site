@@ -48,7 +48,8 @@ for (const [site, title] of [
     const section = page.getByTestId('bug-report-section');
     await expect(section.locator('pre[data-output]')).toContainText(title);
     await section.getByTestId('copy-code').last().click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe((await section.locator('pre[data-output]').textContent()).trim());
+    // The clipboard of Windows ends each line with \r\n.
+    expect((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r\n', '\n')).toBe((await section.locator('pre[data-output]').textContent()).trim());
     const top = async id => (await page.getByTestId(id).boundingBox()).y;
     expect(await top('bug-report-section')).toBeLessThan(await top('install-section'));
     await section.getByTestId('bug-reports-link').click();
