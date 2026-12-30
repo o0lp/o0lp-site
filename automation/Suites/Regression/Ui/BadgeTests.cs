@@ -24,6 +24,23 @@ public sealed class BadgeTests : BrowserTest
         await Expect(Get("badges-best")).Not.ToContainTextAsync("Clean Plate");
     }
 
+    /// <summary>Also those for the day, the month and the hour in which the test runs, which nobody can list here.</summary>
+    [Test]
+    public async Task Every_badge_that_somebody_has_can_go_on_the_card()
+    {
+        await EarnAsync("web-first", "web-copy");
+        var ids = await Page.Locator("[data-testid^='badge-show-']").EvaluateAllAsync<string[]>("buttons => buttons.map((button) => button.dataset.testid)");
+        (ids.Length >= 4).IsTrue($"{ids.Length} badges, with those for the day and the month");
+        foreach (var id in ids)
+        {
+            if (await Get(id).GetAttributeAsync("aria-pressed") == "false") await Get(id).ClickAsync();
+            else { await Get(id).ClickAsync(); await Get(id).ClickAsync(); }
+
+            await Expect(Get(id)).ToHaveAttributeAsync("aria-pressed", "true");
+            await Expect(Get(id)).ToHaveTextAsync("On your card");
+        }
+    }
+
     [Test]
     public async Task The_card_keeps_one_badge()
     {
