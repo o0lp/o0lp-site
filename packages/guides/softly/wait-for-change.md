@@ -12,7 +12,7 @@ Work in the background finishes a moment later. A fixed pause is either too shor
 
 <!-- example:wait-for-change -->
 
-The example uses the free API of [Practice Automation](https://practice-automation.o0lp.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
 
 <!-- example:practice -->
 

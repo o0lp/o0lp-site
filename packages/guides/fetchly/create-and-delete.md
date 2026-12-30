@@ -13,7 +13,7 @@ One test that creates its own data and removes it again doesn’t depend on what
 
 <!-- example:create-and-delete -->
 
-The example uses the free API of [Practice Automation](https://practice-automation.o0lp.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
 
 <!-- example:practice -->
 

@@ -12,7 +12,7 @@ Playwright already waits before it clicks or types. You need more only when seve
 
 <!-- example:playwright -->
 
-The example opens a page of [Practice Automation](https://practice-automation.o0lp.com/), a free site that is made for this, so you can run it as it is. `Practice` holds its address:
+The example opens a page of [Testers Playground](https://testersplayground.com/), a free site that is made for this, so you can run it as it is. `Practice` holds its address:
 
 <!-- example:practice -->
 

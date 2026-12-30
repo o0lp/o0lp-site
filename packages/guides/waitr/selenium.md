@@ -12,7 +12,7 @@ A page builds itself up after it has opened. Wait for the thing that you need, n
 
 <!-- example:selenium -->
 
-The example opens a page of [Practice Automation](https://practice-automation.o0lp.com/), a free site that is made for this, so you can run it as it is. `Practice` holds its address:
+The example opens a page of [Testers Playground](https://testersplayground.com/), a free site that is made for this, so you can run it as it is. `Practice` holds its address:
 
 <!-- example:practice -->
 

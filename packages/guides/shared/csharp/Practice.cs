@@ -1,9 +1,9 @@
 // guide:practice
-/// <summary>Practice Automation, a free site and API that is made for trying out tests.</summary>
+/// <summary>Testers Playground, a free site and API that is made for trying out tests.</summary>
 public static class Practice
 {
     /// <summary>The address of the site. Set PRACTICE_URL to test another copy of it.</summary>
-    public static string Site { get; } = Environment.GetEnvironmentVariable("PRACTICE_URL") ?? "https://practice-automation.o0lp.com/";
+    public static string Site { get; } = Environment.GetEnvironmentVariable("PRACTICE_URL") ?? "https://testersplayground.com/";
 
     public static string Api { get; } = $"{Site}api/";
 
