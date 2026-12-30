@@ -1,0 +1,29 @@
+# SavedOrderTest.savesTheOrder: saved order
+
+- **Test:** `shop.SavedOrderTest.savesTheOrder`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `mvn test -Dtest=shop.SavedOrderTest#savesTheOrder`
+
+## Expected result
+
+saved order: `Order[id=108, status="paid", total=10.0, currency="EUR", items=["tea", "cup"]]`
+
+## Actual result
+
+saved order:
+
+```text
+Order[id=108, status="open", total=10.0, currency="EUR", items=["tea", "cup"]]
+Differences: $.status: expected "paid", actual "open"
+```
+
+Checked at `src/test/java/shop/SavedOrderTest.java:14`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, amd64
+- **Runtime:** Java 21.0.13
+- **Culture:** en-US, time zone UTC

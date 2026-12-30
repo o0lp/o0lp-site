@@ -1,5 +1,6 @@
 // Signing in at TDEE Fit, against the real code of the server and a page that stands in for Google and Apple (scripts/local-accounts.mjs).
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { standIn } from '../scripts/local-accounts.mjs';
@@ -362,6 +363,48 @@ test('a session goes on for whoever keeps coming back', async () => {
   await env.DB.prepare('INSERT INTO session VALUES(?,?,?)').bind(await hash(token), 'me', Date.now() + 5 * 864e5).run();
   expect((await ask('save')).status).toBe(200);
   expect(await env.DB.prepare('SELECT until FROM session').first('until')).toBeGreaterThan(Date.now() + 170 * 864e5);
+});
+
+test('deleting an account empties every table of it', async () => {
+  const { env } = standIn('https://tdeefit.com', { APPLE: undefined, APPLE_KEY: undefined }), db = env.DB.db, token = 'b'.repeat(43);
+  const ask = (path, method = 'GET', body) => accounts(new Request(`https://tdeefit.com/api/${path}`, { method, body, headers: { authorization: `Bearer ${token}` } }), env);
+  await ask('save');
+  for (const [table, ...row] of [['player', 'me', 1], ['login', 'my login', 'me'], ['way', 'my login', 'google'], ['ticket', 't', 'my login', 'proof', 1], ['session', await hash(token), 'me', Date.now() + 5 * 864e5],
+    ['player', 'other', 1], ['login', 'other login', 'other']]) db.prepare(`INSERT INTO ${table} VALUES(${row.map(() => '?')})`).run(...row);
+  db.prepare("INSERT INTO apple VALUES('my login','key','app')").run();
+  expect((await ask('save?version=0', 'PUT', 'mine')).status).toBe(200);
+  // The database says which tables there are, so that a new one can't be forgotten.
+  const all = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(({ name }) => name);
+  const has = (table) => /"(me|my login)"/.test(JSON.stringify(db.prepare(`SELECT * FROM ${table}`).all()));
+  const { tables } = JSON.parse(readFileSync('privacy/privacy.json', 'utf8'));
+  for (const table of all) if (tables[table].gone.startsWith('with the account')) expect(has(table), `${table} has a row of the person, so that the test can see it go`).toBe(true);
+  // Apple doesn't answer here. The account goes all the same.
+  const old = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('No Apple here'); };
+  try { expect((await ask('me', 'DELETE')).status).toBe(200); } finally { globalThis.fetch = old; }
+  expect(all.filter(has)).toEqual([]);
+  expect(db.prepare('SELECT count(*) n FROM login').get().n).toBe(1);
+});
+
+// Nobody could delete what such a sign-in leaves, because it has no account. The policy says that it goes.
+test('a sign-in to the app that nobody finishes leaves nothing', async () => {
+  const { env } = standIn('https://tdeefit.com'), db = env.DB.db, day = 864e5;
+  const post = (body) => accounts(new Request('https://tdeefit.com/api/app/ticket', { method: 'POST', body: JSON.stringify(body) }), env);
+  await accounts(new Request('https://tdeefit.com/api/me'), env);
+  const left = () => ['way', 'apple', 'ticket'].flatMap((table) => db.prepare(`SELECT * FROM ${table}`).all().map((row) => `${table} ${row.login}`)).sort();
+  const add = async (login, until) => {
+    db.prepare('INSERT INTO way VALUES(?,?)').run(login, 'apple');
+    db.prepare("INSERT INTO apple VALUES(?,'key','app')").run(login);
+    db.prepare('INSERT INTO ticket VALUES(?,?,?,?)').run(await hash(login), login, 'proof', until);
+  };
+  await add('late', 1);
+  expect((await post({ ticket: 'late', proof: 'x' })).status).toBe(401);
+  expect(left()).toEqual([]);
+  // Somebody who has an account keeps what belongs to it.
+  await add('mine', Date.now() + day);
+  db.prepare("INSERT INTO login VALUES('mine','me')").run();
+  expect((await post({ ticket: 'mine', proof: 'wrong' })).status).toBe(401);
+  expect(left()).toEqual(['apple mine', 'way mine']);
 });
 
 for (const theme of ['pear', 'ocean', 'midnight']) test(`the account is readable in ${theme}`, async ({ browser }) => {

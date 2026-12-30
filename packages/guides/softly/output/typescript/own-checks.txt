@@ -1,0 +1,30 @@
+# own-checks > pays the order: status of order 42 (expected 'paid', but was 'open') and 1 more
+
+- **Test:** `tests/own-checks.test.ts > pays the order`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `npx vitest run tests/own-checks.test.ts -t "pays the order"`
+
+## Failure 1 of 2: status of order 42
+
+**Expected:** `'paid'`
+
+**Actual:** `'open'`
+
+Checked at `checks.ts:9`.
+
+## Failure 2 of 2: total of order 42
+
+**Expected:** `> 0`
+
+**Actual:** `0`
+
+Checked at `checks.ts:10`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Node.js 22.24.0
+- **Culture:** en-US, time zone UTC

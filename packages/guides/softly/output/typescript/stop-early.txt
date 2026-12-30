@@ -1,0 +1,28 @@
+# stop-early > needs an order: AssertionError: order 7: expected undefined to be defined
+
+- **Test:** `tests/stop-early.test.ts > needs an order`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `npx vitest run tests/stop-early.test.ts -t "needs an order"`
+
+## Expected result
+
+The test finishes without an error.
+
+## Actual result
+
+AssertionError: order 7: expected undefined to be defined
+
+Thrown at `tests/stop-early.test.ts:7`.
+
+```text
+at tests/stop-early.test.ts:7:30
+```
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Node.js 22.24.0
+- **Culture:** en-US, time zone UTC

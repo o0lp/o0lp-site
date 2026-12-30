@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Softly | Soft assertions for .NET: MSTest, NUnit and xUnit</title>
-<meta name="description" content="Free soft assertion library for C#. A test runs every check, then fails once with a bug report that is ready to paste. For MSTest, NUnit and xUnit.">
+<meta name="description" content="Free soft assertions for C#, Python and TypeScript. A test runs every check, then fails once with a bug report that is ready to paste.">
 <link rel="preload" href="/fonts/nunito-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/docs.css">
 <link rel="stylesheet" href="/style.css">
 <!-- shared:head -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Softly","description":"Soft assertions for .NET tests, with failures that are ready-to-paste bug reports.","url":"https://softly.o0lp.com/","codeRepository":"https://github.com/o0lp/softly","programmingLanguage":"C#","runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Softly","description":"Soft assertions for .NET tests, with failures that are ready-to-paste bug reports.","url":"https://softly.o0lp.com/","codeRepository":"https://github.com/o0lp/softly","programmingLanguage":["C#","Python","TypeScript"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
@@ -26,12 +26,13 @@
 <section class="hero" data-testid="hero">
 <div class="in">
 <h1>See everything that broke, not just the first thing</h1>
-<p>Softly gives your .NET tests soft assertions. A failed check is written down and the test carries on, then it fails once at the end with the whole list, as a bug report that you can paste.</p>
+<p>Softly gives your tests soft assertions. A failed check is written down and the test carries on, then it fails once at the end with the whole list, as a bug report that you can paste.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Softly.NUnit</code></pre>
 <a class="button" href="#install" data-testid="get-started-link">Install and use</a>
 </div>
 <p class="note">Also for <code>Softly.MSTest</code>, <code>Softly.XUnit</code> and <code>Softly.XUnit.V3</code>.</p>
+<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python and TypeScript</a>.</p>
 <div class="runs" data-testid="comparison-picture">
 <section class="run" data-testid="usual-run">
 <h2>Usual assertions</h2>
@@ -231,6 +232,54 @@ Checked at `CartTests.cs:12`.
 <p class="lead">A new MSTest project can start with an older version, and then <code>dotnet test</code> says that no test is available. Run <code>dotnet add package MSTest</code> to update it. The <a href="/docs/framework-adapters" data-testid="adapters-link">framework guide</a> has a full example for each.</p>
 </div>
 </section>
+
+<section class="band white" id="languages" data-testid="languages-section">
+<div class="in">
+<h2>Softly for Python and TypeScript</h2>
+<p class="lead">The same checks, the same masking of secrets and the same bug report as in C#.</p>
+<div>
+<h3>Python</h3>
+<pre tabindex="0"><code class="language-shell">pip install softly requests</code></pre>
+<p>There is nothing to set up, because the pytest plugin comes with the package. It needs Python 3.11 or later. This example also uses <code>requests</code>. <a href="https://pypi.org/project/softly/" data-testid="python-package-link">Softly on PyPI</a></p>
+<pre tabindex="0"><code class="language-python">from softly import step, verify
+import requests
+
+
+def test_first_product():
+    step("Read product 1")
+    response = requests.get("https://testersplayground.com/api/products/1")
+    product = response.json()
+
+    verify(response).is_ok()
+    verify(product["name"]).is_equal_to("Desk lamp")
+    verify(product["price"], "price").is_less_than(50)</code></pre>
+</div>
+<div>
+<h3>TypeScript</h3>
+<pre tabindex="0"><code class="language-shell">npm install --save-dev @o0lp/softly</code></pre>
+<p>For Vitest, Jest, Playwright and <code>node:test</code>. One line in the settings of your test runner <a href="https://github.com/o0lp/softly/tree/main/typescript#set-it-up" data-testid="typescript-setup-link">sets it up</a>. <a href="https://www.npmjs.com/package/@o0lp/softly" data-testid="typescript-package-link">Softly on npm</a></p>
+<pre tabindex="0"><code class="language-typescript">import { step, verify } from "@o0lp/softly";
+import { test } from "vitest";
+
+test("the first product is a lamp", async () =&gt; {
+    step("Read product 1");
+    const response = await fetch("https://testersplayground.com/api/products/1");
+    const product = await response.json();
+
+    verify(response).isOk();
+    verify(product.name).isEqualTo("Desk lamp");
+    verify(product.price, "price").isLessThan(50);
+});</code></pre>
+</div>
+<p class="lead together">The first product there is a backpack, so two of the three checks fail, and the test says both. The step-by-step guides show every example in <a href="/docs/check-api-response?lang=python" data-testid="python-guides-link">Python</a> or <a href="/docs/check-api-response?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> too.</p>
+</div>
+</section>
+
+
+
+
+
+
 
 <section class="band navy" data-testid="features-section">
 <div class="in">

@@ -1,0 +1,30 @@
+# test_own_checks.test_pays_the_order: status of order 42 (expected 'paid', but was 'open') and 1 more
+
+- **Test:** `tests/test_own_checks.py::test_pays_the_order`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `pytest "tests/test_own_checks.py::test_pays_the_order"`
+
+## Failure 1 of 2: status of order 42
+
+**Expected:** `'paid'`
+
+**Actual:** `'open'`
+
+Checked at `tests/test_own_checks.py:7`.
+
+## Failure 2 of 2: total of order 42
+
+**Expected:** `> 0`
+
+**Actual:** `0`
+
+Checked at `tests/test_own_checks.py:7`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Python 3.13.18
+- **Culture:** en_US, time zone UTC

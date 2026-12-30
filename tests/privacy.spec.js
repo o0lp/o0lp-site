@@ -5,14 +5,14 @@ import { expect, test } from '@playwright/test';
 const PUBLISHER = 'ca-pub-0000000000000000';
 
 /** Opens the main site as a visitor, or another site at its real address. Returns the Google addresses that the page asked for. */
-async function visit(page, { ads = false, robot = false, signal = false, later = false, place = '', blocked = false, path = '/', host = 'o0lp.com', folder = 'home' } = {}) {
+async function visit(page, { ads = false, robot = false, signal = false, later = false, clarity = '', place = '', blocked = false, path = '/', host = 'o0lp.com', folder = 'home' } = {}) {
   const google = [];
   await page.context().route(/^https:/, async (route) => {
     const url = new URL(route.request().url());
-    if (url.hostname !== host) { google.push(url.hostname + url.pathname); if (blocked) return route.abort(); return route.fulfill({ contentType: 'text/javascript', body: '' }); }
+    if (url.hostname !== host) { google.push(url.hostname + url.pathname); if (blocked) return route.abort(); return route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: '' }); }
     const response = await route.fetch({ url: `http://localhost:4173${url.pathname}`, headers: { ...route.request().headers(), host: `${folder}.localhost:4173` } });
-    if ((later || place) && url.pathname === '/') {
-      const html = (await response.text()).replace('</body>', `${place}</body>`);
+    if ((later || clarity || place) && url.pathname === '/') {
+      const html = (await response.text()).replace('</body>', `${place}</body>`).replace(/data-ads="\w+"/, (ads) => `${ads}${clarity ? ` data-clarity="${clarity}" data-ignore="friend"` : ''}`);
       return route.fulfill({ response, body: later ? html.replace(/data-ads="\w+"/, `data-ads="${later}" data-ask="later"`) : html });
     }
     if (url.pathname !== '/shared/site.js') return route.fulfill({ response });
@@ -99,6 +99,88 @@ for (const host of ['bidcarver.com', 'fetchlystudio.com', 'manyskiesweather.com'
     expect((await context.cookies(`https://www.${host}`)).map(({ name, value }) => `${name}=${value}`)).toEqual(['o0lp_privacy=denied']);
   });
 }
+
+// The same answer turns off personalized ads, so the question has to say so.
+test('the question names ads where the answer is about them', async ({ page }) => {
+  await visit(page, { ads: true });
+  await page.getByTestId('privacy-choices').click();
+  await expect(message(page)).toContainText('to count visits, and what you visited before to choose ads? It works');
+  await page.context().unrouteAll();
+  await visit(page);
+  await page.getByTestId('privacy-choices').click();
+  await expect(message(page)).toContainText('to count visits? It works');
+});
+
+test.describe('Microsoft Clarity', () => {
+  const CLARITY = 'www.clarity.ms/tag/abcde12345';
+  const calls = (page) => page.evaluate(() => (window.clarity?.q ?? []).map((call) => [...call]));
+
+  test('records only on a page that has its id, and is told to use no cookies', async ({ page }) => {
+    const asked = await visit(page, { clarity: 'abcde12345' });
+    await expect.poll(() => [...asked].sort()).toEqual([CLARITY, ANALYTICS].sort());
+    expect(await calls(page)).toEqual([['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }]]);
+    // Without this, the answer sets a cookie for clarity.ms.
+    await expect(page.locator('script[src*="clarity.ms"]')).toHaveAttribute('crossorigin', 'anonymous');
+    await page.context().unrouteAll();
+    expect(await visit(page, { clarity: 'not an id' })).toEqual([ANALYTICS]);
+  });
+
+  test('waits until nothing private is in the address', async ({ page }) => {
+    const asked = await visit(page, { clarity: 'abcde12345', path: '/?friend=secret#moved=cards' });
+    await page.waitForTimeout(1200);
+    expect(asked).toEqual([ANALYTICS]);
+    await page.evaluate(() => history.replaceState(null, '', '/?friend=secret'));
+    await page.waitForTimeout(1200);
+    expect(asked).toEqual([ANALYTICS]);
+    await page.evaluate(() => history.replaceState(null, '', '/'));
+    await expect.poll(() => asked).toEqual([ANALYTICS, CLARITY]);
+  });
+
+  test('stops for everyone who says no, and its cookies go', async ({ page, context }) => {
+    const asked = await visit(page, { clarity: 'abcde12345' });
+    await context.addCookies(['_clck', '_clsk'].map((name) => ({ name, value: 'x', domain: '.o0lp.com', path: '/' })));
+    await page.getByTestId('privacy-choices').click();
+    await expect(message(page)).toContainText('Microsoft Clarity');
+    asked.length = 0;
+    await page.getByTestId('privacy-denied').click();
+    await expect(message(page)).toHaveCount(0);
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(700);
+    expect(asked).toEqual([]);
+    expect((await context.cookies('https://o0lp.com')).map(({ name }) => name)).toEqual(['o0lp_privacy']);
+  });
+
+  // Clarity copies what Google is told, so this must not reach Google where Clarity runs.
+  test('gets no permission for cookies from the answer to Google', async ({ page }) => {
+    const asked = await visit(page, { clarity: 'abcde12345' });
+    await page.getByTestId('privacy-choices').click();
+    asked.length = 0;
+    await page.getByTestId('privacy-granted').click();
+    await expect.poll(() => [...asked].sort()).toEqual([CLARITY, ANALYTICS].sort());
+    expect(await page.evaluate(() => window.dataLayer.map((call) => [...call]).filter(([name, kind]) => name === 'consent' && kind === 'update'))).toEqual([]);
+  });
+
+  test('never records an automated browser or one with Global Privacy Control', async ({ page }) => {
+    for (const options of [{ robot: true }, { signal: true }]) {
+      expect(await visit(page, { clarity: 'abcde12345', ...options })).toEqual([]);
+      await page.waitForTimeout(700);
+      expect(await calls(page)).toEqual([]);
+      await page.context().unrouteAll();
+    }
+  });
+
+  test.describe('in Europe', () => {
+    test.use({ timezoneId: 'Europe/Paris' });
+    test('never records, not even somebody who allows Analytics', async ({ page }) => {
+      const asked = await visit(page, { clarity: 'abcde12345' });
+      await expect(message(page)).not.toContainText('Clarity');
+      await page.getByTestId('privacy-granted').click();
+      await expect.poll(() => asked).toEqual([ANALYTICS]);
+      await page.waitForTimeout(700);
+      expect(asked).toEqual([ANALYTICS]);
+    });
+  });
+});
 
 test('an address that isn’t ours is never counted', async ({ page }) => {
   expect(await visit(page, { host: 'noto0lp.com' })).toEqual([]);
@@ -273,5 +355,31 @@ test.describe('in Europe', () => {
     expect(google).toEqual([ADS]);
     await answer(1);
     await expect.poll(() => google).toEqual([ADS, ANALYTICS]);
+  });
+});
+
+test.describe('the tour in Europe', () => {
+  test.use({ timezoneId: 'Europe/Berlin' });
+  const tour = (page) => page.getByTestId('tour-question');
+
+  test('it waits for the answer to our own question', async ({ page }) => {
+    await visit(page, { later: 'false' });
+    await expect(tour(page), 'nothing is asked here, so it comes at once').toBeVisible();
+    await page.evaluate(() => localStorage.clear());
+    await page.context().unrouteAll();
+    await visit(page, { host: 'game-starter-kit.o0lp.com', folder: 'game-starter-kit' });
+    await expect(message(page)).toBeVisible();
+    expect(await page.evaluate(() => Promise.race([window.o0lpAnswered.then(() => 'answered'), new Promise((done) => setTimeout(done, 300, 'open'))]))).toBe('open');
+  });
+
+  test('it waits for the answer to Google’s question', async ({ page }) => {
+    await visit(page, { ads: true });
+    await page.waitForTimeout(1000);
+    await expect(tour(page)).toHaveCount(0);
+    await page.evaluate(() => {
+      Object.assign(window.googlefc, { ConsentModePurposeStatusEnum: { GRANTED: 1, NOT_APPLICABLE: 3 }, getGoogleConsentModeValues: () => ({ analyticsStoragePurposeConsentStatus: 2 }) });
+      window.googlefc.callbackQueue.forEach(({ CONSENT_MODE_DATA_READY }) => CONSENT_MODE_DATA_READY?.());
+    });
+    await expect(tour(page)).toBeVisible();
   });
 });

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fetchly | HTTP requests for C# API tests</title>
-<meta name="description" content="Free NuGet package for API testing in C#. Build an HTTP request, send it, and check the status, body, timing and headers. Error responses never throw.">
+<meta name="description" content="Free API testing in C#, Python and TypeScript. Build an HTTP request, send it, and check the status, body, timing and headers. Error responses never throw.">
 <link rel="preload" href="/fonts/gabarito-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/docs.css">
 <link rel="stylesheet" href="/style.css">
 <!-- shared:head -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fetchly","description":"HTTP request and response helpers for .NET API tests.","url":"https://fetchly.o0lp.com/","codeRepository":"https://github.com/o0lp/fetchly","programmingLanguage":"C#","runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fetchly","description":"HTTP request and response helpers for .NET API tests.","url":"https://fetchly.o0lp.com/","codeRepository":"https://github.com/o0lp/fetchly","programmingLanguage":["C#","Python","TypeScript"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
@@ -27,11 +27,12 @@
 <div class="in hero-in">
 <div>
 <h1>Throw a request. Get everything back.</h1>
-<p>Fetchly sends HTTP requests from your C# API tests and brings back the status, body, headers and timing. A 404 or a 500 is a result to check, not an exception, and a failed call becomes a bug report that you can paste.</p>
+<p>Fetchly sends HTTP requests from your API tests and brings back the status, body, headers and timing. A 404 or a 500 is a result to check, not an exception, and a failed call becomes a bug report that you can paste.</p>
 <div class="install">
 <pre tabindex="0"><code class="language-shell">dotnet add package Fetchly</code></pre>
 <a class="button" href="#install" data-testid="get-started-link">Install and use</a>
 </div>
+<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python and TypeScript</a>.</p>
 </div>
 <form class="throw" id="throw" data-testid="request-form">
 <h2>Try it</h2>
@@ -227,6 +228,51 @@ public sealed class ProductTests
 
 </div>
 </section>
+
+<section class="band" id="languages" data-testid="languages-section">
+<div class="in">
+<h2>Fetchly for Python and TypeScript</h2>
+<p class="lead">The same rules and the same bug report as in C#.</p>
+<div>
+<h3>Python</h3>
+<pre tabindex="0"><code class="language-shell">pip install o0lp-fetchly</code></pre>
+<p>The package is called <code>o0lp-fetchly</code>, because another project has the short name. You import it as <code>fetchly</code>. It needs Python 3.11 or later. <a href="https://pypi.org/project/o0lp-fetchly/" data-testid="python-package-link">Fetchly on PyPI</a></p>
+<pre tabindex="0"><code class="language-python">import fetchly
+
+api = fetchly.Client("https://testersplayground.com/api")
+
+
+def test_todo_is_created():
+    response = api.post("todos", json={"title": "Buy milk"})
+
+    assert response.status == 201, response.to_bug_report("201 Created")
+    assert response.json()["status"] == "todo"</code></pre>
+</div>
+<div>
+<h3>TypeScript</h3>
+<pre tabindex="0"><code class="language-shell">npm install --save-dev @o0lp/fetchly</code></pre>
+<p>Works with every test runner. <a href="https://www.npmjs.com/package/@o0lp/fetchly" data-testid="typescript-package-link">Fetchly on npm</a></p>
+<pre tabindex="0"><code class="language-typescript">import { Client } from "@o0lp/fetchly";
+import { expect, test } from "vitest";
+
+const api = new Client("https://testersplayground.com/api");
+
+test("a to-do is created", async () =&gt; {
+    const response = await api.post("todos", { json: { title: "Buy milk" } });
+
+    expect(response.status, response.toBugReport("201 Created")).toBe(201);
+    expect(response.json().status).toBe("todo");
+});</code></pre>
+</div>
+<p class="lead together">It runs as it is, against our practice site. The step-by-step guides show every example in <a href="/docs/create-and-delete?lang=python" data-testid="python-guides-link">Python</a> or <a href="/docs/create-and-delete?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> too.</p>
+</div>
+</section>
+
+
+
+
+
+
 
 <section class="band" data-testid="features-section">
 <div class="in">

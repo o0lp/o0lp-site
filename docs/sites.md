@@ -13,9 +13,10 @@
 3. If the main site should list it, add the project to `sites/home/projects.json` and a picture for it to `sites/home/build.mjs`. The tile links to the new site as soon as its folder is named after the project's `id`.
 4. Add the site to the table in [keeping-in-step.md](keeping-in-step.md), and the rule about the website to the `AGENTS.md` of its project.
 
-4. Give its buttons, fields and folded parts a test in `automation/`. See [its README](../automation/README.md). Pages, addresses and links are tested without any change there.
+4. Give it a [tour for first-time visitors](tour.md), unless it is one short page.
+5. Give its buttons, fields and folded parts a test in `automation/`. See [its README](../automation/README.md). Pages, addresses and links are tested without any change there.
 
-Everything in the folder is published except `site.json`, `build.mjs`, `worker.js` and `logo.svg`.
+Everything in the folder is published except `site.json`, `tour.json`, `build.mjs`, `worker.js` and `logo.svg`.
 
 A site with themes also has a `logo.svg`: the drawing of `icon.svg` with the custom properties of the page as its colors, such as `var(--ink)`. The build puts it beside the name on every page, in place of the picture there, so the logo follows the theme. When the drawing changes, change both files.
 

@@ -1,0 +1,32 @@
+# test_stop_early.test_needs_an_order: AssertionError: order 7 is there
+
+- **Test:** `tests/test_stop_early.py::test_needs_an_order`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `pytest "tests/test_stop_early.py::test_needs_an_order"`
+
+## Expected result
+
+The test finishes without an error.
+
+## Actual result
+
+```text
+AssertionError: order 7 is there
+assert None is not None
+```
+
+Thrown at `tests/test_stop_early.py:7`.
+
+```text
+File "tests/test_stop_early.py", line 7, in test_needs_an_order
+    assert order is not None, "order 7 is there"
+```
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Python 3.13.18
+- **Culture:** en_US, time zone UTC

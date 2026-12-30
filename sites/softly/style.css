@@ -100,3 +100,4 @@ summary { padding: 1.1rem 0; font-weight: 700; cursor: pointer; font-size: 1.08r
 .report pre[data-output], .steps pre[data-output] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .points { padding-left: 1.2rem; }
 .points li { margin-bottom: .7rem; }
+#languages h3 { margin: 2rem 0 .8rem; }

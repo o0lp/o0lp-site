@@ -1,0 +1,30 @@
+# check-api-response > returns the product: product status (expected 200 to 299, but was 404 Not Found) and 1 more
+
+- **Test:** `tests/check-api-response.test.ts > returns the product`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `npx vitest run tests/check-api-response.test.ts -t "returns the product"`
+
+## Failure 1 of 2: product status
+
+**Expected:** `200 to 299`
+
+**Actual:** `404 Not Found`
+
+Checked at `tests/check-api-response.test.ts:10`.
+
+## Failure 2 of 2: product format
+
+**Expected:** `'application/json' at the start`
+
+**Actual:** `'application/problem+json'`
+
+Checked at `tests/check-api-response.test.ts:11`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Node.js 22.24.0
+- **Culture:** en-US, time zone UTC

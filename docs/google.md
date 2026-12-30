@@ -60,6 +60,25 @@ No page of this repository has a place yet, so with Auto ads off, no ads show he
 - One answer covers a domain and all its subdomains, in the cookie `o0lp_privacy`. `shared/site.js` has the list of our domains. It does nothing at any other address, so add a new domain there first.
 - Automated browsers are left out. Bot traffic on ads is invalid traffic to Google.
 
+## Microsoft Clarity
+
+[Clarity](https://clarity.microsoft.com) records how visitors use a page: where they tap, how far they scroll and where they leave. It is free. Only SportsCardle has it, by the owner's choice on 2026-12-30.
+
+`data-clarity="the project's id"` on `shared/site.js` switches it on for a page. The id is in the project's address and isn't a secret. `shared/site.js` then takes care of this:
+
+- It never loads in Europe, so nobody is asked about it there, and not for automated browsers, after a no, or with Global Privacy Control. Elsewhere, the question behind **Privacy choices** names it.
+- It is told to use [no cookies and to share nothing with Microsoft's ads](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2). Clarity also follows what Google's script is told, so on these pages the answer isn't passed on to Google a second time. Its script is loaded without credentials, because the answer to it tries to set a cookie of its own.
+- It waits until the address has no `#` part and none of the parameters in `data-ignore`, because it keeps the whole address.
+
+A page that gets it needs more:
+
+- `data-clarity-mask="true"` on `body`, and `data-clarity-unmask="true"` only on parts that say nothing about a person. Clarity doesn't hide an `aria-label`, so never put a name into one.
+- `https://*.clarity.ms` in `script-src` and `connect-src`, if it has a strict Content-Security-Policy. Leave it out of `img-src`: that picture is for Microsoft's ads.
+- A sentence on the page, and its part in `sites/home/privacy.html`. Microsoft [asks for both](https://learn.microsoft.com/en-us/clarity/setup-and-installation/privacy-disclosure).
+- Visitors who aren't mostly children. Microsoft doesn't allow it on [sites aimed at people under 18](https://learn.microsoft.com/en-us/clarity/faq).
+
+Checked on 2026-12-30.
+
 ## Search Console
 
 Add a **Domain** property for `o0lp.com`, which covers the subdomains. Then submit `https://o0lp.com/sitemap.xml` and the `/sitemap.xml` of each subdomain. Every other domain, such as bidcarver.com, gets a property of its own. Then the owner imports that property into [Bing Webmaster Tools](https://www.bing.com/webmasters), under **My Sites**. Do both for every new domain.
