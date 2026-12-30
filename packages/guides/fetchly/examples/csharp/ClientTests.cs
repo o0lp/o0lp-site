@@ -14,8 +14,9 @@ public sealed class Api
     [OneTimeSetUp]
     public void Open()
     {
-        _http = new HttpClient { BaseAddress = new Uri(Shop.Url), Timeout = TimeSpan.FromSeconds(20) };
+        _http = new HttpClient { BaseAddress = new Uri(Practice.Api), Timeout = TimeSpan.FromSeconds(20) };
         _http.DefaultRequestHeaders.Add("Accept", "application/json");
+        _http.DefaultRequestHeaders.Add("X-Sandbox-Id", Practice.Sandbox);
         Client = new FetchlyClient(_http);
     }
 
@@ -23,21 +24,23 @@ public sealed class Api
     public void Close() => _http?.Dispose();
 }
 
+public sealed record Product(int Id, string Name, decimal Price);
+
 [Parallelizable(ParallelScope.All)]
 public sealed class ParallelTests : SoftlyNUnitTest
 {
     [Test]
-    public async Task ReadsAnOrder()
+    public async Task ReadsAProduct()
     {
-        using var order = await new ServiceRequest { Client = Api.Client, Route = "orders/42" }.ExecuteAsync<Order>();
-        order.Data!.Status.IsEqualTo("paid");
+        using var product = await new ServiceRequest { Client = Api.Client, Route = "products/1" }.ExecuteAsync<Product>();
+        product.Data!.Name.IsEqualTo("Canvas Backpack");
     }
 
     [Test]
-    public async Task ListsOrders()
+    public async Task ListsProducts()
     {
-        using var orders = await new ServiceRequest { Client = Api.Client, Route = "orders" }.ExecuteAsync();
-        orders.HttpStatusCode.IsOk();
+        using var products = await new ServiceRequest { Client = Api.Client, Route = "products" }.ExecuteAsync();
+        products.HttpStatusCode.IsOk();
     }
 }
 // guide:end

@@ -4,5 +4,5 @@
 Assertion #1: Eventually
 Expected: condition true within 00:00:00.2000000
 Actual: not satisfied after 3 attempt(s) in 00:00:00.2012313
-Location: /tests/WaitTests.cs:line 29
-Message: the order is shipped
+Location: /tests/WaitTests.cs:line 34
+Message: the report is finished
