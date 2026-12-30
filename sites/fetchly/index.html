@@ -99,6 +99,14 @@ using var response = await request.ExecuteAsync();</code></pre></div>
 </div>
 </section>
 
+<section class="band" data-testid="demo-section">
+<div class="in">
+<h2>Watch a request go out, and come back</h2>
+<p class="lead">A real test against the free API of <a href="https://testersplayground.com/" data-testid="demo-practice-link">Testers Playground</a>, with its real output, shortened to fit.</p>
+<!-- demo:tour autoplay label="A test adds a mug to a shop through its API and reads the answer as a typed product. The price then becomes negative, and the failed test shows the whole exchange: the 422 status, the JSON that was sent, the reason in the answer, and the token blanked out." play="Watch the demo" -->
+</div>
+</section>
+
 <section class="band navy" id="bug-reports" data-testid="bug-report-section">
 <div class="in split">
 <div>
@@ -285,6 +293,7 @@ string? sent = result.Response.SentBody;</code></pre>
 <!-- shared:footer -->
 </footer>
 <script src="/copy.js" type="module"></script>
+<script src="/shared/demo.js" type="module"></script>
 <script src="/home.js" type="module"></script>
 </body>
 </html>

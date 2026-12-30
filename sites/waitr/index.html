@@ -48,6 +48,14 @@
 <div class="floor"></div>
 </section>
 
+<section class="band" data-testid="demo-section">
+<div class="in">
+<h2>Eleven seconds become two</h2>
+<p class="lead">A real test of a slow job on <a href="https://testersplayground.com/" data-testid="demo-practice-link">Testers Playground</a>, with its real output, shortened to fit. The first run plays at four times its speed.</p>
+<!-- demo:tour autoplay label="A test sleeps for ten seconds while a report is made, and takes eleven. With Waitr, the same test goes on when the report is ready, after two seconds. With a timeout of one second, it fails and says that it was waiting for the report to be ready." play="Watch the demo" -->
+</div>
+</section>
+
 <section class="band dark" id="bug-reports" data-testid="bug-report-section">
 <div class="in">
 <h2>A timeout is a finished bug report</h2>
@@ -238,6 +246,7 @@ await PlaywrightWait.ForPageReadyAsync(
 <!-- shared:footer -->
 </footer>
 <script src="/copy.js" type="module"></script>
+<script src="/shared/demo.js" type="module"></script>
 <script src="/home.js" type="module"></script>
 </body>
 </html>
