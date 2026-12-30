@@ -62,6 +62,7 @@
             <p id="form-error" class="error wide" role="alert" hidden data-testid="form-error"></p>
             <button class="go wide" type="submit" data-testid="calculate">Calculate my TDEE</button>
             <button class="clear wide" type="reset" data-testid="clear">Clear my details</button>
+            <p id="clear-status" class="hint wide" role="status" hidden data-testid="clear-status">The form is empty. Your saved results are still on <a href="/dashboard#saved" data-testid="clear-dashboard">your dashboard</a>, where you can delete them.</p>
           </form>
           <noscript><p class="error">The calculator needs JavaScript. The <a href="/tdee-chart" data-testid="no-script-chart-link">TDEE chart</a> works without it.</p></noscript>
         </section>
@@ -88,6 +89,7 @@
         <div class="actions" id="result-actions" hidden data-testid="result-actions">
           <button type="button" id="copy-result" data-testid="copy-result">Copy result</button>
           <button type="button" id="print-result" data-testid="print-result">Print</button>
+          <a href="/dashboard" data-testid="open-dashboard">Your dashboard</a>
           <span role="status" id="copy-status" data-testid="copy-status"></span>
         </div>
         </div>
@@ -115,7 +117,7 @@
           <h2 id="private-title">Your measurements stay with you</h2>
           <div class="three">
             <div><h3>Worked out on your device</h3><p>The sums run in your browser. Your age, height and weight are never sent to us or to anyone else.</p></div>
-            <div><h3>Nothing you have to sign up for</h3><p>Nothing you type is saved. Reload the page and your details are gone.<!-- if:accounts --> You can <a href="/account" data-testid="start-sign-in">sign in</a> to keep your badges on all your devices. Your details stay out of that too.<!-- end:accounts --></p></div>
+            <div><h3>Nothing you have to sign up for</h3><p>Your browser keeps your results for <a href="/dashboard" data-testid="private-dashboard">your dashboard</a>, until you delete them there.<!-- if:accounts --> You can <a href="/account" data-testid="start-sign-in">sign in</a> to keep your badges on all your devices. Your results stay out of that.<!-- end:accounts --></p></div>
             <div><h3>What we do count</h3><p>Google Analytics counts visits, and ads may help pay for the site. Neither is given what you type here.</p></div>
           </div>
         </div>
@@ -139,7 +141,8 @@
         <div class="wrap">
           <h2 id="guides-title">Understand your number</h2>
           <div class="guides">
-            <a href="/app" data-testid="guide-app"><b>The app for iPhone, iPad, Mac and watch</b><span>A food diary, meal plans and your weight. Not in the App Store yet.</span></a>
+            <a href="/dashboard" data-testid="guide-dashboard"><b>Your dashboard</b><span>Your results over time, pictures of the app, and every feature.</span></a>
+            <a href="/app" data-testid="guide-app"><b>The app for iPhone, iPad, Mac and watch</b><span>Meal plans, a food diary and workouts. Coming soon to the App Store.</span></a>
             <a href="/help" data-testid="guide-help"><b>How to use the calculator</b><span>Every feature, step by step, with pictures.</span></a>
             <a href="/how-tdee-is-calculated" data-testid="guide-formula"><b>How TDEE is calculated</b><span>The Mifflin-St Jeor equation, worked through step by step, and what it leaves out.</span></a>
             <a href="/activity-multipliers" data-testid="guide-activity"><b>Choosing an activity level</b><span>What 1.2, 1.375, 1.55 and 1.725 mean for an ordinary week.</span></a>

@@ -5,6 +5,7 @@ const BADGES = "tdee-badges";
 const ACCOUNT = "tdee-account"; // { id, ways, at, mark, shown, app }
 const OWNER = "tdee-owner"; // Whose badges these are. It stays after signing out, so that a second person here doesn't get them.
 const ASIDE = "tdee-aside-"; // What somebody else in this browser had. It comes back when they do.
+const NUMBERS = "tdee-numbers"; // The results of the calculator. They never go into the account, but they change owner with the badges.
 const ENDED = "tdee-ended"; // A sign-in that ended by itself, until somebody signs in again or puts the line about it away.
 const REST = 60_000; // More than once a minute would only cost the server.
 const OFTEN = 10 * REST;
@@ -97,6 +98,11 @@ async function whoAmI() {
     write(`${ASIDE}${owner}`, before);
     saveBadges({ off: before.off, quiet: before.quiet, told: before.told, ...read(`${ASIDE}${data.id}`) });
     write(`${ASIDE}${data.id}`, null);
+    // Nobody sees the weight of somebody else. The text is moved as it is, because only numbers.js knows what is in it.
+    const move = (from, to) => { const text = localStorage.getItem(from); if (text === null) localStorage.removeItem(to); else localStorage.setItem(to, text); localStorage.removeItem(from); };
+    move(NUMBERS, `${NUMBERS}-${owner}`);
+    move(`${NUMBERS}-${data.id}`, NUMBERS);
+    dispatchEvent(new StorageEvent("storage", { key: NUMBERS }));
   }
   write(OWNER, data.id);
   remember({ at: 0, mark: "", shown: [], app: 0, ...(mine?.id === data.id && mine), id: data.id, ways: data.ways });

@@ -42,6 +42,10 @@ try {
   await at('activity').selectOption('moderate');
   await at('eligibility').check();
   await at('calculate').click();
+  await at('dash-when').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await save('dashboard', ['dashboard', 'results', 'result-tag'], 22);
+  await page.goto(address);
   await page.evaluate(() => document.fonts.ready);
   await save('form', ['calculator-form']);
   await save('result', ['results', 'result-tag'], 22);

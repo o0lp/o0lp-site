@@ -34,6 +34,8 @@ Never kept: a name, an email address, a picture, a purchase, or anything about f
 
 [privacy/privacy.json](../privacy/privacy.json) has every table and column, and a test makes sure that deleting an account empties them.
 
+The results on the dashboard (`tdee-numbers`, written only by `numbers.js`) stay in the browser. They change owner with the badges, so a second person never sees them, and they never go into the saved text.
+
 The server makes its tables itself, so nobody has to paste SQL.
 
 ## How two devices become one

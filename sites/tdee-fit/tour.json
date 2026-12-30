@@ -27,6 +27,11 @@
       "text": "It changes the answer most. Compare the levels next to yours."
     },
     {
+      "at": "[data-testid=nav-dashboard]",
+      "title": "Come back to your dashboard",
+      "text": "It keeps your results, and shows what the app can do."
+    },
+    {
       "at": "[data-testid=nav-help]",
       "title": "Find help",
       "text": "It has every step in detail, with pictures."
