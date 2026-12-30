@@ -1,4 +1,5 @@
 using Waitr;
+using Waitr.Diagnostics;
 
 public class ReportTests
 {
@@ -13,6 +14,15 @@ public class ReportTests
         {
             Description = "the report to be ready",
         };
-        await waiter.UntilAsync(_ => Reports.IsReadyAsync(id));
+        try
+        {
+            await waiter.UntilValueAsync(
+                _ => Reports.StatusAsync(id),
+                status => status == "succeeded");
+        }
+        catch (TimeoutException late)
+        {
+            Assert.Fail(WaitReport.From(late)!.ToBugReport());
+        }
     }
 }

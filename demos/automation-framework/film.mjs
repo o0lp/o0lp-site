@@ -1,6 +1,6 @@
 export default {
   file: 'TicketTests.cs',
-  label: 'One browser test checks four rules of a ticket shop that has bugs on purpose. The browser fills in the form for each rule. All four checks fail, and one report lists each with its line, the expected price and the price on the page. Then the test runs against the fixed shop and passes.',
+  label: 'One browser test checks four rules of a ticket shop that has bugs on purpose. The browser fills in the form for each rule. All four checks fail, and one report lists each with its line, the expected price and the price on the page. The report is pasted into a bug tracker as it is. Then the test runs against the fixed shop and passes.',
   packages: ['Softly.Automation.NUnit', 'Softly.Automation.Playwright'],
   theme: {
     fonts: { 'Geist:600': 'demos/automation-framework/fonts/geist.woff2', Mono: 'demos/automation-framework/fonts/geist-mono.woff2' },
@@ -42,11 +42,17 @@ export default {
     await film.print(bugs.lines);
     await film.say('One run, and all four bugs are in the report');
     for (const [index, rule] of rules.entries()) {
-      film.mark({ code: [rule], output: [`Assertion #${index + 1}`, 'Message: '] });
+      film.mark({ code: [rule], output: [`Failure ${index + 1} of 4`, 'Checked at'] });
       if (index === 1) await film.poster();
       await film.hold(1.3);
     }
     film.mark({});
+
+    film.chapter('Paste it as a bug');
+    await film.say('Paste it. There is nothing to edit.');
+    await film.paste(bugs.lines);
+    await film.hold(1.4);
+    await film.move({ browser: 0 });
 
     film.chapter('Test the fixed version');
     await film.say('Now test the fixed shop');
