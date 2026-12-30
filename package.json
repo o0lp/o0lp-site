@@ -14,7 +14,8 @@
     "test": "playwright test",
     "deploy": "node scripts/deploy.mjs",
     "deploy:check": "node scripts/deploy.mjs --dry-run",
-    "guides": "node packages/update.mjs"
+    "guides": "node packages/update.mjs",
+    "examples": "node packages/guides/run-examples.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

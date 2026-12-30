@@ -1,0 +1,8 @@
+1 soft assertion(s) failed.
+
+[FAIL]
+Assertion #1: Throws
+Expected: ArgumentException
+Actual: <no exception>
+Location: /tests/ExceptionTests.cs:line 49
+Message: adding no tea

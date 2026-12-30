@@ -1,0 +1,57 @@
+// Runs the examples of the guides, in every language. "npm run examples -- softly csharp" runs only some of them.
+// With --update, the outputs that the guides show are written again. Look at them before you commit.
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdir, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { startShop } from './shared/shop.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+// How to run the examples of a language, in their own folder. A new language adds its line here.
+const COMMANDS = {
+  csharp: ['dotnet', ['test', '--nologo']],
+};
+
+const wanted = process.argv.slice(2).filter(argument => !argument.startsWith('--'));
+const update = process.argv.includes('--update');
+const names = (await readdir(here)).filter(name => existsSync(path.join(here, name, 'examples')));
+const unknown = wanted.filter(word => !names.includes(word) && !COMMANDS[word]);
+if (unknown.length) throw new Error(`Not a package or language: ${unknown.join(', ')}`);
+
+const runs = [];
+for (const name of names.filter(one => !wanted.some(word => names.includes(word)) || wanted.includes(one))) {
+  for (const language of await readdir(path.join(here, name, 'examples'))) {
+    if (wanted.some(word => COMMANDS[word]) && !wanted.includes(language)) continue;
+    if (!COMMANDS[language]) throw new Error(`Say in run-examples.mjs how to run the examples in ${language}.`);
+    runs.push({ name, language });
+  }
+}
+if (!runs.length) throw new Error('No examples to run.');
+
+// They share nothing, so they run at the same time. Each has a shop of its own, and shows its output when it is done.
+async function run({ name, language }) {
+  const [command, args] = COMMANDS[language];
+  const output = path.join(here, name, 'output', language);
+  await mkdir(output, { recursive: true });
+  const shop = await startShop();
+  let text = '';
+  const code = await new Promise((done, fail) => {
+    const child = spawn(command, args, {
+      cwd: path.join(here, name, 'examples', language),
+      env: { ...process.env, SHOP_URL: shop.url, OUTPUT_DIRECTORY: output, UPDATE_OUTPUT: update ? '1' : '' },
+    });
+    child.stdout.on('data', part => { text += part; });
+    child.stderr.on('data', part => { text += part; });
+    child.on('error', fail).on('close', done);
+  });
+  await shop.stop();
+  console.log(`\n${name}, ${language}\n${text.trim()}`);
+  return code === 0 ? null : `${name} in ${language}`;
+}
+
+const failed = (await Promise.all(runs.map(run))).filter(Boolean);
+if (failed.length) {
+  console.error(`\nFailed: ${failed.join(', ')}`);
+  process.exitCode = 1;
+}

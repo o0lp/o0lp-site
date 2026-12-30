@@ -94,9 +94,26 @@ jobs:
       - if: ${{ failure() }}
         run: cat sites.log
 
+  # The code in the guides of the packages is run, in every language, and must print what the guides show.
+  examples:
+    name: Guide examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: npm run examples
+
   deploy:
     name: Deploy
-    needs: [test, pack, automation]
+    needs: [test, pack, automation, examples]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     outputs:
