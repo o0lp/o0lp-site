@@ -123,7 +123,7 @@ public sealed class CalculatorTests : BrowserTest
         requests.Where(address => address.Contains('?') || address.Contains("/api/")).IsEmpty("addresses with something in them while using the calculator");
         (await Page.EvaluateAsync<string>("[...Object.keys(localStorage), ...Object.keys(sessionStorage)].sort().join()")).IsEqualTo("tdee-badges,tdee-numbers", "stored values");
         // The badges say that something was calculated, and nothing about it.
-        (await Page.EvaluateAsync<string>("JSON.parse(localStorage.getItem('tdee-badges')).had.filter((one) => !/^(month|date):/.test(one)).join()")).IsEqualTo("did:calculate,did:dashboard", "what the badges keep");
+        (await Page.EvaluateAsync<string>("JSON.parse(localStorage.getItem('tdee-badges')).had.filter((one) => !/^(month|week|year|season|weekday|time|date|calcmonth|part):/.test(one)).join()")).IsEqualTo("did:calculate,did:dashboard", "what the badges keep");
         Page.Url.IsEqualTo($"{Calculator.Address}/", "address");
     }
 
