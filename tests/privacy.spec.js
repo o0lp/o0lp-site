@@ -203,6 +203,16 @@ test.describe('a place for an ad', () => {
       await expect(message(page)).toHaveCount(0);
     });
 
+    test('a place can wait, so that Google’s question doesn’t come up there', async ({ page }) => {
+      const google = await visit(page, { ads: true, later: 'later', place: PLACE.replace('hidden', 'data-ad-ask="false" hidden') });
+      expect(await call(page)).toBe(false);
+      await expect(place(page)).toBeHidden();
+      expect(google).toEqual([]);
+      await page.evaluate(() => { delete document.querySelector('[data-testid="place"]').dataset.adAsk; });
+      expect(await call(page)).toBe(true);
+      await expect.poll(() => google).toEqual([ADS]);
+    });
+
     test('a site can leave out ads there, and then Google asks nothing', async ({ page }) => {
       const google = await visit(page, { ads: true, later: 'later" data-ads-europe="false', place: PLACE });
       expect(await call(page)).toBe(false);

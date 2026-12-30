@@ -45,6 +45,7 @@ A site in another repository gets no full-screen ads unless its own rules allow 
 
 - With `data-ads="true"`, each place is filled when the page loads. `o0lpAd(place)` does it for one that a script adds later, and says whether an ad was asked for.
 - With `data-ads="later"`, nothing of Google's ads loads until the first `o0lpAd(place)`, and Google's message in Europe doesn't come before that either. This is for a page that nothing may cover at first, such as a game. With `data-ads-europe="false"` as well, visitors in Europe get no ads and no message, and Analytics keeps our own choice there.
+- `data-ad-ask="false"` on a place keeps it from bringing up Google's message. In Europe, it stays empty until another place has started the ads.
 - The label “Advertisements” is added. A place stays hidden without a number, in an automated browser, and where the styles leave it out. It hides again when Google has no ad or an ad blocker stops it.
 - Google's ads need an open [Content-Security-Policy](https://support.google.com/adsense/answer/16283098), because their addresses change. A site with a strict one has to change it together with the number.
 

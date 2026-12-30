@@ -104,6 +104,8 @@
     const slot = place.dataset.adSlot ?? '';
     if (!live || navigator.webdriver || !(ads || adsLater) || !/^\d+$/.test(slot) || adsFailed) return false;
     if (places.has(place)) return true;
+    // data-ad-ask="false" is for a moment when Google's question must not come up. Then the first ad there has to wait for another place.
+    if (askFirst && !adsStarted && place.dataset.adAsk === 'false') return false;
     place.hidden = false;
     // The page's own styles can leave a place out, for example in a small window.
     if (!place.getClientRects().length) { place.hidden = true; return false; }
