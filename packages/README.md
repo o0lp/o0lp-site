@@ -26,9 +26,9 @@ Every code block gets a Copy button, except an output (`<pre data-output>`). Add
 
 The dropdown “Code in” appears when a package has more than one language in `packages.json`. The reader's choice counts for all code, outputs and texts of that site and stays in the browser. `?lang=python` in a link chooses one.
 
-The languages are `csharp`, `python`, `typescript` and `java`. **A language goes into `packages.json` when its package can be installed, and not before.** The examples and texts of all four are here and tested already, so that this is a small step. To turn one on for a package:
+The languages are `csharp`, `python`, `typescript` and `java`. **A language goes into `packages.json` when its package can be installed, and not before.** All four are on. To turn one on for a package:
 
-1. Install it from its registry: in `shared/python/requirements.txt`, `package.json` in `guides/`, or `shared/java/pom.xml`. When the last package of a language is out, delete its `unreleased.sh` and that step in `.github/workflows/ci.yml`.
+1. Install it from its registry: in `shared/python/requirements.txt`, `package.json` in `guides/`, or `shared/java/pom.xml`.
 2. Add the language to `languages`, and its version and page to `releases`, in `packages.json`, run the examples and build.
 3. Update the home page: its install commands, examples, description and structured data. The section `languages` there has a part for each language besides C#.
 
@@ -38,13 +38,13 @@ The languages are `csharp`, `python`, `typescript` and `java`. **A language goes
 - A paragraph, a table or an example that some languages don't have: between `<!-- only:python,java -->` and `<!-- end -->`, each on its own line. Not inside a numbered list, because that starts counting again.
 - Names of methods, types and test frameworks nearly always differ. Read the page once in each language.
 
-To see all of them, add the languages to `packages.json` for a moment and run `npm run dev`. A test builds the guides in all languages, and fails when an example, an output or a word is missing.
+A test builds the guides in all languages, and fails when an example, an output or a word is missing.
 
 | Language | Where its examples run | What they need |
 |---|---|---|
 | Python | pytest, in `examples/python` | `pip install -r packages/guides/shared/python/requirements.txt` |
 | TypeScript | Vitest, in `examples/typescript` | `npm ci --prefix packages/guides` |
-| Java | Maven and JUnit, in `examples/java` | `packages/guides/shared/java/unreleased.sh`, and Java 17 or later |
+| Java | Maven and JUnit, in `examples/java` | Java 17 or later and Maven |
 
 Tests in the folders `tests` and `shop` fail on purpose, for the reports in the guides. **A fifth language** needs `examples/<language>/` with the same names, its line in `COMMANDS` in `guides/run-examples.mjs` and in `LANGUAGES` in `guides.mjs`, its words in every `[[…]]`, and its rule in `docs.css`.
 
