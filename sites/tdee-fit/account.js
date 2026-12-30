@@ -61,10 +61,11 @@ async function ask(path, method = "GET", body) {
 
 /** Asks whose account it is. False when nobody is signed in any more. */
 async function whoAmI() {
-  const { status, data } = await ask("me");
-  if (status !== 200) { forget(mine ? `You were signed out. ${KEPT}` : ""); return false; }
   const owner = read(OWNER);
-  if (typeof owner === "string" && owner !== data.id) {
+  const { status, data } = await ask(typeof owner === "string" ? `me?was=${encodeURIComponent(owner)}` : "me");
+  if (status !== 200) { forget(mine ? `You were signed out. ${KEPT}` : ""); return false; }
+  // The account from before can be deleted, maybe on another device. Nobody could ever sign in to it again, so what is here goes into the new one.
+  if (typeof owner === "string" && owner !== data.id && !data.gone) {
     // Another person signed in here. Their badges don't mix with the ones from before, which wait for their owner.
     const before = badges();
     write(`${ASIDE}${owner}`, before);
