@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your dashboard: results and features | TDEE Fit</title>
+    <meta name="description" content="Your calorie results over time, your badges, and every feature of TDEE Fit: what is unlocked on this site and what comes with the app.">
+    <meta name="robots" content="noindex">
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/dashboard.js"></script>
+    <!-- shared:head ads=off -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <header class="wrap top" data-testid="site-header">
+      <a class="brand" href="/" data-testid="home-link"><img src="/icon.svg" alt="" width="34" height="34">TDEE Fit</a>
+      <a href="/how-tdee-is-calculated" data-testid="nav-formula">The formula</a>
+      <a href="/activity-multipliers" data-testid="nav-activity">Activity levels</a>
+      <a href="/tdee-chart" data-testid="nav-chart">TDEE chart</a>
+      <a href="/nutrition" data-testid="nav-nutrition">Nutrition</a>
+      <a href="/references" data-testid="nav-references">References</a>
+      <a href="/app" data-testid="nav-app">App</a>
+      <a href="/help" data-testid="nav-help">Help</a>
+    </header>
+    <main id="main" data-testid="main-content">
+      <div class="wrap hero">
+        <section class="dash" aria-labelledby="title" data-testid="dashboard">
+          <h1 id="title">Your dashboard</h1>
+          <div id="dash-none" data-testid="dash-none">
+            <p class="lead">Calculate your TDEE once, and your numbers are here each time you come back.</p>
+            <a class="cta" href="/#calculator" data-testid="dash-calculate">Calculate my TDEE</a>
+          </div>
+          <div id="dash-broken" hidden data-testid="dash-broken">
+            <p class="lead">This browser has saved results that this page can’t read. They are left as they are. To start again, <a href="#saved" data-testid="dash-to-saved">delete them below</a>.</p>
+          </div>
+          <div id="dash-some" hidden data-testid="dash-some">
+            <p class="lead" id="dash-when" data-testid="dash-when"></p>
+            <dl class="tiles">
+              <div><dt>Weight</dt><dd id="tile-weight" data-testid="tile-weight"></dd><dd class="hint" id="tile-weight-note" data-testid="tile-weight-note"></dd></div>
+              <div><dt>Activity</dt><dd id="tile-activity" data-testid="tile-activity"></dd><dd class="hint"><a href="/#levels-title" data-testid="dash-levels">Compare levels</a></dd></div>
+              <div><dt>Days saved</dt><dd id="tile-days" data-testid="tile-days"></dd><dd class="hint"><a href="#history" data-testid="dash-history">See them all</a></dd></div>
+              <div><dt>Badges</dt><dd id="tile-badges" data-testid="tile-badges">0</dd><dd class="hint"><a href="/badges" data-testid="dash-badges">See your badges</a></dd></div>
+            </dl>
+            <p class="next"><a class="cta" href="#app" data-testid="dash-app">See what the app does</a> <a href="/#calculator" data-testid="dash-again">Update my numbers</a></p>
+          </div>
+          <p class="helper"><a href="/help#dashboard" data-testid="help-dashboard">How the dashboard works</a></p>
+        </section>
+        <div class="result" id="dash-label" hidden>
+        <!-- energy-facts -->
+        <p class="helper"><a href="/help#read-result" data-testid="help-result">How to read this label</a></p>
+        <div class="actions" id="result-actions" data-testid="result-actions">
+          <button type="button" id="copy-result" data-testid="copy-result">Copy result</button>
+          <button type="button" id="print-result" data-testid="print-result">Print</button>
+          <span role="status" id="copy-status" data-testid="copy-status"></span>
+        </div>
+        </div>
+      </div>
+
+      <section class="band white" id="history" aria-labelledby="history-title" hidden data-testid="history">
+        <div class="wrap">
+          <h2 id="history-title">Your results over time</h2>
+          <p class="after" id="history-note" data-testid="history-note"></p>
+          <div class="graphs" id="graphs" data-testid="graphs"></div>
+          <div class="scroll" role="region" aria-label="Your saved results" tabindex="0"><table data-testid="history-table"><thead><tr><th scope="col">Day</th><th scope="col">Weight</th><th scope="col">Activity</th><th scope="col">Resting</th><th scope="col">Calories a day</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="band" id="app" aria-labelledby="app-title" data-testid="app">
+        <div class="wrap">
+          <h2 id="app-title">Next: put your number to work in the app</h2>
+          <p class="after">The TDEE Fit app starts with the same calculator. Then it plans your meals, logs your food and workouts, and shows how you are doing.</p>
+          <!-- app-soon -->
+          <ul class="previews" tabindex="0" aria-label="Pictures of the app" data-testid="previews">
+            <li><figure><img src="/img/app/today.webp" alt="The page Today with calories, protein, carbohydrate and fat so far, and what is left" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#log-food" data-testid="preview-today">Log your food</a></figcaption></figure></li>
+            <li><figure><img src="/img/app/plan.webp" alt="A meal plan with breakfast, lunch, dinner and a snack for each day, and their calories" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#meal-plan" data-testid="preview-plan">Plan a week of meals</a></figcaption></figure></li>
+            <li><figure><img src="/img/app/recipe.webp" alt="A recipe for overnight oats with its nutrition label and ingredients" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#recipes" data-testid="preview-recipe">Cook from 48 recipes</a></figcaption></figure></li>
+            <li><figure><img src="/img/app/shopping.webp" alt="A shopping list with amounts of fruit and vegetables for the planned meals" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#shopping-list" data-testid="preview-shopping">Shop from a list</a></figcaption></figure></li>
+            <li><figure><img src="/img/app/weight.webp" alt="A graph of three months of weight with a trend line" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#weight" data-testid="preview-weight">Follow your weight</a></figcaption></figure></li>
+            <li><figure><img src="/img/app/workout.webp" alt="A workout with sets, weights and reps to tick off, and a hint for the next weight" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#workouts" data-testid="preview-workout">Do your workout</a></figcaption></figure></li>
+            <li><figure><img src="/img/app/stats.webp" alt="Tiles for strength, records, volume, muscles, rhythm and effort" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#training-stats" data-testid="preview-stats">See your training stats</a></figcaption></figure></li>
+            <li><figure><img src="/img/app/muscles.webp" alt="A drawing of the body with the trained muscles colored in, and sets a week" width="480" height="1043" loading="lazy"><figcaption><a href="/app-help#training-stats" data-testid="preview-muscles">See what you trained</a></figcaption></figure></li>
+          </ul>
+          <p class="hint">Pictures of a test version, with example data. <a href="/app" data-testid="about-app">Everything about the app</a></p>
+        </div>
+      </section>
+
+      <section class="band white" id="features" aria-labelledby="features-title" data-testid="features">
+        <div class="wrap">
+          <h2 id="features-title">Every feature</h2>
+          <p class="after">8 are unlocked on this site right now, for free. 15 more are free in <a href="/app" data-testid="to-app">the app</a> for iPhone, iPad, Mac and Apple Watch, and 9 belong to its two extras. The app is coming soon.</p>
+          <h3>Unlocked here</h3>
+          <ul class="features" data-testid="features-here">
+            <li class="open" data-testid="feature-here-calculator"><b><a href="/#calculator" data-testid="feature-here-calculator-link">Calorie calculator</a></b><span>Your TDEE, resting energy and ranges for protein, carbs and fat.</span><small>Unlocked</small></li>
+            <li class="open" data-testid="feature-here-history"><b><a href="#history" data-testid="feature-here-history-link">Results over time</a></b><span>One result for each day, with your weight and calories in a graph.</span><small>Unlocked</small></li>
+            <li class="open" data-testid="feature-here-levels"><b><a href="/#levels-title" data-testid="feature-here-levels-link">Compare activity levels</a></b><span>Your calories at all four levels.</span><small>Unlocked</small></li>
+            <li class="open" data-testid="feature-here-chart"><b><a href="/tdee-chart" data-testid="feature-here-chart-link">TDEE chart</a></b><span>Look up a number by weight.</span><small>Unlocked</small></li>
+            <li class="open" data-testid="feature-here-maintenance"><b><a href="/find-your-maintenance-calories" data-testid="feature-here-maintenance-link">Your real maintenance calories</a></b><span>Work them out from four weeks of food and weight.</span><small>Unlocked</small></li>
+            <li class="open" data-testid="feature-here-guides"><b><a href="/nutrition" data-testid="feature-here-guides-link">Nutrition guides</a></b><span>What the reference amounts mean, with their sources.</span><small>Unlocked</small></li>
+            <li class="open" data-testid="feature-here-glossary"><b><a href="/glossary" data-testid="feature-here-glossary-link">Glossary</a></b><span>Words from food logs and gyms in plain English.</span><small>Unlocked</small></li>
+            <li class="open" data-testid="feature-here-badges"><b><a href="/badges" data-testid="feature-here-badges-link">Badges</a></b><span>For reading, trying things and coming back.</span><small>Unlocked</small></li>
+          </ul>
+          <h3>Free in the app</h3>
+          <ul class="features" data-testid="features-app">
+            <li class="locked" data-testid="feature-app-meal-plan"><b><a href="/app-help#meal-plan" data-testid="feature-app-meal-plan-link">Meal plan</a></b><span>Seven days that fit your calories and protein, without the foods you avoid.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-recipes"><b><a href="/app-help#recipes" data-testid="feature-app-recipes-link">Recipes</a></b><span>48 recipes, and your own.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-shopping-list"><b><a href="/app-help#shopping-list" data-testid="feature-app-shopping-list-link">Shopping list</a></b><span>Made from your meal plan.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-log-food"><b><a href="/app-help#log-food" data-testid="feature-app-log-food-link">Food diary</a></b><span>7,793 foods, and what you eat often with one tap.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-barcode"><b><a href="/app-help#barcode" data-testid="feature-app-barcode-link">Barcodes</a></b><span>Scan a package to log it.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-vitamins-and-minerals"><b><a href="/app-help#vitamins-and-minerals" data-testid="feature-app-vitamins-and-minerals-link">Vitamins and minerals</a></b><span>What your food had, next to the advised amounts.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-goal"><b><a href="/app-help#goal" data-testid="feature-app-goal-link">Goals</a></b><span>Stay, lose or gain, within limits from public guidelines.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-weight"><b><a href="/app-help#weight" data-testid="feature-app-weight-link">Weight log</a></b><span>A trend line, so that one heavy morning doesn’t matter.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-workouts"><b><a href="/app-help#workouts" data-testid="feature-app-workouts-link">Workouts</a></b><span>Sets, reps and weight for 152 exercises.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-training-plans"><b><a href="/app-help#training-plans" data-testid="feature-app-training-plans-link">Training plans</a></b><span>Eight plans with the sets and reps for every day.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-training-stats"><b><a href="/app-help#training-stats" data-testid="feature-app-training-stats-link">Training stats</a></b><span>Strength, records, volume and muscles on nine pages.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-measurements"><b><a href="/app-help#measurements" data-testid="feature-app-measurements-link">Measurements, mood and sleep</a></b><span>Turn on only what you want to track.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-progress-pictures"><b><a href="/app-help#progress-pictures" data-testid="feature-app-progress-pictures-link">Progress pictures</a></b><span>Private, behind Face ID.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-reminders"><b><a href="/app-help#reminders" data-testid="feature-app-reminders-link">Reminders</a></b><span>For meals, a weigh-in or planning the week.</span><small>Comes with the app</small></li>
+            <li class="locked" data-testid="feature-app-apple-watch"><b><a href="/app-help#apple-watch" data-testid="feature-app-apple-watch-link">Apple Watch and widgets</a></b><span>See what is left today, and log from your wrist.</span><small>Comes with the app</small></li>
+          </ul>
+          <h3>Pro, in the app</h3>
+          <p class="after">Paid once, no subscription. You can try it free for 14 days. It has all of Plus too.</p>
+          <ul class="features" data-testid="features-pro">
+            <li class="locked" data-testid="feature-pro-insights"><b><a href="/app-help#insights" data-testid="feature-pro-insights-link">Your week in review</a></b><span>Against your own last four, and what goes together.</span><small>Locked. Pro</small></li>
+            <li class="locked" data-testid="feature-pro-trends-and-forecasts"><b><a href="/app-help#trends-and-forecasts" data-testid="feature-pro-trends-and-forecasts-link">Trends and forecasts</a></b><span>Where your numbers are going, with a range.</span><small>Locked. Pro</small></li>
+            <li class="locked" data-testid="feature-pro-what-you-track"><b><a href="/app-help#what-you-track" data-testid="feature-pro-what-you-track-link">Your own things to track</a></b><span>Your own numbers, and a score for the day.</span><small>Locked. Pro</small></li>
+            <li class="locked" data-testid="feature-pro-training-plans"><b><a href="/app-help#training-plans" data-testid="feature-pro-training-plans-link">Next weights chosen for you</a></b><span>A plan that goes up when you are ready.</span><small>Locked. Pro</small></li>
+            <li class="locked" data-testid="feature-pro-progress-pictures"><b><a href="/app-help#progress-pictures" data-testid="feature-pro-progress-pictures-link">Pictures side by side</a></b><span>Compare two days.</span><small>Locked. Pro</small></li>
+            <li class="locked" data-testid="feature-pro-coach-report"><b><a href="/app-help#coach-report" data-testid="feature-pro-coach-report-link">Report for your coach</a></b><span>A PDF with what you choose to share.</span><small>Locked. Pro</small></li>
+          </ul>
+          <h3>Plus, in the app</h3>
+          <p class="after">Paid once.</p>
+          <ul class="features" data-testid="features-plus">
+            <li class="locked" data-testid="feature-plus-themes-and-points"><b><a href="/app-help#themes-and-points" data-testid="feature-plus-themes-and-points-link">Every theme</a></b><span>All 200 at once. Points can open them too, for free.</span><small>Locked. Plus</small></li>
+            <li class="locked" data-testid="feature-plus-plus-and-pro"><b><a href="/app-help#plus-and-pro" data-testid="feature-plus-plus-and-pro-link">No ads</a></b><span>None on any page of the app.</span><small>Locked. Plus</small></li>
+            <li class="locked" data-testid="feature-plus-profile-card"><b><a href="/app-help#profile-card" data-testid="feature-plus-profile-card-link">Every look of the profile card and stats</a></b><span>For what you share.</span><small>Locked. Plus</small></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band green" id="saved" aria-labelledby="saved-title" data-testid="saved">
+        <div class="wrap">
+          <h2 id="saved-title">Only this browser has your numbers</h2>
+          <p class="after">Your results are saved here and sent to nobody.<!-- if:accounts --> Signing in takes your badges to your other devices, but not your results.<!-- end:accounts --> Another browser or device starts empty.</p>
+          <p class="actions"><button type="button" id="delete-results" hidden data-testid="delete-results">Delete my results</button><span role="status" id="delete-status" data-testid="delete-status"></span></p>
+        </div>
+      </section>
+      <dialog class="themes badges-sure" id="delete-sure" aria-labelledby="delete-sure-title" data-testid="delete-sure">
+        <h2 id="delete-sure-title">Delete all your results?</h2>
+        <p>This deletes every saved result and what you typed for it, for good. Your badges stay.</p>
+        <p class="actions"><button type="button" id="delete-yes" data-testid="delete-yes">Delete</button><button type="button" id="delete-no" autofocus data-testid="delete-no">Keep them</button></p>
+      </dialog>
+    </main>
+    <footer class="band dark" data-testid="site-footer">
+      <div class="wrap split">
+        <div><h2>Free to use</h2><p>This calculator is made by one independent developer. If it helped, you can chip in.</p></div>
+        <div>
+          <!-- shared:support -->
+          <p class="fine">Estimates for education, not medical advice. For adults who are not pregnant or breastfeeding. If you have a medical condition or a history of disordered eating, talk to a health professional first.</p>
+          <p class="fine"><a href="/help" data-testid="help-link">Step-by-step help</a> · <a href="/about" data-testid="about-link">How this site is made and checked</a></p>
+          <!-- shared:footer -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
