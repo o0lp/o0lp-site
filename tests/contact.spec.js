@@ -44,6 +44,48 @@ test('an offer to buy an app says so in the subject', async () => {
   expect(mail[0].subject).toBe('[Softly] Offer to buy: I would like to buy it.');
 });
 
+test.describe('A message that looks like an ad', () => {
+  const pitch = 'Hello team,\n\nI was going through your website & I personally see a lot of potential in your website & business.\n\nWe help businesses rank not only on Google Search but also become discoverable on AI platforms like ChatGPT, Gemini, Claude, and Perplexity through SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization).\n\nPlease provide your name, contact information, and email.\n\nWell wishes,\nJames\nWeb: https://seo.example/\n\nWeb platform expertise across Squarespace, Shopify, Wix, WordPress, GoDaddy etc.';
+  const subject = async (message, more) => {
+    const { status, mail } = await post({ ...good, kind: 'question', message, ...more });
+    expect(status).toBe(200);
+    expect(mail, 'it always arrives').toHaveLength(1);
+    expect(mail[0].text).toContain(message);
+    return mail[0].subject;
+  };
+
+  test('It arrives with its whole text, and the subject says so', async () => {
+    expect(await subject(pitch)).toMatch(/^\[Possible ad\] \[Softly\] Question: Hello team,/);
+    for (const message of [
+      'Hi, I came across your site and noticed it is not on the first page of Google. Our team of experts can fix that at an affordable price.',
+      'Hello, we offer high quality backlinks and guest posts on real blogs. Prices: www.links.example',
+      'Hi there! I can help you get more traffic. We provide digital marketing for small companies. Can we schedule a quick call?',
+      'We are a web design agency. We can redesign your website. Please share your phone number.',
+    ]) expect(await subject(message), message).toContain('[Possible ad]');
+  });
+
+  test('Somebody who wants to buy is never marked, whatever the message says', async () => {
+    expect(await subject(pitch, { kind: 'buy' })).toMatch(/^\[Softly\] Offer to buy: /);
+    const company = 'I came across your website https://bidcarver.com. We help builders with SEO and digital marketing, and we offer software too.';
+    for (const offer of [
+      'We would like to buy Bidcarver.', 'Would you consider selling your app?', 'Are you open to an acquisition?', 'We want to acquire the product and its domain.', 'Is Fetchly for sale?',
+      'We’d like to make an offer.', 'We want to purchase 20 licenses.', 'How much would it cost to buy it outright?', 'Our client may send you an offer for the calculator.',
+    ]) for (const kind of ['question', 'other', 'idea']) expect(await subject(`${company} ${offer}`, { kind }), offer).not.toContain('[Possible ad]');
+  });
+
+  test('Ordinary messages are not marked', async () => {
+    for (const message of [
+      'I came across your website and like the SEO lesson. Could you add one about sitemaps? https://testersplayground.com/learn',
+      'We help builders with estimates and use Bidcarver every day. Can it import our price list? Here is an example: https://example.com/prices.csv',
+      'I found your site on Google. The link to the guide is broken: https://softly.o0lp.com/docs',
+      'I can help you translate the app into Dutch. My number is in my profile: https://github.com/ada',
+      'We offer courses in test automation. May we use your practice site in class? www.school.example',
+      'Your pages rank well on Google, but the download fails with error 404.',
+      'Hoe werkt dit?',
+    ]) expect(await subject(message), message).not.toContain('[Possible ad]');
+  });
+});
+
 test('only a message is required', async () => {
   const { status, mail } = await post({ message: 'Hello' });
   expect(status).toBe(200);
