@@ -1,8 +1,8 @@
-# Demo videos of the desktop apps
+# Demo videos of the apps and packages
 
-The start pages of Fetchly App and Bidcarver show short demos of the real app. The owner asked for them on 2026-12-28: a site like that of a SaaS product, with video demos.
+The start pages of Fetchly App and Bidcarver show short demos of the real app. The owner asked for them on 2026-12-28: a site like that of a SaaS product, with video demos. On 2026-12-30 the owner asked for the same on the sites of Softly, Fetchly, Waitr and Softly.Automation. Their films are made [in another way](#film-the-packages).
 
-## Film them again
+## Film the apps
 
 Each app films its own demos. A test uses the real window with a mouse and a keyboard, and `DemoRecorder` makes the files. Do it again when a demo shows something that changed. You need the .NET 10 SDK and ffmpeg with `libx264` and `libsvtav1`. In the repository of the app:
 
@@ -20,13 +20,32 @@ Add `DEMO_DRAFT=1` for small copies in less than a minute. Then copy the files t
 | `tour.webp`, `tour-phone.webp` | The picture before it plays |
 | `tour.json` | Its length and the times of its chapters |
 
+## Film the packages
+
+A package has no window to film. `demos/film.mjs` here runs real tests with the packages from nuget.org, and films them in a drawn editor and terminal with the colors and type of the site. You need the .NET 10 SDK, ffmpeg as above, and the network, because the tests call Practice Automation. Each takes about two minutes, or half a minute with `--draft`:
+
+```shell
+node demos/film.mjs softly     # also fetchly and waitr
+node demos/film.mjs automation-framework --out ../automation-framework/website/video --page ../automation-framework/website/index.md
+```
+
+In `demos/<name>/`:
+
+- `1.cs`, `2.cs` and so on are the versions of the test. The film types from one to the next, and stops when it would show something else than what ran.
+- Other `.cs` files are what the test uses, such as a made-up shop.
+- `film.mjs` has the story: captions, chapters, what is marked, and the theme.
+
+Film them again after each release that changes what a test prints. To film a version before its release, give a folder with its packages: `--packages ../softly/artifacts --version 1.2.0`. Put that film online together with the release, because the sites describe the released version.
+
+The terminal shows the real output of `dotnet test`. It leaves out the lines of the build and the test runner, the stack trace and a second copy of the output, and says how many headers it left out. Never reword or add a line, and say on the page that the output is shortened. Code shows with half its indent, so that it fits.
+
 ## Put one on a page
 
 ```html
 <!-- demo:tour autoplay label="What happens in the video, for people who can't see it" play="Watch the demo" -->
 ```
 
-`scripts/demo.mjs` turns this into a video, a play button and a button for each chapter. The page also needs `<script type="module" src="/shared/demo.js"></script>`, and the site its own styles for `.demo`.
+`scripts/demo.mjs` turns this into a video, a play button and a button for each chapter. The page also needs `<script type="module" src="/shared/demo.js"></script>`, and the site its own styles for `.demo`. The package sites share theirs in `packages/docs.css`. The site of Softly.Automation has another build, so `--page` writes the finished HTML into its page, and `website/template/public/demo.js` there is a copy of `shared/demo.js`: change both.
 
 ## Rules
 

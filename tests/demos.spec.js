@@ -1,8 +1,9 @@
 import { readdirSync, statSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { checkPage } from '../scripts/check.mjs';
 import { fillDemos } from '../scripts/demo.mjs';
 
-const sites = ['fetchly-studio', 'bidcarver'];
+const sites = ['fetchly-studio', 'bidcarver', 'softly', 'fetchly', 'waitr'];
 const at = (site) => `http://${site}.localhost:4173/`;
 const playing = (page, name) => page.getByTestId(`demo-${name}-video`).evaluate((video) => !video.paused && video.currentTime > 0);
 
@@ -110,4 +111,10 @@ test('no demo is large', () => {
 test('a page can’t ask for a demo that isn’t there', async () => {
   await expect(fillDemos('<!-- demo:nothing label="Nothing" -->', 'sites/fetchly-studio')).rejects.toThrow('needs video/nothing.json');
   await expect(fillDemos('<!-- demo:tour -->', 'sites/fetchly-studio')).rejects.toThrow('needs a label');
+});
+
+test('a demo that a build forgot to fill in is a problem', () => {
+  // The comment once stayed on the package sites, and the page only looked empty there.
+  const page = '<!-- demo:tour label="A test" -->';
+  expect(checkPage(page, { file: 'index.html', html: page })).toContain('has a demo that the build of its site did not fill in');
 });

@@ -48,3 +48,27 @@ th { border-bottom: 2px solid currentColor; }
   .docs-nav { position: static; }
   .docs-nav ul { display: flex; flex-wrap: wrap; gap: .25rem; }
 }
+
+/* A demo video with its chapters. The film has the look of the site already. */
+.demo { margin-top: 1.8rem; }
+.demo-screen { position: relative; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: var(--radius); }
+.demo-play { position: absolute; left: 1.4rem; bottom: 1.4rem; display: flex; align-items: center; gap: .8rem; min-height: 3.6rem; padding: 0 1.5rem; border: 3px solid var(--mark-ink); border-radius: var(--radius); background: var(--mark); color: var(--mark-ink); font: 700 1.15rem/1 var(--body); cursor: pointer; }
+.demo-play[hidden] { display: none; }
+.demo-play::before { content: ""; border-left: .95rem solid; border-block: .6rem solid transparent; }
+.demo-play small { font-size: 1rem; font-weight: 400; }
+.demo-play:hover span { text-decoration: underline; }
+[data-state=ended] .demo-play { bottom: 4.2rem; }
+[data-state=loading] .demo-play { opacity: .75; }
+[data-state=failed] .demo-play span::after { content: " again"; }
+.demo-chapters { list-style: none; counter-reset: chapter; display: flex; gap: 0 1.5rem; margin: 1rem 0 0; padding: 0; }
+.demo-chapters li { flex: 1; counter-increment: chapter; }
+.demo-chapters button { position: relative; width: 100%; min-height: 3.2rem; padding: .7rem 0; border: 0; border-top: 3px solid var(--line); background: none; color: inherit; font: 700 1.05rem/1.3 var(--body); text-align: left; cursor: pointer; }
+.demo-chapters button::before { content: counter(chapter) ". "; }
+.demo-chapters button::after { content: ""; position: absolute; inset: -3px 0 auto; height: 3px; background: currentColor; transform: scaleX(var(--done, 0)); transform-origin: left; }
+.demo-chapters button:hover { text-decoration: underline; }
+@media (max-width: 620px) {
+  .demo video { aspect-ratio: 1; }
+  .demo-play { left: .8rem; bottom: .8rem; min-height: 3.2rem; padding: 0 1rem; font-size: 1.05rem; }
+  .demo-chapters { display: grid; gap: 0; }
+}
