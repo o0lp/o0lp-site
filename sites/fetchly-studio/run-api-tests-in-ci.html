@@ -65,10 +65,16 @@ dotnet tool install Fetchly.Cli --version <!-- runner --> --tool-path fetchly-cl
           <tr><th scope="row"><code>--junit results.xml</code></th><td>Writes a report that CI systems can show</td></tr>
           <tr><th scope="row"><code>--html report.html</code></th><td>Writes a report for people, in one file</td></tr>
           <tr><th scope="row"><code>--summary summary.md</code></th><td>From version 0.3.0, adds a short summary to a file, such as <code>$GITHUB_STEP_SUMMARY</code></td></tr>
+          <tr><th scope="row"><code>--no-bug-reports</code></th><td>From version 0.4.0, leaves out the <a href="/guide/ci-setup#bug-report" data-testid="to-bug-report">bug report</a> of each failed test</td></tr>
           <tr><th scope="row"><code>--bail</code></th><td>Stops at the first failed test</td></tr>
           <tr><th scope="row"><code>--list</code></th><td>Shows the selected tests and sends nothing</td></tr>
         </tbody>
       </table></div>
+      <h2 id="request">One request without a project</h2>
+      <p>From version 0.4.0, <code>fetchly request</code> sends one request and checks the answer. <a href="/guide/ci-setup#request" data-testid="to-request-guide">See the checks, and how to write it in your YAML</a>.</p>
+      <pre tabindex="0" data-testid="request-command">fetchly request https://api.example.com/orders --method POST \
+  --header "Authorization: Bearer {{token}}" --body '{"item": 1}' \
+  --check "status 201" --check "$.total = 23.5" --capture "orderId = $.id"</pre>
       <h2>Exit codes</h2>
       <ul><li><strong>0</strong>: every test passed.</li><li><strong>1</strong>: at least one test failed.</li><li><strong>2</strong>: the run could not start or was cancelled.</li></ul>
       <p>A tag or name that matches nothing is an error. A typo can’t give you a green build with zero tests.</p>
