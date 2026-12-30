@@ -12,15 +12,17 @@ A response can be wrong in several ways at once. With soft assertions, one run t
 
 <!-- example:check-api-response -->
 
-`Shop.Url` stands for the address of your own API.
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
 
 ## Read the report
 
-This is what a similar test says about an order that doesn’t exist. It checks a header named `ETag` too:
+This is what a similar test says about a product that doesn’t exist. It checks a header named `Cache-Control` too:
 
 <!-- output:check-api-response -->
 
-Assertion 2, the content type, passed, so the report leaves it out. The number tells you which check failed, and the location is the line in your test.
+Assertion 3, the header, passed, so the report leaves it out. The number tells you which check failed, and the location is the line in your test.
 
 ## Check only the fields that matter
 

@@ -5,7 +5,6 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { startShop } from './shared/shop.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // How to run the examples of a language, in their own folder. A new language adds its line here.
@@ -29,23 +28,21 @@ for (const name of names.filter(one => !wanted.some(word => names.includes(word)
 }
 if (!runs.length) throw new Error('No examples to run.');
 
-// They share nothing, so they run at the same time. Each has a shop of its own, and shows its output when it is done.
+// They share nothing, so they run at the same time. The practice site keeps the data of each run apart. Each shows its output when it is done.
 async function run({ name, language }) {
   const [command, args] = COMMANDS[language];
   const output = path.join(here, name, 'output', language);
   await mkdir(output, { recursive: true });
-  const shop = await startShop();
   let text = '';
   const code = await new Promise((done, fail) => {
     const child = spawn(command, args, {
       cwd: path.join(here, name, 'examples', language),
-      env: { ...process.env, SHOP_URL: shop.url, OUTPUT_DIRECTORY: output, UPDATE_OUTPUT: update ? '1' : '' },
+      env: { ...process.env, OUTPUT_DIRECTORY: output, UPDATE_OUTPUT: update ? '1' : '' },
     });
     child.stdout.on('data', part => { text += part; });
     child.stderr.on('data', part => { text += part; });
     child.on('error', fail).on('close', done);
   });
-  await shop.stop();
   console.log(`\n${name}, ${language}\n${text.trim()}`);
   return code === 0 ? null : `${name} in ${language}`;
 }

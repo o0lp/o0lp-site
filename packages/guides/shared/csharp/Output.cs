@@ -46,10 +46,12 @@ public static class Output
         Assert.That(steady, NUnit.Framework.Is.EqualTo(File.ReadAllText(file).ReplaceLineEndings("\n").TrimEnd()), $"{file} is out of date. Run: npm run examples -- --update");
     }
 
-    // What differs on each computer and in each run: folders, the address of the shop, times, dates and the number of attempts.
+    // What differs on each computer and in each run: folders, the sandbox, times, dates and the number of attempts.
     private static string Steady(string text)
     {
-        text = text.ReplaceLineEndings("\n").Replace(Shop.Url, "https://shop.example/");
+        text = text.ReplaceLineEndings("\n").Replace(Practice.Site, "https://testersplayground.com/").Replace(Practice.Sandbox, "test-1f0c");
+        // Of the headers in an answer, only those of the site itself. The network in front of it adds more, and the guide says that they are left out.
+        text = Regex.Replace(text, @"^< (?!(?:Date|Cache-Control|X-Sandbox-Id|Content-Type|Content-Length):)[\w-]+: .*\n", "", RegexOptions.Multiline | RegexOptions.IgnoreCase);
         text = Regex.Replace(text, @"Location: \S*?([\w.]+\.cs)", "Location: /tests/$1");
         text = Regex.Replace(text, @"in \d+ ms", "in 12 ms");
         text = Regex.Replace(text, "(< Date: ).+", "$1Wed, 30 Dec 2026 09:00:00 GMT");

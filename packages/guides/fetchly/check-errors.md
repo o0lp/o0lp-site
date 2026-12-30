@@ -12,6 +12,10 @@ An API should refuse wrong data and say why. Fetchly returns an answer such as 4
 
 <!-- example:check-errors -->
 
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
+
 `ReadJson` reads the body whatever the status is. `ExecuteAsync<T>()` leaves `Data` empty for most errors.
 
 ## Check many wrong bodies
