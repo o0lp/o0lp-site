@@ -1,17 +1,23 @@
-2 soft assertion(s) failed.
+# ListTests.Example: products in order and 1 more
 
-[FAIL]
-Assertion #1: Sequence equality
-Order-sensitive: True
-Expected: ["cup", "spoon", "tea"]
-Actual: ["cup", "tea", "tea"]
+## Failure 1 of 2: products in order
+
+**Expected:** `["cup", "spoon", "tea"]`
+
+**Actual:**
+
+```text
+["cup", "tea", "tea"]
 Differences:
 [1]: expected "spoon", actual "tea"
-Location: /tests/ListTests.cs:line 64
-Message: products in order
-[FAIL]
-Assertion #2: HasNoDuplicates
-Expected: no duplicate elements
-Actual: ["cup", "tea", "tea"]
-Location: /tests/ListTests.cs:line 65
-Message: products
+```
+
+Checked at `tests/ListTests.cs:64`.
+
+## Failure 2 of 2: products
+
+**Expected:** `no duplicate elements`
+
+**Actual:** `["cup", "tea", "tea"]`
+
+Checked at `tests/ListTests.cs:65`.

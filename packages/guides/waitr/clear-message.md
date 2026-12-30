@@ -22,6 +22,8 @@ The failure then reads:
 
 <!-- output:last-value -->
 
+`UntilValueAsync` remembers the last value for you, and turns the timeout into a whole bug report. See [Bug reports](/docs/bug-reports).
+
 ## Good to know
 
 - `TryUntilAsync` returns false when the time is up. `UntilAsync` throws an error with the description in it.

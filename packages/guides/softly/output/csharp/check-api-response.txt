@@ -1,14 +1,17 @@
-2 soft assertion(s) failed.
+# FieldTests.Example: product status (expected 2xx success status, but was 404 (NotFound)) and 1 more
 
-[FAIL]
-Assertion #1: IsSuccess
-Expected: 2xx success status
-Actual: 404 (NotFound)
-Location: /tests/ApiResponseTests.cs:line 56
-Message: product status
-[FAIL]
-Assertion #2: HasContentType
-Expected: application/json
-Actual: application/problem+json
-Location: /tests/ApiResponseTests.cs:line 57
-Message: product format
+## Failure 1 of 2: product status
+
+**Expected:** `2xx success status`
+
+**Actual:** `404 (NotFound)`
+
+Checked at `tests/ApiResponseTests.cs:56`.
+
+## Failure 2 of 2: product format
+
+**Expected:** `application/json`
+
+**Actual:** `application/problem+json`
+
+Checked at `tests/ApiResponseTests.cs:57`.
