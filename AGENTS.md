@@ -15,6 +15,7 @@ This public repository holds o0lp.com, the sites on its subdomains, bidcarver.co
 - An account is always optional, no page asks for one, and it never holds anything about food, body or training. Read [docs/accounts.md](docs/accounts.md) before you change `server/` or `account.js` of TDEE Fit.
 - Set `"ads": false` for a site without real content. AdSense doesn't allow ads on it.
 - Feedback goes through the one form at o0lp.com/contact. Never publish the owner's email address or put it in a file, and never send the form from a test. See [docs/sites.md](docs/sites.md#contact-form).
+- The step-by-step guides of Softly, Fetchly and Waitr are in `packages/guides/`. Their code is run and is the same in every language that the site offers: change an example in all of them at once, run `npm run examples`, and never write code into the text. A language is offered only when its package can be installed. Never rename or remove a guide. Read [packages/README.md](packages/README.md) first.
 - Demo videos show the released app and follow [docs/demo-videos.md](docs/demo-videos.md). Film them again when what they show changes.
 - A change to what a site collects needs a change to `sites/home/privacy.html`.
 - Every project has a disclaimer that fits its risk, in its `site.json` and in `sites/home/legal.html`. Update both when a project can do something new that could cost people money, data or health. Released apps link to the ids in `legal.html`, so never rename or remove one. Change the date at the top of a legal or privacy page with its text.
@@ -46,6 +47,6 @@ npm test
 npm run deploy:check
 ```
 
-Also run the suites in `automation/` when you change a page, a script or how the sites are served.
+Also run `npm run examples` when you change anything in `packages/`, and the suites in `automation/` when you change a page, a script or how the sites are served.
 
 For every pull request, check the README, `docs/` and this file against your change, fix what is stale, and summarize that in the description.
