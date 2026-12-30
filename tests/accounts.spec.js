@@ -165,6 +165,22 @@ test('deleting asks first, takes everything away, and signs out the other browse
   expect(await other.evaluate(async () => (await (await fetch('/api/save')).json()).version)).toBe(1);
 });
 
+test('badges stay when the account was deleted in another browser, and go into the next one', async ({ browser }) => {
+  const who = somebody(), page = await device(browser, { earned: { 'web-pi': '2026-12-21' }, shown: [] }), other = await device(browser);
+  for (const one of [page, other]) { await signIn(one, 'google', who); await expect(told(one)).toHaveText(IN); }
+  await other.getByTestId('delete-account').click();
+  await other.getByTestId('account-sure-yes').click();
+  await expect(told(other)).toContainText('are deleted');
+  await page.clock.fastForward('11:00');
+  await page.reload();
+  await page.clock.fastForward('00:05');
+  await expect(told(page)).toContainText('You were signed out.');
+  await signIn(page, 'google', who);
+  await expect(told(page)).toHaveText(IN);
+  expect((await badges(page)).earned).toHaveProperty('web-pi');
+  expect(await page.evaluate(async () => (await (await fetch('/api/save')).json()).text)).toContain('web-pi');
+});
+
 test('a canceled, failed or silent sign-in changes nothing', async ({ browser }) => {
   const page = await device(browser, { earned: { 'web-pi': '2026-12-21' }, shown: [] });
   await page.getByTestId('sign-in-apple').click();
