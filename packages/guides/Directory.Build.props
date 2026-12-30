@@ -1,0 +1,13 @@
+<Project>
+  <!-- The C# examples use the versions that the sites describe, which are in packages.json. -->
+  <PropertyGroup>
+    <Packages>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../packages.json'))</Packages>
+    <SoftlyVersion>$([System.Text.RegularExpressions.Regex]::Match($(Packages), '(?&lt;="repo": "softly",\s+"ref": "v)[^"]+'))</SoftlyVersion>
+    <FetchlyVersion>$([System.Text.RegularExpressions.Regex]::Match($(Packages), '(?&lt;="repo": "fetchly",\s+"ref": "v)[^"]+'))</FetchlyVersion>
+    <WaitrVersion>$([System.Text.RegularExpressions.Regex]::Match($(Packages), '(?&lt;="repo": "waitr",\s+"ref": "v)[^"]+'))</WaitrVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>
