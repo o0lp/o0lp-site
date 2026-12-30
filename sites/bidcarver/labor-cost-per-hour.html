@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What an hour of construction labor really costs</title>
+    <meta name="description" content="Turn a wage into the real cost of an hour: payroll taxes, workers’ compensation, benefits and paid time off, then a crew rate and a labor price per square foot.">
+    <link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header labor-cost-per-hour -->
+    <main id="main" class="paper band" data-testid="main-content"><div class="wrap article">
+      <h1>What an hour of labor really costs you</h1>
+      <p class="lead">In this example, a carpenter who earns $30 an hour costs $41.21 for each hour on the job. An estimate that uses the wage loses the rest. Here is where it goes, and how to work out your own number.</p>
+
+      <h2 id="year">1. Add up a year</h2>
+      <p>Take one full-time person and count everything you pay because they work for you.</p>
+      <div class="scroll"><table data-testid="year-table">
+        <thead><tr><th scope="col">What you pay</th><th scope="col">A year</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wages, 2,080 paid hours at $30</th><td>$62,400.00</td></tr>
+          <tr><th scope="row">Social Security and Medicare, 7.65%</th><td>$4,773.60</td></tr>
+          <tr><th scope="row">Federal unemployment tax, 0.6% of the first $7,000</th><td>$42.00</td></tr>
+          <tr><th scope="row">State unemployment tax, 3% of the first $10,000 (made up)</th><td>$300.00</td></tr>
+          <tr><th scope="row">Workers’ compensation insurance, 9% of wages (made up)</th><td>$5,616.00</td></tr>
+          <tr><th scope="row">Health insurance (made up)</th><td>$6,000.00</td></tr>
+          <tr class="total"><th scope="row">Total</th><td>$79,131.60</td></tr>
+        </tbody>
+      </table></div>
+      <p>The first two taxes are federal rates for employers in the United States. The IRS lists <a href="https://www.irs.gov/taxtopics/tc751" data-testid="irs-fica">6.2% for Social Security and 1.45% for Medicare</a>, with a yearly limit on the wages that Social Security counts. Federal unemployment tax is <a href="https://www.irs.gov/taxtopics/tc759" data-testid="irs-futa">6% of the first $7,000, and 0.6% after the full credit for state tax</a>. Both were checked on December 30, 2026.</p>
+      <p>Everything marked as made up depends on your state, your trade and your policies. Workers’ compensation differs most: roofing costs far more than office work. Take these rates from your payroll and your insurance papers.</p>
+
+      <h2 id="hours">2. Count the hours on the job</h2>
+      <p>You pay for 2,080 hours, but not all of them are spent building.</p>
+      <ul>
+        <li>Two weeks of vacation: 80 hours</li>
+        <li>Six paid holidays: 48 hours</li>
+        <li>Training, rain and cleaning the shop: 32 hours</li>
+      </ul>
+      <p>That leaves 1,920 hours to charge to jobs.</p>
+
+      <h2 id="rate">3. Divide</h2>
+      <p>$79,131.60 ÷ 1,920 = <strong>$41.21 an hour</strong>. That is 37% more than the wage. This extra part is often called labor burden.</p>
+      <p>It is still only a cost. Small tools, the truck, the office and your profit are not in it. Decide where each of those goes, so that none is missing and none is counted twice.</p>
+
+      <h2 id="crew">4. Turn it into a price for the work</h2>
+      <p>Two carpenters and a truck at $18 an hour cost 2 × $41.21 + $18 = $100.42 an hour. If that crew frames 40 square feet of wall in an hour, labor and truck cost $100.42 ÷ 40 = $2.51 for a square foot.</p>
+      <p>The number of square feet matters as much as the rate. At 30 an hour, the same wall costs $3.35 for a square foot. Your own finished jobs are the best source for it, so write down the hours.</p>
+
+      <h2 id="overtime">Overtime</h2>
+      <p>An hour at time and a half costs $45 in wages, and the percentages for Social Security and Medicare are counted on all of it. Health insurance and vacation don’t grow with it. So don’t multiply $41.21 by one and a half. Add overtime to the year in step 1, and its hours in step 2.</p>
+
+      <h2 id="app">In Bidcarver</h2>
+      <p>The app keeps a wage, overtime, taxes, insurance and other costs for each person, and builds crews from them. Paid time off and health insurance go under <strong>Other</strong>, as an amount for an hour. When a wage changes, every item with that crew follows. <a href="/guide/crews" data-testid="crews-link">How to set up crews and hourly rates</a> has the steps, and <a href="/guide/job-costs" data-testid="job-costs-link">comparing a job with its estimate</a> shows how fast the crew really was.</p>
+      <p>Next, see <a href="/markup-vs-margin" data-testid="margin-link">how markup and margin differ</a>. This page is a method and not tax advice, so check your rates with your accountant.</p>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Markup vs. margin in construction, with a table</title>
+    <meta name="description" content="The difference between markup and margin on a construction job, a table to turn one into the other, and what a discount or two stacked markups do to your profit.">
+    <link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header markup-vs-margin -->
+    <main id="main" class="paper band" data-testid="main-content"><div class="wrap article">
+      <h1>Markup and margin in construction</h1>
+      <p class="lead">Markup is what you add, as a percentage of your cost. Margin is what you keep, as a percentage of the price. A 25% markup leaves a 20% margin.</p>
+
+      <h2 id="formulas">The two formulas</h2>
+      <ul>
+        <li><strong>Markup</strong> = (price − cost) ÷ cost</li>
+        <li><strong>Margin</strong> = (price − cost) ÷ price</li>
+      </ul>
+      <p>A job costs you $1,000 and you charge $1,250. You add $250. That is 25% of the cost, and 20% of the price. The margin is always the smaller number, because the price is larger than the cost.</p>
+
+      <h2 id="table">The markup you need for a margin</h2>
+      <p>Divide the margin by what is left of 100%. For a margin of 20%, that is 20 ÷ 80 = 25%.</p>
+      <div class="scroll"><table data-testid="margin-table">
+        <thead><tr><th scope="col">Margin you want</th><th scope="col">Markup to add</th><th scope="col">Price for a cost of $1,000</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5%</th><td>5.3%</td><td>$1,052.63</td></tr>
+          <tr><th scope="row">10%</th><td>11.1%</td><td>$1,111.11</td></tr>
+          <tr><th scope="row">15%</th><td>17.6%</td><td>$1,176.47</td></tr>
+          <tr><th scope="row">20%</th><td>25.0%</td><td>$1,250.00</td></tr>
+          <tr><th scope="row">25%</th><td>33.3%</td><td>$1,333.33</td></tr>
+          <tr><th scope="row">30%</th><td>42.9%</td><td>$1,428.57</td></tr>
+          <tr><th scope="row">35%</th><td>53.8%</td><td>$1,538.46</td></tr>
+          <tr><th scope="row">40%</th><td>66.7%</td><td>$1,666.67</td></tr>
+          <tr><th scope="row">50%</th><td>100.0%</td><td>$2,000.00</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="mistake">What it costs to mix them up</h2>
+      <p>You want to keep 20% of a job that costs $40,000. Adding 20% gives a price of $48,000, and you keep $8,000. That is 16.7% of the price. The right price is $50,000. The mix-up costs you $2,000 on one job.</p>
+
+      <h2 id="overhead">Overhead comes out of it first</h2>
+      <p>If you use one markup for everything, it pays for the office, the truck and the insurance before any of it is profit. To find your overhead rate, divide a year of overhead by a year of direct job costs.</p>
+      <p>Say those are $90,000 and $600,000. Then overhead is 15% of direct cost. A job with a direct cost of $10,000 needs $1,500 for overhead, and only what you add beyond $11,500 is profit. With a single markup of 25%, the price is $12,500 and the profit is $1,000, or 8% of the price.</p>
+
+      <h2 id="stacked">Two markups in a row add up to more</h2>
+      <p>Take 10% overhead on a cost of $10,000, and then 10% profit. If the profit is counted on the cost alone, the price is $12,000. If it is counted on the cost and the overhead together, the price is $12,100. Both ways are used, so write down which one you mean, above all when a contract limits your markup on a change order.</p>
+
+      <h2 id="discount">A discount comes out of the profit</h2>
+      <p>The job costs $1,000 and you quote $1,250. The client asks for 10% off, and the price becomes $1,125. Your cost is still $1,000, so what you keep goes from $250 to $125. A discount of 10% took half of it. Taking something out of the work lowers the cost as well.</p>
+
+      <h2 id="app">In Bidcarver</h2>
+      <p>Percentages in the app are markups. For a margin, enter the number from the middle column of the table. Each markup is a line of its own, and you choose whether it counts the lines above it. <a href="/guide/markups" data-testid="markups-link">How to add tax, overhead and profit</a> has the steps.</p>
+      <p>See the same ideas in <a href="/construction-estimate-example" data-testid="example-link">an estimate for a patio, line by line</a>, or work out <a href="/labor-cost-per-hour" data-testid="labor-link">what an hour of labor really costs</a> before you mark it up. All amounts on this page are made up.</p>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

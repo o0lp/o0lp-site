@@ -54,6 +54,15 @@ No page has a place for an ad yet, so with Auto ads off, no ads show.
 
 Add a **Domain** property for `o0lp.com`, which covers the subdomains. Then submit `https://o0lp.com/sitemap.xml` and the `/sitemap.xml` of each subdomain. Every other domain, such as bidcarver.com, gets a property of its own.
 
+### Being found by Google, Bing and AI assistants
+
+Google says that [its AI answers need nothing beyond normal search work](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): pages that can be read and are worth reading. It uses no `llms.txt` and no special markup, so the sites have none. Selling “AEO” or “GEO” is selling the same work. Checked on 2026-12-30.
+
+- **Nothing is blocked.** `robots.txt` lets every crawler in, also those of [ChatGPT](https://developers.openai.com/api/docs/bots), Claude and Perplexity. Cloudflare can block them on [pages with ads](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/) without a change here. Its setting is **Security > Settings > AI Crawler and Agent access policies**, for each domain.
+- **The sitemap says when a page changed.** `scripts/changes.mjs` compares each page with the one online, by its title, description and `<main>`. `/pages.json` on each site holds what it compares. A page without a known date gets none.
+- **Bing hears about changed pages** after each deployment, through [IndexNow](https://www.indexnow.org/documentation), which is free. `indexNowKey` in `config.json` is public on purpose. Google doesn't take part in it.
+- **Articles answer one real question**, with an example that adds up, and link to the guide. Never make pages in bulk or for a search term alone, because Google treats that as spam. Say which prices are made up, and give a source and date for a rate.
+
 ### The icon and the name in the results
 
 Google shows an icon and a name above each result. It takes the icon from `<link rel="icon">` on the start page, which [can't be an SVG](https://developers.google.com/search/docs/appearance/favicon-in-search), and the name from the [`WebSite` data](https://developers.google.com/search/docs/appearance/site-names) there. The build adds both, with `name` from `site.json`. Checked on 2026-12-28.
