@@ -1,0 +1,14 @@
+2 soft assertion(s) failed.
+
+[FAIL]
+Assertion #1: String should equal to 'paid'
+Expected: paid
+Actual: open
+Location: /tests/OwnCheckTests.cs:line 39
+Message: status of order 42
+[FAIL]
+Assertion #2: IsGreaterThan
+Expected: greater than 0
+Actual: 0
+Location: /tests/OwnCheckTests.cs:line 39
+Message: total of order 42

@@ -1,0 +1,31 @@
+1 soft assertion(s) failed.
+
+[FAIL]
+Assertion #1: Structural equality
+Ignored members: none
+Expected:
+{
+  "Id": 108,
+  "Status": "paid",
+  "Total": 10,
+  "Currency": "EUR",
+  "Items": [
+    "tea",
+    "cup"
+  ]
+}
+Actual:
+{
+  "Id": 108,
+  "Status": "open",
+  "Total": 10,
+  "Currency": "EUR",
+  "Items": [
+    "tea",
+    "cup"
+  ]
+}
+Differences:
+$.Status: expected "paid", actual "open"
+Location: /tests/CompareTests.cs:line 58
+Message: saved order
