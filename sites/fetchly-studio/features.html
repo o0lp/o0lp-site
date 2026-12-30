@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>API testing features: import, checks, data, sign-in and CI</title>
-    <meta name="description" content="Everything Fetchly App does: tests from OpenAPI and Postman, 16 kinds of checks, data tables, sign-in, environments, reports and a command line for CI.">
+    <meta name="description" content="Everything Fetchly App does: tests from OpenAPI and Postman, 16 kinds of checks, data tables, sign-in, performance tests, reports and a command line for CI.">
     <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <!-- shared:head -->
@@ -14,7 +14,7 @@
     <!-- app:header features -->
     <main id="main" data-testid="main-content">
       <section class="hero page-head" data-testid="hero"><div class="wrap"><h1>Everything it takes to test an API</h1><p>From the first import to a run in every build, in one app and one project file.</p>
-        <nav class="jump" aria-label="On this page" data-testid="feature-menu"><a href="#start" data-testid="jump-start">Import</a><a href="#tools" data-testid="jump-tools">Written tests</a><a href="#checks" data-testid="jump-checks">Checks</a><a href="#data" data-testid="jump-data">Test data</a><a href="#sign-in" data-testid="jump-sign-in">Sign-in</a><a href="#reports" data-testid="jump-reports">Reports</a><a href="#ci" data-testid="jump-ci">CI</a></nav></div></section>
+        <nav class="jump" aria-label="On this page" data-testid="feature-menu"><a href="#start" data-testid="jump-start">Import</a><a href="#tools" data-testid="jump-tools">Written tests</a><a href="#checks" data-testid="jump-checks">Checks</a><a href="#data" data-testid="jump-data">Test data</a><a href="#sign-in" data-testid="jump-sign-in">Sign-in</a><a href="#performance" data-testid="jump-performance">Performance</a><a href="#reports" data-testid="jump-reports">Reports</a><a href="#ci" data-testid="jump-ci">CI</a></nav></div></section>
       <section class="band panel" id="start" aria-labelledby="start-title" data-testid="feature-start">
         <div class="wrap feature">
           <div><h2 id="start-title">Start with the API you have</h2><p>Import what already describes your API. Nothing is sent until you press Run.</p><ul class="points"><li><b>OpenAPI 3 and Swagger 2.0,</b> as JSON or YAML, from a file or an address.</li><li><b>Postman collections,</b> with folders, variables, bodies and sign-in. Scripts are not converted.</li><li><b>cURL,</b> pasted from the docs or your browser.</li></ul><p><a href="/import-openapi-and-postman" data-testid="start-guide">See what is imported, and what isn’t</a></p></div>
@@ -45,13 +45,19 @@
           <img class="window" src="/img/guide/oauth.webp" width="1077" height="1074" loading="lazy" alt="The sign-in of a test with OAuth 2.0 client credentials. The client secret is the variable clientSecret.">
         </div>
       </section>
-      <section class="band panel" id="reports" aria-labelledby="reports-title" data-testid="feature-reports">
+      <section class="band panel" id="performance" aria-labelledby="performance-title" data-testid="feature-performance">
+        <div class="wrap feature">
+          <div><h2 id="performance-title">Find out how much it can take</h2><p>Pro sends the tests you already have as up to 500 users would, and shows live how the API holds up.</p><ul class="points"><li><b>Time limits</b> for the average, the slowest 5 % or 1 %, the first byte, failures and pace, for all requests or one test.</li><li><b>Steps and spikes</b> show up to which load your limits hold.</li><li><b>A baseline</b> fails the build when the API got slower than it was.</li></ul><p><a href="/guide/performance" data-testid="performance-guide">Test the performance of an API</a></p></div>
+          <img class="window" src="/img/guide/performance.webp" width="2160" height="1560" loading="lazy" alt="A performance test from 5 to 25 users in steps, with its limits on the left, and the result and charts on the right.">
+        </div>
+      </section>
+      <section class="band" id="reports" aria-labelledby="reports-title" data-testid="feature-reports">
         <div class="wrap feature">
           <div><h2 id="reports-title">Show others what happened</h2><p>Save a run as one HTML page for people, or as JUnit XML for build servers and test tools. Reports are part of Pro.</p><ul class="points"><li><b>One file,</b> which opens in any browser. Send it or keep it with a ticket.</li><li><b>Nothing left out:</b> tests that were switched off or didn’t run are counted too.</li></ul><p><a href="/guide/reports" data-testid="reports-guide">Make a report</a></p></div>
           <img class="window" src="/img/guide/report.webp" width="1350" height="520" loading="lazy" alt="An HTML report with three passed tests, their status codes and times.">
         </div>
       </section>
-      <section class="band" id="ci" aria-labelledby="ci-title" data-testid="feature-ci">
+      <section class="band panel" id="ci" aria-labelledby="ci-title" data-testid="feature-ci">
         <div class="wrap feature">
           <div><h2 id="ci-title">The same tests in every build</h2><p>The command line runs the project that you made in the app, and fails the build when a test fails. From version 0.3.0 it is part of <a href="/pricing" data-testid="ci-pro-link">Pro</a>. Build servers can keep using 0.2.1, which needs no key.</p><ul class="points"><li><b>Any build server</b> that can run .NET 10. There are steps for GitHub Actions.</li><li><b>Choose what runs</b> by environment, tag or name.</li><li><b>Reports</b> in both formats.</li></ul><p><a href="/run-api-tests-in-ci" data-testid="ci-guide">Run your tests in CI</a></p></div>
           <pre tabindex="0" data-testid="ci-command"><s># Only the smoke tests, on staging</s>
@@ -61,9 +67,9 @@ fetchly shop.fetchly.json \
   --junit results.xml</pre>
         </div>
       </section>
-      <section class="band panel" aria-labelledby="not-title" data-testid="limits">
+      <section class="band" aria-labelledby="not-title" data-testid="limits">
         <div class="wrap split top-aligned"><h2 id="not-title">What it doesn’t do</h2>
-          <ul class="points"><li>Load tests.</li><li>Scripts before or after a request.</li><li>Sign-in flows that need a browser.</li><li>Editing one project with several people at the same time. Share it through Git instead.</li></ul></div>
+          <ul class="points"><li>Load from more than one computer.</li><li>Scripts before or after a request.</li><li>Sign-in flows that need a browser.</li><li>Editing one project with several people at the same time. Share it through Git instead.</li></ul></div>
       </section>
       <section class="band accent closing" aria-labelledby="end-title" data-testid="closing">
         <div class="wrap"><h2 id="end-title">Try it on your own API</h2>

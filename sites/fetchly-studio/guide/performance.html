@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Load test an API with time limits | Fetchly App guide</title>
+    <meta name="description" content="Load test an API with Fetchly App, step by step: users or requests per second, limits for response times and failures, steps, spikes and a baseline.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics performance -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to test performance</h1>
+      <p class="lead">From version 0.4.0, the app can send your tests as many users would, and tell you whether the API stays fast enough.</p>
+      <p>It is part of <a href="/pricing" data-testid="pro-link">Pro</a>, which you can try free for 14 days. Buying it is coming soon. The free version can open and change performance tests, but not run them.</p>
+
+      <h2 id="before">Before you start</h2>
+      <ul>
+        <li>Send a load only to a server that you own or have permission to test. It can slow the server down for everybody, and your hosting provider may charge for the traffic.</li>
+        <li>Make <a href="/guide/requests" data-testid="to-guide-requests">the tests</a> first, and run them once. A performance test repeats the tests you have.</li>
+        <li>Tests that create or delete something do so again and again. The page says how many there are. Leave them out with <a href="/guide/options#tags" data-testid="to-guide-options-tags">a tag</a>, or use a server with test data.</li>
+      </ul>
+
+      <h2 id="run">Run your first one</h2>
+      <ol class="steps">
+        <li>Choose <strong>Tools</strong>, then <strong>Performance test</strong>.</li>
+        <li>Under <strong>What to repeat</strong>, choose every test, a tag or one test.</li>
+        <li>Leave the rest as it is. That is 10 users for a minute, after a slow start of 10 seconds.</li>
+        <li>If the server isn’t on your own computer, tick <strong>I own this server or may send it this load</strong>.</li>
+        <li>Choose <strong>Run performance test</strong>. The numbers and charts change while it runs. <strong>Cancel run</strong> stops it.</li>
+      </ol>
+      <img class="window" src="/img/guide/performance.webp" width="2160" height="1560" loading="lazy" alt="A performance test from 5 to 25 users in 5 steps. It failed, because 95 % of the requests took up to 251 ms and 200 ms were allowed. The limits held up to a load of 15.">
+
+      <h2 id="load">Choose the load</h2>
+      <div class="scroll"><table data-testid="loads">
+        <thead><tr><th scope="col">Kind of load</th><th scope="col">Use it for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Users at the same time</th><td>A known number of people. Each one starts again when it has finished, so a slow server gets fewer requests.</td></tr>
+          <tr><th scope="row">Starts per second</th><td>A known amount of traffic. New starts keep coming, also when the server is slow.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The <strong>Shape</strong> says how the load changes:</p>
+      <ul>
+        <li><strong>Steady</strong> stays the same. The <strong>Ramp-up</strong> before it lets the server warm up, and is left out of the results unless you change that.</li>
+        <li><strong>Steps</strong> goes up from <strong>Load to begin with</strong> to <strong>Highest load</strong>. The result says up to which load your limits held.</li>
+        <li><strong>Spike</strong> jumps to the highest load in the middle, and back.</li>
+      </ul>
+      <p>The most is 500 users or 500 starts per second, for one hour. <strong>Pause after each request</strong> makes users wait, as people do while they read.</p>
+
+      <h2 id="limits">Set the limits</h2>
+      <p>The performance test fails when one limit isn’t kept. Choose <strong>+ Add limit</strong> for each one, and choose whether it counts for all requests or for one test.</p>
+      <div class="scroll"><table data-testid="limit-kinds">
+        <thead><tr><th scope="col">Limit</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Average time, Median time</th><td>The usual time. Slow answers can hide behind both.</td></tr>
+          <tr><th scope="row">90th, 95th, 99th or 99.9th percentile</th><td>So many percent of the requests were at least this fast. The 95th is a good one to start with.</td></tr>
+          <tr><th scope="row">Slowest answer</th><td>No request took longer.</td></tr>
+          <tr><th scope="row">95th percentile, first byte</th><td>The time until the answer begins, without the download.</td></tr>
+          <tr><th scope="row">Failed requests</th><td>The percentage of requests with a failed check or no answer.</td></tr>
+          <tr><th scope="row">Answers per second</th><td>At least this many.</td></tr>
+          <tr><th scope="row">Number of requests</th><td>At least this many, so that a result isn’t based on a few.</td></tr>
+          <tr><th scope="row">Slower than the baseline</th><td>How many percent slower than a good run that you kept. <a href="#baseline" data-testid="to-baseline">See below</a>.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The checks of your tests count too. A request that takes longer than the <a href="/guide/checks#built-in" data-testid="to-guide-checks-built-in">maximum duration</a> of its test is a failed one.</p>
+
+      <h2 id="sign-in">Sign in once</h2>
+      <ol class="steps">
+        <li>Give the test that signs in a tag of its own, such as <code>setup</code>, and <a href="/guide/captures" data-testid="to-guide-captures">keep its token</a>.</li>
+        <li>Choose that tag under <strong>Run once before, such as a sign-in</strong>.</li>
+      </ol>
+      <p>It runs once, and everybody uses its token. Without this, each user signs in again and again. If you use a <a href="/guide/options#data" data-testid="to-guide-options-data">data table</a>, the users share out its rows.</p>
+
+      <h2 id="read">Read the result</h2>
+      <ul>
+        <li><strong>By load</strong> shows where the API gets slow. Look for the first line that says <strong>Not held</strong>.</li>
+        <li><strong>By test</strong> shows which request is the slow one.</li>
+        <li><strong>Why requests failed</strong> has each reason once, and how often it came up.</li>
+        <li>Point at a chart to see the numbers of a moment.</li>
+        <li>A run that you cancel, or that could not send the whole load, never counts as passed.</li>
+        <li>The run stops when more than half of the latest requests fail, so that it doesn’t make things worse. You can change that number.</li>
+      </ul>
+      <p><strong>Save report</strong> keeps the result as an HTML page or a JUnit file.</p>
+      <p>The whole load comes from your computer. If the page says that your computer was very busy, use fewer users. The numbers also include your own network, so compare runs that you made in the same place.</p>
+
+      <h2 id="baseline">Notice when it gets slower</h2>
+      <ol class="steps">
+        <li>Run the test when the API is as fast as it should be.</li>
+        <li>If it passed, choose <strong>Keep the result as baseline</strong>.</li>
+        <li>Add the limit <strong>Slower than the baseline</strong>, such as 20 %.</li>
+        <li>Save the project.</li>
+      </ol>
+      <p>A baseline only fits the same load. After you change the load, keep a new one.</p>
+
+      <h2 id="ci">Run it in every build</h2>
+      <p>The command line runs a saved performance test by its name, and fails the build when a limit isn’t kept:</p>
+      <pre tabindex="0" data-testid="performance-command">fetchly shop.fetchly.json --env Staging --performance "Busy evening" --html load.html</pre>
+      <p><a href="/run-api-tests-in-ci" data-testid="to-run-api-tests-in-ci">See every option of the command line</a>. A project with a performance test needs version 0.4.0 or newer to open.</p>
+      <!-- guide:next performance -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>

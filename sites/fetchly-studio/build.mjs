@@ -22,6 +22,7 @@ export const topics = [
   ['guide/results', 'Run tests and read results', 'Run one or all, and find out why one failed'],
   ['guide/coverage', 'Coverage and changes', 'What has no test, and what is new in the API'],
   ['guide/history', 'Run history', 'Tests that newly fail, are unstable or became slow'],
+  ['guide/performance', 'Test performance', 'Many users, time limits and how much is too much'],
   ['guide/projects', 'Save and organize tests', 'Save, share, reorder, find and copy'],
   ['guide/reports', 'Make a report', 'HTML for people, JUnit for tools'],
   ['guide/ci-setup', 'Set up CI/CD', 'A pipeline for five build systems'],
