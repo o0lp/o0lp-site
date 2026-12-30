@@ -183,6 +183,11 @@ const chooser = ({ languages: ids }) => ids.length < 2 ? '' : `<p class="languag
 <select id="language" data-testid="language-select">${ids.map(id => `<option value="${id}">${LANGUAGES[id]}</option>`).join('')}</select></p>
 `;
 
+/** The version of each language, with a link to its package. */
+const versions = ({ ref, languages: ids, releases = {} }) => [ref.slice(1), ...ids.filter(id => releases[id]).map(id =>
+  `<a href="${releases[id].page}" data-testid="${id}-package-link">${releases[id].version}</a> for ${LANGUAGES[id]}`)]
+  .join(', ').replace(',', ' for C#,').replace(/, (?=[^,]*$)/, ' and ');
+
 function page(site, { slug, title, description, body, headings = [], source }) {
   const place = site.pages.findIndex(one => one.slug === slug);
   const next = site.pages[place + 1];
@@ -216,7 +221,7 @@ ${site.languages.length > 1 ? '<script src="/language.js"></script>\n' : ''}<lin
 <main id="main" data-testid="main-content">
 <h1>${escape(title)}</h1>
 ${/data-(language|only)=/.test(body) ? chooser(site) : ''}${headings.length > 2 ? `<nav class="toc" aria-label="On this page" data-testid="page-contents"><ul>\n${headings.map(h => `<li><a href="#${h.id}" data-testid="contents-${h.id}">${h.html}</a></li>`).join('\n')}\n</ul></nav>\n` : ''}${body}
-${place >= 0 && next ? `<p class="next">Next: <a href="/docs/${next.slug}" data-testid="next-page">${escape(next.nav)}</a></p>\n` : ''}<p class="source"><a href="${address}" data-testid="source-link">See this page on GitHub</a>. It describes ${site.name} ${site.ref.slice(1)}.</p>
+${place >= 0 && next ? `<p class="next">Next: <a href="/docs/${next.slug}" data-testid="next-page">${escape(next.nav)}</a></p>\n` : ''}<p class="source"><a href="${address}" data-testid="source-link">See this page on GitHub</a>. It describes ${site.name} ${versions(site)}.</p>
 </main>
 <nav class="docs-nav" aria-label="Guides" data-testid="docs-nav">
 <ul>

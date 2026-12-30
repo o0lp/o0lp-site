@@ -53,7 +53,11 @@
         "description": "The public types of the Softly NuGet package, grouped by task, with links to their source code."
       }
     ],
-    "languages": ["csharp"],
+    "languages": ["csharp", "python", "typescript"],
+    "releases": {
+      "python": { "version": "0.1.0", "page": "https://pypi.org/project/softly/" },
+      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/softly" }
+    },
     "menu": [
       {
         "group": "Start",
@@ -125,7 +129,11 @@
         "description": "The public types of the Fetchly NuGet package, grouped by task, with links to their source code."
       }
     ],
-    "languages": ["csharp"],
+    "languages": ["csharp", "python", "typescript"],
+    "releases": {
+      "python": { "version": "0.1.0", "page": "https://pypi.org/project/o0lp-fetchly/" },
+      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/fetchly" }
+    },
     "menu": [
       {
         "group": "Start",
@@ -187,7 +195,11 @@
         "description": "The public methods of the Waitr, Waitr.Selenium and Waitr.Playwright NuGet packages, with links to their source code."
       }
     ],
-    "languages": ["csharp"],
+    "languages": ["csharp", "python", "typescript"],
+    "releases": {
+      "python": { "version": "0.1.0", "page": "https://pypi.org/project/waitr/" },
+      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/waitr" }
+    },
     "menu": [
       {
         "group": "Start",

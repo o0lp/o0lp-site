@@ -25,7 +25,6 @@ export const topics = [
   ['guide/projects', 'Save and organize tests', 'Save, share, reorder, find and copy'],
   ['guide/reports', 'Make a report', 'HTML for people, JUnit for tools'],
   ['guide/ci-setup', 'Set up CI/CD', 'A pipeline for five build systems'],
-  ['guide/tests-as-code', 'Save tests as code', 'A C# project for MSTest, NUnit or xUnit'],
   ['run-api-tests-in-ci', 'Run tests in CI', 'The command line and GitHub Actions'],
   ['guide/shortcuts', 'Keyboard shortcuts', 'Work without the mouse'],
   ['guide/updates', 'Update the app', 'Get a newer version, or switch the check off'],

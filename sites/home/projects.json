@@ -10,18 +10,18 @@
     "action": "Read the docs"
   },
   {
-    "id": "softly", "group": "testing", "name": "Softly", "kind": "NuGet package", "code": "https://github.com/o0lp/softly",
-    "text": "Soft assertions for .NET. A test keeps going after a failed check and reports every failure at the end, as a bug report that is ready to paste.",
+    "id": "softly", "group": "testing", "name": "Softly", "kind": "NuGet, PyPI and npm", "code": "https://github.com/o0lp/softly",
+    "text": "Soft assertions for .NET, Python and TypeScript. A test keeps going after a failed check and reports every failure at the end, as a bug report that is ready to paste.",
     "action": "See Softly"
   },
   {
-    "id": "fetchly", "group": "testing", "name": "Fetchly", "kind": "NuGet package", "code": "https://github.com/o0lp/fetchly",
-    "text": "HTTP requests for .NET API tests. Send one, then check its status, body, timing and headers. A failed call becomes a bug report that is ready to paste.",
+    "id": "fetchly", "group": "testing", "name": "Fetchly", "kind": "NuGet, PyPI and npm", "code": "https://github.com/o0lp/fetchly",
+    "text": "HTTP requests for API tests in .NET, Python and TypeScript. Send one, then check its status, body, timing and headers. A failed call becomes a bug report that is ready to paste.",
     "action": "See Fetchly"
   },
   {
-    "id": "waitr", "group": "testing", "name": "Waitr", "kind": "NuGet package", "code": "https://github.com/o0lp/waitr",
-    "text": "Waits for a condition in .NET tests, without Thread.Sleep. When time runs out, it writes a bug report that is ready to paste.",
+    "id": "waitr", "group": "testing", "name": "Waitr", "kind": "NuGet, PyPI and npm", "code": "https://github.com/o0lp/waitr",
+    "text": "Waits for a condition in .NET, Python and TypeScript tests, without a fixed sleep. When time runs out, it writes a bug report that is ready to paste.",
     "action": "See Waitr"
   },
   {
