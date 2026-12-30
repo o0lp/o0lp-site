@@ -27,8 +27,13 @@ public sealed class AccountTests : BrowserTest
         await Expect(Get("sign-in-google")).ToBeHiddenAsync();
         await Get("sign-in-apple").ClickAsync();
         await ShowsAsync("account-told", "You can now also sign in with Apple.");
-        await Expect(Get("account-ways")).ToContainTextAsync("Google and Apple");
+        await Expect(Get("account-ways")).ToContainTextAsync("Both open this one account");
         await Get("sign-out").ClickAsync();
+        await Expect(Get("sign-out-sure")).ToContainTextAsync("both stay connected");
+        await Get("sign-out-sure-no").ClickAsync();
+        await Expect(Get("sign-out")).ToBeVisibleAsync();
+        await Get("sign-out").ClickAsync();
+        await Get("sign-out-sure-yes").ClickAsync();
         await ShowsAsync("account-told", "You’re signed out. Your badges are still here.");
         await Expect(Get("sign-in-google")).ToBeVisibleAsync();
         (_saved ?? "").Contains("\"earned\"").IsTrue("the badges went to the account");

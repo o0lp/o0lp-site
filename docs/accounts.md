@@ -12,6 +12,15 @@ The owner asked for this on 2026-12-30, for every app and site with accounts, af
 - Only the answer 401 of the server ends a sign-in. Any other answer is a server in trouble.
 - Each of these has a test.
 
+## One account, two ways in
+
+Also asked for by the owner on 2026-12-30, for every app and site with accounts:
+
+- The page says why somebody can add both Google and Apple: they open one account, and nobody is signed in twice. It's marked as optional.
+- **Sign out** asks first. It says that only this device is signed out, that everything stays here and in the account, and that each way in stays connected.
+
+## How the sign is made
+
 Here, `build.mjs` writes the link, `theme.js` sets `data-signed-in` before the page shows, and `account.js` keeps `tdee-ended` and shows the line.
 
 ## What is kept

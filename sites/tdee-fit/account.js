@@ -188,7 +188,14 @@ if (box) {
     button.addEventListener("click", () => { location.href = `/api/sign-in/${way}${mine ? "?add" : ""}`; });
   }
   const sure = at("account-sure");
-  at("sign-out").addEventListener("click", signOut);
+  // The owner had both ways and thought of two sign-ins, of which one button ended both without a word (2026-12-30).
+  const leave = at("sign-out-sure");
+  at("sign-out").addEventListener("click", () => {
+    at("sign-out-ways").textContent = mine.ways.length > 1 ? "This is one sign-in, also with two ways in. Google and Apple both stay connected to your account, and either one brings you back." : `To come back, use ${NAMES[mine.ways[0]]} again.`;
+    leave.showModal();
+  });
+  at("sign-out-sure-yes").addEventListener("click", () => { leave.close(); signOut(); });
+  at("sign-out-sure-no").addEventListener("click", () => leave.close());
   at("delete-account").addEventListener("click", () => sure.showModal());
   at("account-sure-yes").addEventListener("click", () => { sure.close(); remove(); });
   at("account-sure-no").addEventListener("click", () => sure.close());
@@ -196,8 +203,13 @@ if (box) {
     const held = box.contains(document.activeElement) && document.activeElement;
     at("account-out").hidden = !!mine;
     at("account-in").hidden = at("account-end").hidden = !mine;
-    at("account-ways").textContent = mine ? `You sign in with ${mine.ways.map((way) => NAMES[way]).join(" and ")}. Your badges follow you.${mine.app ? ` You also have ${mine.app} badge${mine.app > 1 ? "s" : ""} from the app, which shows them.` : ""}` : "";
+    at("account-ways").textContent = mine ? `${mine.ways.length > 1 ? "You can sign in with Google or Apple. Both open this one account, so use whichever is easier." : `You sign in with ${NAMES[mine.ways[0]]}.`} Your badges follow you.${mine.app ? ` You also have ${mine.app} badge${mine.app > 1 ? "s" : ""} from the app, which shows them.` : ""}` : "";
     at("account-second").hidden = !mine || mine.ways.length > 1;
+    if (mine) {
+      const [first, other] = mine.ways[0] === "apple" ? ["Apple", "Google"] : ["Google", "Apple"];
+      at("account-also").textContent = `Also use ${other} (optional)`;
+      at("account-why").textContent = `This doesn’t make a second account. ${other} then opens this same one, so you can use ${first} on one device and ${other} on another, and still get in if you lose one of them.`;
+    }
     for (const way of ["apple", "google"]) { at(`sign-in-${way}`).hidden = !!mine?.ways.includes(way); at(`sign-in-${way}`).disabled = busy; }
     at("sign-out").disabled = at("delete-account").disabled = busy;
     at("account-told").textContent = busy ? "One moment…" : told;
