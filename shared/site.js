@@ -190,7 +190,11 @@
     box.dataset.testid = 'privacy-message';
     box.setAttribute('aria-label', 'Privacy choices');
     const text = document.createElement('p');
-    text.textContent = `May this site use Google Analytics cookies to count visits${clarity ? ', and Microsoft Clarity to record how pages are used' : ''}? It works the same either way. `;
+    // Outside Europe this answer is also about ads. In Europe, Google asks about those itself.
+    const uses = ['May this site use Google Analytics cookies to count visits'];
+    if (clarity) uses.push('Microsoft Clarity to record how pages are used');
+    if ((ads || adsLater) && !askFirst) uses.push('what you visited before to choose ads');
+    text.textContent = `${uses.length > 2 ? `${uses[0]}, ${uses[1]}, and ${uses[2]}` : uses.join(', and ')}? It works the same either way. `;
     const more = document.createElement('a');
     more.href = 'https://o0lp.com/privacy';
     more.textContent = 'Privacy policy';
