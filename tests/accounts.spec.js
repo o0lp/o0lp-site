@@ -122,6 +122,22 @@ test('the app and the website share an account, and each keeps what only the oth
   await request.dispose();
 });
 
+test('nobody sees the results of somebody else, and none of them goes into the account', async ({ browser }) => {
+  const [one, two] = [somebody(), somebody()], page = await device(browser), sent = [];
+  page.on('request', (request) => { if (request.method() !== 'GET') sent.push(request.postData() ?? ''); });
+  const saved = JSON.stringify({ v: 1, days: [{ day: '2026-12-28', age: 41, height: 175, weight: 83.7, sex: 'female', units: 'metric', activity: 'light' }] });
+  const numbers = () => page.evaluate(() => localStorage.getItem('tdee-numbers'));
+  await page.evaluate((text) => localStorage.setItem('tdee-numbers', text), saved);
+  for (const [who, has] of [[one, saved], [two, null], [one, saved]]) {
+    await signIn(page, 'google', who);
+    await expect(told(page)).toHaveText(IN);
+    expect(await numbers()).toBe(has);
+    await signOut(page);
+    await expect(told(page)).toContainText('You’re signed out.');
+  }
+  expect(sent.filter((text) => /83\.7|height|weight/.test(text))).toEqual([]);
+});
+
 test('two people in one browser do not mix', async ({ browser }) => {
   const [one, two] = [somebody(), somebody()], page = await device(browser, { earned: { 'web-pi': '2026-12-21' }, shown: [], quiet: true });
   await signIn(page, 'google', one);

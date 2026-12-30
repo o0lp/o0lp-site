@@ -5,8 +5,8 @@
     "action": "Start practising"
   },
   {
-    "id": "automation-framework", "group": "testing", "name": "Softly.Automation", "kind": "NuGet, PyPI and npm", "address": "https://automation-framework.o0lp.com/", "code": "https://github.com/o0lp/automation-framework",
-    "text": "A test framework for .NET, Python and TypeScript. It brings API, browser and end-to-end tests together in the test runner that you have, and each failure is a finished bug report.",
+    "id": "automation-framework", "group": "testing", "name": "Softly.Automation", "kind": "NuGet, PyPI, npm and Maven", "address": "https://automation-framework.o0lp.com/", "code": "https://github.com/o0lp/automation-framework",
+    "text": "A test framework for .NET, Python, TypeScript and Java. It brings API, browser and end-to-end tests together in the test runner that you have, and each failure is a finished bug report.",
     "action": "Read the docs"
   },
   {
@@ -51,7 +51,7 @@
   },
   {
     "id": "sportscardle", "group": "games", "name": "SportsCardle", "kind": "Daily game", "address": "https://sportscardle.com/",
-    "text": "Five real games from NFL, NBA, NHL, MLB and sometimes World Cup history. Name one player from each, and collect their card. The more forgotten the player, the rarer the card.",
+    "text": "Five questions a day from NFL, NBA, NHL, MLB and World Cup history. Answer each with a player, and collect their card. The more obscure the player, the rarer the card.",
     "action": "Play today’s five"
   },
   {

@@ -71,7 +71,8 @@ public sealed class CalculatorTests : BrowserTest
     [Test]
     public async Task It_explains_measurements_that_make_no_sense()
     {
-        await FillInAsync(weight: "1001");
+        await FillInAsync(weight: "1001", calculate: false);
+        await Get("calculate").ClickAsync();
         await ShowsAsync("form-error", "Check your height, weight, and selected units.");
         await ShowsAsync("result-tag", "Example");
         await Get("weight").FillAsync("75");
@@ -84,6 +85,7 @@ public sealed class CalculatorTests : BrowserTest
     {
         await FillInAsync();
         await Get("clear").ClickAsync();
+        await Expect(Get("clear-status")).ToBeVisibleAsync();
         foreach (var field in new[] { "age", "weight", "height-cm" })
         {
             await Expect(Get(field)).ToHaveValueAsync("");
@@ -118,14 +120,11 @@ public sealed class CalculatorTests : BrowserTest
         Page.Request += (_, request) => requests.Add(request.Url);
         await FillInAsync();
         await ShowsAsync("result-tag", "Your estimate");
-        requests.Where(address => !address.EndsWith("/icon-192.png", StringComparison.Ordinal)).IsEmpty("requests while using the calculator");
-        // Only the badges are saved. They say that something was calculated, and nothing about it.
-        (await Page.EvaluateAsync<string>("[...Object.keys(localStorage), ...Object.keys(sessionStorage)].join()")).IsEqualTo("tdee-badges", "stored values");
-        (await Page.EvaluateAsync<string>("JSON.parse(localStorage.getItem('tdee-badges')).had.filter((one) => !/^(month|date):/.test(one)).join()")).IsEqualTo("did:calculate", "what the badges keep");
+        requests.Where(address => address.Contains('?') || address.Contains("/api/")).IsEmpty("addresses with something in them while using the calculator");
+        (await Page.EvaluateAsync<string>("[...Object.keys(localStorage), ...Object.keys(sessionStorage)].sort().join()")).IsEqualTo("tdee-badges,tdee-numbers", "stored values");
+        // The badges say that something was calculated, and nothing about it.
+        (await Page.EvaluateAsync<string>("JSON.parse(localStorage.getItem('tdee-badges')).had.filter((one) => !/^(month|week|year|season|weekday|time|date|calcmonth|part):/.test(one)).join()")).IsEqualTo("did:calculate,did:dashboard", "what the badges keep");
         Page.Url.IsEqualTo($"{Calculator.Address}/", "address");
-        await Page.ReloadAsync();
-        await ReadyAsync();
-        await ShowsAsync("result-tag", "Example");
     }
 
     [Test]
@@ -158,6 +157,7 @@ public sealed class CalculatorTests : BrowserTest
         await Expect(Get("chart-male").GetByRole(AriaRole.Row, new() { Name = "75 kg" })).ToContainTextAsync(total);
     }
 
+    /// <summary>Calculates, which leads to the dashboard, and comes back. The calculator still has everything then.</summary>
     private async Task FillInAsync(string sex = "female", string age = "30", string weight = "75", string height = "175", string activity = "moderate", bool calculate = true)
     {
         await Get("age").FillAsync(age);
@@ -169,6 +169,8 @@ public sealed class CalculatorTests : BrowserTest
         if (calculate)
         {
             await Get("calculate").ClickAsync();
+            await Expect(Get("dash-when")).ToBeVisibleAsync();
+            await OpenAsync(Calculator);
         }
     }
 }

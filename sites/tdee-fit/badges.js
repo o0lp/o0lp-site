@@ -1,6 +1,7 @@
 // Badges for using this site. They stay in this browser, under "tdee-badges". Only somebody who signs in sends them, with account.js.
 // Nothing about a body or a result is kept: units and activity levels are only counted while the page is open.
 import { BADGES, GROUPS } from "/badge-list.js";
+import { THEMES } from "/themes.js";
 
 const KEY = "tdee-badges";
 const ROOM = 3; // on the card
@@ -28,6 +29,8 @@ function read() {
 }
 const have = ({ earned }) => BADGES.filter(({ id }) => earned[id]);
 function countOf(state, { counts, group }) {
+  // Every theme of one group.
+  if (counts.startsWith("all:")) return Number(THEMES.every(({ id, group }) => group !== counts.slice(4) || state.had.includes(`theme:${id}`)));
   if (counts === "badges") return have(state).filter((badge) => badge.counts !== "badges").length;
   const all = [...new Set([...state.had, ...open])];
   return all.filter((one) => (counts.includes(":") ? one === counts : one.startsWith(`${counts}:`))).length;
@@ -91,7 +94,8 @@ function tell() {
   const close = element("button", { type: "button", textContent: "Not now", testid: "badge-news-close" });
   close.addEventListener("click", () => looked());
   const line = element("aside", { className: "badge-news", testid: "badge-news", ariaLabel: "Badges" },
-    element("p", { role: "status", textContent: text }),
+    // Somebody who comes back gets some of the new ones at once, and still has to hear that there are more.
+    element("p", { role: "status", textContent: fresh.length && added > fresh.length ? `${text}. ${added} badges are new on this site` : text }),
     element("a", { href: "/badges", textContent: "See it", testid: "badge-news-open" }), close);
   document.querySelector("footer").before(line);
 }
@@ -182,7 +186,7 @@ const page = document.querySelector("[data-badges]") && (() => {
       const shown = best.includes(badge);
       const button = element("button", { type: "button", textContent: shown ? "On your card" : "Put on card", testid: `badge-show-${badge.id}` });
       button.setAttribute("aria-pressed", String(shown));
-      button.setAttribute("aria-label", `${badge.name} on your card`);
+      button.setAttribute("aria-label", `${button.textContent}: ${badge.name}`); // starts with what is on the button, for people who say it
       button.addEventListener("click", () => choose(badge.id));
       row.append(button);
     }
@@ -246,14 +250,18 @@ const path = location.pathname.replace(/^\/|\/$/g, "");
 // The page of the badges shows what is new, so it has to be drawn before that is marked as seen.
 tell();
 page?.();
-note(`month:${today.slice(0, 7)}`, ...(BADGES.some(({ counts }) => counts === `date:${today.slice(5)}`) ? [`date:${today.slice(5)}`] : []));
+const now = new Date();
+const monday = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7))).toISOString().slice(0, 10);
+// Two hours count as early, and one hour for each meal.
+const meal = `time:${now.getHours() === 6 ? 5 : now.getHours()}`;
+note(`month:${today.slice(0, 7)}`, `week:${monday}`, `year:${today.slice(0, 4)}`, `season:${today.slice(5, 7)}`, `weekday:${now.getDay()}`, ...(BADGES.some(({ counts }) => counts === meal) ? [meal] : []), ...(BADGES.some(({ counts }) => counts === `date:${today.slice(5)}`) ? [`date:${today.slice(5)}`] : []));
 if (page) looked();
-addEventListener("tdee-did", ({ detail }) => note(...detail));
+addEventListener("tdee-did", ({ detail }) => note(...detail, ...(detail.includes("did:calculate") ? [`calcmonth:${today.slice(0, 7)}`] : [])));
 addEventListener("storage", ({ key }) => { if (key === KEY || key === null) { tell(); page?.(); } });
 document.addEventListener("click", ({ target }) => {
   const link = target.closest?.("a");
   if (link?.matches(".cite a")) note(`cite:${link.hash.slice(1)}`);
-  if (link?.matches(".refs a") && link.origin !== location.origin) note("did:source");
+  if (link?.matches(".refs a") && link.origin !== location.origin) note("did:source", `study:${link.closest("li").id}`);
 });
 const article = document.querySelector("main.article");
 if (article && !page && !document.querySelector('meta[name="robots"][content*="noindex"]')) {
@@ -263,4 +271,22 @@ if (article && !page && !document.querySelector('meta[name="robots"][content*="n
     watcher.disconnect();
     note(`read:${path}`);
   }).observe(article.querySelector(".wrap").lastElementChild);
+  // A part is what stands below one heading. It counts when its end was on the screen for a second, so not while somebody scrolls past.
+  const ends = new Map();
+  const timers = new Map();
+  for (const heading of article.querySelectorAll("h2")) {
+    let end = heading;
+    while (end.nextElementSibling && end.nextElementSibling.tagName !== "H2") end = end.nextElementSibling;
+    if (end === heading) continue;
+    // The end of a long list is its last line.
+    while (/^(OL|UL|DL|DIV|TABLE|TBODY)$/.test(end.tagName) && end.lastElementChild) end = end.lastElementChild;
+    ends.set(end, `part:${path}/${heading.id || heading.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`);
+  }
+  const parts = new IntersectionObserver((seen) => {
+    for (const { target, isIntersecting } of seen) {
+      clearTimeout(timers.get(target));
+      if (isIntersecting) timers.set(target, setTimeout(() => { parts.unobserve(target); note(ends.get(target)); }, 1000));
+    }
+  });
+  for (const end of ends.keys()) parts.observe(end);
 }
