@@ -30,17 +30,17 @@
         <p class="actions sign-ins"><button type="button" disabled data-testid="sign-in-apple">Continue with Apple</button><button type="button" disabled data-testid="sign-in-google">Continue with Google</button></p>
         <p class="actions" data-testid="account-end" hidden><button type="button" data-testid="sign-out">Sign out</button><button type="button" data-testid="delete-account">Delete account</button></p>
         <p role="status" class="hint" data-testid="account-told"></p>
-        <p class="fine">I keep a number that stands for you, never your name or email address. What you type in the calculator is never sent. <a href="/help#account" data-testid="account-help">How the account works</a></p>
+        <p class="fine">I keep a number that stands for you, never your name or email address. What you type in the calculator and the results on <a href="/dashboard" data-testid="account-dashboard">your dashboard</a> are never sent. <a href="/help#account" data-testid="account-help">How the account works</a></p>
       </section>
     </div>
     <dialog class="themes badges-sure" aria-labelledby="account-sure-title" data-testid="account-sure">
       <h2 id="account-sure-title">Delete your account?</h2>
-      <p>This deletes the account and everything in it, right away and for good. You are signed out on all devices. The badges in this browser stay, and so does everything in the app.</p>
+      <p>This deletes the account and everything in it, right away and for good. You are signed out on all devices. The badges and results in this browser stay, and so does everything in the app.</p>
       <p class="actions"><button type="button" data-testid="account-sure-yes">Delete account</button><button type="button" data-testid="account-sure-no" autofocus>Keep it</button></p>
     </dialog>
     <dialog class="themes badges-sure" aria-labelledby="sign-out-sure-title" data-testid="sign-out-sure">
       <h2 id="sign-out-sure-title">Sign out on this device?</h2>
-      <p>Your badges stay in this browser and in your account. Your other devices stay signed in.</p>
+      <p>Your badges stay in this browser and in your account. Your results stay in this browser: if others use it, delete them on your dashboard. Your other devices stay signed in.</p>
       <p data-testid="sign-out-ways"></p>
       <p class="actions"><button type="button" data-testid="sign-out-sure-yes">Sign out</button><button type="button" data-testid="sign-out-sure-no" autofocus>Stay signed in</button></p>
     </dialog></main>

@@ -1,18 +1,14 @@
 import { ACTIVITY_LEVELS, calculateTdee, CalculationInputError, convertMeasurements } from "/calculator.js";
+import { calories, did, fillLabel, keep, kept, shorten, startEmpty } from "/numbers.js";
 
 const $ = (id) => document.getElementById(id);
 const form = $("calculator-form");
 const error = $("form-error");
-const whole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-const shorten = (value) => String(Number(value.toFixed(1)));
 const example = { age: 30, height: 175, weight: 75, sex: "male", units: "metric", activity: "moderate" };
 let units = "metric";
 let followsForm = false;
 
-// badges.js listens. It gets what somebody did, never a measurement or a result.
-const did = (...what) => dispatchEvent(new CustomEvent("tdee-did", { detail: what }));
-
-// Measurements are only read here, to calculate. Nothing on this page stores or sends them.
+// Nothing on this page sends measurements. numbers.js keeps them in this browser when somebody presses Calculate.
 function read() {
   const value = (id) => $(id).valueAsNumber;
   const inches = value("height-in");
@@ -27,43 +23,17 @@ function read() {
 }
 
 function show(input, own) {
-  const result = calculateTdee(input);
-  const range = ([low, high]) => `${whole.format(low)}–${whole.format(high)} g`;
-  const text = {
-    "maintenance-value": whole.format(result.maintenance),
-    "resting-value": `${whole.format(result.resting)} kcal`,
-    "activity-value": `${whole.format(result.activityEnergy)} kcal`,
-    "factor-value": `× ${result.factor}`,
-    "margin-value": `${whole.format(result.maintenance * 0.9)}–${whole.format(result.maintenance * 1.1)} kcal`,
-    "protein-value": range(result.macroRanges.protein),
-    "carbohydrate-value": range(result.macroRanges.carbohydrate),
-    "fat-value": range(result.macroRanges.fat),
-    "result-tag": own ? "Your estimate" : "Example",
-    "result-person": describe(input),
-  };
-  for (const [id, value] of Object.entries(text)) $(id).textContent = value;
-  $("result-tag").classList.toggle("mine", own);
-  $("result-actions").hidden = !own;
-  $("copy-status").textContent = "";
-
+  fillLabel(input, own);
+  $("clear-status").hidden = true;
   const highest = calculateTdee({ ...input, activity: "active" }).maintenance;
   for (const level of Object.keys(ACTIVITY_LEVELS)) {
     const { maintenance } = calculateTdee({ ...input, activity: level });
     const row = $(`level-${level}`);
     row.classList.toggle("on", level === input.activity);
-    row.querySelector("strong").textContent = whole.format(maintenance);
+    row.querySelector("strong").textContent = calories(maintenance);
     row.querySelector("i").style.setProperty("--w", `${(maintenance / highest) * 100}%`);
   }
   $("levels-note").textContent = own ? "Your numbers at each activity level." : "The example person at each activity level.";
-}
-
-function describe({ age, height, weight, sex, units: system }) {
-  // Round before splitting, or 5 ft 11.96 in would read as 5 ft 12 in.
-  const inches = Math.round(height * 10) / 10;
-  const size = system === "metric"
-    ? `${shorten(height)} cm, ${shorten(weight)} kg`
-    : `${Math.floor(inches / 12)} ft ${shorten(inches % 12)} in, ${shorten(weight)} lb`;
-  return `Age ${age}, ${size}, ${sex}`;
 }
 
 function calculate() {
@@ -72,13 +42,13 @@ function calculate() {
     const input = read();
     show(input, true);
     did("did:calculate", `unit:${input.units}`, `level:${input.activity}`);
-    return true;
+    return input;
   } catch (cause) {
     if (!(cause instanceof CalculationInputError)) throw cause;
     show(example, false);
     error.textContent = cause.message;
     error.hidden = false;
-    return false;
+    return null;
   }
 }
 
@@ -105,32 +75,14 @@ function setUnits(next) {
   $("weight-unit").textContent = metric ? "kg" : "lb";
 }
 
-function summary() {
-  const text = (id) => $(id).textContent;
-  return [
-    `TDEE estimate: ${text("maintenance-value")} kcal a day (${text("margin-value")} if it is 10% off)`,
-    text("result-person"),
-    `Resting energy: ${text("resting-value")}, activity multiplier ${text("factor-value")}`,
-    `Reference ranges: protein ${text("protein-value")}, carbohydrate ${text("carbohydrate-value")}, fat ${text("fat-value")}`,
-    "Mifflin-St Jeor equation. An estimate, not medical advice. https://tdeefit.com/",
-  ].join("\n");
-}
-
-$("copy-result").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(summary());
-    $("copy-status").textContent = "Copied";
-    did("did:copy");
-  } catch {
-    $("copy-status").textContent = "Your browser didn’t allow copying. You can print it instead.";
-  }
-});
-$("print-result").addEventListener("click", () => { did("did:print"); print(); });
-
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   followsForm = true;
-  if (calculate() && matchMedia("(max-width: 860px)").matches) $("results").scrollIntoView();
+  const input = calculate();
+  if (!input) return;
+  // The result belongs on the dashboard, with everything else (the owner, 2026-12-30). A browser that keeps nothing shows it here.
+  if (keep(input)) location.assign("/dashboard");
+  else if (matchMedia("(max-width: 860px)").matches) $("results").scrollIntoView();
 });
 form.addEventListener("input", (event) => {
   if (event.target.name === "units") setUnits(event.target.value);
@@ -147,9 +99,35 @@ form.addEventListener("reset", () => queueMicrotask(() => {
   setUnits("metric");
   error.hidden = true;
   show(example, false);
+  $("clear-status").hidden = !startEmpty();
 }));
 
-// A browser can restore the form after a reload.
-units = form.elements.units.value;
-setUnits(units);
-show(example, false);
+/** Puts the last result back, in the form too. */
+function restore({ age, height, weight, sex, units: system, activity }) {
+  units = system;
+  $("age").value = String(age);
+  $("weight").value = shorten(weight);
+  if (system === "metric") $("height-cm").value = shorten(height);
+  else {
+    const inches = Math.round(height * 10) / 10;
+    $("height-ft").value = String(Math.floor(inches / 12));
+    $("height-in").value = shorten(inches % 12);
+  }
+  form.elements.units.value = system;
+  form.elements.sex.value = sex;
+  $("activity").value = activity;
+  $("eligibility").checked = true; // Nothing is kept without it.
+  setUnits(system);
+  followsForm = true;
+  show(read(), true);
+  did(`unit:${system}`, `level:${activity}`);
+}
+
+const { latest } = kept();
+if (latest) restore(latest);
+else {
+  // A browser can restore the form after a reload.
+  units = form.elements.units.value;
+  setUnits(units);
+  show(example, false);
+}

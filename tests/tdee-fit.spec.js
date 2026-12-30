@@ -7,16 +7,165 @@ const address = 'http://tdee-fit.localhost:4173';
 
 const badges = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('tdee-badges')));
 
-async function fillIn(page) {
+/** Calculates, which leads to the dashboard. */
+async function calculate(page, weight = '75') {
   await page.goto(address);
   await page.getByTestId('age').fill('30');
-  await page.getByTestId('weight').fill('75');
+  await page.getByTestId('weight').fill(weight);
   await page.getByTestId('height-cm').fill('175');
   await page.getByTestId('sex-female').check();
   await page.getByTestId('activity').selectOption('moderate');
   await page.getByTestId('eligibility').check();
   await page.getByTestId('calculate').click();
+  await expect(page).toHaveURL(`${address}/dashboard`);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
 }
+/** Calculates and comes back to the calculator, which still has everything. */
+async function fillIn(page) {
+  await calculate(page);
+  await page.goto(address);
+  await expect(page.getByTestId('result-tag')).toHaveText('Your estimate');
+}
+const numbers = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('tdee-numbers')));
+
+// Found by the owner on 2026-12-30: calculating led nowhere, and the result was gone after another page.
+test('calculating leads to the dashboard, and the result is still there after another page', async ({ page }) => {
+  await calculate(page);
+  await expect(page.getByTestId('maintenance-value')).toHaveText('2,376');
+  await expect(page.getByTestId('dash-when')).toContainText('You use about 2,376 calories a day.');
+  await expect(page.getByTestId('tile-weight')).toHaveText('75 kg');
+  await expect(page.getByTestId('tile-badges')).toHaveText(`1 of ${BADGES.length}`);
+  await expect(page.getByTestId('dash-none')).toBeHidden();
+  await page.goto(`${address}/nutrition`);
+  await page.getByTestId('nav-dashboard').click();
+  await expect(page.getByTestId('maintenance-value')).toHaveText('2,376');
+  await page.getByTestId('dash-again').click();
+  for (const [id, value] of [['age', '30'], ['weight', '75'], ['height-cm', '175'], ['activity', 'moderate']]) await expect(page.getByTestId(id)).toHaveValue(value);
+  await expect(page.getByTestId('sex-female')).toBeChecked();
+  await expect(page.getByTestId('maintenance-value')).toHaveText('2,376');
+  await page.getByTestId('open-dashboard').click();
+  await expect(page).toHaveURL(`${address}/dashboard`);
+});
+
+test('US units come back as they were typed', async ({ page }) => {
+  await page.goto(address);
+  await page.getByTestId('units-imperial').check();
+  for (const [id, value] of [['age', '40'], ['weight', '165.5'], ['height-ft', '5'], ['height-in', '11']]) await page.getByTestId(id).fill(value);
+  await page.getByTestId('sex-male').check();
+  await page.getByTestId('eligibility').check();
+  await page.getByTestId('calculate').click();
+  await expect(page.getByTestId('tile-weight')).toHaveText('165.5 lb');
+  await page.getByTestId('dash-again').click();
+  await expect(page.getByTestId('units-imperial')).toBeChecked();
+  for (const [id, value] of [['age', '40'], ['weight', '165.5'], ['height-ft', '5'], ['height-in', '11']]) await expect(page.getByTestId(id)).toHaveValue(value);
+});
+
+test('each day keeps its last result, and graphs come on the second day', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 10, 1, 12));
+  await calculate(page, '80');
+  await calculate(page, '78');
+  await expect(page.getByTestId('tile-days')).toHaveText('1');
+  await expect(page.getByTestId('graphs').locator('figure')).toHaveCount(0);
+  await page.clock.setFixedTime(new Date(2026, 11, 1, 12));
+  await calculate(page, '76.5');
+  await expect(page.getByTestId('tile-days')).toHaveText('2');
+  await expect(page.getByTestId('tile-weight-note')).toHaveText('−1.5 kg since Nov 1, 2026');
+  await expect(page.getByTestId('history-table').getByRole('row')).toHaveCount(3);
+  await expect(page.getByTestId('history-table').getByRole('row').nth(1)).toContainText('76.5 kg');
+  await expect(page.getByTestId('graph-weight-told')).toHaveText('Dec 1, 2026: 76.5 kg');
+  await page.getByTestId('graph-weight').locator('svg').hover({ position: { x: 60, y: 60 } });
+  await expect(page.getByTestId('graph-weight-told')).toHaveText('Nov 1, 2026: 78 kg');
+  expect((await badges(page)).had).toEqual(expect.arrayContaining(['did:dashboard', 'did:graphs']));
+});
+
+test('results are deleted only after a question, and clearing the form keeps them', async ({ page }) => {
+  await fillIn(page);
+  await page.getByTestId('clear').click();
+  await expect(page.getByTestId('clear-status')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('age')).toHaveValue('');
+  await expect(page.getByTestId('result-tag')).toHaveText('Example');
+  await page.getByTestId('nav-dashboard').click();
+  await expect(page.getByTestId('maintenance-value')).toHaveText('2,376');
+  await page.getByTestId('delete-results').click();
+  await page.getByTestId('delete-no').click();
+  expect((await numbers(page)).days).toHaveLength(1);
+  await page.getByTestId('delete-results').click();
+  await page.getByTestId('delete-yes').click();
+  await expect(page.getByTestId('delete-status')).toHaveText('Your results are deleted.');
+  await expect(page.getByTestId('dash-none')).toBeVisible();
+  expect(await numbers(page)).toBeNull();
+  await page.getByTestId('dash-calculate').click();
+  await expect(page.getByTestId('age')).toHaveValue('');
+});
+
+test('saved results that cannot be read are never written over, and a browser that keeps nothing still calculates', async ({ page }) => {
+  await page.goto(address);
+  for (const text of ['{"v":1,', '{"v":2,"days":[]}', 'null']) {
+    await page.evaluate((saved) => localStorage.setItem('tdee-numbers', saved), text);
+    await page.reload();
+    for (const [id, value] of [['age', '30'], ['weight', '75'], ['height-cm', '175']]) await page.getByTestId(id).fill(value);
+    await page.getByTestId('sex-female').check();
+    await page.getByTestId('activity').selectOption('moderate');
+    await page.getByTestId('eligibility').check();
+    await page.getByTestId('calculate').click();
+    await expect(page.getByTestId('maintenance-value')).toHaveText('2,376');
+    await expect(page).toHaveURL(`${address}/`);
+    expect(await page.evaluate(() => localStorage.getItem('tdee-numbers'))).toBe(text);
+  }
+  await page.goto(`${address}/dashboard`);
+  await expect(page.getByTestId('dash-broken')).toBeVisible();
+  await page.getByTestId('delete-results').click();
+  await page.getByTestId('delete-yes').click();
+  await expect(page.getByTestId('dash-none')).toBeVisible();
+  // One entry that makes no sense doesn't take the others with it.
+  await page.evaluate(() => localStorage.setItem('tdee-numbers', JSON.stringify({ v: 1, days: [null, { day: '2026-12-01', weight: 'x' }, { day: '2026-12-02', age: 30, height: 175, weight: 75, sex: 'female', units: 'metric', activity: 'moderate' }] })));
+  await page.reload();
+  await expect(page.getByTestId('tile-days')).toHaveText('1');
+});
+
+test('the dashboard lists every feature, and each leads somewhere', async ({ page }) => {
+  await page.goto(`${address}/dashboard`);
+  const count = (kind) => page.getByTestId(`features-${kind}`).getByRole('listitem').count();
+  const [here, app, pro, plus] = await Promise.all(['here', 'app', 'pro', 'plus'].map(count));
+  await expect(page.getByTestId('features')).toContainText(`${here} are unlocked on this site right now, for free. ${app} more are free in the app`);
+  await expect(page.getByTestId('features')).toContainText(`and ${pro + plus} belong to its two extras`);
+  await expect(page.getByTestId('features-here').getByText('Unlocked', { exact: true })).toHaveCount(here);
+  await expect(page.getByTestId('features-pro').getByText('Locked. Pro', { exact: true })).toHaveCount(pro);
+  await page.getByTestId('feature-app-meal-plan-link').click();
+  await expect(page).toHaveURL(`${address}/app-help#meal-plan`);
+  await expect(page.locator('#meal-plan')).toBeInViewport();
+});
+
+test('the dashboard shows the app, and says that it is coming', async ({ page }) => {
+  await calculate(page);
+  await page.getByTestId('dash-app').click();
+  await expect(page.getByTestId('app-soon')).toBeInViewport();
+  await expect(page.getByTestId('app-soon')).toContainText('Coming soon to the App Store');
+  await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0);
+  const pictures = page.getByTestId('previews').getByRole('img');
+  await expect(pictures).toHaveCount(8);
+  for (const picture of await pictures.all()) {
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((image) => image.naturalWidth)).toBe(480);
+  }
+  await page.getByTestId('preview-plan').click();
+  await expect(page).toHaveURL(`${address}/app-help#meal-plan`);
+});
+
+test('the dashboard reads well with every kind of theme and on a phone', async ({ page }) => {
+  await page.goto(address);
+  await page.evaluate(() => localStorage.setItem('tdee-numbers', JSON.stringify({ v: 1, days: ['2026-11-01', '2026-12-01'].map((day, index) => ({ day, age: 30, height: 175, weight: 120 - index, sex: 'female', units: 'metric', activity: 'sedentary' })) })));
+  for (const theme of ['greens', 'midnight', 'blueprint', 'gingham']) {
+    await page.setViewportSize(theme === 'midnight' ? { width: 1280, height: 800 } : { width: 320, height: 740 });
+    await page.evaluate((id) => localStorage.setItem('tdee-theme', id), theme);
+    await page.goto(`${address}/dashboard`);
+    await expect(page.getByTestId('graph-calories')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), theme).toBeLessThanOrEqual(0);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(({ id, nodes }) => [id, nodes[0].html]), theme).toEqual([]);
+  }
+});
 
 test('shows a marked example until the form is complete', async ({ page }) => {
   await page.goto(address);
@@ -70,24 +219,25 @@ test('clearing removes the measurements', async ({ page }) => {
   await expect(page.getByTestId('result-tag')).toHaveText('Example');
 });
 
-test('never sends or stores measurements', async ({ page }) => {
+test('never sends measurements, and keeps them only in this browser', async ({ page }) => {
   const requests = [];
   await page.goto(address);
   page.on('request', (request) => requests.push(request.url()));
-  await page.evaluate(() => { window.name = 'same page'; });
   await page.getByTestId('age').fill('30');
   await page.getByTestId('weight').fill('75');
   await page.getByTestId('height-cm').fill('175');
   await page.getByTestId('sex-male').check();
   await page.getByTestId('eligibility').check();
   await page.getByTestId('calculate').click();
+  await expect(page).toHaveURL(`${address}/dashboard`);
   await expect(page.getByTestId('result-tag')).toHaveText('Your estimate');
-  // The browser may still fetch the tab icon. Nothing else, and nothing with data in it.
-  expect(requests.filter((url) => url !== `${address}/icon-192.png`)).toEqual([]);
-  expect(await page.evaluate(() => [window.name, location.search, Object.keys(localStorage), sessionStorage.length])).toEqual(['same page', '', ['tdee-badges'], 0]);
+  // The dashboard and its files load. Nothing goes along with that, and no address has data in it.
+  expect(requests.filter((url) => url.startsWith(address) && /[?&]|\/api\//.test(url))).toEqual([]);
+  expect(requests.filter((url) => /\b(75|175)\b/.test(url))).toEqual([]);
+  expect(await page.evaluate(() => [location.search, Object.keys(localStorage).sort(), sessionStorage.length])).toEqual(['', ['tdee-badges', 'tdee-numbers'], 0]);
   // The badges say that something was calculated, and nothing about it.
   const { had, earned } = await badges(page);
-  expect(had.filter((one) => !/^month:\d{4}-\d\d$|^date:\d\d-\d\d$/.test(one))).toEqual(['did:calculate']);
+  expect(had.filter((one) => !/^month:\d{4}-\d\d$|^date:\d\d-\d\d$/.test(one))).toEqual(['did:calculate', 'did:dashboard']);
   expect(Object.keys(earned)).toContain('web-first');
 });
 
@@ -259,7 +409,7 @@ test('the logo wears the colors of each theme', async ({ page }) => {
 });
 
 test('every theme can be read', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(320_000);
   // The darkest spot of a pattern counts as the whole background, because axe can't measure text on a pattern.
   const style = 'html[data-theme] body{background:color-mix(in srgb,var(--leaf) 18%,var(--pear))!important}*{transition:none!important}';
   const found = [];
@@ -267,7 +417,7 @@ test('every theme can be read', async ({ page }) => {
     const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
     found.push(...violations.flatMap(({ nodes }) => nodes.map(({ target, any }) => `${where}: ${target} ${any[0]?.message}`)));
   };
-  for (const path of ['', '/tdee-chart', '/help']) {
+  for (const path of ['', '/dashboard', '/tdee-chart', '/help']) {
     if (path) await page.goto(address + path); else await fillIn(page);
     await page.addStyleTag({ content: style }).catch(() => page.evaluate((css) => { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); document.adoptedStyleSheets = [sheet]; }, style));
     for (const { id } of THEMES) {
@@ -291,8 +441,9 @@ test('a dark theme prints black on white', async ({ page }) => {
 });
 
 test('badges come for using the site, and say so in one line at the end', async ({ page }) => {
-  await fillIn(page);
+  await calculate(page);
   await expect(page.getByTestId('badge-news')).toContainText('New badge: First Estimate');
+  await page.goto(address);
   await page.getByTestId('activity').selectOption('light');
   await page.getByTestId('activity').selectOption('sedentary');
   await page.getByTestId('activity').selectOption('active');
@@ -360,6 +511,8 @@ test('a save that cannot be read is left alone, and a newer one keeps what this 
   expect(await page.evaluate(() => localStorage.getItem('tdee-badges'))).toBe('{"earned":');
   await page.goto(`${address}/badges`);
   await expect(page.getByTestId('badges-broken')).toBeVisible();
+  await page.goto(`${address}/dashboard`);
+  await expect(page.getByTestId('tile-badges')).toHaveText(`0 of ${BADGES.length}`);
   await page.evaluate(() => localStorage.setItem('tdee-badges', JSON.stringify({ earned: { 'web-later': '2026-12-29' }, later: 1, had: [] })));
   await fillIn(page);
   const saved = await badges(page);
