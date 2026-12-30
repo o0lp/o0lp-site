@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageReference Include="Softly.NUnit" Version="$(SoftlyVersion)" />
+    <PackageReference Include="Fetchly" Version="$(FetchlyVersion)" />
+    <PackageReference Include="Waitr" Version="$(WaitrVersion)" />
+    <PackageReference Include="Waitr.Selenium" Version="$(WaitrVersion)" />
+    <PackageReference Include="Waitr.Playwright" Version="$(WaitrVersion)" />
+    <Compile Include="../../../shared/csharp/*.cs" LinkBase="Shared" />
+  </ItemGroup>
+</Project>

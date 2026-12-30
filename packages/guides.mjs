@@ -1,6 +1,6 @@
-// Turns the documentation of the package repositories into the guide pages of their sites.
-// packages/<name>/ holds a copy of each repository's guides from the release in packages.json. See packages/README.md.
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+// Makes the guide pages of the package sites. packages/<name>/ holds a copy of the reference from the package's repository,
+// and packages/guides/<name>/ the step-by-step guides, which are written here. See packages/README.md.
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Marked } from 'marked';
@@ -13,7 +13,9 @@ const everyone = Object.values(packages);
 
 const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const unescape = html => html.replace(/&(amp|lt|gt|quot|#39);/g, (_, n) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[n]);
-const languages = { shell: 'bash', sh: 'bash', powershell: 'bash', csharp: 'csharp', xml: 'xml', json: 'json' };
+// The programming languages that a package can have, in the order of the dropdown. packages.json says which ones it has.
+export const LANGUAGES = { csharp: 'C#', python: 'Python', typescript: 'TypeScript', java: 'Java' };
+const languages = { shell: 'bash', sh: 'bash', powershell: 'bash', xml: 'xml', json: 'json', ...Object.fromEntries(Object.keys(LANGUAGES).map(id => [id, id])) };
 const highlight = (code, language) =>
   languages[language] ? hljs.highlight(code, { language: languages[language] }).value : escape(code);
 // The same rule as GitHub, so that links to a heading work in both places.
@@ -21,7 +23,7 @@ const slugify = text => text.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,
 
 /** Turns a link in the repository into one that works on the site. */
 function resolveLink(site, from, href) {
-  if (/^(https?:|mailto:|#)/.test(href)) {
+  if (/^(https?:|mailto:|#|\/)/.test(href)) {
     const own = href.match(/^https:\/\/github\.com\/o0lp\/([\w-]+)\/blob\/main\/docs\/([\w-]+)\.md(#.*)?$/i);
     const other = own && everyone.find(s => s.repo === own[1].toLowerCase());
     if (other?.docs.some(d => d.slug === own[2])) return `https://${other.repo}.o0lp.com/docs/${own[2]}${own[3] ?? ''}`;
@@ -32,9 +34,84 @@ function resolveLink(site, from, href) {
   const suffix = hash ? `#${hash}` : '';
   if (file === 'docs/index.md') return `/docs${suffix}`;
   if (file === 'changelog.md') return `/changelog${suffix}`;
-  const doc = site.docs.find(d => `docs/${d.slug}.md` === file);
+  const doc = site.pages.find(d => `docs/${d.slug}.md` === file);
   if (doc) return `/docs/${doc.slug}${suffix}`;
   return `https://github.com/o0lp/${site.repo}/blob/${site.ref}/${file}${suffix}`;
+}
+
+/** Reads the pieces of code between "guide:<name>" and "guide:end" in the examples of one language. */
+async function readExamples(folder) {
+  const examples = new Map();
+  for (const entry of await readdir(folder, { recursive: true, withFileTypes: true })) {
+    const file = path.join(entry.parentPath, entry.name);
+    if (!entry.isFile() || /[\\/](bin|obj|node_modules|target|\.\w+|__pycache__)[\\/]/.test(file)) continue;
+    let name;
+    let lines = [];
+    for (const line of (await readFile(file, 'utf8')).replaceAll('\r\n', '\n').split('\n')) {
+      const mark = line.match(/^\s*(?:\/\/|#) guide:([\w-]+)\s*$/)?.[1];
+      if (!mark) { if (name) lines.push(line); continue; }
+      if ((mark === 'end') !== Boolean(name)) throw new Error(`${file} has "guide:${mark}" where ${name ? `the end of "${name}"` : 'the start of an example'} should be.`);
+      if (mark !== 'end') { name = mark; continue; }
+      if (examples.has(name)) throw new Error(`Two examples in ${folder} are called "${name}".`);
+      const indent = Math.min(...lines.filter(text => text.trim()).map(text => text.match(/^\s*/)[0].length));
+      examples.set(name, lines.map(text => text.slice(indent)).join('\n').trim());
+      name = undefined;
+      lines = [];
+    }
+    if (name) throw new Error(`The example "${name}" in ${file} has no "guide:end".`);
+  }
+  return examples;
+}
+
+/** Keeps the text for the languages that the package has. Without a choice, nothing needs a mark. */
+const forLanguages = (site, markdown) => markdown.replace(/^<!-- only:(\w+) -->\n([\s\S]*?)^<!-- end -->$/gm, (_, language, text) => {
+  if (!LANGUAGES[language]) throw new Error(`"only:${language}" is not one of ${Object.keys(LANGUAGES).join(', ')}.`);
+  if (!site.languages.includes(language)) return '';
+  return site.languages.length === 1 ? text : `<div data-language="${language}">\n\n${text}\n</div>\n`;
+});
+
+/** Reads a step-by-step guide and fills in its examples and outputs in each language of the package. */
+async function readGuide(site, folder, slug, examples, used) {
+  const text = (await readFile(path.join(folder, `${slug}.md`), 'utf8')).replaceAll('\r\n', '\n');
+  const [, title, description, body] = text.match(/^---\ntitle: (.+)\ndescription: (.+)\n---\n([\s\S]+)$/) ?? [];
+  if (!body) throw new Error(`${folder}/${slug}.md needs its title and description at the top.`);
+  if (site.languages.some(language => new RegExp(`^\`\`\`${language}\\b`, 'm').test(body.replace(/^<!-- only:[\s\S]*?^<!-- end -->$/gm, '')))) {
+    throw new Error(`${folder}/${slug}.md has code in its text. Move it to the examples, where it is run, and where each language needs it.`);
+  }
+  let markdown = forLanguages(site, body);
+  for (const [mark, kind, name] of markdown.matchAll(/^<!-- (example|output):([\w-]+) -->$/gm)) {
+    const blocks = [];
+    for (const language of site.languages) {
+      if (kind === 'example') {
+        used.add(name);
+        const code = examples.get(language).get(name);
+        if (!code) throw new Error(`The guide "${slug}" of ${site.name} needs the example "${name}" in ${LANGUAGES[language]}.`);
+        blocks.push(`\`\`\`${language}\n${code}\n\`\`\``);
+      } else {
+        const file = path.join(folder, 'output', language, `${name}.txt`);
+        const output = await readFile(file, 'utf8').catch(() => { throw new Error(`The guide "${slug}" of ${site.name} needs ${file}. "npm run examples -- --update" writes it.`); });
+        blocks.push(`\`\`\`output-${language}\n${output.replaceAll('\r\n', '\n').trimEnd()}\n\`\`\``);
+      }
+    }
+    markdown = markdown.replace(mark, () => blocks.join('\n\n'));
+  }
+  const nav = title.replace(/^How to (.)/, (_, first) => first.toUpperCase());
+  return { slug, title, nav, description, markdown, source: `packages/guides/${site.repo}/${slug}.md` };
+}
+
+/** Puts blocks of code that follow each other, each in another language, into one that the reader switches. */
+function groupLanguages(site, tokens) {
+  const grouped = [];
+  for (const token of tokens) {
+    const language = token.type === 'code' && token.lang?.replace('output-', '');
+    if (!LANGUAGES[language]) { grouped.push(token); continue; }
+    if (!site.languages.includes(language)) continue;
+    const before = grouped.findLast(one => one.type !== 'space');
+    const kind = token.lang.startsWith('output-') ? 'output' : 'code';
+    if (before?.group && before.kind === kind && !before.group.some(one => one.language === language)) before.group.push({ language, text: token.text });
+    else grouped.push({ ...token, kind, group: [{ language, text: token.text }] });
+  }
+  return grouped;
 }
 
 function render(site, from, markdown) {
@@ -50,6 +127,7 @@ function render(site, from, markdown) {
   };
   let section = 'intro';
   const marked = new Marked({
+    hooks: { processAllTokens: tokens => groupLanguages(site, tokens) },
     renderer: {
       heading({ tokens, depth, text }) {
         const html = this.parser.parseInline(tokens);
@@ -62,7 +140,10 @@ function render(site, from, markdown) {
         if (depth === 2) headings.push({ id, html: html.replace(/<\/?a[^>]*>/g, '') });
         return `<h${depth} id="${id}">${html}</h${depth}>\n`;
       },
-      code({ text, lang }) {
+      code({ text, lang, group, kind }) {
+        const choice = site.languages.length > 1;
+        // Code that exists in one language only says which one that is, because the reader may have chosen another.
+        if (group) return group.map(one => `<pre tabindex="0"${kind === 'output' ? ' data-output' : ''}${group.length > 1 ? ` data-language="${one.language}"` : choice ? ` data-only="${LANGUAGES[one.language]}"` : ''}><code>${kind === 'output' ? escape(one.text) : highlight(one.text, one.language)}</code></pre>\n`).join('');
         return `<pre tabindex="0"><code>${highlight(text, lang)}</code></pre>\n`;
       },
       link({ href, tokens }) {
@@ -78,9 +159,17 @@ function render(site, from, markdown) {
   return { html: marked.parse(markdown), headings };
 }
 
+const chooser = ({ languages: ids }) => ids.length < 2 ? '' : `<p class="language" hidden><label for="language">Code in</label>
+<select id="language" data-testid="language-select">${ids.map(id => `<option value="${id}">${LANGUAGES[id]}</option>`).join('')}</select></p>
+`;
+
 function page(site, { slug, title, description, body, headings = [], source }) {
+  const place = site.pages.findIndex(one => one.slug === slug);
+  const next = site.pages[place + 1];
   const link = (href, text, id) =>
-    `<li><a href="${href}" data-testid="nav-${id}"${id === slug ? ' aria-current="page"' : ''}>${text}</a></li>`;
+    `<li><a href="${href}" data-testid="nav-${id}"${id === slug ? ' aria-current="page"' : ''}>${escape(text)}</a></li>`;
+  const own = source.startsWith('packages/');
+  const address = own ? `https://github.com/o0lp/o0lp-site/blob/main/${source}` : `https://github.com/o0lp/${site.repo}/blob/${source === 'changelog.md' ? 'main' : site.ref}/${source}`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -88,7 +177,7 @@ function page(site, { slug, title, description, body, headings = [], source }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | ${site.name}</title>
 <meta name="description" content="${escape(description)}">
-<link rel="stylesheet" href="/docs.css">
+${site.languages.length > 1 ? '<script src="/language.js"></script>\n' : ''}<link rel="stylesheet" href="/docs.css">
 <link rel="stylesheet" href="/style.css">
 <!-- shared:head -->
 </head>
@@ -104,16 +193,21 @@ function page(site, { slug, title, description, body, headings = [], source }) {
 </nav>
 </header>
 <div class="docs">
-<nav class="docs-nav" aria-label="Guides" data-testid="docs-nav">
-<ul>
-${[link('/docs', 'All guides', 'index'), ...site.docs.map(d => link(`/docs/${d.slug}`, d.nav, d.slug)), link('/changelog', 'Changelog', 'changelog')].join('\n')}
-</ul>
-</nav>
 <main id="main" data-testid="main-content">
 <h1>${escape(title)}</h1>
-${headings.length > 2 ? `<nav class="toc" aria-label="On this page" data-testid="page-contents"><ul>\n${headings.map(h => `<li><a href="#${h.id}" data-testid="contents-${h.id}">${h.html}</a></li>`).join('\n')}\n</ul></nav>\n` : ''}${body}
-<p class="source"><a href="https://github.com/o0lp/${site.repo}/blob/${source === 'changelog.md' ? 'main' : site.ref}/${source}" data-testid="source-link">See this page on GitHub</a>. It describes ${site.name} ${site.ref.slice(1)}.</p>
+${/data-(language|only)=/.test(body) ? chooser(site) : ''}${headings.length > 2 ? `<nav class="toc" aria-label="On this page" data-testid="page-contents"><ul>\n${headings.map(h => `<li><a href="#${h.id}" data-testid="contents-${h.id}">${h.html}</a></li>`).join('\n')}\n</ul></nav>\n` : ''}${body}
+${place >= 0 && next ? `<p class="next">Next: <a href="/docs/${next.slug}" data-testid="next-page">${escape(next.nav)}</a></p>\n` : ''}<p class="source"><a href="${address}" data-testid="source-link">See this page on GitHub</a>. It describes ${site.name} ${site.ref.slice(1)}.</p>
 </main>
+<nav class="docs-nav" aria-label="Guides" data-testid="docs-nav">
+<ul>
+${link('/docs', 'All guides', 'index')}
+</ul>
+${site.menu.map(({ group, pages }) => `<h2>${escape(group)}</h2>\n<ul>\n${pages.map(one => link(`/docs/${one.slug}`, one.nav, one.slug)).join('\n')}\n</ul>`).join('\n')}
+<h2>Versions</h2>
+<ul>
+${link('/changelog', 'Changelog', 'changelog')}
+</ul>
+</nav>
 </div>
 <footer data-testid="site-footer">
 <!-- shared:support -->
@@ -125,33 +219,57 @@ ${headings.length > 2 ? `<nav class="toc" aria-label="On this page" data-testid=
 `;
 }
 
+/** Fills in the pages of the menu: the guides that are written here, and the reference from the package's repository. */
+async function readPages(settings, root) {
+  const site = { ...settings, languages: Object.keys(LANGUAGES).filter(id => settings.languages.includes(id)) };
+  const folder = path.join(root, 'guides', site.repo);
+  const examples = new Map();
+  for (const language of site.languages) examples.set(language, await readExamples(path.join(folder, 'examples', language)));
+  const used = new Set();
+  const markdown = async slug => (await readFile(path.join(root, site.repo, `${slug}.md`), 'utf8')).replace(/^\[Guide index\]\(index\.md\)\n/m, '');
+  site.menu = await Promise.all(settings.menu.map(async ({ group, pages }) => ({
+    group,
+    pages: await Promise.all(pages.map(async slug => {
+      const doc = site.docs.find(one => one.slug === slug);
+      return doc ? { ...doc, markdown: forLanguages(site, await markdown(slug)), source: `docs/${slug}.md` } : readGuide(site, folder, slug, examples, used);
+    })),
+  })));
+  site.pages = site.menu.flatMap(({ pages }) => pages);
+  const written = [...site.docs.map(({ slug }) => slug), ...(await readdir(folder)).filter(file => file.endsWith('.md')).map(file => file.slice(0, -3))];
+  const lost = written.filter(slug => !site.pages.some(one => one.slug === slug));
+  if (lost.length) throw new Error(`The menu of ${site.name} in packages.json lacks ${lost.join(', ')}.`);
+  for (const [language, all] of examples) {
+    const unused = [...all.keys()].filter(name => !used.has(name));
+    if (unused.length) throw new Error(`No guide of ${site.name} shows the ${LANGUAGES[language]} example ${unused.join(', ')}.`);
+  }
+  return site;
+}
+
 /** Writes the guides, the changelog and the coloured code of the home page into `out`. */
-export default async function buildGuides(name, out) {
-  const site = packages[name];
-  const markdown = file => readFile(path.join(here, name, path.basename(file)), 'utf8');
+export default async function buildGuides(name, out, { root = here, settings = packages[name] } = {}) {
+  const site = await readPages(settings, root);
   await mkdir(path.join(out, 'docs'), { recursive: true });
 
-  for (const doc of site.docs) {
-    const source = `docs/${doc.slug}.md`;
-    const { html, headings } = render(site, source, (await markdown(source)).replace(/^\[Guide index\]\(index\.md\)\n/m, ''));
-    await writeFile(path.join(out, 'docs', `${doc.slug}.html`), page(site, { ...doc, body: html, headings, source }));
+  for (const one of site.pages) {
+    const { html, headings } = render(site, `docs/${one.slug}.md`, one.markdown);
+    await writeFile(path.join(out, 'docs', `${one.slug}.html`), page(site, { ...one, body: html, headings }));
   }
   await writeFile(path.join(out, 'docs/index.html'), page(site, {
     slug: 'index',
     title: `${site.name} guides`,
     description: `All guides for ${site.name}, a free NuGet package for .NET tests: ${site.docs.slice(0, 3).map(d => d.nav).join(', ')} and more.`,
-    body: `<ul class="guide-list">\n${site.docs.map(d => `<li><a href="/docs/${d.slug}" data-testid="guide-${d.slug}">${escape(d.title)}</a><p>${escape(d.description)}</p></li>`).join('\n')}\n</ul>`,
+    body: site.menu.map(({ group, pages }) => `<h2>${escape(group)}</h2>\n<ul class="guide-list">\n${pages.map(d => `<li><a href="/docs/${d.slug}" data-testid="guide-${d.slug}">${escape(d.title)}</a><p>${escape(d.description)}</p></li>`).join('\n')}\n</ul>`).join('\n'),
     source: 'docs/index.md',
   }));
   await writeFile(path.join(out, 'changelog.html'), page(site, {
     slug: 'changelog',
     title: `${site.name} changelog`,
     description: `What changed in each version of the ${site.name} NuGet package for .NET.`,
-    body: render(site, 'changelog.md', await markdown('changelog.md')).html,
+    body: render(site, 'changelog.md', await readFile(path.join(root, site.repo, 'changelog.md'), 'utf8')).html,
     source: 'changelog.md',
   }));
 
-  for (const asset of ['docs.css', 'copy.js']) await cp(path.join(here, asset), path.join(out, asset));
+  for (const asset of ['docs.css', 'copy.js', 'language.js']) await cp(path.join(here, asset), path.join(out, asset));
   const home = path.join(out, 'index.html');
   await writeFile(home, (await fillDemos(await readFile(home, 'utf8'), out)).replaceAll('{{version}}', site.ref.slice(1)).replace(/(<code class="language-(\w+)">)([\s\S]*?)<\/code>/g,
     (_, open, language, code) => `${open}${highlight(unescape(code), language)}</code>`));

@@ -1,0 +1,1 @@
+Waited 0.5 s for at least 5 cups in stock, but the last count was 3.

@@ -56,7 +56,7 @@ export default async function build({ source, out, root, site, sites, config }) 
 }
 ```
 
-The guides of Softly, Fetchly and Waitr are made this way. See [packages/README.md](../packages/README.md).
+The guides of Softly, Fetchly and Waitr are made this way, with a dropdown for the programming language when a package has more than one. See [packages/README.md](../packages/README.md).
 
 ## Code that runs on the server
 

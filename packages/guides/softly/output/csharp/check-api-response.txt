@@ -1,0 +1,14 @@
+2 soft assertion(s) failed.
+
+[FAIL]
+Assertion #1: IsSuccess
+Expected: 2xx success status
+Actual: 404 (NotFound)
+Location: /tests/ApiResponseTests.cs:line 37
+Message: order status
+[FAIL]
+Assertion #3: HasHeader
+Expected: header 'ETag'
+Actual: Date, Connection, Keep-Alive, Transfer-Encoding, Content-Type
+Location: /tests/ApiResponseTests.cs:line 39
+Message: order version
