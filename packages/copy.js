@@ -1,5 +1,5 @@
-// Adds a Copy button to each block of code.
-for (const pre of document.querySelectorAll('pre:not([data-output])')) {
+// Adds a Copy button to each block of code, and to an output that is made to be copied.
+for (const pre of document.querySelectorAll('pre:not([data-output]), pre[data-copy]')) {
   const box = document.createElement('div');
   box.className = 'code';
   const button = document.createElement('button');

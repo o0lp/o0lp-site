@@ -20,6 +20,8 @@ If nothing is thrown, the test goes on, and the report says so:
 
 <!-- output:check-exceptions -->
 
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+
 ## Check the message, and async code
 
 Await the check. Without `await`, the test ends before the error comes.

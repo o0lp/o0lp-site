@@ -2,7 +2,7 @@
   "softly": {
     "name": "Softly",
     "repo": "softly",
-    "ref": "v1.1.1",
+    "ref": "v1.2.1",
     "docs": [
       {
         "slug": "getting-started",
@@ -21,6 +21,12 @@
         "nav": "MSTest, NUnit and xUnit",
         "title": "Soft assertions in MSTest, NUnit and xUnit",
         "description": "Set up Softly soft assertions with MSTest, NUnit, xUnit v2 or xUnit v3, by inheriting a base class or calling it from your own setup and teardown."
+      },
+      {
+        "slug": "bug-reports",
+        "nav": "Bug reports",
+        "title": "Paste-ready bug reports from failed .NET tests",
+        "description": "Softly writes each failed .NET test as a bug report with steps, results, commit and build. Copy it from the CI output into Jira, Azure DevOps or GitHub."
       },
       {
         "slug": "logging",
@@ -59,7 +65,7 @@
       },
       {
         "group": "Read the results",
-        "pages": ["keep-evidence", "hide-secrets", "logging", "troubleshooting"]
+        "pages": ["bug-reports", "keep-evidence", "hide-secrets", "logging", "troubleshooting"]
       },
       {
         "group": "For a whole project",
@@ -74,7 +80,7 @@
   "fetchly": {
     "name": "Fetchly",
     "repo": "fetchly",
-    "ref": "v1.1.0",
+    "ref": "v1.2.0",
     "docs": [
       {
         "slug": "getting-started",
@@ -93,6 +99,12 @@
         "nav": "Responses and errors",
         "title": "Reading responses, errors and typed JSON",
         "description": "How Fetchly returns 4xx and 5xx responses to your test, when it reads typed JSON, and how to log a failed call without leaking tokens."
+      },
+      {
+        "slug": "bug-reports",
+        "nav": "Bug reports",
+        "title": "Paste-ready bug reports from failed API calls",
+        "description": "Turn a failed HTTP call in a C# test into a bug report with the request, the response and a curl command, with tokens blanked out."
       },
       {
         "slug": "clients",
@@ -125,7 +137,7 @@
       },
       {
         "group": "For a whole project",
-        "pages": ["run-in-parallel", "stub-server", "report-failure"]
+        "pages": ["run-in-parallel", "stub-server", "report-failure", "bug-reports"]
       },
       {
         "group": "Reference",
@@ -136,7 +148,7 @@
   "waitr": {
     "name": "Waitr",
     "repo": "waitr",
-    "ref": "v1.1.0",
+    "ref": "v1.2.0",
     "docs": [
       {
         "slug": "getting-started",
@@ -149,6 +161,12 @@
         "nav": "Polling",
         "title": "Polling with timeouts and cancellation in C#",
         "description": "Poll a condition or an async value in C# with a timeout, an interval and a cancellation token, and get a timeout message that says what was missing."
+      },
+      {
+        "slug": "bug-reports",
+        "nav": "Bug reports",
+        "title": "Paste-ready bug reports from timeouts",
+        "description": "Turn a timeout in a .NET test into a bug report that says what it waited for, how long, how often it checked, and the last value it saw."
       },
       {
         "slug": "browser-waits",
@@ -181,7 +199,7 @@
       },
       {
         "group": "When it takes too long",
-        "pages": ["clear-message", "cancel", "share-settings"]
+        "pages": ["clear-message", "bug-reports", "cancel", "share-settings"]
       },
       {
         "group": "Reference",
