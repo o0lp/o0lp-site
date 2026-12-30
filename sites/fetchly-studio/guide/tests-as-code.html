@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Turn API tests into C# code | Fetchly App guide</title>
+    <meta name="description" content="Save the API tests you made in Fetchly App as a C# project for MSTest, NUnit or xUnit. Secrets stay out of the code.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header guide -->
+    <main id="main" class="article guide" data-testid="main-content"><div class="wrap">
+      <!-- guide:topics tests-as-code -->
+      <div class="text">
+      <p class="crumb"><a href="/guide" data-testid="all-guides">All guides</a></p>
+      <h1>How to save tests as code</h1>
+      <p class="lead">From version 0.4.0, the app turns your tests into a C# project. Extend it in your editor, and run it beside your other tests.</p>
+      <p>Everybody can look at the code. Saving it is part of <a href="/pricing" data-testid="pro-link">Pro</a>, which you can try free for 14 days. The saved project is yours. It runs without the app and without a key.</p>
+
+      <h2 id="save">Save the code</h2>
+      <ol class="steps">
+        <li>Choose <strong>Tools</strong>, then <strong>Save tests as code</strong>.</li>
+        <li>Choose the <strong>Language and test framework</strong>: C# with MSTest, NUnit or xUnit.</li>
+        <li>Choose the <strong>Environment of the tests</strong>. The code starts with its address and values.</li>
+        <li>To write only some tests, enter their tag. <a href="/guide/options#tags" data-testid="to-guide-options-tags">See how tags work</a>.</li>
+        <li>Look through the files on the right. <strong>File</strong> switches between them.</li>
+        <li>Enter a new or empty folder, or find one with <strong>Choose…</strong></li>
+        <li>Choose <strong>Save the code</strong>.</li>
+      </ol>
+      <img class="window" src="/img/guide/tests-as-code.webp" width="2160" height="1200" loading="lazy" alt="Save tests as code, with the settings on the left and the C# tests on the right.">
+      <p>The app never replaces a file. To save again, choose another folder. It doesn’t read the code either, so your changes there don’t come back into the workspace.</p>
+
+      <h2 id="run">Run the tests</h2>
+      <ol class="steps">
+        <li>Install the <a href="https://dotnet.microsoft.com/download" data-testid="dotnet-link">.NET SDK</a>, version 10 or later.</li>
+        <li>Set the variables under <strong>Set before you run it</strong>. Passwords, tokens and empty values are never in the code, only their names, such as <code>FETCHLY_VAR_token</code>.</li>
+        <li>Open the folder in a terminal and enter <code>dotnet test</code>.</li>
+      </ol>
+      <p>The same variables change every other value. <code>FETCHLY_VAR_baseUrl</code> sends the tests to another server. <code>README.md</code> in the folder has all of this too.</p>
+
+      <h2 id="contents">What you get</h2>
+      <ul>
+        <li>One test for each of yours, with the same request and the same checks. A failed check doesn’t stop the others.</li>
+        <li>Tests that <a href="/guide/captures" data-testid="to-guide-captures">pass a value on</a> become one test with numbered steps, because a test framework can run tests in any order.</li>
+        <li>A data table becomes a test with a case for each row.</li>
+        <li>JSON schemas and files to upload are in folders of their own.</li>
+      </ul>
+      <p>The code uses our open-source packages <a href="https://fetchly.o0lp.com" data-testid="fetchly-link">Fetchly</a> for requests and <a href="https://softly.o0lp.com" data-testid="softly-link">Softly</a> for checks.</p>
+
+      <h2 id="skipped">What can’t be written</h2>
+      <p>The code never checks less than the app without telling you. A test that can’t be written the same way becomes a skipped test with its reason, and the page lists it under <strong>Skipped tests</strong>. These are:</p>
+      <ul>
+        <li>tests that are switched off;</li>
+        <li>tests with shared steps, or that follow redirects;</li>
+        <li>tests with a data table that also keep a value for later tests;</li>
+        <li>values kept from the address of a redirect, a form field or a pattern;</li>
+        <li>a few rare requests, such as the same header twice.</li>
+      </ul>
+      <p>The code sends each request once, also when the test in the app has retries.</p>
+      <!-- guide:next tests-as-code -->
+      </div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
