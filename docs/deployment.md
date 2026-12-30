@@ -13,7 +13,11 @@ Without these two secrets, the Deploy job skips itself and shows a warning.
 
 ## The contact form
 
-`sites/home/worker.js` mails each message from `/contact` with [Cloudflare Email Service](https://developers.cloudflare.com/email-service/). Sending to a verified address is free (checked on 27 December 2026). It keeps no copy. One visitor can send three messages an hour and five a day, and not the same one twice in a day. Everyone together can send 100 a day. The limits are at the top of that file, and a Durable Object counts them. It forgets a visitor's IP address after a day. Set it up once:
+`sites/home/worker.js` mails each message from `/contact` with [Cloudflare Email Service](https://developers.cloudflare.com/email-service/). Sending to a verified address is free (checked on 27 December 2026). It keeps no copy. One visitor can send three messages an hour and five a day, and not the same one twice in a day. Everyone together can send 100 a day. The limits are at the top of that file, and a Durable Object counts them. It forgets a visitor's IP address after a day.
+
+A message that looks like a mass mailing for services, such as SEO, gets `[Possible ad]` at the start of its subject. That is all: every message still arrives, because losing a real one is worse than reading an ad. A message is only marked when it names such a service, offers it, and has a link or a typical way of asking for contact. Whoever chose “I'd like to buy an app”, or writes about buying, is never marked. The patterns are at the top of `worker.js`, and know English only. When an ad gets through or a real message is marked, add it to `tests/contact.spec.js` first, without names or addresses.
+
+Set it up once:
 
 1. In Cloudflare, open **Compute > Email Service > Email Routing**, choose o0lp.com and turn it on. It replaces the mail (MX) records that are there.
 2. Add the mailbox that should get the messages as a destination address, and open the link in the email that Cloudflare sends to it.
