@@ -42,11 +42,19 @@ export default async function ({ out, site }) {
   if (!accounts) await rm(join(out, 'account.html'));
   const references = await readFile(join(out, 'references.html'), 'utf8');
   const sources = [...references.matchAll(/<li id="([^"]+)" data-short="([^"]+)">/g)].map(([, id, name]) => ({ id, name }));
+  // The dashboard has the same label as the start page.
+  const start = await readFile(join(out, 'index.html'), 'utf8');
+  const label = start.match(/<section class="facts"[\s\S]*?<\/section>/)[0];
+  // Pictures of the app, and where to get it, are the same on the dashboard and on the page of the app.
+  const previews = (await readFile(join(out, 'dashboard.html'), 'utf8')).match(/<ul class="previews"[\s\S]*?<\/ul>/)[0];
   const used = new Set();
   for (const file of (await readdir(out)).filter((name) => name.endsWith('.html'))) {
     let html = withAccounts(await readFile(join(out, file), 'utf8'), accounts);
     let count = 0;
     html = html
+      .replace('<!-- energy-facts -->', () => label)
+      .replace('<!-- app-previews -->', () => previews)
+      .replace('<!-- app-soon -->', '<p class="soon" data-testid="app-soon"><strong>Coming soon to the App Store</strong> <span>For iPhone, iPad, Mac and Apple Watch. The app is not in the App Store yet. The download will be right here.</span></p>')
       .replace(/<!-- chart:(female|male) -->/g, (_, sex) => chart(sex))
       .replace('<!-- badge-count -->', BADGES.length).replace('<!-- badge-groups -->', badgeGroups).replace('<!-- badge-list -->', badgeList)
       .replace(/<!-- cite:([\w-]+) -->/g, (_, id) => {
@@ -61,10 +69,11 @@ export default async function ({ out, site }) {
     const themed = html
       .replace('<html lang="en">', '<html lang="en" data-theme="storm">')
       .replace('<link rel="stylesheet" href="/styles.css">', (link) => `${link}\n    <link rel="stylesheet" href="/themes.css">\n    <script src="/theme.js"></script>\n    <script type="module" src="/theme-picker.js"></script>\n    <script type="module" src="/badges.js"></script>`)
+      .replace('<a href="/how-tdee-is-calculated" data-testid="nav-formula"', (formula) => `<a href="/dashboard" data-testid="nav-dashboard"${file === 'dashboard.html' ? ' aria-current="page"' : ''}>Dashboard</a>\n      ${formula}`)
       .replace(/<a href="\/help" data-testid="nav-help".*<\/a>/, (help) => `<a href="/badges" data-testid="nav-badges"${file === 'badges.html' ? ' aria-current="page"' : ''}>Badges</a>\n      ${help}`)
       .replace('<a href="/about" data-testid="about-link">', (about) => `<a href="/badges" data-testid="badges-link">Badges</a> · ${about}`)
       .replace(/<a class="brand".*<\/a>/, (brand) => `${brand}${signIn}\n      <button type="button" aria-haspopup="dialog" data-testid="theme-button">Theme</button>`);
-    if (!themed.includes('data-theme="storm"') || !themed.includes('/theme-picker.js') || !themed.includes('theme-button') || !themed.includes('nav-badges') || !themed.includes('badges-link')) throw new Error(`sites/tdee-fit/${file} has no place for the themes or the badges.`);
+    if (!themed.includes('data-theme="storm"') || !themed.includes('/theme-picker.js') || !themed.includes('theme-button') || !themed.includes('nav-badges') || !themed.includes('nav-dashboard') || !themed.includes('badges-link')) throw new Error(`sites/tdee-fit/${file} has no place for the themes or the badges.`);
     html = themed;
     if (file === 'references.html') {
       html = html.replace(/<ol class="refs">\s*<li id="([^"]+)"/g, (list, id) => list.replace('<ol', `<ol start="${sources.findIndex((source) => source.id === id) + 1}"`));
