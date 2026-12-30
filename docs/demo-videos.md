@@ -37,7 +37,7 @@ In `demos/<name>/`:
 
 Film them again after each release that changes what a test prints. To film a version before its release, give a folder with its packages: `--packages ../softly/artifacts --version 1.2.0`. Put that film online together with the release, because the sites describe the released version.
 
-The terminal shows the real output of `dotnet test`. It leaves out the lines of the build and the test runner, the stack trace and a second copy of the output, and says how many headers it left out. Never reword or add a line, and say on the page that the output is shortened. Code shows with half its indent, so that it fits.
+The terminal shows the real output of `dotnet test`. It leaves out the lines of the build and the test runner, the stack trace and a second copy of the output, and says how many headers it left out. `film.paste()` shows the bug report of a failed test as a bug tracker would: the same text, with its Markdown drawn. Never reword or add a line, and say on the page that the output is shortened. Code shows with half its indent, so that it fits.
 
 ## Put one on a page
 
