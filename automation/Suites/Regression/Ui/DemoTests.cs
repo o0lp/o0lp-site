@@ -1,6 +1,6 @@
 namespace O0lpSites.Suites.Regression.Ui;
 
-/// <summary>The demo videos of the desktop apps. They play from memory, because Cloudflare's static files can't be read in parts.</summary>
+/// <summary>The demo videos of the desktop apps and the packages. They play from memory, because Cloudflare's static files can't be read in parts.</summary>
 [Category("Ui")]
 public sealed class DemoTests : BrowserTest
 {
@@ -12,6 +12,9 @@ public sealed class DemoTests : BrowserTest
     [TestCase("bidcarver", "takeoff")]
     [TestCase("bidcarver", "sources")]
     [TestCase("bidcarver", "revisions")]
+    [TestCase("softly", "tour")]
+    [TestCase("fetchly", "tour")]
+    [TestCase("waitr", "tour")]
     public async Task A_demo_plays_and_each_chapter_jumps_to_its_moment(string site, string demo, string? tab = null)
     {
         // Otherwise the first demo starts by itself.

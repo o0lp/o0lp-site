@@ -21,6 +21,8 @@ Each check in your method is still soft, so one call can report several problems
 
 <!-- output:own-checks -->
 
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+
 ## Good to know
 
 - Don’t catch errors in your own check, and don’t return true or false. The test needs neither.

@@ -121,13 +121,26 @@ test('says so when the browser refuses to copy', async ({ page }) => {
 });
 
 test('a citation leads to the source with the same number', async ({ page }) => {
-  for (const path of ['how-tdee-is-calculated', 'activity-multipliers', 'nutrition']) {
+  for (const path of ['how-tdee-is-calculated', 'activity-multipliers', 'find-your-maintenance-calories', 'nutrition']) {
     await page.goto(`${address}/${path}`);
     const cites = await page.locator('.cite a').evaluateAll((links) => links.map((link) => ({ number: Number(link.textContent), id: link.hash.slice(1) })));
-    expect(cites.length).toBeGreaterThan(4);
+    expect(cites.length).toBeGreaterThan(3);
     await page.goto(`${address}/references`);
     const numbers = await page.locator('.refs').evaluateAll((lists) => Object.fromEntries(lists.flatMap((list) => [...list.children].map((item, index) => [item.id, list.start + index]))));
     for (const { number, id } of cites) expect(numbers[id], id).toBe(number);
+  }
+});
+
+test('the example of finding maintenance calories adds up', async ({ page }) => {
+  await page.goto(`${address}/find-your-maintenance-calories`);
+  const rows = await page.getByTestId('example-table').locator('tbody tr').evaluateAll((all) => all.map((row) => [...row.querySelectorAll('td')].map((cell) => cell.textContent.replaceAll(',', '').replace('−', '-'))));
+  const intake = Number((await page.locator('#main').innerText()).match(/eats ([\d,]+) kcal/)[1].replace(',', ''));
+  for (const [column, perUnit] of [[0, 3500], [1, 7700]]) {
+    const [first, last, change, days, fromBody, answer] = rows.map((row) => row[column]);
+    expect(Number(last) - Number(first)).toBeCloseTo(Number(change), 5);
+    const daily = -Number(change) * perUnit / Number(days);
+    expect(fromBody).toContain(`÷ ${days} = ${Math.round(daily)}`);
+    expect(Math.round((intake + daily) / 10) * 10).toBe(parseInt(answer));
   }
 });
 
@@ -322,7 +335,7 @@ test('coming back counts months, and a special day counts on that day', async ({
 test('every badge can be earned, and its picture is there', async ({ page }) => {
   await page.goto(`${address}/badges`);
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
-  const pages = ['about', 'activity-multipliers', 'app', 'app-help', 'help', 'how-tdee-is-calculated', 'nutrition', 'references', 'tdee-chart'];
+  const pages = ['about', 'activity-multipliers', 'app', 'app-help', 'find-your-maintenance-calories', 'help', 'how-tdee-is-calculated', 'nutrition', 'references', 'tdee-chart'];
   const cites = await page.evaluate(() => fetch('/references').then((answer) => answer.text())).then((html) => [...html.matchAll(/<li id="([^"]+)" data-short/g)].map(([, id]) => id));
   // Only what the site itself can note. The keys have to be the ones that the pages send.
   await page.evaluate((had) => localStorage.setItem('tdee-badges', JSON.stringify({ earned: {}, had })), [

@@ -12,9 +12,15 @@ Work in the background finishes a moment later. A fixed pause is either too shor
 
 <!-- example:wait-for-change -->
 
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
+
 It goes on as soon as the condition is true. If the time runs out, the test goes on and reports one failure:
 
 <!-- output:wait-for-change -->
+
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
 
 ## Good to know
 

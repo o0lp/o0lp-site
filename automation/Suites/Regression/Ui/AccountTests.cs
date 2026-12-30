@@ -56,15 +56,17 @@ public sealed class AccountTests : BrowserTest
     /// <summary>False while accounts are switched off. Then the page says nothing about them, and the server knows none.</summary>
     private async Task<bool> OpenAccountAsync()
     {
-        await OpenAsync(Calculator, "/badges");
-        if (await Get("account").CountAsync() == 0)
+        await OpenAsync(Calculator, "/");
+        if (await Get("nav-account").CountAsync() == 0)
         {
-            await Expect(Page.Locator("main")).Not.ToContainTextAsync("Sign in");
+            await Expect(Page.Locator("body")).Not.ToContainTextAsync("Sign in");
             (await Page.EvaluateAsync<int>("async () => (await fetch('/api/me')).status")).IsEqualTo(404, "an account while accounts are off");
             return false;
         }
 
         await Page.RouteAsync("**/api/**", AnswerAsync);
+        await Get("nav-account").ClickAsync();
+        await Expect(Get("sign-in-apple")).ToBeEnabledAsync();
         return true;
     }
 
@@ -78,7 +80,7 @@ public sealed class AccountTests : BrowserTest
                 var way = url.Segments[^1];
                 _ways.Add(way);
                 var result = url.Query == "?add" ? "added" : "signed-in";
-                return route.FulfillAsync(new() { ContentType = "text/html", Body = $"<script>location.replace('/badges#{result}-{way}')</script>" });
+                return route.FulfillAsync(new() { ContentType = "text/html", Body = $"<script>location.replace('/account#{result}-{way}')</script>" });
             case "GET me":
                 return route.FulfillAsync(new() { Json = new { id = "test", ways = _ways, version = _version } });
             case "GET save":

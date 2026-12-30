@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
 import { checkPage, checkSite } from './check.mjs';
+import { fingerprint, sitemap } from './changes.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 const at = (...parts) => join(root, ...parts);
@@ -151,7 +152,12 @@ export async function build() {
     problems.push(...checkSite(pages, [...files.map((file) => file.split(sep).join('/')), ...rules.map(({ from }) => from.slice(1))]).map((problem) => `sites/${site.folder}: ${problem}`));
 
     const listed = pages.filter(({ file, html }) => file !== '404.html' && !/<meta name="robots" content="[^"]*noindex/.test(html));
-    await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(({ path }) => `  <url><loc>https://${site.host}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
+    // The deployment adds the day on which each page last changed. See scripts/changes.mjs.
+    const pagesNow = Object.fromEntries(listed.map(({ path, html }) => [path, { print: fingerprint(html) }]));
+    await writeFile(join(out, 'pages.json'), `${JSON.stringify(pagesNow)}\n`);
+    await writeFile(join(out, 'sitemap.xml'), sitemap(site.host, pagesNow));
+    // Proves to Bing and the others behind IndexNow that a message about a changed page is ours. It is public, not a secret.
+    await writeFile(join(out, `${config.indexNowKey}.txt`), config.indexNowKey);
     await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${site.host}/sitemap.xml\n`);
     // Google reads ads.txt only at the main domain. It covers the subdomains, so a site at a domain of its own needs one too.
     // app-ads.txt is the same for the ads in apps. AdMob and AdSense have one publisher ID.

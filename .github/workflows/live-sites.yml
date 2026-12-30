@@ -17,6 +17,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  announce:
+    name: Tell Bing what changed on the sites of other repositories
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # The cache remembers what was told. When GitHub has thrown it away, every page is told once more.
+      - uses: actions/cache/restore@v6
+        with:
+          path: .told
+          key: told-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: told-
+      - id: tell
+        run: node scripts/announce-others.mjs .told/pages.json
+      - uses: actions/cache/save@v6
+        if: ${{ steps.tell.outputs.news && github.ref == 'refs/heads/main' }}
+        with:
+          path: .told
+          key: told-${{ github.run_id }}-${{ github.run_attempt }}
+
   watch:
     name: Every live site works
     runs-on: ubuntu-latest

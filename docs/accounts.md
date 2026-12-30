@@ -1,6 +1,6 @@
 # Accounts
 
-TDEE Fit has an optional account that keeps badges, points and unlocked themes the same on the website and in the app. It is off until the owner switched it on. Nobody needs one, and no page asks for one: it is a part of `/badges`.
+TDEE Fit has an optional account that keeps badges, points and unlocked themes the same on the website and in the app. `"accounts": true` in its `site.json` switches it on. Nobody needs one, and no page asks for one: **Sign in** is a link at the top of every page, to `/account`. The owner wanted it there from the start, not far down on `/badges` (2026-12-30).
 
 ## What is kept
 
@@ -29,14 +29,16 @@ The server makes its tables itself, so nobody has to paste SQL.
 | `server/sign-in.js` | Signing in, out and deleting, for a website and an app. It knows nothing about badges. |
 | `server/accounts.js` | The saved text, and a limit for each visitor |
 | `sites/tdee-fit/worker.js` | Starts both |
-| `sites/tdee-fit/account.js` | The buttons, and bringing badges together. It loads only on `/badges` and for somebody who is signed in. |
+| `sites/tdee-fit/account.js` | The buttons, and bringing badges together. It loads only on `/account` and for somebody who is signed in. |
 | `scripts/local-accounts.mjs` | A database in memory, and a page that stands in for Google and Apple |
 
-`ACCOUNTS=on npm run dev` shows it at http://tdee-fit.localhost:4173/badges. Type any name to sign in. `tests/accounts.spec.js` always tests it, also while it is off. The regression suite tests the buttons when they are on the page.
+`ACCOUNTS=on npm run dev` shows it at http://tdee-fit.localhost:4173/account. Type any name to sign in. `tests/accounts.spec.js` always tests it, also while it is off. The regression suite tests the buttons when they are on the page.
 
 In the pages, `<!-- if:accounts -->` … `<!-- else:accounts -->` … `<!-- end:accounts -->` holds what they say with and without accounts.
 
 ## Switch it on
+
+All steps are done since 2026-12-29 except trying both ways with real accounts.
 
 Only the owner can do the first four, because they need the accounts at Cloudflare, Google and Apple.
 
@@ -45,4 +47,4 @@ Only the owner can do the first four, because they need the accounts at Cloudfla
 2. The deploy token needs nothing more for that: [Cloudflare says](https://developers.cloudflare.com/workers/authorization/workers/) that a Worker with a database can be deployed without permission for the database (read on 2026-12-29). If a deployment is refused all the same, add **D1: Edit** to the token.
 3. Google: an OAuth client for the web that comes back to `https://tdeefit.com/api/signed-in`. Its number is `GOOGLE_CLIENT_ID` in `vars`. Done on 2026-12-29.
 4. Apple: "Sign in with Apple" for the app, a Services ID that comes back to `https://tdeefit.com/api/signed-in/apple`, and a key. In `vars`: `APPLE_TEAM`, `APPLE_KEY_ID`, `APPLE_SERVICE` and `APPLE_APP`. In the Worker `o0lp-tdee-fit` at Cloudflare, as secrets: `GOOGLE_CLIENT_SECRET` and `APPLE_KEY`. A deployment keeps them. Never put them in a file or a chat.
-5. Set `"accounts": true`, and try both ways on the live site, deleting included.
+5. Set `"accounts": true`, and try both ways on the live site, deleting included. Without the two secrets the buttons lead to a page that says the way in is switched off.

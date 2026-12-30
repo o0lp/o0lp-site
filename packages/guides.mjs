@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Marked } from 'marked';
 import hljs from 'highlight.js/lib/common';
+import { fillDemos } from '../scripts/demo.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const packages = JSON.parse(await readFile(path.join(here, 'packages.json'), 'utf8'));
@@ -223,8 +224,17 @@ async function readPages(settings, root) {
   const site = { ...settings, languages: Object.keys(LANGUAGES).filter(id => settings.languages.includes(id)) };
   const folder = path.join(root, 'guides', site.repo);
   const examples = new Map();
-  for (const language of site.languages) examples.set(language, await readExamples(path.join(folder, 'examples', language)));
+  // Code in "shared" belongs to all packages, so a package need not show it.
   const used = new Set();
+  for (const language of site.languages) {
+    const own = await readExamples(path.join(folder, 'examples', language));
+    const shared = await readExamples(path.join(root, 'guides', 'shared', language)).catch(error => { if (error.code === 'ENOENT') return new Map(); throw error; });
+    for (const name of shared.keys()) {
+      if (own.has(name)) throw new Error(`"${name}" is a shared example, so ${site.name} needs another name in ${LANGUAGES[language]}.`);
+      used.add(name);
+    }
+    examples.set(language, new Map([...shared, ...own]));
+  }
   const markdown = async slug => (await readFile(path.join(root, site.repo, `${slug}.md`), 'utf8')).replace(/^\[Guide index\]\(index\.md\)\n/m, '');
   site.menu = await Promise.all(settings.menu.map(async ({ group, pages }) => ({
     group,
@@ -270,6 +280,6 @@ export default async function buildGuides(name, out, { root = here, settings = p
 
   for (const asset of ['docs.css', 'copy.js', 'language.js']) await cp(path.join(here, asset), path.join(out, asset));
   const home = path.join(out, 'index.html');
-  await writeFile(home, (await readFile(home, 'utf8')).replaceAll('{{version}}', site.ref.slice(1)).replace(/(<code class="language-(\w+)">)([\s\S]*?)<\/code>/g,
+  await writeFile(home, (await fillDemos(await readFile(home, 'utf8'), out)).replaceAll('{{version}}', site.ref.slice(1)).replace(/(<code class="language-(\w+)">)([\s\S]*?)<\/code>/g,
     (_, open, language, code) => `${open}${highlight(unescape(code), language)}</code>`));
 }

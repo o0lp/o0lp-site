@@ -9,6 +9,8 @@ The sites of Softly, Fetchly and Waitr have a home page of their own in `sites/<
 
 `packages.json` has the version, the languages and the menu of each package. `guides.mjs` writes the pages. `docs.css` has their layout, and each site's `style.css` sets the colors and type.
 
+Every code block gets a Copy button, except an output (`<pre data-output>`). Add `data-copy` to an output that visitors should be able to copy.
+
 ## Write a step-by-step guide
 
 1. Write `packages/guides/<name>/<guide>.md`, with a title and a description at the top as in the others. Use short steps, and end with what often goes wrong. The file name becomes its address, `/docs/<guide>`, so never rename or remove one.
@@ -18,7 +20,7 @@ The sites of Softly, Fetchly and Waitr have a home page of their own in `sites/<
 5. Run `npm run examples -- --update`, which runs all examples and writes the outputs. Look at what changed.
 6. Run `npm run build`, which fails on a missing example, one that no guide shows, and a broken link.
 
-The examples talk to a small shop in `guides/shared/shop.mjs`. All languages use the same one. `npm run examples -- waitr csharp` runs only a part. The browser examples need Chrome. `CHROMIUM_PATH` chooses another browser, and `CHROMEWEBDRIVER` the folder of its driver.
+**Examples use the practice site.** An example that needs an API or a page uses [Testers Playground](https://testersplayground.com/), our own site for trying out tests, so that readers can run it as it is. Its address and the header that keeps the data of each run apart are in `guides/shared/<language>/`, and each such guide shows that file with `<!-- example:practice -->`. Never write to the site without that header. If the site lacks something, add it [there](https://github.com/o0lp/practice-automation) first. An example that needs neither works in memory. `PRACTICE_URL` runs the examples against another copy of the site. `npm run examples -- waitr csharp` runs only a part. The browser examples need Chrome. `CHROMIUM_PATH` chooses another browser, and `CHROMEWEBDRIVER` the folder of its driver.
 
 ## Languages
 
@@ -48,4 +50,5 @@ A change to an example, a guide or a package is a change in every language that 
 2. Run `npm run guides`, which copies the reference again. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 3. Run `npm run examples -- --update`. The examples use the new version by themselves. Read the outputs that changed, and the guides about what is new.
 4. Check that the home page in `sites/<name>/index.html` is still true. Run the example in its "Install and use" section with the new version. The build fills in `{{version}}` there from `ref`.
-5. Run `npm run build`, which fails on a broken link.
+5. If the release changes what a test prints, [film the demo again](../docs/demo-videos.md#film-the-packages).
+6. Run `npm run build`, which fails on a broken link.

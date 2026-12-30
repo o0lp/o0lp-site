@@ -18,22 +18,26 @@ public sealed class SeleniumTests : SoftlyNUnitTest
 
     // guide:selenium
     [Test]
-    public void ShowsTheOrder()
+    public void ShowsTheNewMessage()
     {
         using var driver = Open();
-        driver.Navigate().GoToUrl($"{Shop.Url}page");
+        driver.Navigate().GoToUrl($"{Practice.Site}practice/dynamic-loading");
 
         var wait = SeleniumWait.Create(driver, TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(100));
         wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
-        wait.Message = "The order did not appear.";
+        wait.Message = "The message did not appear.";
 
-        var order = wait.Until(browser =>
+        // The page says when its buttons work. This one adds a message after two seconds.
+        wait.Until(browser => browser.FindElement(By.CssSelector("html[data-ready]")));
+        driver.FindElement(By.CssSelector("[data-testid='add-new']")).Click();
+
+        var message = wait.Until(browser =>
         {
-            var element = browser.FindElement(By.Id("order"));
+            var element = browser.FindElement(By.CssSelector("[data-testid='new-message']"));
             return element.Displayed ? element : null;
         });
 
-        order!.Text.ContainsText("Order 42");
+        message!.Text.ContainsText("just added");
     }
     // guide:end
 
@@ -46,10 +50,10 @@ public sealed class SeleniumTests : SoftlyNUnitTest
 
         using (SeleniumWait.UseImplicitWait(driver, TimeSpan.Zero))
         {
-            driver.Navigate().GoToUrl($"{Shop.Url}page");
+            driver.Navigate().GoToUrl($"{Practice.Site}practice/dynamic-loading");
             var wait = SeleniumWait.Create(driver, TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(100));
             wait.IgnoreExceptionTypes(typeof(NoSuchElementException));
-            wait.Until(browser => browser.FindElement(By.Id("order")));
+            wait.Until(browser => browser.FindElement(By.CssSelector("html[data-ready]")));
         }
 
         // The old setting is back.
