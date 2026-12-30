@@ -13,6 +13,7 @@ export const topics = [
   ['guide', 'Getting started', 'Import an API, make a test, sign in and run everything'],
   ['guide/import', 'Import an API', 'OpenAPI, Swagger, Postman and cURL'],
   ['guide/write-tests', 'Let the app write tests', 'Test cases from your API definition'],
+  ['guide/record', 'Record tests', 'Click through your application, and get the tests'],
   ['guide/requests', 'Write a request', 'Address, headers, JSON, forms and uploads'],
   ['guide/sign-in', 'Sign in to an API', 'Tokens, passwords, API keys and OAuth'],
   ['guide/checks', 'Add checks', 'Every check type, with examples'],
