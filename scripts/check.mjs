@@ -14,6 +14,7 @@ export function checkPage(before, { file, html }) {
   need(description.length >= 50 && description.length <= 165, `the description must have 50 to 165 characters, not ${description.length}`);
   need(count(text, /<h1[\s>]/g) === 1, 'needs exactly one h1');
   need(count(text, /<main[\s>]/g) === 1, 'needs exactly one main');
+  need(!html.includes('<!-- demo:'), 'has a demo that the build of its site did not fill in');
   need(/<!-- shared:head( [^>]*)? -->/.test(before), 'needs <!-- shared:head -->');
   need(before.includes('<!-- shared:footer -->'), 'needs <!-- shared:footer -->');
   need(file === '404.html' || before.includes('<!-- shared:support -->'), 'needs <!-- shared:support -->');
