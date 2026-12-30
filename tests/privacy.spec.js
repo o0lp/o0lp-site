@@ -346,3 +346,29 @@ test.describe('in Europe', () => {
     await expect.poll(() => google).toEqual([ADS, ANALYTICS]);
   });
 });
+
+test.describe('the tour in Europe', () => {
+  test.use({ timezoneId: 'Europe/Berlin' });
+  const tour = (page) => page.getByTestId('tour-question');
+
+  test('it waits for the answer to our own question', async ({ page }) => {
+    await visit(page, { later: 'false' });
+    await expect(tour(page), 'nothing is asked here, so it comes at once').toBeVisible();
+    await page.evaluate(() => localStorage.clear());
+    await page.context().unrouteAll();
+    await visit(page, { host: 'game-starter-kit.o0lp.com', folder: 'game-starter-kit' });
+    await expect(message(page)).toBeVisible();
+    expect(await page.evaluate(() => Promise.race([window.o0lpAnswered.then(() => 'answered'), new Promise((done) => setTimeout(done, 300, 'open'))]))).toBe('open');
+  });
+
+  test('it waits for the answer to Google’s question', async ({ page }) => {
+    await visit(page, { ads: true });
+    await page.waitForTimeout(1000);
+    await expect(tour(page)).toHaveCount(0);
+    await page.evaluate(() => {
+      Object.assign(window.googlefc, { ConsentModePurposeStatusEnum: { GRANTED: 1, NOT_APPLICABLE: 3 }, getGoogleConsentModeValues: () => ({ analyticsStoragePurposeConsentStatus: 2 }) });
+      window.googlefc.callbackQueue.forEach(({ CONSENT_MODE_DATA_READY }) => CONSENT_MODE_DATA_READY?.());
+    });
+    await expect(tour(page)).toBeVisible();
+  });
+});

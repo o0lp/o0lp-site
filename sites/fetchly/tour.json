@@ -1,0 +1,35 @@
+{
+  "title": "New to Fetchly?",
+  "line": "See what is on this page in {steps} short steps.",
+  "look": {
+    "paper": "#fff",
+    "ink": "var(--navy)",
+    "line": "#74849b",
+    "accent": "var(--navy)",
+    "on": "#fff",
+    "radius": "10px",
+    "font": "var(--body)"
+  },
+  "steps": [
+    {
+      "at": "[data-testid=request-form]",
+      "title": "Try a request",
+      "text": "Change the values, and the test and its answer change with them."
+    },
+    {
+      "at": "[data-testid=demo-tour]",
+      "title": "Watch it work",
+      "text": "A test calls an API, fails, and writes the bug report by itself."
+    },
+    {
+      "at": "[data-testid=install-section]",
+      "title": "Install it",
+      "text": "Copy the commands for your test project."
+    },
+    {
+      "at": "[data-testid=guides-section]",
+      "title": "Follow a guide",
+      "text": "Each one goes step by step, with code that you can copy."
+    }
+  ]
+}

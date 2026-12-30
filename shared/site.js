@@ -101,6 +101,7 @@
     // An ad blocker stops this script. Then no place for an ad may stay empty.
     load(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`, () => {
       adsFailed = true;
+      answered();
       places.forEach((place) => { place.hidden = true; });
     });
     if (!googleAsks) return;
@@ -108,6 +109,7 @@
     fc.callbackQueue = fc.callbackQueue || [];
     fc.callbackQueue.push({
       CONSENT_MODE_DATA_READY: () => {
+        answered();
         const { analyticsStoragePurposeConsentStatus: status } = fc.getGoogleConsentModeValues();
         const { GRANTED, NOT_APPLICABLE } = fc.ConsentModePurposeStatusEnum;
         if (status === GRANTED || (status === NOT_APPLICABLE && !refused)) loadAnalytics();
@@ -143,6 +145,10 @@
     return true;
   }
   window.o0lpAd = showAd;
+
+  // Settles when no question about privacy is open. What else wants to ask something, such as the tour, waits for it.
+  let answered;
+  window.o0lpAnswered = new Promise((settle) => { answered = settle; });
 
   function start() {
     const all = (state) => ({ analytics_storage: state, ad_storage: state, ad_user_data: state, ad_personalization: state });
@@ -220,4 +226,6 @@
   if (live && !navigator.webdriver) start();
   // data-ask="later" is for a site where nothing may cover the page. There, Analytics stays off in Europe until a visitor turns it on.
   if (script.dataset.ask !== 'later' && askFirst && !googleAsks && !choice && !navigator.globalPrivacyControl) ask();
+  // Google asks only on our own domains, and never an automated browser. An answer to our own question loads the page again.
+  else if (!(live && !navigator.webdriver && ads && askFirst)) answered();
 })();
