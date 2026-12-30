@@ -46,7 +46,9 @@ async function answer(request, env, url, app) {
   if (at === 'GET me') {
     const row = await db.prepare('SELECT p.made,s.version FROM player p LEFT JOIN save s ON s.player=p.id WHERE p.id=?').bind(me.player).first();
     if (!row) return no(401, 'Sign in first');
-    return json({ id: me.player, since: row.made, ways: await waysOf(env, me.player), version: row.version ?? 0 }, 200, await me.renew());
+    // A device that had an account which was deleted elsewhere. What is on it isn't somebody else's then.
+    const was = url.searchParams.get('was'), gone = was && !(await db.prepare('SELECT 1 n FROM player WHERE id=?').bind(was).first('n'));
+    return json({ id: me.player, since: row.made, ways: await waysOf(env, me.player), version: row.version ?? 0, ...(gone && { gone: true }) }, 200, await me.renew());
   }
   if (at === 'DELETE me') {
     const rest = await forget(env, me.player);
