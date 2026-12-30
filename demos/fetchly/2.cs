@@ -23,7 +23,6 @@ public class ProductTests
         .ExecuteAsync();
 
         if (!response.IsSuccessStatusCode)
-            Assert.Fail(response.ToDiagnosticString(
-                includeBodies: true));
+            Assert.Fail(response.ToBugReport("201 Created"));
     }
 }

@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import { chromium } from '@playwright/test';
 import hljs from 'highlight.js/lib/core';
+import { marked } from 'marked';
 import { demo as player } from '../scripts/demo.mjs';
 import csharp from 'highlight.js/lib/languages/csharp';
 
@@ -81,7 +82,7 @@ const cameras = await Promise.all([['tour', 960, 600], ['tour-phone', 480, 480]]
   return { file, page, film, encoder, done: new Promise((resolve, reject) => { encoder.on('close', (exit) => (exit ? reject(new Error(`ffmpeg stopped with ${exit}`)) : resolve())); }), last: undefined };
 }));
 
-const now = { caption: '', captionIn: 0, clock: '', file: demo.file, code: '', codeLine: 0, codeMarks: [], output: '', outputLine: 0, outputMarks: [], split: 0, phoneSplit: 0, browser: 0, picture: '', address: '' };
+const now = { caption: '', captionIn: 0, clock: '', file: demo.file, code: '', codeLine: 0, codeMarks: [], output: '', outputLine: 0, outputMarks: [], split: 0, phoneSplit: 0, browser: 0, picture: '', pictureTop: 0, address: '' };
 const chapters = [];
 let frames = 0;
 let text = '';
@@ -204,7 +205,24 @@ const film = {
     now.codeMarks = inCode.length ? [find(text.split('\n'), inCode)] : [];
     now.outputMarks = output.length ? [find(printed, output)] : [];
   },
-  show(picture, address = now.address) { Object.assign(now, { picture, address }); },
+  show(picture, address = now.address) { Object.assign(now, { picture, pictureTop: 0, address }); },
+  /** Pastes the bug report of a failed test in a drawn bug tracker and scrolls through it. The report is what the test printed. */
+  async paste(lines) {
+    const start = lines.findIndex((line) => /^\s*# /.test(line));
+    const end = lines.findIndex((line, index) => index > start && /^(=====|Failed! )/.test(line));
+    const page = await browser.newPage({ viewport: { width: 460, height: 100 }, deviceScaleFactor: 2 });
+    await page.setContent(`<style>
+      body { margin: 0; padding: 18px 20px; font: 14px/1.45 system-ui, sans-serif; color: #1f2328; background: #fff; overflow-wrap: anywhere; }
+      h1 { font-size: 19px; line-height: 1.3; margin: 0 0 12px; } h2 { font-size: 15.5px; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #d5d9de; } p, ul, ol { margin: 6px 0; } ul, ol { padding-left: 22px; }
+      code { font: 12px ui-monospace, monospace; background: #eceef1; border-radius: 4px; padding: 1px 4px; } pre { margin: 8px 0; padding: 10px 12px; background: #f1f3f5; border-radius: 6px; line-height: 1.5; white-space: pre-wrap; } pre code { padding: 0; background: none; }
+    </style>${marked.parse(lines.slice(start, end).join('\n').trim())}`);
+    film.show(`data:image/png;base64,${await page.screenshot({ fullPage: true }).then((png) => png.toString('base64'))}`, 'New bug');
+    await page.close();
+    now.pictureTop = 0;
+    await film.move({ browser: 1 });
+    await film.hold(1.4);
+    await film.move({ pictureTop: 1 }, 2.4);
+  },
   /** Keeps this moment as the picture that is there before the video plays. */
   async poster() {
     do await frame(); while (cameras.some((camera) => camera.moves)); // Until both have scrolled to what is marked.

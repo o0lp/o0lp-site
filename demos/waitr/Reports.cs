@@ -13,7 +13,9 @@ public static class Reports
         return (await answer.Content.ReadFromJsonAsync<Job>())!.Id;
     }
 
-    public static async Task<bool> IsReadyAsync(string id) => (await Client.GetFromJsonAsync<Job>("jobs/" + id))!.Status == "succeeded";
+    public static async Task<string> StatusAsync(string id) => (await Client.GetFromJsonAsync<Job>("jobs/" + id))!.Status;
+
+    public static async Task<bool> IsReadyAsync(string id) => await StatusAsync(id) == "succeeded";
 
     private sealed record Job(string Id, string Status);
 }
