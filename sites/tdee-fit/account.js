@@ -1,6 +1,6 @@
-// The optional account on /badges. It keeps the badges of this site and the points, themes and some badges of the app together.
+// The optional account on /account. It keeps the badges of this site and the points, themes and some badges of the app together.
 // The app reads and writes the same text, so its fields never change their meaning. See docs/accounts.md.
-// badges.js loads this file, and only for somebody who opened /badges or has signed in. Nothing here asks anybody to sign in.
+// badges.js loads this file, and only for somebody who opened /account or has signed in. Nothing here asks anybody to sign in.
 const BADGES = "tdee-badges";
 const ACCOUNT = "tdee-account"; // { id, ways, at, mark, shown, app }
 const OWNER = "tdee-owner"; // Whose badges these are. It stays after signing out, so that a second person here doesn't get them.
@@ -49,7 +49,12 @@ let told = "";
 let busy = false;
 let draw = () => {};
 const say = (text) => { told = text; draw(); };
-function remember(next) { mine = next; write(ACCOUNT, next); draw(); }
+function remember(next) {
+  mine = next;
+  write(ACCOUNT, next);
+  document.documentElement.toggleAttribute("data-signed-in", !!next);
+  draw();
+}
 function forget(text) { told = text; remember(null); }
 
 async function ask(path, method = "GET", body) {
