@@ -37,6 +37,21 @@ export function checkPage(before, { file, html }) {
   return problems;
 }
 
+/** A tour stays short, and every step has its part on the start page. */
+export function checkTour({ title, line, steps = [], look = {} }, html) {
+  const problems = [];
+  const need = (ok, problem) => { if (!ok) problems.push(problem); };
+  need(title && line, 'needs a title and a line for the question');
+  need(steps.length >= 3 && steps.length <= 5, `needs 3 to 5 steps, not ${steps.length}`);
+  for (const name of ['paper', 'ink', 'line', 'accent', 'on']) need(look[name], `needs the color "${name}" in "look"`);
+  for (const { at, title: name, text } of steps) {
+    need(name && text && text.length <= 130, `the step for ${at} needs a title, and a text of at most 130 characters`);
+    const id = at?.match(/^\[data-testid=([\w-]+)\]$/)?.[1];
+    need(id && html.includes(`data-testid="${id}"`), `${at} must be [data-testid=…] of something on the start page`);
+  }
+  return problems;
+}
+
 export function checkSite(pages, files) {
   const problems = [];
   for (const file of ['index.html', '404.html', 'icon.svg', 'icon-192.png', 'social.png']) if (!files.includes(file)) problems.push(`needs ${file}`);
