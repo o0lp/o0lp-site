@@ -18,8 +18,12 @@ public sealed class IgnoreErrorTests : SoftlyNUnitTest
 
         await waiter.UntilAsync(async token =>
         {
-            using var response = await new ServiceRequest { BaseUrl = Shop.Url, Route = "services/payment" }.ExecuteAsync(token);
-            return response.IsSuccessStatusCode;
+            using var response = await new ServiceRequest { BaseUrl = Practice.Api, Route = "flaky/payment" }
+                .WithHeader("X-Sandbox-Id", Practice.Sandbox)
+                .WithQuery("failures", "2")
+                .ExecuteAsync(token);
+            response.EnsureSuccess();
+            return true;
         });
     }
     // guide:end

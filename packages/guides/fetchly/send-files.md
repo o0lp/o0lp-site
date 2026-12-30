@@ -4,16 +4,27 @@ description: Upload a file with form fields through an API, download it again, a
 ---
 The best test of a file is a round trip: send it, get it back, and compare every byte.
 
-## Send a file and get it back
+## Send a file
 
 1. Add the form fields with `WithFormField` and the file with `WithFile`.
 2. Stop if the upload failed.
-3. Download the file, and read it with `ReadBytes`. `Content` is text, and would damage a picture or a PDF.
-4. Compare the bytes.
+3. Check what the server received. This API answers with the name, the type and a checksum of each file, and stores nothing.
 
 <!-- example:send-files -->
 
+The example uses the free API of [Practice Automation](https://practice-automation.o0lp.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
+
 To send a real file, read it with `File.ReadAllBytes("invoice.pdf")`.
+
+## Download a file
+
+Read it with `ReadBytes`. `Content` is text, and would damage a picture or a PDF.
+
+<!-- example:download-file -->
+
+If your API keeps what you upload, download the same file again and compare it with what you sent.
 
 ## Good to know
 

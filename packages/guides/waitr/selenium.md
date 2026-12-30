@@ -12,6 +12,10 @@ A page builds itself up after it has opened. Wait for the thing that you need, n
 
 <!-- example:selenium -->
 
+The example opens a page of [Practice Automation](https://practice-automation.o0lp.com/), a free site that is made for this, so you can run it as it is. `Practice` holds its address:
+
+<!-- example:practice -->
+
 `driver` is a normal `ChromeDriver`. What you get from `Create` is Selenium’s own wait, so everything that you know about it still holds.
 
 ## Don’t mix two kinds of waits

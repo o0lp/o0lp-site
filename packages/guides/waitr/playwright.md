@@ -12,6 +12,10 @@ Playwright already waits before it clicks or types. You need more only when seve
 
 <!-- example:playwright -->
 
+The example opens a page of [Practice Automation](https://practice-automation.o0lp.com/), a free site that is made for this, so you can run it as it is. `Practice` holds its address:
+
+<!-- example:practice -->
+
 Each spinner gets the full time limit. The list is made when the wait starts, so a spinner that appears later isn’t in it. If the first one comes late, wait for the content instead.
 
 ## When you need no extra wait

@@ -11,7 +11,11 @@ While a service is starting, a request doesn’t return “no”. It fails. By d
 
 <!-- example:ignore-errors -->
 
-In this example, the service first breaks the connection, then answers 503, and then 200. The first is the ignored error, and the second is a “no”.
+The example uses the free API of [Practice Automation](https://practice-automation.o0lp.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
+
+In this example, the service answers 503 twice and then 200. `EnsureSuccess` turns a 503 into an `HttpRequestException`. A connection that breaks gives the same error, so the wait goes on after both.
 
 ## If the time runs out
 

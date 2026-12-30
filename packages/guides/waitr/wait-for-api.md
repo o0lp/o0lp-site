@@ -14,10 +14,14 @@ Shipping an order, making a report or sending an email happens after the API has
 
 <!-- example:wait-for-api -->
 
+The example uses the free API of [Practice Automation](https://practice-automation.o0lp.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
+
 This example sends its requests with [Fetchly](https://fetchly.o0lp.com). Any HTTP client works.
 
 ## Good to know
 
-- Repeat only the question, never the order. A request that starts work belongs before the wait.
+- Repeat only the question, never the work. A request that starts work belongs before the wait.
 - An error in the question ends the wait at once. To wait for a service that is still starting, [ignore that error](ignore-errors.md).
-- If the job can also fail, accept both ends: `order => order.Status is "shipped" or "failed"`. Then check which one it was, and the test doesn’t wait for the whole time limit.
+- If the job can also fail, accept both ends: `job => job.Status is "succeeded" or "failed"`. Then check which one it was, and the test doesn’t wait for the whole time limit.

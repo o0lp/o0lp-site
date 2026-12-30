@@ -18,7 +18,7 @@ The sites of Softly, Fetchly and Waitr have a home page of their own in `sites/<
 5. Run `npm run examples -- --update`, which runs all examples and writes the outputs. Look at what changed.
 6. Run `npm run build`, which fails on a missing example, one that no guide shows, and a broken link.
 
-The examples talk to a small shop in `guides/shared/shop.mjs`. All languages use the same one. `npm run examples -- waitr csharp` runs only a part. The browser examples need Chrome. `CHROMIUM_PATH` chooses another browser, and `CHROMEWEBDRIVER` the folder of its driver.
+**Examples use the practice site.** An example that needs an API or a page uses [Practice Automation](https://practice-automation.o0lp.com/), our own site for trying out tests, so that readers can run it as it is. Its address and the header that keeps the data of each run apart are in `guides/shared/<language>/`, and each such guide shows that file with `<!-- example:practice -->`. Never write to the site without that header. If the site lacks something, add it [there](https://github.com/o0lp/practice-automation) first. An example that needs neither works in memory. `PRACTICE_URL` runs the examples against another copy of the site. `npm run examples -- waitr csharp` runs only a part. The browser examples need Chrome. `CHROMIUM_PATH` chooses another browser, and `CHROMEWEBDRIVER` the folder of its driver.
 
 ## Languages
 

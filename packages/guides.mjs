@@ -223,8 +223,17 @@ async function readPages(settings, root) {
   const site = { ...settings, languages: Object.keys(LANGUAGES).filter(id => settings.languages.includes(id)) };
   const folder = path.join(root, 'guides', site.repo);
   const examples = new Map();
-  for (const language of site.languages) examples.set(language, await readExamples(path.join(folder, 'examples', language)));
+  // Code in "shared" belongs to all packages, so a package need not show it.
   const used = new Set();
+  for (const language of site.languages) {
+    const own = await readExamples(path.join(folder, 'examples', language));
+    const shared = await readExamples(path.join(root, 'guides', 'shared', language)).catch(error => { if (error.code === 'ENOENT') return new Map(); throw error; });
+    for (const name of shared.keys()) {
+      if (own.has(name)) throw new Error(`"${name}" is a shared example, so ${site.name} needs another name in ${LANGUAGES[language]}.`);
+      used.add(name);
+    }
+    examples.set(language, new Map([...shared, ...own]));
+  }
   const markdown = async slug => (await readFile(path.join(root, site.repo, `${slug}.md`), 'utf8')).replace(/^\[Guide index\]\(index\.md\)\n/m, '');
   site.menu = await Promise.all(settings.menu.map(async ({ group, pages }) => ({
     group,
