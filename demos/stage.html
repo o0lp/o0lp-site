@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* The picture that film.mjs films: a caption, an editor, a terminal and sometimes a browser. The theme comes from each demo. */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--back); color: var(--ink); -webkit-font-smoothing: antialiased; }
+#caption { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 4px 26px 0; font: var(--caption); }
+#clock { font: 500 20px var(--mono); padding: 5px 14px; border-radius: 99px; background: var(--code); color: var(--code-ink); white-space: nowrap; }
+#clock small { font-size: 13px; opacity: .8; }
+#work { position: relative; margin: 0 20px 20px; }
+.pane { position: absolute; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--round); background: var(--code); color: var(--code-ink); }
+.pane > header { flex: none; height: 34px; display: flex; align-items: center; padding: 0 16px; font: 13px var(--mono); color: var(--code-note); border-bottom: 1px solid color-mix(in srgb, var(--code-ink) 16%, transparent); }
+#terminal { background: var(--terminal); }
+.see { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.text { position: absolute; inset: 0 0 auto; padding: 10px 0; font: 14px/21px var(--mono); }
+.line { min-height: 21px; padding: 0 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#code .line { white-space: pre; }
+.line.look { background: color-mix(in srgb, var(--hot) 38%, transparent); box-shadow: inset 4px 0 var(--hot); }
+.line.good { background: color-mix(in srgb, var(--fine) 30%, transparent); box-shadow: inset 4px 0 var(--fine); }
+.dim .line:not(.look, .good) { opacity: .45; }
+.picked { background: color-mix(in srgb, var(--code-key) 45%, transparent); }
+.caret { display: inline-block; width: 2px; height: 16px; margin: 0 -1px; vertical-align: -3px; background: var(--code-ink); }
+.prompt { color: var(--code-key); } .bad { color: var(--bad-text); font-weight: 700; } .ok { color: var(--good-text); font-weight: 700; } .quiet { color: var(--code-note); }
+.hljs-keyword, .hljs-literal, .hljs-built_in { color: var(--code-key); } .hljs-string, .hljs-number { color: var(--code-text); } .hljs-comment, .hljs-meta { color: var(--code-note); } .hljs-title { color: var(--code-name); }
+#browser { background: #fff; } #browser header { background: #e4e6ea; color: #33373d; border: 0; }
+#browser img { width: 100%; display: block; }
+.phone #caption { height: 78px; padding: 4px 16px 0; font: var(--caption-phone); }
+.phone #work { margin: 0 10px 10px; }
+.phone .text { font-size: 12.3px; line-height: 19px; } .phone .line { padding: 0 10px; min-height: 19px; }
+.indent { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.phone #clock { font-size: 16px; padding: 4px 10px; }
+</style>
+<div id="caption"><span></span><b id="clock" hidden></b></div>
+<div id="work">
+  <section class="pane" id="editor"><header></header><div class="see"><div class="text" id="code"></div></div></section>
+  <section class="pane" id="terminal"><header>Terminal</header><div class="see"><div class="text" id="output"></div></div></section>
+  <section class="pane" id="browser"><header></header><div class="see"><img alt=""></div></section>
+</div>
+<script>
+const $ = (selector) => document.querySelector(selector);
+const phone = innerWidth === innerHeight;
+document.body.classList.toggle('phone', phone);
+let shown = {};
+const scroll = { code: 0, output: 0 };
+
+// Scrolls a text so that its important line is in view. It moves a part of the way in each frame.
+function follow(name, index, middle) {
+  const text = $('#' + name);
+  const space = text.parentElement.clientHeight;
+  const line = text.children[index];
+  let goal = scroll[name];
+  if (line) {
+    const [top, bottom] = [line.offsetTop, line.offsetTop + line.offsetHeight];
+    if (middle) goal = (top + bottom - space) / 2;
+    else if (bottom + 12 > goal + space) goal = bottom + 12 - space;
+    else if (top - 12 < goal) goal = top - 12;
+  }
+  goal = Math.max(0, Math.min(goal, text.offsetHeight - space));
+  scroll[name] += (goal - scroll[name]) * 0.22;
+  if (Math.abs(goal - scroll[name]) < 0.6) scroll[name] = goal;
+  text.style.transform = `translateY(${-scroll[name]}px)`;
+  return scroll[name] !== goal;
+}
+
+const place = (pane, x, y, width, height, seen = 1) => Object.assign($(pane).style, { left: `${x}px`, top: `${y}px`, width: `${Math.max(0, width)}px`, height: `${Math.max(0, height)}px`, visibility: seen > 0.02 ? 'visible' : 'hidden' });
+
+// Draws one moment, and says whether something still moves by itself.
+window.draw = (now) => {
+  if (now.caption !== shown.caption) $('#caption span').textContent = now.caption;
+  $('#caption span').style.opacity = now.captionIn;
+  $('#clock').hidden = !now.clock;
+  if (now.clock) $('#clock').innerHTML = now.clock;
+  $('#editor header').textContent = now.file;
+  if (now.code !== shown.code) $('#code').innerHTML = now.code;
+  if (now.output !== shown.output) $('#output').innerHTML = now.output;
+  for (const [name, marks] of [['code', now.codeMarks], ['output', now.outputMarks]]) {
+    $('#' + name).classList.toggle('dim', marks.length > 0);
+    [...$('#' + name).children].forEach((line, index) => {
+      const mark = marks.find(([from, to]) => index >= from && index <= to);
+      line.classList.toggle('look', mark?.[2] === 'look');
+      line.classList.toggle('good', mark?.[2] === 'good');
+    });
+  }
+  const [width, height] = [$('#work').clientWidth, $('#work').clientHeight];
+  const gap = 12;
+  if (phone) {
+    // One below the other. The split says how much of the height the terminal has.
+    const below = now.phoneSplit * (height + gap);
+    place('#editor', 0, 0, width, Math.max(0, height - below), 1 - now.phoneSplit);
+    place('#terminal', 0, height + gap - below, width, below - gap, now.phoneSplit);
+    place('#browser', 0, (1 - now.browser) * (height + 60), width, height, now.browser);
+  } else {
+    const beside = now.split * (width + gap);
+    place('#editor', 0, 0, width - beside, height);
+    place('#terminal', width + gap - beside, 0, beside - gap, height, now.split);
+    place('#browser', width * 0.52 + (1 - now.browser) * (width * 0.6), 0, width * 0.48, height, now.browser);
+  }
+  if (now.picture && now.picture !== shown.picture) $('#browser img').src = now.picture;
+  if (now.address) $('#browser header').textContent = now.address;
+  const moves = [follow('code', now.codeMarks[0]?.[0] ?? now.codeLine, now.codeMarks.length > 0), follow('output', now.outputMarks[0]?.[0] ?? now.outputLine, now.outputMarks.length > 0)];
+  shown = now;
+  return moves.some(Boolean);
+};
+</script>
