@@ -44,15 +44,25 @@ export default {
     film.chapter('When it takes too long');
     await film.say('And if it takes too long?');
     await film.move({ split: 0, phoneSplit: 0 });
-    await film.type('3', 1);
+    await film.type('3', 3);
     await film.hold(0.8);
     await film.move({ split: 0.42, phoneSplit: 0.52 });
     await film.command('dotnet test');
     await film.clock(late.seconds);
     await film.print(late.lines);
-    await film.say('The failure says what it was waiting for');
-    film.mark({ code: ['Description'], output: ['Timed out after'] });
+    await film.say('The failure is a finished bug report');
+    film.mark({ code: ['Description'], output: ['Timed out waiting'] });
+    await film.hold(1.8);
+    await film.say('It shows the last answer: still running');
+    film.mark({ code: ['UntilValueAsync'], output: ['Last value', 'running'] });
     await film.poster();
-    await film.hold(3.4);
+    await film.hold(2.2);
+    film.mark({});
+
+    film.hideClock();
+    film.chapter('Paste it as a bug');
+    await film.say('Paste it. There is nothing to edit.');
+    await film.paste(late.lines);
+    await film.hold(2);
   },
 };

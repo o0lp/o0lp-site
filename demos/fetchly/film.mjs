@@ -50,19 +50,26 @@ export default {
     await film.move({ split: 0.51, phoneSplit: 0.75 });
     await film.command('dotnet test');
     await film.hold(0.8);
-    await film.print(shorten(fails.lines));
-    await film.say('The failure shows the whole exchange');
-    film.mark({ output: ['returned 422'] });
+    const report = shorten(fails.lines);
+    await film.print(report);
+    await film.say('The failure is a finished bug report');
+    film.mark({ output: ['Actual result', '422 Unprocessable'] });
     await film.hold(1.6);
-    await film.say('What was sent');
-    film.mark({ code: ['price = -9'], output: ['"price":-9'] });
-    await film.hold(1.8);
+    await film.say('With a command that sends it again');
+    film.mark({ code: ['price = -9'], output: ['curl ', '--data-raw'] });
+    await film.hold(2);
     await film.say('What came back, and why');
     film.mark({ output: ['Too small'] });
     await film.hold(2.2);
     await film.say('And your token stays secret');
     film.mark({ code: ['WithBearerToken'], output: ['[REDACTED]'], as: 'good' });
     await film.poster();
-    await film.hold(2.8);
+    await film.hold(2);
+    film.mark({});
+
+    film.chapter('Paste it as a bug');
+    await film.say('Paste it. There is nothing to edit.');
+    await film.paste(report);
+    await film.hold(2);
   },
 };
