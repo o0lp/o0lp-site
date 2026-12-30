@@ -1,14 +1,17 @@
-2 soft assertion(s) failed.
+# FieldTests.Example: order status (expected 2xx success status, but was 404 (NotFound)) and 1 more
 
-[FAIL]
-Assertion #1: IsSuccess
-Expected: 2xx success status
-Actual: 404 (NotFound)
-Location: /tests/ApiResponseTests.cs:line 37
-Message: order status
-[FAIL]
-Assertion #3: HasHeader
-Expected: header 'ETag'
-Actual: Date, Connection, Keep-Alive, Transfer-Encoding, Content-Type
-Location: /tests/ApiResponseTests.cs:line 39
-Message: order version
+## Failure 1 of 2: order status
+
+**Expected:** `2xx success status`
+
+**Actual:** `404 (NotFound)`
+
+Checked at `tests/ApiResponseTests.cs:37`.
+
+## Failure 2 of 2: order version
+
+**Expected:** `header 'ETag'`
+
+**Actual:** `Date, Connection, Keep-Alive, Transfer-Encoding, Content-Type`
+
+Checked at `tests/ApiResponseTests.cs:39`.

@@ -20,7 +20,9 @@ This is what a similar test says about an order that doesn’t exist. It checks 
 
 <!-- output:check-api-response -->
 
-Assertion 2, the content type, passed, so the report leaves it out. The number tells you which check failed, and the location is the line in your test.
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+
+The second check, the content type, passed, so the report leaves it out. Each failure ends with the line in your test.
 
 ## Check only the fields that matter
 

@@ -16,6 +16,8 @@ It goes on as soon as the condition is true. If the time runs out, the test goes
 
 <!-- output:wait-for-change -->
 
+The whole [bug report](/docs/bug-reports) also has the steps and the environment.
+
 ## Good to know
 
 - An error in the condition counts as “not yet”. A wrong address therefore looks like a slow server. Try the condition once by itself when you write it.
