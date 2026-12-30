@@ -116,7 +116,17 @@ test('a package with one language has no dropdown and no text for others', async
   for (const word of ['language-select', 'data-language', 'pytest', 'language.js']) expect(html).not.toContain(word);
 });
 
+test('a guide shows shared code, and a package that does not need it still builds', async () => {
+  const shared = { 'guides/shared/csharp/Site.cs': '// guide:site\nShared();\n// guide:end\n', 'guides/shared/python/site.py': '# guide:site\nshared()\n# guide:end\n' };
+  await build(folder, shared);
+  const out = await build(folder, { ...shared, 'guides/sample/try-it.md': `${GUIDE}\n<!-- example:site -->\n` });
+  const html = await readFile(path.join(out, 'docs/try-it.html'), 'utf8');
+  expect(html).toContain('Shared');
+  expect(html).toContain('shared()');
+});
+
 for (const [what, changes, message] of [
+  ['a package takes the name of a shared example', { 'guides/shared/python/site.py': '# guide:try-it\nx\n# guide:end\n' }, '"try-it" is a shared example'],
   ['an example is missing in one language', { 'guides/sample/examples/python/test_it.py': '\n' }, 'needs the example "try-it" in Python'],
   ['an output is missing in one language', { 'guides/sample/output/python/try-it.txt': null }, 'npm run examples -- --update'],
   ['no guide shows an example', { 'guides/sample/examples/python/more.py': '# guide:other\nx\n# guide:end\n' }, 'No guide of Sample shows the Python example other'],

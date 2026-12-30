@@ -5,70 +5,96 @@ using NUnit.Framework;
 using Softly.Extensions;
 using Softly.NUnit;
 
-public sealed class OrderApiTests : SoftlyNUnitTest
+public sealed class ProductApiTests : SoftlyNUnitTest
 {
-    private static readonly HttpClient Client = new() { BaseAddress = new Uri(Shop.Url) };
+    private static readonly HttpClient Client = new()
+    {
+        BaseAddress = new Uri(Practice.Api),
+        DefaultRequestHeaders = { { "X-Sandbox-Id", Practice.Sandbox } },
+    };
 
     [Test]
-    public async Task ReturnsThePaidOrder()
+    public async Task ReturnsTheBackpack()
     {
-        using var response = await Client.GetAsync("orders/42");
+        using var response = await Client.GetAsync("products/1");
 
-        response.IsSuccess("order status");
-        response.HasContentType("application/json", "order format");
+        response.IsSuccess("product status");
+        response.HasContentType("application/json", "product format");
 
         var body = await response.Content.ReadAsStringAsync();
         body.IsJsonEquivalentTo("""
-            { "id": 42, "status": "paid", "total": 10, "currency": "EUR", "items": ["tea", "cup", "spoon"] }
-            """, message: "order body");
+            {
+              "id": 1,
+              "version": 1,
+              "createdAt": "2026-01-01T09:00:00.000Z",
+              "updatedAt": "2026-01-01T09:00:00.000Z",
+              "name": "Canvas Backpack",
+              "category": "Bags",
+              "price": 59.99,
+              "stock": 25,
+              "rating": 4.6,
+              "description": "Water-resistant 20 litre backpack with a padded laptop sleeve."
+            }
+            """, message: "product body");
     }
 }
 // guide:end
 
 [Explicit("Fails on purpose")]
-public sealed class WrongOrderApiTests
+public sealed class WrongProductApiTests
 {
-    private static readonly HttpClient Client = new() { BaseAddress = new Uri(Shop.Url) };
-
-    public static async Task ReportsAMissingOrder()
+    private static readonly HttpClient Client = new()
     {
-        using var response = await Client.GetAsync("orders/7");
+        BaseAddress = new Uri(Practice.Api),
+        DefaultRequestHeaders = { { "X-Sandbox-Id", Practice.Sandbox } },
+    };
 
-        response.IsSuccess("order status");
-        response.HasContentType("application/json", "order format");
-        response.HasHeader("ETag", "order version");
+    public static async Task ReportsAMissingProduct()
+    {
+        using var response = await Client.GetAsync("products/999");
+
+        response.IsSuccess("product status");
+        response.HasContentType("application/json", "product format");
+        response.HasHeader("Cache-Control", "product caching");
     }
 }
 
 public sealed class FieldTests : SoftlyNUnitTest
 {
-    private static readonly HttpClient Client = new() { BaseAddress = new Uri(Shop.Url) };
+    private static readonly HttpClient Client = new()
+    {
+        BaseAddress = new Uri(Practice.Api),
+        DefaultRequestHeaders = { { "X-Sandbox-Id", Practice.Sandbox } },
+    };
 
     // guide:check-some-fields
+    public sealed record Product(int Id, string Name, decimal Price, int Stock);
+
     [Test]
     public async Task ReturnsTheFieldsThatMatter()
     {
-        var order = await Client.GetFromJsonAsync<Order>("orders/42");
+        var product = await Client.GetFromJsonAsync<Product>("products/1");
 
-        order.IsNotNull("order");
-        order!.Status.IsEqualTo("paid");
-        order.Total.IsGreaterThan(0);
-        order.Items.HasCount(3, "items");
+        product.IsNotNull("product");
+        product!.Name.IsEqualTo("Canvas Backpack");
+        product.Price.IsGreaterThan(0);
+        product.Stock.IsGreaterThan(0);
     }
     // guide:end
 
     // guide:ignore-fields
     [Test]
-    public async Task ReturnsTheOrderWhateverItsNumber()
+    public async Task CreatesATodo()
     {
-        var body = await Client.GetStringAsync("orders/42");
+        using var response = await Client.PostAsJsonAsync("todos", new { title = "Buy tea" });
 
+        var body = await response.Content.ReadAsStringAsync();
         body.IsJsonEquivalentTo(
-            """{ "status": "paid", "total": 10, "currency": "EUR", "items": ["tea", "cup", "spoon"] }""",
-            ignoreMembers: ["id"]);
+            """{ "title": "Buy tea", "status": "todo", "priority": "medium", "dueDate": null, "version": 1 }""",
+            ignoreMembers: ["id", "createdAt", "updatedAt"]);
     }
     // guide:end
 
     [Test]
-    public Task ShowsTheReport() => Output.OfFailingTestAsync("check-api-response", WrongOrderApiTests.ReportsAMissingOrder);
+    public Task ShowsTheReport() => Output.OfFailingTestAsync("check-api-response", WrongProductApiTests.ReportsAMissingProduct);
 }

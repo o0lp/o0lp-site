@@ -13,11 +13,15 @@ One test that creates its own data and removes it again doesn’t depend on what
 
 <!-- example:create-and-delete -->
 
-The order that the API returns is an ordinary type:
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
 
-<!-- example:order -->
+<!-- example:practice -->
 
-`Shop.Url` stands for the address of your own API. The checks come from [Softly](https://softly.o0lp.com). Your own assertions work the same.
+The todo that the API returns is an ordinary type:
+
+<!-- example:todo -->
+
+The checks come from [Softly](https://softly.o0lp.com). Your own assertions work the same.
 
 ## Good to know
 

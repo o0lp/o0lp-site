@@ -10,12 +10,13 @@ public sealed class ReportTests : SoftlyNUnitTest
     [Test]
     public async Task ShowsTheExchangeOfAFailure()
     {
-        using var response = await new ServiceRequest { BaseUrl = Shop.Url, Route = "orders/42" }
+        using var response = await new ServiceRequest { BaseUrl = Practice.Api, Route = "products/1" }
+            .WithHeader("X-Sandbox-Id", Practice.Sandbox)
             .WithBearerToken("my-secret-token")
             .ExecuteAsync();
 
         response.HttpStatusCode.IsOk();
-        response.Content.ContainsText("paid");
+        response.Content.ContainsText("Canvas Backpack");
 
         if (Logging.FailCount > 0)
         {
@@ -27,7 +28,8 @@ public sealed class ReportTests : SoftlyNUnitTest
     [Test]
     public async Task ShowsTheReport()
     {
-        using var response = await new ServiceRequest { BaseUrl = Shop.Url, Route = "orders/7" }
+        using var response = await new ServiceRequest { BaseUrl = Practice.Api, Route = "products/999" }
+            .WithHeader("X-Sandbox-Id", Practice.Sandbox)
             .WithBearerToken("my-secret-token")
             .ExecuteAsync();
         Output.Is("report-failure", response.ToDiagnosticString(includeBodies: true));
