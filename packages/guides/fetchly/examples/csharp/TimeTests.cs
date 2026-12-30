@@ -11,7 +11,7 @@ public sealed class TimeTests : SoftlyNUnitTest
     [Test]
     public async Task GivesUpOnASlowPage()
     {
-        var request = new ServiceRequest { BaseUrl = Shop.Url, Route = "slow" }
+        var request = new ServiceRequest { BaseUrl = Practice.Api, Route = "delay/3000" }
             .WithTimeout(TimeSpan.FromMilliseconds(300));
 
         var error = await Assertions.ThrowsAsync<TaskCanceledException>(
@@ -26,10 +26,12 @@ public sealed class TimeTests : SoftlyNUnitTest
     [Test]
     public async Task AnswersWithinTwoSeconds()
     {
-        using var response = await new ServiceRequest { BaseUrl = Shop.Url, Route = "orders/42" }.ExecuteAsync();
+        using var response = await new ServiceRequest { BaseUrl = Practice.Api, Route = "products/1" }
+            .WithHeader("X-Sandbox-Id", Practice.Sandbox)
+            .ExecuteAsync();
 
         response.HttpStatusCode.IsOk();
-        response.ExecutionTime.IsLessThan(TimeSpan.FromSeconds(2), "time for an order");
+        response.ExecutionTime.IsLessThan(TimeSpan.FromSeconds(2), "time for a product");
     }
     // guide:end
 }

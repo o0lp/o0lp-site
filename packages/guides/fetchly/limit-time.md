@@ -10,6 +10,10 @@ Without a limit, a request waits for 100 seconds. Set a shorter one for this req
 
 <!-- example:limit-time -->
 
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
+
 The error is a `TaskCanceledException`. The `TimeoutException` inside it tells you that the time ran out, and that nobody stopped the test.
 
 ## Check how long it took

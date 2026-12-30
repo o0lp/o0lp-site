@@ -7,29 +7,34 @@ using Softly.NUnit;
 public sealed class ErrorTests : SoftlyNUnitTest
 {
     // guide:check-errors
-    public sealed record Problem(string Title, int Status, string? Field);
+    public sealed record FieldError(string Field, string Message);
+    public sealed record Problem(string Title, int Status, FieldError[]? Errors);
 
     [Test]
-    public async Task RefusesAnEmptyOrder()
+    public async Task RefusesATodoWithoutATitle()
     {
-        using var response = await new ServiceRequest { BaseUrl = Shop.Url, Route = "orders", Method = HttpMethod.Post }
-            .WithJsonBody(new { items = Array.Empty<string>() })
+        using var response = await new ServiceRequest { BaseUrl = Practice.Api, Route = "todos", Method = HttpMethod.Post }
+            .WithHeader("X-Sandbox-Id", Practice.Sandbox)
+            .WithJsonBody(new { title = "" })
             .ExecuteAsync();
 
-        response.HttpStatusCode.IsBadRequest();
+        response.HttpStatusCode.IsUnprocessableEntity();
         var problem = response.ReadJson<Problem>();
-        problem!.Field.IsEqualTo("items");
-        problem.Title.ContainsText("at least one item");
+        problem!.Title.IsEqualTo("Validation failed");
+        problem.Errors.IsEquivalentTo(new[] { new FieldError("title", "Required.") }, "fields that are wrong");
     }
     // guide:end
 
     // guide:check-many-errors
-    [TestCase("""{ "items": [] }""", 400)]
-    [TestCase("{}", 400)]
-    public async Task RefusesABadOrder(string body, int status)
+    [TestCase("""{ "title": "" }""", 422)]
+    [TestCase("""{ "title": "Buy tea", "priority": "huge" }""", 422)]
+    [TestCase("{}", 422)]
+    [TestCase("""{ "title": """, 400)]
+    public async Task RefusesABadTodo(string body, int status)
     {
-        var request = new ServiceRequest { BaseUrl = Shop.Url, Route = "orders", Method = HttpMethod.Post, Json = body };
-        using var response = await request.ExecuteAsync();
+        using var response = await new ServiceRequest { BaseUrl = Practice.Api, Route = "todos", Method = HttpMethod.Post, Json = body }
+            .WithHeader("X-Sandbox-Id", Practice.Sandbox)
+            .ExecuteAsync();
 
         ((int)response.HttpStatusCode).IsEqualTo(status, $"status for {body}");
     }
