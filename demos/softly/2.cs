@@ -1,16 +1,16 @@
 using Softly.Extensions;
 using Softly.NUnit;
 
-public class CheckoutTests : SoftlyNUnitTest
+public class ProductTests : SoftlyNUnitTest
 {
     [Test]
-    public void OrderIsRight()
+    public async Task BagIsRight()
     {
-        var order = Shop.Checkout("tea", "cup", "pot");
+        var bag = await Shop.ProductAsync(1);
 
-        order.Status.IsEqualTo("paid");
-        order.Total.IsEqualTo(10);
-        order.Items.HasCount(3);
-        order.Currency.IsEqualTo("EUR");
+        bag.Name.IsEqualTo("Canvas Backpack");
+        bag.Price.IsEqualTo(49.99m);
+        bag.Stock.IsEqualTo(30);
+        bag.Category.IsEqualTo("Travel");
     }
 }

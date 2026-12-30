@@ -1,5 +1,5 @@
 export default {
-  file: 'CheckoutTests.cs',
+  file: 'ProductTests.cs',
   packages: ['Softly.NUnit'],
   theme: {
     fonts: { 'Nunito:900': 'sites/softly/fonts/nunito-900.woff2', Mono: 'sites/softly/fonts/mono-400.woff2' },
@@ -13,14 +13,14 @@ export default {
     const { 1: usual, 2: soft } = film.results;
     film.chapter('Usual asserts');
     film.open('1');
-    await film.say('This order has three mistakes');
+    await film.say('Three of these checks don’t hold');
     await film.hold(1.6);
     await film.move({ split: 0.46, phoneSplit: 0.45 });
     await film.command('dotnet test');
     await film.hold(0.6);
     await film.print(usual.lines, 1);
     await film.say('A usual assert stops at the first one');
-    film.mark({ code: ['order.Total'], output: ['order.Total', 'But was'] });
+    film.mark({ code: ['bag.Price'], output: ['bag.Price', 'But was'] });
     await film.hold(2.6);
     film.mark({});
 
@@ -30,22 +30,22 @@ export default {
     await film.type('2');
     await film.hold(0.8);
 
-    film.chapter('Every mistake in one run');
+    film.chapter('Every failure in one run');
     await film.move({ split: 0.46, phoneSplit: 0.62 });
     await film.command('dotnet test');
     await film.hold(0.6);
     await film.print(soft.lines, 1);
     await film.say('Now one run finds all three');
     await film.hold(1);
-    film.mark({ code: ['order.Total'], output: ['Assertion #2', 'Message: order.Total'] });
+    film.mark({ code: ['bag.Price'], output: ['Assertion #2', 'Message: bag.Price'] });
     await film.hold(1.6);
-    film.mark({ code: ['order.Items'], output: ['Assertion #3', 'Message: order.Items'] });
+    film.mark({ code: ['bag.Stock'], output: ['Assertion #3', 'Message: bag.Stock'] });
     await film.poster();
     await film.hold(1.6);
-    film.mark({ code: ['order.Currency'], output: ['Assertion #4', 'Message: order.Currency'] });
+    film.mark({ code: ['bag.Category'], output: ['Assertion #4', 'Message: bag.Category'] });
     await film.hold(1.8);
     film.mark({});
-    await film.say('Fix them together, not one run at a time');
+    await film.say('See them together, not one run at a time');
     await film.hold(2.6);
   },
 };

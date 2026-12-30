@@ -32,7 +32,7 @@ node demos/film.mjs automation-framework --out ../automation-framework/website/v
 In `demos/<name>/`:
 
 - `1.cs`, `2.cs` and so on are the versions of the test. The film types from one to the next, and stops when it would show something else than what ran.
-- Other `.cs` files are what the test uses, such as a made-up shop.
+- Other `.cs` files are what the test uses, such as a client for the practice site. Test [Practice Automation](https://practice-automation.o0lp.com/) and not a made-up program: the owner asked for this on 2026-12-29.
 - `film.mjs` has the story: captions, chapters, what is marked, and the theme.
 
 Film them again after each release that changes what a test prints. To film a version before its release, give a folder with its packages: `--packages ../softly/artifacts --version 1.2.0`. Put that film online together with the release, because the sites describe the released version.

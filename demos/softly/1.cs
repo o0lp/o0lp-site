@@ -1,13 +1,13 @@
-public class CheckoutTests
+public class ProductTests
 {
     [Test]
-    public void OrderIsRight()
+    public async Task BagIsRight()
     {
-        var order = Shop.Checkout("tea", "cup", "pot");
+        var bag = await Shop.ProductAsync(1);
 
-        Assert.That(order.Status, Is.EqualTo("paid"));
-        Assert.That(order.Total, Is.EqualTo(10));
-        Assert.That(order.Items, Has.Length.EqualTo(3));
-        Assert.That(order.Currency, Is.EqualTo("EUR"));
+        Assert.That(bag.Name, Is.EqualTo("Canvas Backpack"));
+        Assert.That(bag.Price, Is.EqualTo(49.99m));
+        Assert.That(bag.Stock, Is.EqualTo(30));
+        Assert.That(bag.Category, Is.EqualTo("Travel"));
     }
 }
