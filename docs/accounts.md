@@ -19,6 +19,7 @@ The server makes its tables itself, so nobody has to paste SQL.
 - The card: the one that was changed last.
 - The website shows its own badges, and only says how many the app has. It gives back every field of the app as it was.
 - A second person in the same browser starts new. The badges from before wait under their owner and come back with them.
+- When the account was deleted, also from another device, what is in this browser goes into the next account. `GET /api/me?was=<id>` answers `gone` for an account that no longer exists.
 - What this version can't read is never written over.
 
 ## The parts
