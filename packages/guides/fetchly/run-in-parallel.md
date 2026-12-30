@@ -12,6 +12,10 @@ API tests mostly wait, so running them at the same time saves a lot of time. The
 
 <!-- example:share-client -->
 
+The example uses the free API of [Testers Playground](https://testersplayground.com/api-docs), which is made for this, so you can run it as it is. `Practice` holds its address. Put the address of your own API there later:
+
+<!-- example:practice -->
+
 Without a client of your own, Fetchly uses a shared one that is safe in parallel too. You then need the full address in each request.
 
 ## Keep the tests apart

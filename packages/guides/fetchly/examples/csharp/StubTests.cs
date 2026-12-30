@@ -22,7 +22,7 @@ public sealed class StubTests : SoftlyNUnitTest
 {
     // guide:use-stub
     [Test]
-    public async Task AsksForTheRightOrder()
+    public async Task AsksForTheRightProduct()
     {
         Uri? asked = null;
         using var http = new HttpClient(new StubHandler(request =>
@@ -30,7 +30,7 @@ public sealed class StubTests : SoftlyNUnitTest
             asked = request.RequestUri;
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
-                Content = new StringContent("""{ "id": 42, "status": "paid" }""", Encoding.UTF8, "application/json"),
+                Content = new StringContent("""{ "id": 42, "name": "Teapot", "price": 24.5 }""", Encoding.UTF8, "application/json"),
             };
         }));
 
@@ -38,13 +38,13 @@ public sealed class StubTests : SoftlyNUnitTest
         {
             Client = new FetchlyClient(http),
             BaseUrl = "https://shop.example/",
-            Route = "orders/{id}",
+            Route = "products/{id}",
         };
         request.PathParams["id"] = "42";
-        using var order = await request.ExecuteAsync<Order>();
+        using var product = await request.ExecuteAsync<Product>();
 
-        asked.HasPath("/orders/42", "address that was asked");
-        order.Data!.Status.IsEqualTo("paid");
+        asked.HasPath("/products/42", "address that was asked");
+        product.Data!.Name.IsEqualTo("Teapot");
     }
     // guide:end
 }

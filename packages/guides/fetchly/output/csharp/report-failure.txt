@@ -1,9 +1,10 @@
-GET https://shop.example/orders/7 returned 404 Not Found in 12 ms
+GET https://testersplayground.com/api/products/999 returned 404 Not Found in 12 ms
+> X-Sandbox-Id: test-1f0c
 > Authorization: [REDACTED]
 < Date: Wed, 30 Dec 2026 09:00:00 GMT
-< Connection: keep-alive
-< Keep-Alive: timeout=5
-< Transfer-Encoding: chunked
-< Content-Type: application/json
+< Cache-Control: no-store
+< x-sandbox-id: test-1f0c
+< Content-Type: application/problem+json
+< Content-Length: 124
 < 
-< {"title":"No such order","status":404}
+< {"type":"about:blank","title":"Not found","status":404,"detail":"Product 999 was not found.","instance":"/api/products/999"}
