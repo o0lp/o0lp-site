@@ -1,0 +1,1 @@
+{ "extends": "../../../shared/typescript/tsconfig.json", "include": ["."] }

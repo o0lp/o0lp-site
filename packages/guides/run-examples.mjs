@@ -10,7 +10,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 // How to run the examples of a language, in their own folder. A new language adds its line here.
 const COMMANDS = {
   csharp: ['dotnet', ['test', '--nologo']],
+  python: ['python', ['-m', 'pytest', '-q']],
+  typescript: ['npm', ['test']],
+  java: ['mvn', ['-B', '-ntp', 'test']],
 };
+
+// On GitHub, a report links to the commit that was tested. The guides show the report of a run on your own computer.
+// The examples in C#, Python and TypeScript take these variables away themselves, which a running Java can't.
+const BUILD = /^(GITHUB_|TF_BUILD|BUILD_)/;
+const environment = language => Object.fromEntries(Object.entries(process.env).filter(([name]) => language !== 'java' || !BUILD.test(name)));
 
 const wanted = process.argv.slice(2).filter(argument => !argument.startsWith('--'));
 const update = process.argv.includes('--update');
@@ -37,7 +45,8 @@ async function run({ name, language }) {
   const code = await new Promise((done, fail) => {
     const child = spawn(command, args, {
       cwd: path.join(here, name, 'examples', language),
-      env: { ...process.env, OUTPUT_DIRECTORY: output, UPDATE_OUTPUT: update ? '1' : '' },
+      shell: process.platform === 'win32', // npm and mvn are scripts there.
+      env: { ...environment(language), OUTPUT_DIRECTORY: output, UPDATE_OUTPUT: update ? '1' : '' },
     });
     child.stdout.on('data', part => { text += part; });
     child.stderr.on('data', part => { text += part; });

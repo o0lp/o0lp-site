@@ -1,0 +1,29 @@
+# compare-objects > saves the order: saved order
+
+- **Test:** `tests/compare-objects.test.ts > saves the order`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `npx vitest run tests/compare-objects.test.ts -t "saves the order"`
+
+## Expected result
+
+saved order: `{ id: 108, status: 'paid', total: 10, currency: 'EUR', items: [ 'tea', 'cup' ] }`
+
+## Actual result
+
+saved order:
+
+```text
+{ id: 108, status: 'open', total: 10, currency: 'EUR', items: [ 'tea', 'cup' ] }
+Differences: $.status: expected 'paid', actual 'open'
+```
+
+Checked at `tests/compare-objects.test.ts:8`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Node.js 22.24.0
+- **Culture:** en-US, time zone UTC

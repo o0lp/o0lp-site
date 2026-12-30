@@ -1,0 +1,35 @@
+{
+  "title": "New here?",
+  "line": "See how the calculator works in {steps} short steps.",
+  "look": {
+    "paper": "var(--paper)",
+    "ink": "var(--ink)",
+    "line": "color-mix(in srgb, var(--ink) 60%, var(--paper))",
+    "accent": "var(--leaf)",
+    "on": "var(--paper)",
+    "radius": "6px",
+    "font": "var(--font)"
+  },
+  "steps": [
+    {
+      "at": "[data-testid=calculator-form]",
+      "title": "Start with six details",
+      "text": "Age, weight, height, gender and a typical week. They stay on your device."
+    },
+    {
+      "at": "[data-testid=results]",
+      "title": "Read your result here",
+      "text": "The big number keeps your weight steady. Until you fill in the form, this is an example."
+    },
+    {
+      "at": "[data-testid=activity-levels]",
+      "title": "Check your activity level",
+      "text": "It changes the answer most. Compare the levels next to yours."
+    },
+    {
+      "at": "[data-testid=nav-help]",
+      "title": "Find help",
+      "text": "It has every step in detail, with pictures."
+    }
+  ]
+}

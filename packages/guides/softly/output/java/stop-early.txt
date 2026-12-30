@@ -1,0 +1,30 @@
+# MissingOrderTest.needsAnOrder: AssertionError: Order 7 is not there.
+
+- **Test:** `shop.MissingOrderTest.needsAnOrder`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `mvn test -Dtest=shop.MissingOrderTest#needsAnOrder`
+
+## Expected result
+
+The test finishes without an error.
+
+## Actual result
+
+AssertionError: Order 7 is not there.
+
+Thrown at `src/test/java/shop/MissingOrderTest.java:11`.
+
+```text
+at shop.MissingOrderTest.lambda$needsAnOrder$0 (src/test/java/shop/MissingOrderTest.java:11)
+at java.util.Optional.orElseThrow (Optional.java:403)
+at shop.MissingOrderTest.needsAnOrder (src/test/java/shop/MissingOrderTest.java:11)
+```
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, amd64
+- **Runtime:** Java 21.0.13
+- **Culture:** en-US, time zone UTC

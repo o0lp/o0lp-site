@@ -1,0 +1,35 @@
+# check-lists > sorts the products: products in order and 1 more
+
+- **Test:** `tests/check-lists.test.ts > sorts the products`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `npx vitest run tests/check-lists.test.ts -t "sorts the products"`
+
+## Failure 1 of 2: products in order
+
+**Expected:** `[ 'cup', 'spoon', 'tea' ]`
+
+**Actual:**
+
+```text
+[ 'cup', 'tea', 'tea' ]
+Differences: $[1]: expected 'spoon', actual 'tea'
+```
+
+Checked at `tests/check-lists.test.ts:6`.
+
+## Failure 2 of 2: products
+
+**Expected:** `each item once`
+
+**Actual:** `[ 'cup', 'tea', 'tea' ]`
+
+Checked at `tests/check-lists.test.ts:7`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Node.js 22.24.0
+- **Culture:** en-US, time zone UTC

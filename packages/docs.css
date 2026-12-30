@@ -51,11 +51,11 @@ th { border-bottom: 2px solid currentColor; }
 .language { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.6rem; font-weight: 700; }
 .language[hidden] { display: none; }
 .language select { font: inherit; min-height: 2.75rem; padding: 0 .8rem; color: var(--ink); background: var(--page); border: 2px solid currentColor; border-radius: var(--radius); }
-html:not([data-language]) [data-language]:not([data-language="csharp"]),
-html[data-language="csharp"] [data-language]:not([data-language="csharp"]),
-html[data-language="python"] [data-language]:not([data-language="python"]),
-html[data-language="typescript"] [data-language]:not([data-language="typescript"]),
-html[data-language="java"] [data-language]:not([data-language="java"]) { display: none; }
+html:not([data-language]) [data-language]:not([data-language~="csharp"]),
+html[data-language="csharp"] [data-language]:not([data-language~="csharp"]),
+html[data-language="python"] [data-language]:not([data-language~="python"]),
+html[data-language="typescript"] [data-language]:not([data-language~="typescript"]),
+html[data-language="java"] [data-language]:not([data-language~="java"]) { display: none; }
 [data-only]::before { content: attr(data-only) " only"; display: block; margin-bottom: .6rem; font: 700 .8125rem var(--body); }
 
 .source { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .94rem; }

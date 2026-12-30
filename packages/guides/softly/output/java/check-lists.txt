@@ -1,0 +1,35 @@
+# ProductListTest.sortsTheProducts: products in order and 1 more
+
+- **Test:** `shop.ProductListTest.sortsTheProducts`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `mvn test -Dtest=shop.ProductListTest#sortsTheProducts`
+
+## Failure 1 of 2: products in order
+
+**Expected:** `["cup", "spoon", "tea"]`
+
+**Actual:**
+
+```text
+["cup", "tea", "tea"]
+Differences: $[1]: expected "spoon", actual "tea"
+```
+
+Checked at `src/test/java/shop/ProductListTest.java:12`.
+
+## Failure 2 of 2: products
+
+**Expected:** `each item once`
+
+**Actual:** `["cup", "tea", "tea"]`
+
+Checked at `src/test/java/shop/ProductListTest.java:13`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, amd64
+- **Runtime:** Java 21.0.13
+- **Culture:** en-US, time zone UTC

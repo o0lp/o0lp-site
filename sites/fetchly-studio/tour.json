@@ -1,0 +1,34 @@
+{
+  "title": "New to Fetchly App?",
+  "line": "See what is on this page in {steps} short steps.",
+  "look": {
+    "paper": "var(--panel)",
+    "ink": "var(--text)",
+    "line": "var(--muted)",
+    "accent": "var(--accent)",
+    "on": "var(--on)",
+    "radius": "10px"
+  },
+  "steps": [
+    {
+      "at": "[data-testid=get-started]",
+      "title": "Get the app",
+      "text": "It is free for most people, and works on Windows, Mac and Linux."
+    },
+    {
+      "at": "[data-testid=jobs]",
+      "title": "See what it does",
+      "text": "Short videos show how it makes and runs tests for you."
+    },
+    {
+      "at": "[data-testid=ci]",
+      "title": "Run tests in your build",
+      "text": "The same tests run on every change to your code."
+    },
+    {
+      "at": "[data-testid=questions]",
+      "title": "Find answers",
+      "text": "Common questions, and the way to the full guide."
+    }
+  ]
+}

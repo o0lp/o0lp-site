@@ -1,0 +1,24 @@
+# test_wait_for_change.test_finishes_the_report: the report is finished (expected True, but was False)
+
+- **Test:** `tests/test_wait_for_change.py::test_finishes_the_report`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `pytest "tests/test_wait_for_change.py::test_finishes_the_report"`
+
+## Expected result
+
+the report is finished: `True`
+
+## Actual result
+
+the report is finished: `False`
+
+Checked at `tests/test_wait_for_change.py:7`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Python 3.13.18
+- **Culture:** en_US, time zone UTC

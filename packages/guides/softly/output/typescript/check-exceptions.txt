@@ -1,0 +1,24 @@
+# check-exceptions > refuses a count of zero: adding no tea (expected RangeError, but was no error)
+
+- **Test:** `tests/check-exceptions.test.ts > refuses a count of zero`
+- **Failed:** 2026-12-30 09:00:00 UTC
+
+## Steps to reproduce
+
+1. Run the automated test: `npx vitest run tests/check-exceptions.test.ts -t "refuses a count of zero"`
+
+## Expected result
+
+adding no tea: `RangeError`
+
+## Actual result
+
+adding no tea: `no error`
+
+Checked at `tests/check-exceptions.test.ts:7`.
+
+## Environment
+
+- **System:** Ubuntu 24.04.5 LTS, x86_64
+- **Runtime:** Node.js 22.24.0
+- **Culture:** en-US, time zone UTC
