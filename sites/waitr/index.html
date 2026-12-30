@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waitr | Wait for a condition in C# tests without Thread.Sleep</title>
-<meta name="description" content="Free package that waits for a condition in C#, Python and TypeScript tests: timeouts, cancellation and clear timeout messages, for APIs, Selenium and Playwright.">
+<meta name="description" content="Waits for a condition in C#, Python, TypeScript and Java tests: timeouts, cancellation and clear timeout messages, for APIs, Selenium and Playwright.">
 <link rel="preload" href="/fonts/abril-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/docs.css">
 <link rel="stylesheet" href="/style.css">
 <!-- shared:head -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Waitr","description":"Condition polling for .NET tests, with Selenium and Playwright waits.","url":"https://waitr.o0lp.com/","codeRepository":"https://github.com/o0lp/waitr","programmingLanguage":["C#","Python","TypeScript"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Waitr","description":"Condition polling for .NET tests, with Selenium and Playwright waits.","url":"https://waitr.o0lp.com/","codeRepository":"https://github.com/o0lp/waitr","programmingLanguage":["C#","Python","TypeScript","Java"],"runtimePlatform":".NET","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-testid="skip-link">Skip to the text</a>
@@ -32,7 +32,7 @@
 <pre tabindex="0"><code class="language-shell">dotnet add package Waitr</code></pre>
 <a href="#install" data-testid="get-started-link">Install and use</a>
 </div>
-<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python and TypeScript</a>.</p>
+<p class="note" data-testid="other-languages">Also for <a href="#languages" data-testid="languages-link">Python, TypeScript and Java</a>.</p>
 </div>
 <svg viewBox="14 14 230 226" role="img" aria-label="A waiter carrying a clock on a tray">
 <path fill="#fff" d="M72 88 78 60 78 44 100 34 112 38 117 58 112 82 102 84 106 95 104 125 96 150 84 128Z M54 163H88V224H54Z M88 163 108 160 110 172 104 186 92 188 95 217 90 217Z"/>
@@ -169,7 +169,7 @@ public sealed class ExportTests
 
 <section class="band" id="languages" data-testid="languages-section">
 <div class="in">
-<h2>Waitr for Python and TypeScript</h2>
+<h2>Waitr for Python, TypeScript and Java</h2>
 <p class="lead">The same rules, the same timeout message and the same bug report as in C#.</p>
 <div>
 <h3>Python</h3>
@@ -194,9 +194,26 @@ const order = await waitUntil(() =&gt; findPaidOrder(42), {
     description: "order 42 to be paid",
 });</code></pre>
 </div>
-<p class="lead together">The wait gives back the first order that is found, so there is nothing to look up a second time. The step-by-step guides show every example in <a href="/docs/replace-sleep?lang=python" data-testid="python-guides-link">Python</a> or <a href="/docs/replace-sleep?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> too.</p>
+<div>
+<h3>Java</h3>
+<pre tabindex="0"><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;com.o0lp&lt;/groupId&gt;
+  &lt;artifactId&gt;waitr&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+<p>Needs Java 17 or later and no other library, and works with every test framework. <a href="https://central.sonatype.com/artifact/com.o0lp/waitr" data-testid="java-package-link">Waitr on Maven Central</a></p>
+<pre tabindex="0"><code class="language-java">import com.o0lp.waitr.Waiter;
+import java.time.Duration;
+
+Order order = Waiter.upTo(Duration.ofSeconds(30))
+        .describedAs("order 42 to be paid")
+        .untilFound(() -&gt; shop.findPaidOrder(42));</code></pre>
+</div>
+<p class="lead together">The wait gives back the first order that is found, so there is nothing to look up a second time. The step-by-step guides show every example in <a href="/docs/replace-sleep?lang=python" data-testid="python-guides-link">Python</a>, <a href="/docs/replace-sleep?lang=typescript" data-testid="typescript-guides-link">TypeScript</a> or <a href="/docs/replace-sleep?lang=java" data-testid="java-guides-link">Java</a> too.</p>
 </div>
 </section>
+
 
 
 

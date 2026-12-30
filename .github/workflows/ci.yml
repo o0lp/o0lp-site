@@ -118,10 +118,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      # Until the Java packages can be installed, they come from their repositories. See "Languages" in packages/README.md.
       - run: pip install -r packages/guides/shared/python/requirements.txt
       - run: npm ci --prefix packages/guides
-      - run: packages/guides/shared/java/unreleased.sh
       - run: npm run examples
 
   deploy:

@@ -53,10 +53,11 @@
         "description": "The public types of the Softly NuGet package, grouped by task, with links to their source code."
       }
     ],
-    "languages": ["csharp", "python", "typescript"],
+    "languages": ["csharp", "python", "typescript", "java"],
     "releases": {
       "python": { "version": "0.1.0", "page": "https://pypi.org/project/softly/" },
-      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/softly" }
+      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/softly" },
+      "java": { "version": "0.1.0", "page": "https://central.sonatype.com/artifact/com.o0lp/softly" }
     },
     "menu": [
       {
@@ -129,10 +130,11 @@
         "description": "The public types of the Fetchly NuGet package, grouped by task, with links to their source code."
       }
     ],
-    "languages": ["csharp", "python", "typescript"],
+    "languages": ["csharp", "python", "typescript", "java"],
     "releases": {
       "python": { "version": "0.1.0", "page": "https://pypi.org/project/o0lp-fetchly/" },
-      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/fetchly" }
+      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/fetchly" },
+      "java": { "version": "0.1.0", "page": "https://central.sonatype.com/artifact/com.o0lp/fetchly" }
     },
     "menu": [
       {
@@ -195,10 +197,11 @@
         "description": "The public methods of the Waitr, Waitr.Selenium and Waitr.Playwright NuGet packages, with links to their source code."
       }
     ],
-    "languages": ["csharp", "python", "typescript"],
+    "languages": ["csharp", "python", "typescript", "java"],
     "releases": {
       "python": { "version": "0.1.0", "page": "https://pypi.org/project/waitr/" },
-      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/waitr" }
+      "typescript": { "version": "0.1.0", "page": "https://www.npmjs.com/package/@o0lp/waitr" },
+      "java": { "version": "0.1.0", "page": "https://central.sonatype.com/artifact/com.o0lp/waitr" }
     },
     "menu": [
       {
