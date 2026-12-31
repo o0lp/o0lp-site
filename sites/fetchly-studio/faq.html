@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="petrol">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Questions and answers about Fetchly App</title>
+    <meta name="description" content="Can it import Postman collections, run scripts, keep tokens out of Git, or run in a build? Straight answers about what Fetchly App does, and what it doesn’t.">
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- shared:head -->
+  </head>
+  <body>
+    <a class="skip" href="#main" data-testid="skip-link">Skip to content</a>
+    <!-- app:header faq -->
+    <main id="main" class="article" data-testid="main-content"><div class="wrap">
+      <h1>Questions and answers</h1>
+      <p class="lead">What people ask before they switch to a new API client, with what the app does today.</p>
+      <h2 id="move-from-another-tool">Move from another tool</h2>
+      <h3 id="postman">Can I bring my Postman collection?</h3>
+      <p>Yes. Export it in format 2.0 or 2.1 and import the file. Folders, variables, headers, bodies and sign-in come along. Scripts don’t. <a href="/guide/import#postman" data-testid="faq-import">Follow the steps</a>.</p>
+      <h3 id="import-secrets">Do the tokens in my collection end up in Git?</h3>
+      <p>Some can, so look before you commit. Passwords and tokens from the sign-in settings of the collection are replaced by variables such as <code>{{token}}</code>, and their values are left out. Secrets that somebody typed into a header, an address, a body or a variable are kept in the project file. Search it for <code>Authorization</code>, <code>key</code>, <code>token</code> and <code>password</code> after the import, and put variables in their place.</p>
+      <h3 id="environments">Are my Postman environments imported?</h3>
+      <p>No, only the variables inside the collection. Add an environment in the app and enter its values, one <code>name=value</code> on each line. <a href="/guide/environments#add" data-testid="faq-environments">See how</a>.</p>
+      <h3 id="others">Can I import from Bruno, Insomnia or a .http file?</h3>
+      <p>Not directly. The app imports OpenAPI, Swagger, Postman collections and cURL commands. If your tool can export one of these, use that.</p>
+      <h2 id="secrets-and-git">Secrets and Git</h2>
+      <h3 id="secrets">Where do I put a token so that it’s never saved?</h3>
+      <p>Under <strong>Private overrides</strong> in the <strong>Environment</strong> tab. They stay in memory, and you enter them again the next time. To keep a value on your computer or build server, set an environment variable named <code>FETCHLY_VAR_token</code>. Both are used as <code>{{token}}</code> in your tests and masked in results. <a href="/guide/environments#private" data-testid="faq-private">Read more</a>.</p>
+      <h3 id="leaked">I committed a token. What now?</h3>
+      <p>Replace it first, at the service that it belongs to. Deleting it from the file isn’t enough, because Git keeps the old version. Then put a variable in its place.</p>
+      <h3 id="team">How does a team share tests?</h3>
+      <p>Through Git, like code. A project is one readable file, so a change to a test can be reviewed. There is no live sync, and two people can’t edit the same project at the same time.</p>
+      <h2 id="what-it-can-do">What it can do</h2>
+      <h3 id="scripts">Can I run scripts before or after a request?</h3>
+      <p>No. Many things that scripts are used for work without one: <a href="/guide/checks" data-testid="faq-checks">checks</a> test the response, <a href="/guide/captures" data-testid="faq-captures">captures</a> pass a token or id to the next test, and <a href="/guide/environments#generated" data-testid="faq-generated">generated values</a> give you a new id or time. If you need your own calculation, such as a signature for each request, the app can’t do that yet.</p>
+      <h3 id="protocols">Does it work with GraphQL, gRPC or WebSocket?</h3>
+      <p>GraphQL works as a normal request: a POST with the query as JSON. GraphQL requests in a Postman collection are imported that way. gRPC and WebSocket don’t work.</p>
+      <h3 id="mock">Is there a mock server?</h3>
+      <p>No. The app sends requests to an API that is running, also one on your own computer.</p>
+      <h3 id="ci">Can the same tests run in my build?</h3>
+      <p>Yes, with the command line runner. It makes a JUnit or HTML report and fails the build when a test fails. <a href="/run-api-tests-in-ci" data-testid="faq-ci">See which version to use and how to set it up</a>.</p>
+      <h2 id="the-app">The app</h2>
+      <h3 id="account">Do I need an account?</h3>
+      <p>No. There is no account and no server of ours. Your projects are files on your computer.</p>
+      <h3 id="offline">Does it work without internet?</h3>
+      <p>Yes, for an API that your computer can reach, such as one on your own network.</p>
+      <h3 id="systems">Which computers does it run on?</h3>
+      <p>Windows 10 or 11, macOS 15 or later, and Linux, all 64-bit. You don’t need to install .NET for the desktop app. <a href="/download" data-testid="faq-download">Get the app</a>.</p>
+      <h3 id="warning">Why does my computer warn me when I start it?</h3>
+      <p>Because the app isn’t signed yet, so Windows and macOS don’t know who made it. <a href="/download#verify" data-testid="faq-verify">Check your file against the published checksum</a> if you want to be sure that it’s ours.</p>
+      <h3 id="missing">Something I need is missing. Can I ask for it?</h3>
+      <p>Please do. Say what you use it for, because that decides what gets built. <a href="https://o0lp.com/contact?about=fetchly-studio" data-testid="faq-contact">Send a message</a>.</p>
+      <div class="actions"><a class="button" href="/download" data-testid="get-started">Get the app</a></div>
+    </div></main>
+    <!-- app:footer -->
+  </body>
+</html>
