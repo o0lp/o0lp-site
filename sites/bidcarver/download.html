@@ -15,15 +15,16 @@
     <main id="main" class="paper band" data-testid="main-content"><div class="wrap article">
       <h1><!-- if:release -->Download Bidcarver<!-- else -->Get Bidcarver<!-- end --></h1>
       <!-- if:release -->
-      <p class="lead">Version <!-- version -->. Everything the app needs is in the file. <a href="/license" data-testid="license-link">Free for individuals, schools and smaller companies</a>.</p>
+      <p class="lead">Version <!-- version -->. <a href="/license" data-testid="license-link">Free for individuals, schools and smaller companies</a>.</p>
       <div class="downloads" data-testid="downloads">
-        <div><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="/download/Bidcarver-windows-x64.zip" data-testid="download-windows">Download for Windows</a><p>The app is signed. Windows can still show a blue warning while a version is new. <a href="#windows" data-testid="windows-warning">What to do</a></p></div>
+        <div><h2>Windows</h2><p>Windows 10 or 11, 64-bit</p><a class="button" href="https://apps.microsoft.com/detail/9NZ34H8FN2P9" data-testid="store-windows">Microsoft Store</a><p>It installs without a warning and stays up to date by itself. Without the Store, <a href="/download/Bidcarver-windows-x64.zip" data-testid="download-windows">download the zip file</a> and <a href="#windows" data-testid="windows-warning">start it like this</a>.</p></div>
         <div><h2>Mac</h2><p>macOS 14 or later. See <strong>Apple menu &gt; About This Mac</strong> for your chip.</p><a class="button" href="/download/Bidcarver-macos-apple-silicon.zip" data-testid="download-mac-arm">For Apple silicon</a><a class="button" href="/download/Bidcarver-macos-intel.zip" data-testid="download-mac-intel">For Intel</a></div>
         <div><h2>Linux</h2><p>64-bit, with a desktop</p><a class="button" href="/download/Bidcarver-linux-x64.tar.gz" data-testid="download-linux">Download for Linux</a></div>
       </div>
       <p>See <a href="/whats-new" data-testid="release-notes">what is in this version</a>.</p>
 
       <h2 id="windows">Start it on Windows</h2>
+      <p>From the Microsoft Store, choose <strong>Get</strong> or <strong>Install</strong>, then open Bidcarver from the Start menu. With the zip file:</p>
       <ol>
         <li>Right-click the downloaded file and choose <strong>Extract All</strong>.</li>
         <li>Open <code>Bidcarver.exe</code>.</li>
@@ -46,9 +47,11 @@
       <p>Compare the checksum of your file with the one in <a href="/download/SHA256SUMS.txt" data-testid="checksums">SHA256SUMS.txt</a>. Use <code>Get-FileHash</code> on Windows, <code>shasum -a 256</code> on a Mac or <code>sha256sum</code> on Linux, followed by the name of the file.</p>
 
       <h2 id="update">Update or remove it</h2>
-      <p>The app doesn’t update itself, but from version 0.2.1 it can <a href="/guide/updates" data-testid="to-updates">tell you about a newer one</a>. Download the new version and replace the old one. It opens your older projects.</p>
+      <p>The Microsoft Store updates its copy by itself, sometimes a few days after a new version is out here. Any other copy doesn’t update itself, but from version 0.2.1 it can <a href="/guide/updates" data-testid="to-updates">tell you about a newer one</a>. Download the new version and replace the old one. It opens your older projects.</p>
       <p>Version 0.1.1 and older were called Construction Estimator, so the new app doesn’t replace that one. Delete it yourself. Your settings and item library stay.</p>
-      <p>To remove the app, delete it. Your settings and item library are in a folder named <code>ConstructionEstimator</code>: in <code>%APPDATA%</code> on Windows, <code>~/Library/Application Support</code> on a Mac and <code>~/.config</code> on Linux.</p>
+      <p>To change from the zip file to the Microsoft Store, install the app from there and start it. Check that your settings and library are in it before you delete the old app. Your projects are files of their own and stay where they are.</p>
+      <p>To remove a copy from the Microsoft Store, uninstall it in Windows. Windows then also deletes the settings and library that this copy made, so <a href="/guide/files#where" data-testid="to-files">copy them first</a> if you want to keep them.</p>
+      <p>To remove any other copy, delete it. Your settings and item library are in a folder named <code>ConstructionEstimator</code>: in <code>%APPDATA%</code> on Windows, <code>~/Library/Application Support</code> on a Mac and <code>~/.config</code> on Linux.</p>
       <!-- else -->
       <p class="lead">The first download is on its way.</p>
       <!-- end -->

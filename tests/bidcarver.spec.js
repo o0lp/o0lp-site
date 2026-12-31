@@ -13,8 +13,11 @@ test('a release turns on every download, and without one the page offers none', 
   expect(files.sort()).toEqual(['windows-x64.zip', 'macos-apple-silicon.zip', 'macos-intel.zip', 'linux-x64.tar.gz'].map((name) => `Bidcarver-${name}`).concat('SHA256SUMS.txt').sort());
   // Each file that the page offers has an address that leads to it.
   expect(downloadRules(site).map(({ from }) => from.replace('/download/', ''))).toEqual(expect.arrayContaining(files));
+  // Windows warns about a new download, so the button leads to the Microsoft Store, and the zip file is a link below it.
+  expect(released).toMatch(/class="button" href="https:\/\/apps\.microsoft\.com\/detail\/9NZ34H8FN2P9" data-testid="store-windows"/);
   const waiting = fill(page, null);
   expect(waiting).not.toContain('href="/download/');
+  expect(waiting).not.toContain('apps.microsoft.com');
   for (const html of [released, waiting]) {
     // The source is not public, so nothing may ask for it.
     expect(html).not.toMatch(/git clone|github\.com/);
