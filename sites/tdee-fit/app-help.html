@@ -28,6 +28,7 @@
       <nav class="contents" aria-label="On this page" data-testid="contents">
 <!-- guide:contents -->
 <a href="#start" data-testid="contents-start">Start</a>
+<a href="#tour" data-testid="contents-tour">Take the tour</a>
 <a href="#what-you-track" data-testid="contents-what-you-track">Choose what you track</a>
 <a href="#help" data-testid="contents-help">Choose how much help you see</a>
 <a href="#glossary" data-testid="contents-glossary">Look up a word</a>
@@ -82,6 +83,15 @@
 <p>The app has five pages: <strong>Today</strong>, <strong>Meals</strong>, <strong>Workouts</strong>, <strong>Progress</strong> and <strong>More</strong>. <strong>Meals</strong> and <strong>Workouts</strong> are gone when you don’t track them. Your estimate is under <strong>More</strong>, then <strong>Your TDEE</strong>. Change a detail under <strong>Your details</strong>.</p>
 <p>Did you sign in on another device or on tdeefit.com? Tap <strong>Sign in</strong> on the first page, and your points, themes and badges come along. You never need to.</p>
 <p>Do you have a new phone and a saved copy? Tap <strong>Restore from a copy</strong> on the first page.</p>
+<h2 id="tour">Take the tour</h2>
+<p>The first time you open the app, it asks whether you want a tour. It asks only once.</p>
+<ol>
+<li>Tap <strong>Show me around</strong>, or <strong>No, thanks</strong> to go straight to your details.</li>
+<li>Tap <strong>Next</strong> to go on, and <strong>Back</strong> to see a step again.</li>
+<li>Tap <strong>Done</strong> at the end. The ✕ at the top closes the tour at any step.</li>
+</ol>
+<p>To take it later, open <strong>More</strong>, then <strong>Help and guide</strong>, and tap <strong>Take the tour</strong>.</p>
+<p>The tour changes nothing in your diary.</p>
 <h2 id="what-you-track">Choose what you track</h2>
 <p>The app shows only what you want. Food, weight and workouts are on at the start. Measurements, mood, sleep, heart rate, 5 km time and progress pictures are off until you turn them on.</p>
 <ol>
@@ -127,7 +137,7 @@
 <p><strong>Eat again</strong> lists what you logged lately. The plus next to a food logs the same amount at once.</p>
 <p>Two more ways:</p>
 <ul>
-<li><strong>Add a food from its label</strong> keeps a food of your own. Leave a box empty if the label doesn’t say.</li>
+<li><strong>Add a food from its label</strong> keeps a food of your own. Leave a box empty if the label doesn’t say. A nutrient can’t weigh more than the serving, so the page tells you when one does. It also tells you when there are more calories than such a food can have. The label may then say kJ. Divide those by 4.184.</li>
 <li><strong>Only calories</strong> logs a number, for example for a restaurant meal.</li>
 </ul>
 <p>To change or delete something, tap it. After you delete, <strong>Undo</strong> stays at the bottom for ten seconds.</p>
@@ -157,7 +167,7 @@
 <li>Log a planned meal: on <strong>Today</strong>, tap <strong>I ate this</strong>.</li>
 </ul>
 <p>If no plan fits, the app says which choice is in the way. It never puts a food on your plan that you said you can’t eat.</p>
-<p>If you change your choices, a plan that you already have stays as it is. A meal that doesn’t fit anymore, such as after a new allergy, gets a warning with a triangle. Swap it, or make a new plan.</p>
+<p>If you change your choices, a plan that you already have stays as it is. A meal that doesn’t fit anymore, such as after a new allergy, gets a warning with a triangle, also on <strong>Today</strong>. Swap it, or make a new plan.</p>
 <p><strong>Allergies</strong>: the app leaves out ingredients that are known for them. Packages differ and can have traces, so always read the label.</p>
 <h2 id="recipes">Use recipes</h2>
 <ol>
@@ -165,7 +175,7 @@
 <li>Open a recipe and set the <strong>Servings</strong>. The ingredients follow.</li>
 <li>Tap the button at the bottom to log it.</li>
 </ol>
-<p>The heart keeps a favorite, and the planner uses it more often. <strong>Add your own recipe</strong> works out the nutrients from its ingredients. The app can’t tell what your own foods contain, so with an allergy set, it leaves those recipes out of plans.</p>
+<p>The heart keeps a favorite, and the planner uses it more often. <strong>Add your own recipe</strong> works out the nutrients from its ingredients. It can be saved when each ingredient has an amount. The app can’t tell what your own foods contain, so with an allergy set, it leaves those recipes out of plans.</p>
 <h2 id="shopping-list">Use the shopping list</h2>
 <ol>
 <li>Make a plan first.</li>
@@ -173,7 +183,7 @@
 <li>Tap what you have. <strong>Share the list</strong> sends the rest to someone else.</li>
 </ol>
 <p>If a line at the top says that some meals don’t fit your choices anymore, swap them in the <a href="#meal-plan" data-testid="to-meal-plan">plan</a> before you shop.</p>
-<p>A new plan starts a new list.</p>
+<p>A new plan starts a new list. When you swap a meal or shop for more people and need more of something, its tick goes away, so you don’t come home with too little.</p>
 <h2 id="workouts">Log a workout</h2>
 <ol>
 <li>Open <strong>Workouts</strong>. Tap <strong>Start</strong> for the next workout of your plan, or <strong>Empty workout</strong>.</li>
@@ -231,7 +241,7 @@
 <li>Open a plan to see its workouts. Tap an exercise to see <a href="#exercises" data-testid="to-exercises-4">how to do it</a>. Tap <strong>Follow this plan</strong>.</li>
 <li>Read the advice, then tap <strong>I understand</strong>.</li>
 </ol>
-<p>The next workout is now at the top of <strong>Workouts</strong>. The weights of the last time are filled in, with the aim next to each exercise, and you decide when to add weight. After missing reps three times, or after more than three weeks away, it goes down by about 10%.</p>
+<p>The next workout is now at the top of <strong>Workouts</strong>. The weights of the last time are filled in, with the aim next to each exercise, and you decide when to add weight. After missing reps three times, or after more than three weeks away, it goes down by about 10%. Reps, times and distances start lower after such a break too.</p>
 <p>With <a href="#plus-and-pro" data-testid="to-plus-and-pro-2">Pro</a>, the app chooses the next weights for you and says why:</p>
 <ul>
 <li>When you did every rep, the weight or the reps go up a little.</li>
@@ -301,6 +311,7 @@
 <li>When the number appears, tap the button that starts with <strong>Use</strong> if you want it.</li>
 <li><strong>Go back to the formula</strong> undoes that.</li>
 </ol>
+<p>Your number moves along when your weight or your details change, as the formula does. When your log says something clearly different later, the button is there again.</p>
 <p>Forgotten food makes the number too low, so it is only a suggestion.</p>
 <h2 id="measurements">Measure your body</h2>
 <ol>
@@ -385,7 +396,7 @@
 <p>This is part of <a href="#plus-and-pro" data-testid="to-plus-and-pro-7">Pro</a>.</p>
 <ol>
 <li>Open <strong>More</strong>, then <strong>Report for a coach</strong>.</li>
-<li>If you want, add a name, and a question or note for your coach.</li>
+<li>If you want, add a name, and a question or note of up to 600 letters for your coach.</li>
 <li>Choose the time: 4, 8, 12 or 26 weeks.</li>
 <li>Turn each part on or off. You see below what the report will have.</li>
 <li>Tap <strong>Share the PDF</strong>, and choose where it goes, such as a message, an email or a printer.</li>
