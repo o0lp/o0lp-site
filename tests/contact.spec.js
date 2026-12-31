@@ -64,13 +64,25 @@ test.describe('A message that looks like an ad', () => {
     ]) expect(await subject(message), message).toContain('[Possible ad]');
   });
 
+  const scare = 'Hello,\n\nOur review of your website shows that several important SEO (Search Engine Optimization) steps are incomplete. As a result, your website is not ranking on Google, Bing, and other search engines for keywords related to your business.\n\nPeople searching for your services are finding your competitors first. These lost customers never call, never email, and never visit your site. They simply go elsewhere.\n\nThis can be fixed. Reply with your contact number and a convenient time, and we\'ll call to explain what needs to be done.\n\nThanks,\nDaniel';
+
+  test('It is also noticed when it only says what is wrong with the site', async () => {
+    expect(await subject(scare)).toMatch(/^\[Possible ad\] \[Softly\] Question: Hello, Our review/);
+    for (const message of [
+      'Hi, there are some errors on your website that keep it from showing in search results. May I send you a screenshot?',
+      'Your site doesn’t appear in Google search results, so you are losing customers. I’ll call you. What is the best time?',
+      'I did an audit of your website. The SEO is poor and your competitors are ahead. Are you interested in a free report?',
+      'Your website lacks online visibility. Share your phone number and WhatsApp for the full SEO report.',
+    ]) expect(await subject(message), message).toContain('[Possible ad]');
+  });
+
   test('Somebody who wants to buy is never marked, whatever the message says', async () => {
-    expect(await subject(pitch, { kind: 'buy' })).toMatch(/^\[Softly\] Offer to buy: /);
+    for (const text of [pitch, scare]) expect(await subject(text, { kind: 'buy' })).toMatch(/^\[Softly\] Offer to buy: /);
     const company = 'I came across your website https://bidcarver.com. We help builders with SEO and digital marketing, and we offer software too.';
     for (const offer of [
       'We would like to buy Bidcarver.', 'Would you consider selling your app?', 'Are you open to an acquisition?', 'We want to acquire the product and its domain.', 'Is Fetchly for sale?',
       'We’d like to make an offer.', 'We want to purchase 20 licenses.', 'How much would it cost to buy it outright?', 'Our client may send you an offer for the calculator.',
-    ]) for (const kind of ['question', 'other', 'idea']) expect(await subject(`${company} ${offer}`, { kind }), offer).not.toContain('[Possible ad]');
+    ]) for (const kind of ['question', 'other', 'idea']) for (const text of [company, scare]) expect(await subject(`${text} ${offer}`, { kind }), offer).not.toContain('[Possible ad]');
   });
 
   test('Ordinary messages are not marked', async () => {
@@ -81,6 +93,10 @@ test.describe('A message that looks like an ad', () => {
       'I can help you translate the app into Dutch. My number is in my profile: https://github.com/ada',
       'We offer courses in test automation. May we use your practice site in class? www.school.example',
       'Your pages rank well on Google, but the download fails with error 404.',
+      'Your website is not ranking on Google for the name Softly. Maybe the sitemap is missing? See https://softly.o0lp.com/sitemap.xml',
+      'Your site doesn’t load in Safari. I can send you a screenshot if you are interested.',
+      'There is an error on your website: the search results stay empty. Reply to my email if you need the steps.',
+      'How does Bidcarver compare with its competitors? Would you be interested in a short call about our estimates?',
       'Hoe werkt dit?',
     ]) expect(await subject(message), message).not.toContain('[Possible ad]');
   });

@@ -51,7 +51,7 @@
   },
   {
     "id": "sportscardle", "group": "games", "name": "SportsCardle", "kind": "Daily game", "address": "https://sportscardle.com/",
-    "text": "Five questions a day from NFL, NBA, NHL, MLB and World Cup history. Answer each with a player, and collect their card. The more obscure the player, the rarer the card.",
+    "text": "Five questions a day from NFL, NBA, NHL, MLB, MLS and World Cup history. Answer each with a player, and collect their card. The more obscure the player, the rarer the card.",
     "action": "Play today’s five"
   },
   {
