@@ -15,9 +15,14 @@
     "deploy": "node scripts/deploy.mjs",
     "deploy:check": "node scripts/deploy.mjs --dry-run",
     "privacy": "node privacy/privacy.mjs",
-    "holes": "npm audit --omit=dev --audit-level=high",
+    "holes": "npm audit --audit-level=high",
     "guides": "node packages/update.mjs",
     "examples": "node packages/guides/run-examples.mjs"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.4"
+    }
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
