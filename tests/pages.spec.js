@@ -5,6 +5,10 @@ import { loadSites, pagePath } from '../scripts/build.mjs';
 
 const sites = await loadSites();
 const at = (site, path = '/') => `http://${site.folder}.localhost:4173${path}`;
+async function sitemapPaths(request, site) {
+  const sitemap = await (await request.get('http://localhost:4173/sitemap.xml', { headers: { host: `${site.folder}.localhost:4173` } })).text();
+  return [...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(([, path]) => path);
+}
 
 for (const site of sites.filter(({ redirect }) => !redirect)) {
   test.describe(site.host, () => {
@@ -16,8 +20,7 @@ for (const site of sites.filter(({ redirect }) => !redirect)) {
       const outside = [];
       page.on('request', (request) => { if (!/^(data:|blob:)/.test(request.url()) && !request.url().startsWith(at(site))) outside.push(request.url()); });
 
-      const sitemap = await (await request.get('http://localhost:4173/sitemap.xml', { headers: { host: `${site.folder}.localhost:4173` } })).text();
-      const paths = [...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(([, path]) => path);
+      const paths = await sitemapPaths(request, site);
       expect(paths).toContain('/');
       for (const path of [...paths, '/no-such-page']) {
         for (const width of [1280, 360]) {
@@ -30,6 +33,20 @@ for (const site of sites.filter(({ redirect }) => !redirect)) {
       }
       expect(errors).toEqual([]);
       expect(outside, 'a page may not load anything from another site by itself').toEqual([]);
+    });
+
+    test('links within the site lead to pages', async ({ page, request }) => {
+      const localHost = `${site.folder}.localhost:4173`;
+      for (const path of await sitemapPaths(request, site)) {
+        await page.goto(at(site, path));
+        const links = await page.locator('a[href]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
+        for (const href of links) {
+          const target = new URL(href);
+          if (target.host !== localHost && target.hostname !== site.host && target.hostname !== `www.${site.host}`) continue;
+          const response = await request.get(`http://localhost:4173${target.pathname}${target.search}`, { headers: { host: localHost }, maxRedirects: 0 });
+          expect(response.status(), `${path} links to ${href}`).toBeLessThan(400);
+        }
+      }
     });
   });
 }
