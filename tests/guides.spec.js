@@ -116,6 +116,16 @@ test('a package with one language has no dropdown and no text for others', async
   for (const word of ['language-select', 'data-language', 'pytest', 'language.js']) expect(html).not.toContain(word);
 });
 
+test('examples work under a hidden parent while generated folders stay ignored', async () => {
+  const out = await build(path.join(folder, '.workspace'), {
+    'guides/sample/examples/csharp/bin/Generated.cs': '// guide:try-it\nDuplicate();\n// guide:end\n',
+    'guides/sample/examples/python/.cache/generated.py': '# guide:try-it\nduplicate()\n# guide:end\n',
+  });
+  const text = (await readFile(path.join(out, 'docs/try-it.html'), 'utf8')).replace(/<[^>]+>/g, '');
+  expect(text).toContain('Verify(1);');
+  expect(text).toContain('verify(1)');
+});
+
 test('a part and a few words can be for some languages only', async ({ page }) => {
   const guide = `${GUIDE}
 Call [[\`Verify\` // \`verify\` // \`verify\` // \`verify\`]] in [[every // every // every // every]] test.
