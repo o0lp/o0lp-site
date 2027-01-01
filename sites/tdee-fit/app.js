@@ -84,6 +84,10 @@ form.addEventListener("submit", (event) => {
   if (keep(input)) location.assign("/dashboard");
   else if (matchMedia("(max-width: 860px)").matches) $("results").scrollIntoView();
 });
+// Name the radio groups only after native submission is stopped.
+for (const group of ["units", "sex"]) {
+  for (const radio of form.querySelectorAll(`[data-testid^="${group}-"]`)) radio.name = group;
+}
 form.addEventListener("input", (event) => {
   if (event.target.name === "units") setUnits(event.target.value);
   error.hidden = true;

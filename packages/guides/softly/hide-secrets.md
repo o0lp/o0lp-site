@@ -6,7 +6,7 @@ Test reports are copied into tickets and chats. What is secret should never get 
 
 ## What is hidden already
 
-The values of names such as `password`, `token`, `api_key` and `client_secret` are replaced in JSON, addresses and connection strings. So is everything after `Authorization:`. You don’t need to turn this on.
+Softly masks values for common names such as `password`, `token`, `api_key` and `client_secret` in JSON, addresses and connection strings. This is on by default, but it is a safety net, not a guarantee: some authorization credentials may remain visible. For example, the released C# version does not mask `Authorization: Token …` or `X-Auth-Token: …` in plain text. Remove credentials before including data in a test, and check reports before sharing them.
 
 ## Hide something of your own
 

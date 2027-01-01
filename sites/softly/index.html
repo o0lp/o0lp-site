@@ -95,7 +95,7 @@ public sealed class OrderTests : SoftlyNUnitTest
 <ul class="points">
 <li><b>Somebody else can repeat it.</b> Your steps, and the command that runs this one test.</li>
 <li><b>It says where and when.</b> The build, branch, commit and system are added for you on GitHub Actions, Azure Pipelines, GitLab and Jenkins.</li>
-<li><b>Secrets stay out.</b> Passwords, tokens, cookies and API keys are masked by name.</li>
+<li><b>Common secrets are masked.</b> Check reports before sharing them: masking is a safety net, not a guarantee.</li>
 <li><b>One click on GitHub.</b> Put the reports in the job summary, and each one gets a copy button.</li>
 </ul>
 <p><a href="/docs/bug-reports" data-testid="bug-reports-link">How bug reports work</a></p>
@@ -316,7 +316,7 @@ class LampTest {
 <h2>Soft on the test, strict on the result</h2>
 <ul class="pillows">
 <li><h3>Nothing slips through</h3><p>With the base class for your test framework, a failed check always fails the test. You never have to remember to call “assert all”.</p></li>
-<li><h3>Secrets stay secret</h3><p>Values named password, token, api_key and the like are masked in logs and reports, and so are Authorization headers and cookies.</p></li>
+<li><h3>Mask common secrets</h3><p>Softly masks common sensitive values in logs and reports, but may miss credentials. Remove secrets from test data and check reports before sharing them. <a href="/docs/hide-secrets" data-testid="masking-guide-link">Learn about masking</a></p></li>
 <li><h3>Evidence attached</h3><p>Take a screenshot when a check fails. The MSTest and NUnit packages attach it to the test result.</p></li>
 <li><h3>Checks for real tests</h3><p>JSON that ignores volatile fields, HTTP status codes, collections, exceptions, and waiting until something becomes true.</p></li>
 </ul>

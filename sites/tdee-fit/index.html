@@ -32,25 +32,25 @@
           <form id="calculator-form" data-testid="calculator-form">
             <fieldset class="wide"><legend>Units</legend>
               <div class="toggle">
-                <label><input type="radio" name="units" value="metric" checked data-testid="units-metric"><span>Metric</span></label>
-                <label><input type="radio" name="units" value="imperial" data-testid="units-imperial"><span>US and imperial</span></label>
+                <label><input type="radio" value="metric" checked data-testid="units-metric"><span>Metric</span></label>
+                <label><input type="radio" value="imperial" data-testid="units-imperial"><span>US and imperial</span></label>
               </div>
             </fieldset>
-            <div><label for="age">Age</label><input id="age" name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required data-testid="age"></div>
-            <div><label for="weight">Weight</label><div class="unit"><input id="weight" name="weight" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="weight-unit" data-testid="weight"><span id="weight-unit">kg</span></div></div>
-            <div class="wide" id="metric-height"><label for="height-cm">Height</label><div class="unit"><input id="height-cm" name="height-cm" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="cm-unit" data-testid="height-cm"><span id="cm-unit">cm</span></div></div>
+            <div><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="18" max="120" step="1" required data-testid="age"></div>
+            <div><label for="weight">Weight</label><div class="unit"><input id="weight" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="weight-unit" data-testid="weight"><span id="weight-unit">kg</span></div></div>
+            <div class="wide" id="metric-height"><label for="height-cm">Height</label><div class="unit"><input id="height-cm" type="number" inputmode="decimal" min="1" step="any" required aria-describedby="cm-unit" data-testid="height-cm"><span id="cm-unit">cm</span></div></div>
             <fieldset class="wide" id="imperial-height" hidden><legend>Height</legend><div class="pair">
-              <div class="unit"><input id="height-ft" name="height-ft" type="number" inputmode="numeric" min="1" max="9" step="1" required disabled aria-label="Height, feet" data-testid="height-ft"><span aria-hidden="true">ft</span></div>
-              <div class="unit"><input id="height-in" name="height-in" type="number" inputmode="decimal" min="0" max="11.99" step="any" disabled aria-label="Height, inches" data-testid="height-in"><span aria-hidden="true">in</span></div>
+              <div class="unit"><input id="height-ft" type="number" inputmode="numeric" min="1" max="9" step="1" required disabled aria-label="Height, feet" data-testid="height-ft"><span aria-hidden="true">ft</span></div>
+              <div class="unit"><input id="height-in" type="number" inputmode="decimal" min="0" max="11.99" step="any" disabled aria-label="Height, inches" data-testid="height-in"><span aria-hidden="true">in</span></div>
             </div></fieldset>
             <fieldset class="wide"><legend>Gender</legend>
               <div class="toggle">
-                <label><input type="radio" name="sex" value="female" required data-testid="sex-female"><span>Female</span></label>
-                <label><input type="radio" name="sex" value="male" data-testid="sex-male"><span>Male</span></label>
+                <label><input type="radio" value="female" required data-testid="sex-female"><span>Female</span></label>
+                <label><input type="radio" value="male" data-testid="sex-male"><span>Male</span></label>
               </div>
             </fieldset>
             <div class="wide"><label for="activity">A typical week</label>
-              <select id="activity" name="activity" data-testid="activity">
+              <select id="activity" data-testid="activity">
                 <option value="sedentary">Mostly sitting, little exercise</option>
                 <option value="light">Light movement, exercise 1–3 days</option>
                 <option value="moderate">Regular movement, exercise 3–5 days</option>
