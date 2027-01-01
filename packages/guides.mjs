@@ -44,7 +44,8 @@ async function readExamples(folder) {
   const examples = new Map();
   for (const entry of await readdir(folder, { recursive: true, withFileTypes: true })) {
     const file = path.join(entry.parentPath, entry.name);
-    if (!entry.isFile() || /[\\/](bin|obj|node_modules|target|\.\w+|__pycache__)[\\/]/.test(file)) continue;
+    const directories = path.relative(folder, file).split(path.sep).slice(0, -1);
+    if (!entry.isFile() || directories.some(name => ['bin', 'obj', 'node_modules', 'target', '__pycache__'].includes(name) || name.startsWith('.'))) continue;
     let name;
     let lines = [];
     for (const line of (await readFile(file, 'utf8')).replaceAll('\r\n', '\n').split('\n')) {
