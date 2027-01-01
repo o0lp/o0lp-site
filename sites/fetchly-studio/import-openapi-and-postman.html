@@ -27,8 +27,8 @@
       <h2>Postman collections</h2>
       <p>Export your collection in format 2.0 or 2.1 and open the file. Folders become tags, and variables, headers, bodies and sign-in come along.</p>
       <ul>
-        <li><strong>Saved passwords and tokens</strong> in the sign-in settings are replaced by variables, so they don’t end up in your project.</li>
-        <li><strong>Secrets typed into headers, addresses, bodies or variables</strong> are kept. Look for those before you share the project.</li>
+        <li><strong>Passwords, tokens, keys and cookies</strong> in the sign-in, headers, addresses, bodies and variables are replaced by variables. Their values stay in memory, so the tests run and nothing secret ends up in your project.</li>
+        <li><strong>A secret in an unusual place</strong> can be missed. Look through the project before you share it, and also when you imported it with a version before 0.4.0.</li>
         <li><strong>Scripts</strong> never run and are not converted. Only an expected status in a test script is used. Rebuild the rest as checks and captures.</li>
       </ul>
       <p>After the import, the app tells you what still needs your attention.</p>

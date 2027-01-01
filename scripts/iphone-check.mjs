@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const demos = {
-  'fetchly-studio': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
+  'fetchly-studio': [['flow'], ['code'], ['tour', 'job-tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
   'bidcarver': [['tour'], ['takeoff'], ['sources'], ['revisions']],
   'softly': [['tour']],
   'fetchly': [['tour']],
@@ -38,10 +38,21 @@ try {
   console.log(capabilities);
   const run = (script, ...args) => call('POST', `${session}/execute/sync`, { script, args });
   const find = (id) => until(id, () => call('POST', `${session}/element`, { using: 'css selector', value: `[data-testid="${id}"]` }));
+  // A page that still loads moves, and then a tap lands beside the button. GitHub's simulator is slow enough for that.
   const tap = async (id) => {
+    await until('the page', () => run("return document.readyState === 'complete'"));
     const element = await find(id);
-    await run('arguments[0].scrollIntoView({ block: "center" })', element);
-    await wait(500);
+    let before;
+    await until(`${id} to stay in its place`, async () => {
+      const place = JSON.stringify(await run(`arguments[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+        const { x, y, width, height } = arguments[0].getBoundingClientRect(); return [x, y, width, height];`, element));
+      const still = place === before;
+      before = place;
+      return still;
+    });
+    console.log('Taps', id, 'at', before, await run(`const box = arguments[0].getBoundingClientRect();
+      const there = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return { onTop: there?.closest('[data-testid]')?.dataset.testid, width: innerWidth, height: innerHeight };`, element));
     await call('POST', `${session}/element/${Object.values(element)[0]}/click`, {});
   };
   for (const [site, films] of Object.entries(demos)) {

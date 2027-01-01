@@ -31,7 +31,7 @@
   },
   {
     "id": "fetchly-studio", "group": "apps", "name": "Fetchly App", "kind": "Desktop app",
-    "text": "Import an OpenAPI or Postman file, turn its requests into tests, and run them on your desktop or in a pipeline.",
+    "text": "Capture API traffic or import an OpenAPI file, test it, and save the tests as code that runs in your pipeline.",
     "action": "See Fetchly App"
   },
   {

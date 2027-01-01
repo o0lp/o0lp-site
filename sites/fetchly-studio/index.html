@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Fetchly App: API testing app for Windows, macOS and Linux</title>
-    <meta name="description" content="Import an OpenAPI file or Postman collection, add checks, and run the same API tests on your desktop and in CI. No account, no cloud, and projects are plain files.">
+    <meta name="description" content="Capture API traffic or import OpenAPI, test it on your desktop, and save the tests as code in C#, Python, TypeScript or Java for your CI/CD. No account, no cloud.">
     <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
-    <link rel="preload" href="/video/tour.webp" as="image" media="(min-width: 621px)">
+    <link rel="preload" href="/video/flow.webp" as="image" media="(min-width: 621px)">
     <script type="module" src="/theme.js"></script>
     <script type="module" src="/tabs.js"></script>
     <script type="module" src="/shared/demo.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fetchly App","url":"https://fetchlystudio.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"A desktop app and command line runner for API tests.","softwareHelp":"https://fetchlystudio.com/guide","downloadUrl":"https://fetchlystudio.com/download","image":"https://fetchlystudio.com/img/petrol.webp","author":{"@type":"Organization","name":"o0lp","url":"https://o0lp.com/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fetchly App","url":"https://fetchlystudio.com/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"A desktop app that captures API traffic, tests it, and saves the tests as code for CI/CD.","softwareHelp":"https://fetchlystudio.com/guide","downloadUrl":"https://fetchlystudio.com/download","image":"https://fetchlystudio.com/img/petrol.webp","author":{"@type":"Organization","name":"o0lp","url":"https://o0lp.com/"}}</script>
     <!-- shared:head -->
   </head>
   <body>
@@ -20,13 +20,15 @@
     <main id="main" data-testid="main-content">
       <section class="hero" data-testid="hero">
         <div class="wrap hero-text">
-          <h1>API testing on your desktop and in your pipeline</h1>
-          <p>Import an OpenAPI file or Postman collection, choose what to check, and run it. The same project file then runs in every build.</p>
+          <h1>Capture. Test. Automate. Ship.</h1>
+          <p class="sub">From network trace to CI/CD, in one flow.</p>
+          <p>Fetchly App tests your API and turns the tests into code for your own test framework. Record the traffic of your application, or start from its OpenAPI file.</p>
           <div class="actions"><a class="button" href="/download" data-testid="get-started"><!-- if:release -->Download <!-- version --><!-- else -->Get the app<!-- end --></a><a class="button quiet" href="/guide" data-testid="guide-link">Read the guide</a></div>
           <p class="facts">Windows, macOS and Linux. No account. Free for personal use and small companies.</p>
         </div>
         <div class="stage"><div class="wrap">
-          <!-- demo:tour autoplay label="Fetchly App imports an API, runs a request for a product, and checks its price. The check fails, because it expected 49.99 and received 59.99. After a correction, all four checks pass." -->
+          <!-- demo:flow autoplay label="A new project in Fetchly App records a browser that books a hotel room and cancels it. The nine requests become tests. A check for a total of 150 is added and fails on purpose, because the API answers 160, and the other eight tests pass. The app shows the tests as code in C#, Python, TypeScript and Java, and saves the C# project. GitHub Actions then runs it: one test fails, eight pass, and the log has a bug report with the steps, the expected and the actual result, and the request." -->
+          <p class="caption" data-testid="flow-note">The run on GitHub is real, and its log is shortened. Recording and saving code are part of <a href="/pricing" data-testid="flow-pro-link">Pro</a>. Try them free for 14 days. Buying is coming soon.</p>
         </div></div>
       </section>
 
@@ -34,16 +36,49 @@
         <div class="wrap"><h2 id="works-title">Works with</h2><ul><li>OpenAPI 3</li><li>Swagger 2.0</li><li>Postman collections</li><li>cURL</li><li>JUnit XML</li><li>GitHub Actions</li></ul></div>
       </section>
 
+      <section class="band" aria-labelledby="flow-title" data-testid="flow">
+        <div class="wrap">
+          <h2 id="flow-title">One flow, from the first request to every build</h2>
+          <ol class="flow">
+            <li><h3>Capture</h3><p>Use your application as always. The app records its requests, and passes ids and tokens from one to the next.</p><a href="/guide/record" data-testid="flow-capture">Record tests</a></li>
+            <li><h3>Test</h3><p>Add what has to be true, and run everything. A failed check shows what you expected and what came back.</p><a href="/guide/checks" data-testid="flow-test">Add checks</a></li>
+            <li><h3>Automate</h3><p>Save the tests as code. Your team reviews and extends it like the rest of your test suite.</p><a href="/guide/tests-as-code" data-testid="flow-automate">Save tests as code</a></li>
+            <li><h3>Ship</h3><p>Your build runs the tests on every change. A failed one prints a bug report, ready to paste.</p><a href="/guide/ci-setup" data-testid="flow-ship">Set up CI/CD</a></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band panel" aria-labelledby="code-title" data-testid="code">
+        <div class="wrap">
+          <div class="split top-aligned">
+            <div>
+              <h2 id="code-title">Your tests become code that you own</h2>
+              <p>Start from a network trace, an OpenAPI file, a Postman collection or a cURL command. They all lead to the same place: a test project in your language.</p>
+              <p><a href="/guide/tests-as-code" data-testid="code-guide">Save your tests as code, step by step</a></p>
+            </div>
+            <ul class="points">
+              <li><b>Your framework:</b> MSTest, NUnit or xUnit in C#, pytest in Python, Vitest in TypeScript, or JUnit in Java.</li>
+              <li><b>Your project:</b> make a new one, or add the tests to one that you have.</li>
+              <li><b>No leftovers between tests:</b> each test makes its own data, and cleans up when your tests have a request that deletes.</li>
+              <li><b>No lock-in:</b> the code runs without the app and without a key.</li>
+            </ul>
+          </div>
+          <!-- demo:code eager play="Watch it become code" label="Fetchly App reads the API definition of Testers Playground and writes 37 tests for three booking operations. Save tests as code shows them in C#, and then in Python, TypeScript and Java." -->
+        </div>
+      </section>
+
       <section class="band" aria-labelledby="jobs-title" data-testid="jobs">
         <div class="wrap">
           <div class="section-head"><h2 id="jobs-title">Watch it do the tedious parts</h2><p><a href="/guide#first-test" data-testid="first-test-link">Make your first test, step by step</a></p></div>
           <div class="jobs" id="jobs">
             <div class="job-tabs" data-tabs>
+              <button type="button" id="job-tour" data-panel="panel-tour" data-testid="job-tour"><b>Import, run and check</b><span>Pick a request from your API definition, and see what a failed check says.</span></button>
               <button type="button" id="job-chain" data-panel="panel-chain" data-testid="job-chain"><b>Sign in once, use the token everywhere</b><span>Keep a value from one response and use it in the next request.</span></button>
               <button type="button" id="job-table" data-panel="panel-table" data-testid="job-table"><b>One test, a whole table of cases</b><span>A test runs once for each row, and you see which row is wrong. Part of Pro.</span></button>
               <button type="button" id="job-curl" data-panel="panel-curl" data-testid="job-curl"><b>From cURL to a test in seconds</b><span>Paste a command from the docs or your browser, and run it.</span></button>
             </div>
             <div class="job-panels">
+              <div id="panel-tour" data-job="job-tour"><!-- demo:tour eager play="Watch the first test" label="Fetchly App imports an API, runs a request for a product, and checks its price. The check fails, because it expected 49.99 and received 59.99. After a correction, all four checks pass." --></div>
               <div id="panel-chain" data-job="job-chain"><!-- demo:chain eager play="Watch it chain requests" label="The sign-in test keeps the access token from its response. The next test sends it as a bearer token. Run collection runs both, and both pass." --></div>
               <div id="panel-table" data-job="job-table"><!-- demo:data-table eager play="Watch a data table run" label="A table of four product names is typed into the options of a test. The test runs four times. The row for product 3 fails, because it expected Packable Totes and received Packable Tote." --></div>
               <div id="panel-curl" data-job="job-curl"><!-- demo:curl eager play="Watch a cURL import" label="A cURL command is pasted into Import API. It becomes a test with its address and header filled in, and passes when it runs." --></div>
@@ -57,7 +92,8 @@
           <div>
             <h2 id="ci-title">The build runs what you ran</h2>
             <p>The command line uses the same engine as the app. It writes JUnit and HTML reports, and its exit code fails the build when a test fails.</p>
-            <p>From version 0.3.0 it is part of <a href="/pricing" data-testid="ci-pro-link">Pro</a>. Build servers can keep using version 0.2.1, which needs no key.</p>
+            <p>Saved code needs none of this. It runs like your other tests, with <code>dotnet test</code>, <code>pytest</code>, <code>npm test</code> or <code>mvn test</code>.</p>
+            <p>From version 0.3.0 the command line is part of <a href="/pricing" data-testid="ci-pro-link">Pro</a>. Build servers can keep using version 0.2.1, which needs no key.</p>
             <p><a href="/run-api-tests-in-ci" data-testid="ci-link">Set it up in GitHub Actions or another CI</a></p>
           </div>
           <pre tabindex="0" data-testid="run-output"><s>$ fetchly shop.fetchly.json --junit results.xml</s>
@@ -128,7 +164,7 @@
               <ul><li>You, for study, hobby projects and other noncommercial use</li><li>Schools, charities, public research and government, whatever the size</li><li>Companies with fewer than 100 people and less than 1,000,000 USD revenue in the last tax year, in 2019 dollars</li></ul>
               <a class="button" href="/download" data-testid="plan-download"><!-- if:release -->Download <!-- version --><!-- else -->Get the app<!-- end --></a></div>
             <div class="plan" data-testid="pro-card"><h3>Pro</h3><p>Try it free for 14 days. Buying is coming soon.</p>
-              <ul><li>Test cases written from your API definition</li><li>Your pipeline, set up for you</li><li>API coverage and a history of your runs</li></ul>
+              <ul><li>Tests recorded from your traffic, or written from your API definition</li><li>Your tests as code in four languages</li><li>Your pipeline, set up for you</li><li>API coverage and a history of your runs</li></ul>
               <a class="button quiet" href="/pricing" data-testid="pricing-link">See what Pro has</a></div>
             <div class="plan"><h3>Commercial license</h3><p>For larger companies.</p>
               <ul><li>Every company that isn’t in the free group</li><li>One download for everyone</li></ul>

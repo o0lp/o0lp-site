@@ -5,18 +5,21 @@ import { fillDemos } from '../scripts/demo.mjs';
 
 const sites = ['fetchly-studio', 'bidcarver', 'softly', 'fetchly', 'waitr'];
 const at = (site) => `http://${site}.localhost:4173/`;
+// The demo at the top of each start page.
+const first = (site) => (site === 'fetchly-studio' ? 'flow' : 'tour');
 const playing = (page, name) => page.getByTestId(`demo-${name}-video`).evaluate((video) => !video.paused && video.currentTime > 0);
 
 for (const site of sites) {
+  const top = first(site);
   test(`${site}: the first demo starts by itself without sound, and the others wait`, async ({ page }) => {
     const videos = [];
     page.on('request', (request) => { if (/\.(webm|mp4)$/.test(request.url())) videos.push(new URL(request.url()).pathname); });
     await page.goto(at(site));
-    await page.getByTestId('demo-tour').scrollIntoViewIfNeeded();
-    await expect.poll(() => playing(page, 'tour')).toBe(true);
-    await expect(page.getByTestId('demo-tour-video')).toHaveJSProperty('muted', true);
-    await expect(page.getByTestId('demo-tour-play')).toBeHidden();
-    expect(new Set(videos)).toEqual(new Set(['/video/tour.webm']));
+    await page.getByTestId(`demo-${top}`).scrollIntoViewIfNeeded();
+    await expect.poll(() => playing(page, top)).toBe(true);
+    await expect(page.getByTestId(`demo-${top}-video`)).toHaveJSProperty('muted', true);
+    await expect(page.getByTestId(`demo-${top}-play`)).toBeHidden();
+    expect(new Set(videos)).toEqual(new Set([`/video/${top}.webm`]));
   });
 
   test(`${site}: nothing plays by itself for people who want less motion`, async ({ page }) => {
@@ -24,11 +27,11 @@ for (const site of sites) {
     const videos = [];
     page.on('request', (request) => { if (/\.(webm|mp4)$/.test(request.url())) videos.push(request.url()); });
     await page.goto(at(site));
-    await page.getByTestId('demo-tour').scrollIntoViewIfNeeded();
+    await page.getByTestId(`demo-${top}`).scrollIntoViewIfNeeded();
     await page.waitForTimeout(700);
     expect(videos).toEqual([]);
-    await page.getByTestId('demo-tour-play').click();
-    await expect.poll(() => playing(page, 'tour')).toBe(true);
+    await page.getByTestId(`demo-${top}-play`).click();
+    await expect.poll(() => playing(page, top)).toBe(true);
   });
 
   test(`${site}: a phone gets close-ups, and only after a tap`, async ({ page }) => {
@@ -36,12 +39,12 @@ for (const site of sites) {
     const videos = [];
     page.on('request', (request) => { if (/\.(webm|mp4)$/.test(request.url())) videos.push(new URL(request.url()).pathname); });
     await page.goto(at(site));
-    await page.getByTestId('demo-tour').scrollIntoViewIfNeeded();
+    await page.getByTestId(`demo-${top}`).scrollIntoViewIfNeeded();
     await page.waitForTimeout(700);
     expect(videos).toEqual([]);
-    await page.getByTestId('demo-tour-play').click();
-    await expect.poll(() => playing(page, 'tour')).toBe(true);
-    expect(videos).toEqual(['/video/tour-phone.webm']);
+    await page.getByTestId(`demo-${top}-play`).click();
+    await expect.poll(() => playing(page, top)).toBe(true);
+    expect(videos).toEqual([`/video/${top}-phone.webm`]);
   });
 }
 
@@ -70,6 +73,17 @@ test('a chapter jumps to its moment, although the server sends only whole files'
   expect(time).toBeGreaterThanOrEqual(start);
 });
 
+test('a chapter of a demo that already plays leaves it playing, not loading', async ({ page }) => {
+  // The browser reports no new start for a video that plays, so the page stayed at "loading". Found in Safari's engine on 2027-01-01.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(at('bidcarver'));
+  await page.getByTestId('demo-takeoff-play').click();
+  await expect.poll(() => playing(page, 'takeoff')).toBe(true);
+  await page.getByTestId('demo-takeoff-chapter-2').click();
+  await expect(page.getByTestId('demo-takeoff')).toHaveAttribute('data-state', 'playing');
+  expect(await playing(page, 'takeoff')).toBe(true);
+});
+
 test('one demo stops when another starts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(at('bidcarver'));
@@ -94,12 +108,12 @@ test('a demo that can’t load offers to try again', async ({ page }) => {
 test('the demos of Fetchly App are tabs that also work with the arrow keys', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(at('fetchly-studio'));
-  await expect(page.getByTestId('demo-chain')).toBeVisible();
-  await expect(page.getByTestId('demo-data-table')).toBeHidden();
-  await page.getByTestId('job-chain').press('ArrowDown');
-  await expect(page.getByTestId('job-table')).toBeFocused();
-  await expect(page.getByTestId('demo-data-table')).toBeVisible();
+  await expect(page.getByTestId('demo-tour')).toBeVisible();
   await expect(page.getByTestId('demo-chain')).toBeHidden();
+  await page.getByTestId('job-tour').press('ArrowDown');
+  await expect(page.getByTestId('job-chain')).toBeFocused();
+  await expect(page.getByTestId('demo-chain')).toBeVisible();
+  await expect(page.getByTestId('demo-tour')).toBeHidden();
 });
 
 test('no demo is large', () => {

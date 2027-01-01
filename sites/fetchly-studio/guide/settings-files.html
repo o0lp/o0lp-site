@@ -31,6 +31,15 @@
       <img class="window" src="/img/guide/settings-files.webp" width="1077" height="1035" loading="lazy" alt="The Environment tab with the settings file for Staging. It shows the names of nine values, but not the values.">
       <p>Keep files with passwords out of Git. Add their folder to <code>.gitignore</code>, and give your team the empty file.</p>
 
+      <h2 id="keep">Keep imported secrets</h2>
+      <p>An import takes tokens and passwords out of the project, and puts them under <strong>Private overrides</strong>. To have them the next time:</p>
+      <ol class="steps">
+        <li>Open the <strong>Environment</strong> tab.</li>
+        <li>Below the private overrides, choose <strong>Keep in a file that Git ignores</strong>. If the project has no file yet, you save it first.</li>
+        <li>Choose <strong>Save</strong> when the app asks for it.</li>
+      </ol>
+      <p>The app writes them to <code>secrets.local.env</code> beside the project, and adds that file to <code>.gitignore</code> first. The file is plain text, so don’t share it. Your team enters its own values.</p>
+
       <h2 id="formats">Choose a format</h2>
       <p>The end of the name says which format it is: <code>.env</code>, <code>.json</code>, <code>.yaml</code>, <code>.yml</code>, <code>.ini</code>, <code>.properties</code>, <code>.xml</code>, <code>.config</code> or <code>.runsettings</code>. These two files give the same variables:</p>
       <pre tabindex="0" data-testid="format-env"># settings/Staging.env

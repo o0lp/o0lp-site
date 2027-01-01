@@ -95,6 +95,7 @@ thead th{font-weight:650;border-bottom:3px solid var(--accent)}
 .hero{padding-top:clamp(28px,4.5vw,68px)}
 .hero-text{max-width:900px;text-align:center}
 .hero-text>p{font-size:20px;margin:20px auto 0;max-width:38em}.hero-text .facts{max-width:none;font-size:16px;color:var(--muted)}
+.hero-text .sub{font:650 clamp(22px,2.6vw,32px)/1.25 Sora,"Segoe UI",sans-serif;letter-spacing:-.015em;color:var(--accent);max-width:none;margin-top:16px;text-wrap:balance}
 .hero-text .actions{justify-content:center;margin-top:28px}
 .stage{position:relative;margin-top:clamp(28px,4vw,52px);isolation:isolate}
 .stage::before{content:"";position:absolute;z-index:-1;inset:22% 0 clamp(120px,13vw,170px);background:var(--accent);clip-path:polygon(0 12%,100% 0,100% 88%,0 100%)}
@@ -112,6 +113,10 @@ thead th{font-weight:650;border-bottom:3px solid var(--accent)}
 .demo-chapters button::before,.demo-chapters button::after{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:2px;background:var(--line)}
 .demo-chapters button::after{background:var(--accent);transform:scaleX(var(--done,0));transform-origin:left}
 .demo-chapters button:hover,.demo-chapters [aria-current]{color:var(--text)}.demo-chapters button:hover{text-decoration:underline;text-underline-offset:4px}
+.stage .caption{max-width:46em}
+.flow{list-style:none;margin:clamp(28px,3.5vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,2.6vw,40px)}
+.flow li{display:flex;flex-direction:column;align-items:flex-start;border-top:4px solid var(--accent);padding-top:18px}.flow h3{font-size:24px}.flow p{flex:1;margin-top:10px;color:var(--muted)}.flow a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:650}
+.split>.points{margin:0}.split+.demo{margin-top:clamp(32px,4vw,56px)}
 .works{padding-block:clamp(28px,4vw,48px) 0}.works .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}
 .works h2{font:600 16px/1.6 "Instrument Sans","Segoe UI",sans-serif;letter-spacing:0;color:var(--muted)}
 .works ul{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;list-style:none;margin:0;padding:0;font:650 18px/1.6 Sora,"Segoe UI",sans-serif}
@@ -133,8 +138,8 @@ thead th{font-weight:650;border-bottom:3px solid var(--accent)}
 .button.dark{background:var(--on);border-color:var(--on);color:var(--accent)}.button.line{background:none;border-color:currentColor;color:var(--on)}
 @media(max-width:900px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}.downloads,.guide .wrap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.brand{flex-basis:100%}.top .wrap{position:relative}.top nav{gap:0 20px}.top nav .button{position:absolute;right:max(4.5vw,18px);top:12px}.features,.foot{grid-template-columns:minmax(0,1fr)}pre{font-size:13.5px;padding:16px}}
-@media(max-width:900px){.jobs,.plans{grid-template-columns:minmax(0,1fr)}.works ul{justify-content:flex-start}}
-@media(max-width:620px){.demo video{aspect-ratio:1}.demo-chapters{display:grid;gap:0}.demo-chapters button{min-height:46px;padding:12px 0 8px 14px}.demo-chapters button::before,.demo-chapters button::after{inset:8px auto 8px 0;width:4px;height:auto}.demo-chapters button::after{transform:scaleY(var(--done,0));transform-origin:top}.stage::before{inset:80px 0 auto;height:62vw}.job-tabs button{padding:14px 14px 14px 18px}.demo-play{height:58px;font-size:17px;padding:0 20px 0 18px;left:12px;bottom:12px}}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs,.plans{grid-template-columns:minmax(0,1fr)}.works ul{justify-content:flex-start}}
+@media(max-width:620px){.flow{grid-template-columns:minmax(0,1fr)}.demo video{aspect-ratio:1}.demo-chapters{display:grid;gap:0}.demo-chapters button{min-height:46px;padding:12px 0 8px 14px}.demo-chapters button::before,.demo-chapters button::after{inset:8px auto 8px 0;width:4px;height:auto}.demo-chapters button::after{transform:scaleY(var(--done,0));transform-origin:top}.stage::before{inset:80px 0 auto;height:62vw}.job-tabs button{padding:14px 14px 14px 18px}.demo-play{height:58px;font-size:17px;padding:0 20px 0 18px;left:12px;bottom:12px}}
 @media(max-width:360px){.demo-play{max-width:calc(100% - 24px);height:52px;padding:0 13px;gap:9px;font-size:15px}.demo-play small{font-size:14px}}
 /* The page with all features */
 .page-head{padding-bottom:clamp(28px,4vw,56px)}.page-head h1{max-width:14em}.page-head p{font-size:20px;margin-top:18px;max-width:36em}

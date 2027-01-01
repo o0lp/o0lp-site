@@ -7,7 +7,7 @@ const { defaultBrowserType, ...iphone } = devices['iPhone 15'];
 test.use({ ...iphone, browserName: 'webkit', launchOptions: {} });
 
 const demos = {
-  'fetchly-studio': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
+  'fetchly-studio': [['flow'], ['code'], ['tour', 'job-tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
   'bidcarver': [['tour'], ['takeoff'], ['sources'], ['revisions']],
   'softly': [['tour']],
   'fetchly': [['tour']],
