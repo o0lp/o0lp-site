@@ -73,6 +73,17 @@ test('a chapter jumps to its moment, although the server sends only whole files'
   expect(time).toBeGreaterThanOrEqual(start);
 });
 
+test('a chapter of a demo that already plays leaves it playing, not loading', async ({ page }) => {
+  // The browser reports no new start for a video that plays, so the page stayed at "loading". Found in Safari's engine on 2027-01-01.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(at('bidcarver'));
+  await page.getByTestId('demo-takeoff-play').click();
+  await expect.poll(() => playing(page, 'takeoff')).toBe(true);
+  await page.getByTestId('demo-takeoff-chapter-2').click();
+  await expect(page.getByTestId('demo-takeoff')).toHaveAttribute('data-state', 'playing');
+  expect(await playing(page, 'takeoff')).toBe(true);
+});
+
 test('one demo stops when another starts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(at('bidcarver'));
