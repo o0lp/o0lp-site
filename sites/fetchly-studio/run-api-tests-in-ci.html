@@ -60,17 +60,25 @@ dotnet tool install Fetchly.Cli --version <!-- runner --> --tool-path fetchly-cl
         <tbody>
           <tr><th scope="row"><code>--env Staging</code></th><td>Uses the address and variables of that environment</td></tr>
           <tr><th scope="row"><code>--var name=value</code></th><td>Sets a variable. Can be repeated</td></tr>
+          <tr><th scope="row"><code>--settings staging.env</code></th><td>From version 0.4.0, reads variables from a <a href="/guide/settings-files#build" data-testid="to-guide-settings-files">settings file</a>, which can be anywhere. Can be repeated</td></tr>
           <tr><th scope="row"><code>--tag smoke</code></th><td>Runs only the tests with that tag</td></tr>
           <tr><th scope="row"><code>--test "List pets"</code></th><td>Runs one test by its name</td></tr>
+          <tr><th scope="row"><code>--performance "Busy evening"</code></th><td>From version 0.4.0, runs a <a href="/guide/performance" data-testid="to-guide-performance">performance test</a> of the project instead of the collection</td></tr>
           <tr><th scope="row"><code>--junit results.xml</code></th><td>Writes a report that CI systems can show</td></tr>
           <tr><th scope="row"><code>--html report.html</code></th><td>Writes a report for people, in one file</td></tr>
           <tr><th scope="row"><code>--summary summary.md</code></th><td>From version 0.3.0, adds a short summary to a file, such as <code>$GITHUB_STEP_SUMMARY</code></td></tr>
+          <tr><th scope="row"><code>--no-bug-reports</code></th><td>From version 0.4.0, leaves out the <a href="/guide/ci-setup#bug-report" data-testid="to-bug-report">bug report</a> of each failed test</td></tr>
           <tr><th scope="row"><code>--bail</code></th><td>Stops at the first failed test</td></tr>
           <tr><th scope="row"><code>--list</code></th><td>Shows the selected tests and sends nothing</td></tr>
         </tbody>
       </table></div>
+      <h2 id="request">One request without a project</h2>
+      <p>From version 0.4.0, <code>fetchly request</code> sends one request and checks the answer. <a href="/guide/ci-setup#request" data-testid="to-request-guide">See the checks, and how to write it in your YAML</a>.</p>
+      <pre tabindex="0" data-testid="request-command">fetchly request https://api.example.com/orders --method POST \
+  --header "Authorization: Bearer {{token}}" --body '{"item": 1}' \
+  --check "status 201" --check "$.total = 23.5" --capture "orderId = $.id"</pre>
       <h2>Exit codes</h2>
-      <ul><li><strong>0</strong>: every test passed.</li><li><strong>1</strong>: at least one test failed.</li><li><strong>2</strong>: the run could not start or was cancelled.</li></ul>
+      <ul><li><strong>0</strong>: every test passed, or every limit of a performance test was kept.</li><li><strong>1</strong>: at least one test failed or limit was broken.</li><li><strong>2</strong>: the run could not start or was cancelled.</li></ul>
       <p>A tag or name that matches nothing is an error. A typo can’t give you a green build with zero tests.</p>
       <h2>Keep secrets out of the project</h2>
       <p>Write <code>{{token}}</code> where the secret belongs, and set <code>FETCHLY_VAR_token</code> in your CI. The value is masked in the output and in the reports. Values captured from responses are not masked, so be careful with tokens that your API returns.</p>

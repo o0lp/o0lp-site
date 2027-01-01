@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Set up CI/CD for API tests | Fetchly App guide</title>
-    <meta name="description" content="Let Fetchly App write the pipeline that runs your API tests in GitHub Actions, GitLab, Azure Pipelines, Bitbucket or Jenkins.">
+    <meta name="description" content="Let Fetchly App write the pipeline that runs your API tests in Azure Pipelines, GitHub Actions, GitLab, Jenkins and more, or send one request from your YAML.">
     <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <!-- shared:head -->
@@ -26,14 +26,60 @@
       <h2 id="write">Write the pipeline</h2>
       <ol class="steps">
         <li>Choose <strong>Tools</strong>, then <strong>Set up CI/CD</strong>.</li>
-        <li>Choose the <strong>Build system</strong>: GitHub Actions, GitLab CI/CD, Azure Pipelines, Bitbucket Pipelines or Jenkins.</li>
+        <li>Choose the <strong>Build system</strong>: GitHub Actions, GitLab CI/CD, Azure Pipelines, Bitbucket Pipelines or Jenkins. From version 0.4.0, also CircleCI, TeamCity, Buildkite, AWS CodeBuild and Google Cloud Build, or a script for any other.</li>
         <li>Choose the <strong>Environment of the build</strong>. The build has to be able to reach its address.</li>
         <li>To run only some tests, enter their tag. <a href="/guide/options#tags" data-testid="to-guide-options-tags">See how tags work</a>.</li>
         <li>If you want, choose <strong>Run every night too</strong>. Some build systems also need a schedule on their website. The file then says so.</li>
         <li>Choose <strong>Save</strong>. The button has the name of the file.</li>
       </ol>
       <img class="window" src="/img/guide/ci-setup.webp" width="2160" height="1200" loading="lazy" alt="Set up CI/CD, with the settings on the left and a GitHub Actions file on the right.">
-      <p>The app doesn’t replace a file that it didn’t write. If you have one, choose <strong>Copy the text</strong> and add the steps to yours.</p>
+      <p>The app doesn’t replace a file that it didn’t write. If you have a pipeline, add the tests to it instead.</p>
+
+      <h2 id="existing">Add the tests to your own pipeline</h2>
+      <p>From version 0.4.0, Azure Pipelines, GitHub Actions and GitLab have a template that does the work. Your pipeline only needs a few lines.</p>
+      <ol class="steps">
+        <li>As the <strong>Build system</strong>, choose the entry that ends in <strong>your own pipeline</strong> or <strong>your own workflow</strong>.</li>
+        <li>Choose <strong>Save</strong>. The template gets its own file, and your pipeline stays as it is.</li>
+        <li>Under <strong>Add this to your pipeline</strong>, choose <strong>Copy these lines</strong>, and paste them into your pipeline.</li>
+      </ol>
+
+      <h2 id="request">Send one request from the YAML</h2>
+      <p>From version 0.4.0, a pipeline in Azure or GitHub can hold a request and its checks, without a project and without a script of your own. Choose the entry for <strong>one request in the YAML</strong> and save its template. This is a step in Azure Pipelines:</p>
+      <pre tabindex="0" data-testid="request-step">steps:
+  - template: fetchly/azure-request.yml
+    parameters:
+      name: Create an order
+      method: POST
+      url: https://api.example.com/orders
+      headers: |
+        Authorization: Bearer {{token}}
+      body: |
+        { "item": 1 }
+      checks: |
+        status 201
+        time &lt; 800 ms
+        $.id exists
+        $.total = 23.5
+      captures: |
+        orderId = $.id
+      secrets: [FETCHLY_PRO_KEY, FETCHLY_VAR_token]</pre>
+      <p>A step after it can use <code>$(orderId)</code>. Write one check on each line:</p>
+      <div class="scroll"><table data-testid="check-lines">
+        <thead><tr><th scope="col">Check</th><th scope="col">What it looks at</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>status 201</code></th><td>The status code</td></tr>
+          <tr><th scope="row"><code>time &lt; 800 ms</code></th><td>The time until the answer is complete</td></tr>
+          <tr><th scope="row"><code>body contains ready</code></th><td>Text in the answer</td></tr>
+          <tr><th scope="row"><code>header ETag exists</code></th><td>A header. <code>=</code> and <code>contains</code> work too</td></tr>
+          <tr><th scope="row"><code>$.total = 23.5</code></th><td>A value in the JSON</td></tr>
+          <tr><th scope="row"><code>$.id exists</code></th><td>A field that is there. <code>missing</code> is the opposite</td></tr>
+          <tr><th scope="row"><code>$.id is number</code></th><td>The type of a value</td></tr>
+          <tr><th scope="row"><code>$.count &gt;= 1</code></th><td>A number that is large enough. <code>&lt;=</code> works too</td></tr>
+          <tr><th scope="row"><code>$.items length 3</code></th><td>The length of a list</td></tr>
+          <tr><th scope="row"><code>$.code matches ^[A-Z]{3}$</code></th><td>A pattern</td></tr>
+        </tbody>
+      </table></div>
+      <p>A check that the app doesn’t understand stops the build, so a typo can’t pass as a test.</p>
 
       <h2 id="secrets">Add the secrets</h2>
       <p>Passwords and tokens never go into the file. Under <strong>Secrets</strong>, the app lists the names that your tests need, and where your build system keeps them.</p>
@@ -45,6 +91,56 @@
 
       <h2 id="results">Read the results</h2>
       <p>The build fails when a test fails. The pipeline keeps an HTML report and a JUnit file, which most build systems show as a list of tests.</p>
+
+      <h2 id="bug-report">Copy a bug report from the log</h2>
+      <p>From version 0.4.0, each failed test ends the log with a bug report. Copy what is between the two lines, and paste it into a work item. It is Markdown, which Azure DevOps, GitHub and GitLab show with headings and code.</p>
+      <pre tabindex="0" data-testid="bug-report"># POST /orders fails the check $.total = 23.5
+
+- **Test:** `Create an order`
+- **Project:** `One request`, environment `Default`
+- **Time:** 2026-12-30 01:04 UTC
+- **Build:** Azure Pipelines https://dev.azure.com/example/shop/_build/results?buildId=42
+
+## Expected and received
+
+- `$.total = 23.5`: expected `23.5`, received `18.5`
+- 4 other checks passed
+
+## Steps to reproduce
+
+Send this request:
+
+```sh
+curl --request POST 'https://api.example.com/orders' \
+  --header 'Authorization: Bearer {{token}}' \
+  --header 'Content-Type: application/json' \
+  --data-raw '{ "item": 1 }'
+```
+
+A value in {{ }} is a secret or is made anew for each run. Fill it in first.
+
+## Response
+
+HTTP 201 after 68 ms
+
+```json
+{
+  "id": 7,
+  "total": 18.5
+}
+```</pre>
+      <p>Your secrets are replaced by their names, and values that look like passwords or tokens are hidden in the answer. Read the report before you share it outside your team, because the rest of the answer is in it. <code>--no-bug-reports</code> switches it off.</p>
+
+      <h2 id="own-template">Make your own template</h2>
+      <p>From version 0.4.0, a team can change a pipeline once for everybody, or add a build system.</p>
+      <ol class="steps">
+        <li>Choose the build system that is closest to yours, then <strong>Make your own template</strong>. The app saves a copy in <code>.fetchly/pipelines</code>.</li>
+        <li>Open the file in a text editor and change it. Keep the parts in <code>&lt;% %&gt;</code>, which the app fills in.</li>
+        <li>Commit it. Everybody who works in the repository now sees it in the list.</li>
+      </ol>
+      <p>A template with the name of one of ours replaces it. If one can’t be used, the page says why.</p>
+
+      <h2 id="version">Change the version</h2>
       <p>The build stays on one version of the runner until you change the number, or save the file again with a newer app. <a href="/run-api-tests-in-ci" data-testid="to-run-api-tests-in-ci">See every option of the command line</a>.</p>
       <!-- guide:next ci-setup -->
       </div>
