@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Write API test cases automatically | Fetchly App guide</title>
-    <meta name="description" content="Let Fetchly App write test cases from an OpenAPI definition: success, missing and wrong values, limits, unknown ids and missing sign-in.">
+    <meta name="description" content="Let Fetchly App write test cases from an OpenAPI definition: success, missing and wrong values, limits, unknown ids, duplicates and missing sign-in.">
     <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <!-- shared:head -->
@@ -30,7 +30,7 @@
         <li>Open the <strong>Environment</strong> tab. Check the server, and give a value to each variable that the message at the bottom names, such as an id that exists.</li>
         <li>Choose <strong>Run collection</strong>.</li>
       </ol>
-      <img class="window" src="/img/guide/write-tests.webp" width="2160" height="1200" loading="lazy" alt="Write test cases, with five operations on the left and 33 tests to add on the right.">
+      <img class="window" src="/img/guide/write-tests.webp" width="2160" height="1200" loading="lazy" alt="Write test cases, with five operations on the left and 34 tests to add on the right.">
       <p>Use a test environment. Tests that should work create, change and delete data.</p>
 
       <h2 id="kinds">What each kind tests</h2>
@@ -41,12 +41,14 @@
         <li><strong>Limits</strong>: it accepts the smallest and largest allowed value, and refuses the one just outside.</li>
         <li><strong>Unknown ids</strong>: it answers with 404 for something that isn’t there.</li>
         <li><strong>No sign-in</strong>: it refuses a request without a token or key.</li>
+        <li><strong>Duplicates and deleted</strong>: it answers with 409 when the same item is sent twice, if the definition has that answer and gives the values back. After an item was deleted, reading it gives 404 or 410.</li>
       </ul>
 
       <h2 id="rules">How the app decides</h2>
       <ul>
         <li>The tests come from fixed rules on your computer, not from an online service. Your definition isn’t sent anywhere.</li>
         <li>A test that expects a refusal has exactly one mistake in it, and the app checks that the definition really forbids it.</li>
+        <li>If the definition has a 409 for a new item, required texts such as an email get a new value in each run. So a second run works too.</li>
         <li>An id from a new item is kept and used in the tests after it. Tests that delete come last.</li>
         <li>What the definition doesn’t say can’t be tested this way. A short definition gives few tests.</li>
         <li>Writing again adds only tests that aren’t there yet. Your own changes stay.</li>
