@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const demos = {
-  'fetchly-studio': [['tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
+  'fetchly-studio': [['flow'], ['code'], ['tour', 'job-tour'], ['chain', 'job-chain'], ['data-table', 'job-table'], ['curl', 'job-curl']],
   'bidcarver': [['tour'], ['takeoff'], ['sources'], ['revisions']],
   'softly': [['tour']],
   'fetchly': [['tour']],

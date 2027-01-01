@@ -371,7 +371,7 @@ string? sent = result.Response.SentBody;</code></pre>
 <details><summary data-testid="question-httpclient">Why not use HttpClient directly?</summary><p>You can, and Fetchly uses it underneath. Fetchly saves the plumbing around it: building the address, encoding the body, reading the answer, and keeping what was sent for your failure message.</p></details>
 <details><summary data-testid="question-assert">Does it check the response for me?</summary><p>No. Use the assertions of your test framework, or <a href="https://softly.o0lp.com/" data-testid="softly-link">Softly</a> to see every failed check at once.</p></details>
 <details><summary data-testid="question-sync">Can I use it without async?</summary><p>Yes. <code>Execute()</code> does the same as <code>ExecuteAsync()</code> and waits for the result. Prefer async in async tests.</p></details>
-<details><summary data-testid="question-app">Is this the same as Fetchly App?</summary><p>No. This is a library for tests written in C#. <a href="https://fetchlystudio.com/" data-testid="fetchly-app-link">Fetchly App</a> is a separate tool for testing APIs without code.</p></details>
+<details><summary data-testid="question-app">Is this the same as Fetchly App?</summary><p>No. This is a library for tests written in C#. <a href="https://fetchlystudio.com/" data-testid="fetchly-app-link">Fetchly App</a> is a separate desktop app for testing APIs. Its tests can become C# code that uses this library.</p></details>
 <details><summary data-testid="question-versions">Which .NET versions does it support?</summary><p>.NET 8, 9, 10 and 11 with no dependencies, and .NET Standard 2.0 and 2.1.</p></details>
 </div>
 </div>

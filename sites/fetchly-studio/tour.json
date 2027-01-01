@@ -16,9 +16,9 @@
       "text": "It is free for most people, and works on Windows, Mac and Linux."
     },
     {
-      "at": "[data-testid=jobs]",
-      "title": "See what it does",
-      "text": "Short videos show how it makes and runs tests for you."
+      "at": "[data-testid=code]",
+      "title": "Turn tests into code",
+      "text": "Record your application or import its API, and get a test project in your language."
     },
     {
       "at": "[data-testid=ci]",
