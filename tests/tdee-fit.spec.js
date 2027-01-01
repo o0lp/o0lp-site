@@ -28,6 +28,32 @@ async function fillIn(page) {
 }
 const numbers = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('tdee-numbers')));
 
+for (const mode of ['JavaScript disabled', 'the calculator script unavailable']) {
+  test(`a native submission with ${mode} sends none of the calculator details`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: mode !== 'JavaScript disabled' });
+    try {
+      const page = await context.newPage();
+      if (mode === 'the calculator script unavailable') await page.route('**/app.js', (route) => route.abort());
+      await page.goto(address);
+      for (const [id, value] of [['age', '30'], ['weight', '75'], ['height-cm', '175']]) await page.getByTestId(id).fill(value);
+      await page.getByTestId('sex-female').check();
+      await page.getByTestId('activity').selectOption('moderate');
+      await page.getByTestId('eligibility').check();
+      const named = await page.getByTestId('calculator-form').locator('input[name], select[name], textarea[name]').count();
+      let submitted;
+      await page.route('**/*', async (route) => {
+        submitted = route.request().url();
+        await route.fulfill({ status: 200, body: '' });
+      });
+      await page.getByTestId('calculate').click();
+      expect(new URL(submitted).search).toBe('');
+      expect(named).toBe(0);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
 // Found by the owner on 2026-12-30: calculating led nowhere, and the result was gone after another page.
 test('calculating leads to the dashboard, and the result is still there after another page', async ({ page }) => {
   await calculate(page);

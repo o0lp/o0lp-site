@@ -101,6 +101,17 @@ public sealed class PackageSiteTests : BrowserTest
         await Expect(Page).ToHaveURLAsync($"{site.Address}/docs/bug-reports");
     }
 
+    [Test]
+    public async Task The_masking_guide_warns_that_some_credentials_can_remain_visible()
+    {
+        var site = Site.Named("softly");
+        await OpenAsync(site);
+        await Get("masking-guide-link").ClickAsync();
+        await Expect(Page).ToHaveURLAsync($"{site.Address}/docs/hide-secrets");
+        await Expect(Page.Locator("main")).ToContainTextAsync("some authorization credentials may remain visible");
+        await Expect(Page.Locator("main")).ToContainTextAsync("check reports before sharing them");
+    }
+
     [TestCase("a/b", "200", "https://example.test/users/a%2Fb/orders", "OK", "true", "returns the response")]
     [TestCase("42", "201", "https://example.test/users/42/orders", "Created", "true", "returns the response")]
     [TestCase("Ada & Bo", "404", "https://example.test/users/Ada%20%26%20Bo/orders", "NotFound", "false", "throws HttpRequestException")]
