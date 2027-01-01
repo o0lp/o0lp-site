@@ -52,10 +52,10 @@
         <li>In Postman, export the collection in format 2.1 or 2.0.</li>
         <li>In Fetchly App, choose <strong>Import API</strong>, then <strong>Choose a file</strong>, and pick the exported file.</li>
         <li>Read the message at the bottom left. It lists what needs your attention.</li>
-        <li>Saved passwords and tokens were replaced by variables such as <code>{{token}}</code>. <a href="/guide/environments#private" data-testid="to-guide-environments-private">Enter them as private overrides</a>.</li>
+        <li>Passwords, tokens and keys were replaced by variables such as <code>{{token}}</code>. Their values are in the <a href="/guide/environments#private" data-testid="to-guide-environments-private">private overrides</a> until you close the project. Choose <strong>Keep in a file that Git ignores</strong> below them to have them the next time.</li>
         <li>Rebuild scripts as <a href="/guide/checks" data-testid="to-guide-checks">checks</a> and <a href="/guide/captures" data-testid="to-guide-captures">captures</a>. Scripts are never run. Only an expected status is taken from them.</li>
       </ol>
-      <p>Folders become <a href="/guide/options#tags" data-testid="to-guide-options-tags">tags</a>. Secrets typed into headers, addresses or bodies are kept, so look for those before you share the project.</p>
+      <p>Folders become <a href="/guide/options#tags" data-testid="to-guide-options-tags">tags</a>. A secret in an unusual place can be missed, so look through the project before you share it. Versions before 0.4.0 only cleaned the sign-in.</p>
       
       <h2 id="curl">Add a cURL command</h2>
       <ol class="steps">
